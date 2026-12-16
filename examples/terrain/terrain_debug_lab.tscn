@@ -1,10 +1,10 @@
-[gd_scene load_steps=9 format=3]
+[gd_scene format=3 uid="uid://d1857ncdh1rvd"]
 
-[ext_resource type="Script" path="res://addons/nucleus/modules/terrain/terrain_generator_3d.gd" id="1_generator"]
-[ext_resource type="Resource" path="res://addons/nucleus/modules/terrain/presets/rugged_mountains.tres" id="2_profile"]
-[ext_resource type="Resource" path="res://examples/terrain/materials/terrain_height_layers.tres" id="3_material"]
-[ext_resource type="Script" path="res://examples/terrain/terrain_example_runner.gd" id="4_runner"]
-[ext_resource type="Script" path="res://examples/terrain/terrain_debug_lab.gd" id="5_debug"]
+[ext_resource type="Script" uid="uid://lhyo3go4gwaf" path="res://addons/nucleus/modules/terrain/terrain_generator_3d.gd" id="1_generator"]
+[ext_resource type="Resource" uid="uid://dlj8pf5q3vag6" path="res://addons/nucleus/modules/terrain/presets/rugged_mountains.tres" id="2_profile"]
+[ext_resource type="Resource" uid="uid://cogfhynj2h8ag" path="res://examples/terrain/materials/terrain_height_layers.tres" id="3_material"]
+[ext_resource type="Script" uid="uid://bs1ntrxpudd64" path="res://examples/terrain/terrain_example_runner.gd" id="4_runner"]
+[ext_resource type="Script" uid="uid://cxeqfnufhfaqi" path="res://examples/terrain/terrain_debug_lab.gd" id="5_debug"]
 
 [sub_resource type="StyleBoxFlat" id="PanelStyle"]
 bg_color = Color(0.025, 0.035, 0.05, 0.88)
@@ -13,9 +13,9 @@ corner_radius_top_right = 8
 corner_radius_bottom_right = 8
 corner_radius_bottom_left = 8
 
-[node name="TerrainDebugLab" type="Node3D"]
+[node name="TerrainDebugLab" type="Node3D" unique_id=586051161]
 
-[node name="Terrain" type="Node3D" parent="."]
+[node name="Terrain" type="Node3D" parent="." unique_id=2132178283]
 script = ExtResource("1_generator")
 profile = ExtResource("2_profile")
 material_profile = ExtResource("3_material")
@@ -24,26 +24,22 @@ debug_wireframe = true
 debug_height_bands = 7
 debug_grid_scale = 20.0
 
-[node name="ExampleRunner" type="Node" parent="."]
+[node name="ExampleRunner" type="Node" parent="." unique_id=509884491]
 script = ExtResource("4_runner")
-action = 1
-run_in_editor = false
 
-[node name="Sun" type="DirectionalLight3D" parent="."]
-rotation_degrees = Vector3(-55, -35, 0)
+[node name="Sun" type="DirectionalLight3D" parent="." unique_id=978209952]
+transform = Transform3D(0.81915206, 0.46984634, -0.32898995, 0, 0.57357645, 0.81915206, 0.57357645, -0.6710101, 0.46984634, 0, 0, 0)
 light_energy = 1.1
-shadow_enabled = false
 
-[node name="Camera3D" type="Camera3D" parent="."]
-position = Vector3(0, 185, 270)
-rotation_degrees = Vector3(-31, 0, 0)
+[node name="Camera3D" type="Camera3D" parent="." unique_id=531808458]
+transform = Transform3D(1, 0, 0, 0, 0.8571673, 0.5150381, 0, -0.5150381, 0.8571673, 0, 185, 270)
 current = true
 
-[node name="DebugUI" type="CanvasLayer" parent="." node_paths=PackedStringArray("terrain")]
+[node name="DebugUI" type="CanvasLayer" parent="." unique_id=1271991723 node_paths=PackedStringArray("terrain")]
 script = ExtResource("5_debug")
 terrain = NodePath("../Terrain")
 
-[node name="Margin" type="MarginContainer" parent="DebugUI"]
+[node name="Margin" type="MarginContainer" parent="DebugUI" unique_id=498748674]
 offset_left = 16.0
 offset_top = 16.0
 offset_right = 430.0
@@ -53,27 +49,34 @@ theme_override_constants/margin_top = 8
 theme_override_constants/margin_right = 8
 theme_override_constants/margin_bottom = 8
 
-[node name="Panel" type="PanelContainer" parent="DebugUI/Margin"]
+[node name="Panel" type="PanelContainer" parent="DebugUI/Margin" unique_id=259777853]
+layout_mode = 2
 theme_override_styles/panel = SubResource("PanelStyle")
 
-[node name="Inner" type="MarginContainer" parent="DebugUI/Margin/Panel"]
+[node name="Inner" type="MarginContainer" parent="DebugUI/Margin/Panel" unique_id=1676406802]
+layout_mode = 2
 theme_override_constants/margin_left = 14
 theme_override_constants/margin_top = 12
 theme_override_constants/margin_right = 14
 theme_override_constants/margin_bottom = 12
 
-[node name="VBox" type="VBoxContainer" parent="DebugUI/Margin/Panel/Inner"]
+[node name="VBox" type="VBoxContainer" parent="DebugUI/Margin/Panel/Inner" unique_id=1151507003]
+layout_mode = 2
 
-[node name="Title" type="Label" parent="DebugUI/Margin/Panel/Inner/VBox"]
+[node name="Title" type="Label" parent="DebugUI/Margin/Panel/Inner/VBox" unique_id=1970307158]
+layout_mode = 2
 text = "Terrain prototype / debug"
 
-[node name="DebugView" type="OptionButton" parent="DebugUI/Margin/Panel/Inner/VBox"]
+[node name="DebugView" type="OptionButton" parent="DebugUI/Margin/Panel/Inner/VBox" unique_id=1777319612]
 unique_name_in_owner = true
+layout_mode = 2
 
-[node name="Wireframe" type="CheckButton" parent="DebugUI/Margin/Panel/Inner/VBox"]
+[node name="Wireframe" type="CheckButton" parent="DebugUI/Margin/Panel/Inner/VBox" unique_id=1725636275]
 unique_name_in_owner = true
+layout_mode = 2
 text = "Wireframe / triangles"
 
-[node name="Stats" type="Label" parent="DebugUI/Margin/Panel/Inner/VBox"]
+[node name="Stats" type="Label" parent="DebugUI/Margin/Panel/Inner/VBox" unique_id=221270034]
 unique_name_in_owner = true
+layout_mode = 2
 text = "Waiting for terrain..."

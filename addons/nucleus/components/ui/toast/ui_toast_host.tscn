@@ -1,12 +1,12 @@
-[gd_scene load_steps=2 format=3]
+[gd_scene format=3 uid="uid://d30ky4inndjqh"]
 
-[ext_resource type="Script" path="res://addons/nucleus/components/ui/toast/ui_toast_host.gd" id="1_host"]
+[ext_resource type="Script" uid="uid://bxne3l3p67b5q" path="res://addons/nucleus/components/ui/toast/ui_toast_host.gd" id="1_host"]
 
-[node name="UIToastHost" type="CanvasLayer"]
+[node name="UIToastHost" type="CanvasLayer" unique_id=757919098]
 layer = 70
 script = ExtResource("1_host")
 
-[node name="Root" type="Control" parent="."]
+[node name="Root" type="Control" parent="." unique_id=568850372]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -15,7 +15,7 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 
-[node name="ToastContainer" type="VBoxContainer" parent="Root"]
+[node name="ToastContainer" type="VBoxContainer" parent="Root" unique_id=548214913]
 layout_mode = 0
 offset_left = 20.0
 offset_top = 20.0

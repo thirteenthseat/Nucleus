@@ -1,6 +1,6 @@
-[gd_scene load_steps=3 format=3]
+[gd_scene format=3 uid="uid://bqxtkcs1ci6nt"]
 
-[ext_resource type="Script" path="res://addons/nucleus/modules/performance/ui/performance_diagnostic_item.gd" id="1_item"]
+[ext_resource type="Script" uid="uid://ddpsusejgohus" path="res://addons/nucleus/modules/performance/ui/performance_diagnostic_item.gd" id="1_item"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxDiagnostic"]
 bg_color = Color(0.075, 0.085, 0.105, 0.98)
@@ -11,34 +11,34 @@ corner_radius_top_right = 5
 corner_radius_bottom_right = 5
 corner_radius_bottom_left = 5
 
-[node name="PerformanceDiagnosticItem" type="PanelContainer"]
+[node name="PerformanceDiagnosticItem" type="PanelContainer" unique_id=1949248920]
 size_flags_horizontal = 3
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxDiagnostic")
 script = ExtResource("1_item")
 
-[node name="Margin" type="MarginContainer" parent="."]
+[node name="Margin" type="MarginContainer" parent="." unique_id=798681562]
 layout_mode = 2
 theme_override_constants/margin_left = 10
 theme_override_constants/margin_top = 7
 theme_override_constants/margin_right = 10
 theme_override_constants/margin_bottom = 7
 
-[node name="Content" type="VBoxContainer" parent="Margin"]
+[node name="Content" type="VBoxContainer" parent="Margin" unique_id=1430577479]
 layout_mode = 2
 theme_override_constants/separation = 3
 
-[node name="Header" type="HBoxContainer" parent="Margin/Content"]
+[node name="Header" type="HBoxContainer" parent="Margin/Content" unique_id=2096339151]
 layout_mode = 2
 theme_override_constants/separation = 8
 
-[node name="Severity" type="Label" parent="Margin/Content/Header"]
+[node name="Severity" type="Label" parent="Margin/Content/Header" unique_id=1996312804]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_font_sizes/font_size = 9
 text = "INFO"
 
-[node name="Title" type="Label" parent="Margin/Content/Header"]
+[node name="Title" type="Label" parent="Margin/Content/Header" unique_id=1685181778]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
@@ -46,26 +46,26 @@ theme_override_colors/font_color = Color(0.88, 0.91, 0.95, 1)
 theme_override_font_sizes/font_size = 12
 text = "Diagnostic"
 
-[node name="Summary" type="Label" parent="Margin/Content"]
+[node name="Summary" type="Label" parent="Margin/Content" unique_id=1185864163]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_colors/font_color = Color(0.75, 0.79, 0.84, 1)
 theme_override_font_sizes/font_size = 11
-autowrap_mode = 2
 text = "Summary"
+autowrap_mode = 2
 
-[node name="Evidence" type="Label" parent="Margin/Content"]
+[node name="Evidence" type="Label" parent="Margin/Content" unique_id=851740398]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_colors/font_color = Color(0.56, 0.62, 0.69, 1)
 theme_override_font_sizes/font_size = 10
-autowrap_mode = 2
 text = "Evidence"
+autowrap_mode = 2
 
-[node name="Suggestion" type="Label" parent="Margin/Content"]
+[node name="Suggestion" type="Label" parent="Margin/Content" unique_id=910532232]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_colors/font_color = Color(0.68, 0.74, 0.81, 1)
 theme_override_font_sizes/font_size = 10
-autowrap_mode = 2
 text = "Next"
+autowrap_mode = 2

@@ -1,6 +1,6 @@
-[gd_scene load_steps=2 format=3]
+[gd_scene format=3 uid="uid://doeag06ijjfmb"]
 
-[ext_resource type="Script" path="res://examples/biome_poi/biome_poi_lab.gd" id="1"]
+[ext_resource type="Script" uid="uid://ci3onms11pxud" path="res://examples/biome_poi/biome_poi_lab.gd" id="1"]
 
-[node name="BiomePOILab" type="Node3D"]
+[node name="BiomePOILab" type="Node3D" unique_id=1393922404]
 script = ExtResource("1")

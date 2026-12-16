@@ -1,6 +1,6 @@
-[gd_scene load_steps=2 format=3]
+[gd_scene format=3 uid="uid://cgquvbqjuc75f"]
 
-[ext_resource type="Script" path="res://examples/spline_paths/spline_paths_lab.gd" id="1"]
+[ext_resource type="Script" uid="uid://d3gb4sg1564r2" path="res://examples/spline_paths/spline_paths_lab.gd" id="1"]
 
-[node name="SplinePathsLab" type="Node3D"]
+[node name="SplinePathsLab" type="Node3D" unique_id=1719240843]
 script = ExtResource("1")

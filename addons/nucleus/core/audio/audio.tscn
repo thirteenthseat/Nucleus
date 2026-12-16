@@ -1,24 +1,24 @@
-[gd_scene load_steps=4 format=3]
+[gd_scene format=3 uid="uid://cyoe2r1xhq2b0"]
 
-[ext_resource type="Script" path="res://addons/nucleus/core/audio/audio_service.gd" id="1_service"]
-[ext_resource type="Script" path="res://addons/nucleus/core/audio/one_shot_pool.gd" id="2_pool"]
-[ext_resource type="Script" path="res://addons/nucleus/core/audio/music_service.gd" id="3_music"]
+[ext_resource type="Script" uid="uid://hoio3388hni2" path="res://addons/nucleus/core/audio/audio_service.gd" id="1_service"]
+[ext_resource type="Script" uid="uid://bgvywwicrv8m" path="res://addons/nucleus/core/audio/one_shot_pool.gd" id="2_pool"]
+[ext_resource type="Script" uid="uid://be3xi8r0ujjay" path="res://addons/nucleus/core/audio/music_service.gd" id="3_music"]
 
-[node name="NucleusAudio" type="Node"]
+[node name="NucleusAudio" type="Node" unique_id=714653878]
 script = ExtResource("1_service")
 
-[node name="OneShotPool" type="Node" parent="."]
+[node name="OneShotPool" type="Node" parent="." unique_id=221243445]
 unique_name_in_owner = true
 script = ExtResource("2_pool")
 
-[node name="Music" type="Node" parent="."]
+[node name="Music" type="Node" parent="." unique_id=674073820]
 unique_name_in_owner = true
 script = ExtResource("3_music")
 
-[node name="PlayerA" type="AudioStreamPlayer" parent="Music"]
+[node name="PlayerA" type="AudioStreamPlayer" parent="Music" unique_id=957520162]
 unique_name_in_owner = true
 bus = &"Music"
 
-[node name="PlayerB" type="AudioStreamPlayer" parent="Music"]
+[node name="PlayerB" type="AudioStreamPlayer" parent="Music" unique_id=1100958097]
 unique_name_in_owner = true
 bus = &"Music"

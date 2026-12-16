@@ -1,7 +1,7 @@
-[gd_resource type="Resource" load_steps=15 format=3]
+[gd_resource type="Resource" script_class="NucleusMessageCatalog" format=3 uid="uid://cgveqbl3ioq1p"]
 
-[ext_resource type="Script" path="res://addons/nucleus/core/localization/localized_message.gd" id="1"]
-[ext_resource type="Script" path="res://addons/nucleus/core/localization/message_catalog.gd" id="2"]
+[ext_resource type="Script" uid="uid://7wpxu1jyrvir" path="res://addons/nucleus/core/localization/localized_message.gd" id="1"]
+[ext_resource type="Script" uid="uid://b7dlho6ubxsi3" path="res://addons/nucleus/core/localization/message_catalog.gd" id="2"]
 
 [sub_resource type="Resource" id="Message_0"]
 script = ExtResource("1")

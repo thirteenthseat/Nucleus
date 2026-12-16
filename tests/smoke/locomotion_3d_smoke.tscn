@@ -1,6 +1,6 @@
-[gd_scene load_steps=2 format=3]
+[gd_scene format=3 uid="uid://bx3nbyba5cmm2"]
 
-[ext_resource type="Script" path="res://tests/smoke/locomotion_3d_smoke.gd" id="1"]
+[ext_resource type="Script" uid="uid://cgjix5unvuxj4" path="res://tests/smoke/locomotion_3d_smoke.gd" id="1"]
 
-[node name="Locomotion3DSmoke" type="Node3D"]
+[node name="Locomotion3DSmoke" type="Node3D" unique_id=463700049]
 script = ExtResource("1")

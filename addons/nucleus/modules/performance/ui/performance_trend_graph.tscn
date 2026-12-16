@@ -1,8 +1,10 @@
-[gd_scene load_steps=2 format=3]
+[gd_scene format=3 uid="uid://cg72ws6lsabyl"]
 
-[ext_resource type="Script" path="res://addons/nucleus/modules/performance/ui/performance_trend_graph.gd" id="1_graph"]
+[ext_resource type="Script" uid="uid://7qegf75k8rh8" path="res://addons/nucleus/modules/performance/ui/performance_trend_graph.gd" id="1_graph"]
 
-[node name="PerformanceTrendGraph" type="Control"]
+[node name="PerformanceTrendGraph" type="Control" unique_id=55975041]
 custom_minimum_size = Vector2(0, 86)
+layout_mode = 3
+anchors_preset = 0
 mouse_filter = 2
 script = ExtResource("1_graph")

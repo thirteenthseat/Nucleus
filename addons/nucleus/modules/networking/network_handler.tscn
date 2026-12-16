@@ -1,6 +1,6 @@
-[gd_scene load_steps=2 format=3]
+[gd_scene format=3 uid="uid://bn5b8o8ts53fs"]
 
-[ext_resource type="Script" path="res://addons/nucleus/modules/networking/network_handler.gd" id="1_handler"]
+[ext_resource type="Script" uid="uid://ceswaxlw4dbt" path="res://addons/nucleus/modules/networking/network_handler.gd" id="1_handler"]
 
-[node name="NucleusNetworkHandler" type="Node"]
+[node name="NucleusNetworkHandler" type="Node" unique_id=423079541]
 script = ExtResource("1_handler")

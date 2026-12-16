@@ -1,12 +1,12 @@
-[gd_scene load_steps=2 format=3]
+[gd_scene format=3 uid="uid://0iay3d3q3bpk"]
 
-[ext_resource type="Script" path="res://addons/nucleus/components/ui/modal/ui_modal_host.gd" id="1_host"]
+[ext_resource type="Script" uid="uid://cidioip1q3chy" path="res://addons/nucleus/components/ui/modal/ui_modal_host.gd" id="1_host"]
 
-[node name="UIModalHost" type="CanvasLayer"]
+[node name="UIModalHost" type="CanvasLayer" unique_id=1063916889]
 layer = 80
 script = ExtResource("1_host")
 
-[node name="Root" type="Control" parent="."]
+[node name="Root" type="Control" parent="." unique_id=453173422]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -15,17 +15,16 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 
-[node name="Backdrop" type="ColorRect" parent="Root"]
+[node name="Backdrop" type="ColorRect" parent="Root" unique_id=389474162]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-mouse_filter = 0
 color = Color(0, 0, 0, 1)
 
-[node name="ModalContent" type="Control" parent="Root"]
+[node name="ModalContent" type="Control" parent="Root" unique_id=1516231732]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0

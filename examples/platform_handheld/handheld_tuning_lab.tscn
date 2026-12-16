@@ -1,6 +1,9 @@
-[gd_scene load_steps=2 format=3]
-[ext_resource type="Script" path="res://examples/platform_handheld/handheld_tuning_lab.gd" id="1"]
-[node name="HandheldTuningLab" type="Control"]
+[gd_scene format=3 uid="uid://dh847qbgoyfqj"]
+
+[ext_resource type="Script" uid="uid://cl4hyt8x3abfb" path="res://examples/platform_handheld/handheld_tuning_lab.gd" id="1"]
+
+[node name="HandheldTuningLab" type="Control" unique_id=1710781202]
+layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0

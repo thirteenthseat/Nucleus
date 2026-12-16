@@ -1,6 +1,6 @@
-[gd_scene load_steps=4 format=3]
+[gd_scene format=3 uid="uid://rdcn5ds34vnu"]
 
-[ext_resource type="Script" path="res://addons/nucleus/modules/development_tools/ui/development_command_palette.gd" id="1_palette"]
+[ext_resource type="Script" uid="uid://dic7rdqd5h6tc" path="res://addons/nucleus/modules/development_tools/ui/development_command_palette.gd" id="1_palette"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxPanel"]
 bg_color = Color(0.035, 0.045, 0.062, 0.98)
@@ -28,9 +28,9 @@ corner_radius_top_right = 5
 corner_radius_bottom_right = 5
 corner_radius_bottom_left = 5
 
-[node name="DevelopmentCommandPalette" type="PanelContainer"]
+[node name="DevelopmentCommandPalette" type="PanelContainer" unique_id=1364977609]
 process_mode = 3
-anchors_preset = 0
+anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
@@ -44,114 +44,113 @@ grow_vertical = 2
 theme_override_styles/panel = SubResource("StyleBoxPanel")
 script = ExtResource("1_palette")
 
-[node name="Margin" type="MarginContainer" parent="."]
+[node name="Margin" type="MarginContainer" parent="." unique_id=2048476135]
 layout_mode = 2
 theme_override_constants/margin_left = 14
 theme_override_constants/margin_top = 12
 theme_override_constants/margin_right = 14
 theme_override_constants/margin_bottom = 12
 
-[node name="Content" type="VBoxContainer" parent="Margin"]
+[node name="Content" type="VBoxContainer" parent="Margin" unique_id=719297471]
 layout_mode = 2
 theme_override_constants/separation = 8
 
-[node name="Header" type="HBoxContainer" parent="Margin/Content"]
+[node name="Header" type="HBoxContainer" parent="Margin/Content" unique_id=235853499]
 layout_mode = 2
 
-[node name="Title" type="Label" parent="Margin/Content/Header"]
+[node name="Title" type="Label" parent="Margin/Content/Header" unique_id=413911046]
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_colors/font_color = Color(0.94, 0.96, 0.99, 1)
 theme_override_font_sizes/font_size = 18
 text = "NUCLEUS DEVELOPMENT TOOLS"
 
-[node name="CloseHint" type="Label" parent="Margin/Content/Header"]
+[node name="CloseHint" type="Label" parent="Margin/Content/Header" unique_id=1363415763]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.55, 0.61, 0.69, 1)
 theme_override_font_sizes/font_size = 11
 text = "Esc to close"
 vertical_alignment = 1
 
-[node name="Query" type="LineEdit" parent="Margin/Content"]
+[node name="Query" type="LineEdit" parent="Margin/Content" unique_id=497225598]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 38)
 layout_mode = 2
-placeholder_text = "Search command or type: command.id arg1 "arg 2""
+placeholder_text = "Search command or type: command.id arg1 "
 clear_button_enabled = true
 
-[node name="Body" type="HBoxContainer" parent="Margin/Content"]
+[node name="Body" type="HBoxContainer" parent="Margin/Content" unique_id=15085217]
 layout_mode = 2
 size_flags_vertical = 3
 theme_override_constants/separation = 8
 
-[node name="CommandList" type="ItemList" parent="Margin/Content/Body"]
+[node name="CommandList" type="ItemList" parent="Margin/Content/Body" unique_id=766766642]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(330, 0)
 layout_mode = 2
 size_flags_vertical = 3
 allow_reselect = true
 
-[node name="Detail" type="PanelContainer" parent="Margin/Content/Body"]
+[node name="Detail" type="PanelContainer" parent="Margin/Content/Body" unique_id=167893865]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
 theme_override_styles/panel = SubResource("StyleBoxDetail")
 
-[node name="Margin" type="MarginContainer" parent="Margin/Content/Body/Detail"]
+[node name="Margin" type="MarginContainer" parent="Margin/Content/Body/Detail" unique_id=884813034]
 layout_mode = 2
 theme_override_constants/margin_left = 10
 theme_override_constants/margin_top = 9
 theme_override_constants/margin_right = 10
 theme_override_constants/margin_bottom = 9
 
-[node name="Content" type="VBoxContainer" parent="Margin/Content/Body/Detail/Margin"]
+[node name="Content" type="VBoxContainer" parent="Margin/Content/Body/Detail/Margin" unique_id=58495471]
 layout_mode = 2
 theme_override_constants/separation = 6
 
-[node name="CommandTitle" type="Label" parent="Margin/Content/Body/Detail/Margin/Content"]
+[node name="CommandTitle" type="Label" parent="Margin/Content/Body/Detail/Margin/Content" unique_id=1870289055]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_colors/font_color = Color(0.92, 0.95, 0.98, 1)
 theme_override_font_sizes/font_size = 16
 text = "Command"
 
-[node name="CommandId" type="Label" parent="Margin/Content/Body/Detail/Margin/Content"]
+[node name="CommandId" type="Label" parent="Margin/Content/Body/Detail/Margin/Content" unique_id=1143611722]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_colors/font_color = Color(0.35, 0.78, 0.95, 1)
 theme_override_font_sizes/font_size = 11
 text = "command.id"
 
-[node name="Description" type="Label" parent="Margin/Content/Body/Detail/Margin/Content"]
+[node name="Description" type="Label" parent="Margin/Content/Body/Detail/Margin/Content" unique_id=2024345655]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_vertical = 3
 theme_override_colors/font_color = Color(0.66, 0.71, 0.78, 1)
 theme_override_font_sizes/font_size = 12
-autowrap_mode = 2
 text = "Command description"
+autowrap_mode = 2
 
-[node name="Usage" type="Label" parent="Margin/Content/Body/Detail/Margin/Content"]
+[node name="Usage" type="Label" parent="Margin/Content/Body/Detail/Margin/Content" unique_id=953903976]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_colors/font_color = Color(0.55, 0.62, 0.7, 1)
 theme_override_font_sizes/font_size = 11
-autowrap_mode = 2
 text = "Usage"
+autowrap_mode = 2
 
-[node name="OutputTitle" type="Label" parent="Margin/Content"]
+[node name="OutputTitle" type="Label" parent="Margin/Content" unique_id=555257032]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.7, 0.75, 0.82, 1)
 theme_override_font_sizes/font_size = 11
 text = "RECENT OUTPUT"
 
-[node name="Output" type="RichTextLabel" parent="Margin/Content"]
+[node name="Output" type="RichTextLabel" parent="Margin/Content" unique_id=872586744]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 125)
 layout_mode = 2
 mouse_filter = 1
 theme_override_colors/default_color = Color(0.7, 0.75, 0.82, 1)
 theme_override_font_sizes/normal_font_size = 11
-scroll_active = true
-scroll_following = true
 text = "No commands executed yet."
+scroll_following = true

@@ -1,35 +1,35 @@
-[gd_scene load_steps=7 format=3]
+[gd_scene format=3 uid="uid://bmrlfb0uogtrd"]
 
-[ext_resource type="Script" path="res://tests/smoke/presentation_2d_smoke.gd" id="1"]
-[ext_resource type="Script" path="res://addons/nucleus/components/gameplay/feedback/floating_text_presenter_2d.gd" id="2"]
-[ext_resource type="Script" path="res://addons/nucleus/components/gameplay/animation/directional_sprite_animator_2d.gd" id="3"]
-[ext_resource type="Script" path="res://addons/nucleus/components/gameplay/resources/value_pool.gd" id="4"]
-[ext_resource type="Script" path="res://addons/nucleus/components/gameplay/combat/damage_receiver.gd" id="5"]
-[ext_resource type="Script" path="res://addons/nucleus/components/gameplay/targeting/targetable.gd" id="6"]
+[ext_resource type="Script" uid="uid://bwsb4doifhu4v" path="res://tests/smoke/presentation_2d_smoke.gd" id="1"]
+[ext_resource type="Script" uid="uid://cv1m52c3nkgr3" path="res://addons/nucleus/components/gameplay/feedback/floating_text_presenter_2d.gd" id="2"]
+[ext_resource type="Script" uid="uid://c53dyqdevt5vt" path="res://addons/nucleus/components/gameplay/animation/directional_sprite_animator_2d.gd" id="3"]
+[ext_resource type="Script" uid="uid://ckn27qe2yffs3" path="res://addons/nucleus/components/gameplay/resources/value_pool.gd" id="4"]
+[ext_resource type="Script" uid="uid://b5o21o5ow6mij" path="res://addons/nucleus/components/gameplay/combat/damage_receiver.gd" id="5"]
+[ext_resource type="Script" uid="uid://es4e7k6fho8m" path="res://addons/nucleus/components/gameplay/targeting/targetable.gd" id="6"]
 
-[node name="Presentation2DSmoke" type="Node2D"]
+[node name="Presentation2DSmoke" type="Node2D" unique_id=1713111515]
 script = ExtResource("1")
 
-[node name="Feedback" type="Node2D" parent="."]
+[node name="Feedback" type="Node2D" parent="." unique_id=1797593397]
 script = ExtResource("2")
 
-[node name="Actor" type="Node2D" parent="."]
+[node name="Actor" type="Node2D" parent="." unique_id=1017927212]
 position = Vector2(120, 80)
 
-[node name="Sprite" type="AnimatedSprite2D" parent="Actor"]
+[node name="Sprite" type="AnimatedSprite2D" parent="Actor" unique_id=1079077299]
 
-[node name="Animator" type="Node" parent="Actor"]
+[node name="Animator" type="Node" parent="Actor" unique_id=323926075]
 script = ExtResource("3")
 
-[node name="Health" type="Node" parent="Actor"]
+[node name="Health" type="Node" parent="Actor" unique_id=52245077]
 script = ExtResource("4")
-initial_value = 10.0
 maximum_value = 10.0
+initial_value = 10.0
 
-[node name="Receiver" type="Node" parent="Actor" node_paths=PackedStringArray("target_pool")]
+[node name="Receiver" type="Node" parent="Actor" unique_id=1298655926 node_paths=PackedStringArray("target_pool")]
 script = ExtResource("5")
 target_pool = NodePath("../Health")
 
-[node name="Targetable" type="Node" parent="Actor" node_paths=PackedStringArray("target")]
+[node name="Targetable" type="Node" parent="Actor" unique_id=1000123227 node_paths=PackedStringArray("target")]
 script = ExtResource("6")
 target = NodePath("..")

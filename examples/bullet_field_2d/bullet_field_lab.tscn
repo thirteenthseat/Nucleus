@@ -1,6 +1,6 @@
-[gd_scene load_steps=2 format=3]
+[gd_scene format=3 uid="uid://cnx00xg2w6bxm"]
 
-[ext_resource type="Script" path="res://examples/bullet_field_2d/bullet_field_lab.gd" id="1"]
+[ext_resource type="Script" uid="uid://e6gm8y2uxs3m" path="res://examples/bullet_field_2d/bullet_field_lab.gd" id="1"]
 
-[node name="BulletFieldLab" type="Node2D"]
+[node name="BulletFieldLab" type="Node2D" unique_id=381282554]
 script = ExtResource("1")

@@ -1,6 +1,9 @@
-[gd_scene load_steps=2 format=3]
-[ext_resource type="Script" path="res://examples/adaptive_performance/adaptive_quality_lab.gd" id="1"]
-[node name="AdaptiveQualityLab" type="Control"]
+[gd_scene format=3 uid="uid://c565puoj0qocs"]
+
+[ext_resource type="Script" uid="uid://d318vac1ktu1h" path="res://examples/adaptive_performance/adaptive_quality_lab.gd" id="1"]
+
+[node name="AdaptiveQualityLab" type="Control" unique_id=1155855281]
+layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0

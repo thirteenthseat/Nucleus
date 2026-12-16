@@ -1,6 +1,6 @@
-[gd_scene load_steps=2 format=3]
+[gd_scene format=3 uid="uid://lnsinkkogl0r"]
 
 [ext_resource type="Script" uid="uid://bu5kg4r64ueju" path="res://tests/headless/test_runner.gd" id="1_runner"]
 
-[node name="NucleusHeadlessTestRunner" type="Node"]
+[node name="NucleusHeadlessTestRunner" type="Node" unique_id=1605372205]
 script = ExtResource("1_runner")

@@ -1,18 +1,18 @@
-[gd_scene load_steps=9 format=3]
+[gd_scene format=3 uid="uid://buewhy4psxgcc"]
 
-[ext_resource type="Script" path="res://addons/nucleus/components/gameplay/movement/placement_3d/placeable_3d.gd" id="1_placeable"]
-[ext_resource type="Resource" path="res://examples/placement/profiles/totem_profile.tres" id="2_profile"]
+[ext_resource type="Script" uid="uid://ddrecn134uvih" path="res://addons/nucleus/components/gameplay/movement/placement_3d/placeable_3d.gd" id="1_placeable"]
+[ext_resource type="Resource" uid="uid://b5hxhpso8xgbc" path="res://examples/placement/profiles/totem_profile.tres" id="2_profile"]
 
 [sub_resource type="StandardMaterial3D" id="Material_stone"]
-albedo_color = Color(0.44, 0.66, 0.80, 1)
+albedo_color = Color(0.44, 0.66, 0.8, 1)
 roughness = 0.9
+
+[sub_resource type="BoxMesh" id="BodyMesh"]
+size = Vector3(1.05, 1.8, 1.05)
 
 [sub_resource type="StandardMaterial3D" id="Material_gold"]
 albedo_color = Color(0.86, 0.65, 0.23, 1)
 roughness = 0.7
-
-[sub_resource type="BoxMesh" id="BodyMesh"]
-size = Vector3(1.05, 1.8, 1.05)
 
 [sub_resource type="BoxMesh" id="TopMesh"]
 size = Vector3(1.16, 0.16, 1.16)
@@ -23,27 +23,28 @@ size = Vector3(1.16, 0.13, 1.16)
 [sub_resource type="BoxShape3D" id="BodyShape"]
 size = Vector3(1.1, 1.9, 1.1)
 
-[node name="TotemPivotCentral" type="Node3D"]
+[node name="TotemPivotCentral" type="Node3D" unique_id=1689207872 node_paths=PackedStringArray("target")]
 script = ExtResource("1_placeable")
+target = NodePath(".")
 profile = ExtResource("2_profile")
 
-[node name="BodyPivotAtCenter" type="MeshInstance3D" parent="."]
-mesh = SubResource("BodyMesh")
+[node name="BodyPivotAtCenter" type="MeshInstance3D" parent="." unique_id=1229057086]
 material_override = SubResource("Material_stone")
+mesh = SubResource("BodyMesh")
 
-[node name="Crown" type="MeshInstance3D" parent="."]
-position = Vector3(0, 0.92, 0)
+[node name="Crown" type="MeshInstance3D" parent="." unique_id=445916850]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.92, 0)
+material_override = SubResource("Material_gold")
 mesh = SubResource("TopMesh")
-material_override = SubResource("Material_gold")
 
-[node name="Foot" type="MeshInstance3D" parent="."]
-position = Vector3(0, -0.92, 0)
+[node name="Foot" type="MeshInstance3D" parent="." unique_id=2065942676]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.92, 0)
+material_override = SubResource("Material_gold")
 mesh = SubResource("FootMesh")
-material_override = SubResource("Material_gold")
 
-[node name="Solid" type="StaticBody3D" parent="."]
+[node name="Solid" type="StaticBody3D" parent="." unique_id=1472225786]
 collision_layer = 2
 collision_mask = 0
 
-[node name="Shape" type="CollisionShape3D" parent="Solid"]
+[node name="Shape" type="CollisionShape3D" parent="Solid" unique_id=637223096]
 shape = SubResource("BodyShape")

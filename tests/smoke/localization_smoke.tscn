@@ -1,12 +1,15 @@
-[gd_scene load_steps=4 format=3]
+[gd_scene format=3 uid="uid://cae1xno8f5fim"]
 
-[ext_resource type="Script" path="res://tests/smoke/localization_smoke.gd" id="1"]
-[ext_resource type="Script" path="res://addons/nucleus/core/localization/localized_message.gd" id="2"]
+[ext_resource type="Script" uid="uid://dn2qktr54x3el" path="res://tests/smoke/localization_smoke.gd" id="1"]
+[ext_resource type="Script" uid="uid://7wpxu1jyrvir" path="res://addons/nucleus/core/localization/localized_message.gd" id="2"]
+
 [sub_resource type="Resource" id="Message"]
 script = ExtResource("2")
 source = "Hello {name}"
 translator_comment = "Greeting used by the localization composition fixture."
 
-[node name="LocalizationSmoke" type="Control"]
+[node name="LocalizationSmoke" type="Control" unique_id=167094170]
+layout_mode = 3
+anchors_preset = 0
 script = ExtResource("1")
 fixture_message = SubResource("Message")

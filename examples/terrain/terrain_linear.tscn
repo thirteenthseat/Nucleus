@@ -34,17 +34,28 @@ resource_local_to_scene = true
 script = ExtResource("4_material")
 base_color = Color(0.624054, 0.1804303, 0.40666974, 1)
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_3nsna"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_gnkok"]
 render_priority = 0
 shader = ExtResource("6_da8ax")
 shader_parameter/base_color = Color(0.624054, 0.1804303, 0.40666974, 1)
 shader_parameter/height_min = -12.0
 shader_parameter/height_max = 38.0
 shader_parameter/use_triplanar = false
+shader_parameter/detail_enabled = true
+shader_parameter/detail_fade_enabled = true
+shader_parameter/detail_distance_start = 25.0
+shader_parameter/detail_distance_end = 100.0
+shader_parameter/debug_view = 0
+shader_parameter/debug_height_bands = 6.0
+shader_parameter/debug_grid_scale = 10.0
 shader_parameter/layer0_enabled = false
 shader_parameter/layer0_use_texture = false
 shader_parameter/layer0_tint = Color(1, 1, 1, 1)
 shader_parameter/layer0_uv_scale = 0.08
+shader_parameter/layer0_use_normal = false
+shader_parameter/layer0_normal_strength = 1.0
+shader_parameter/layer0_use_roughness_texture = false
+shader_parameter/layer0_roughness_texture_strength = 1.0
 shader_parameter/layer0_height_range = Vector2(0, 1)
 shader_parameter/layer0_slope_range = Vector2(0, 1)
 shader_parameter/layer0_softness = 0.08
@@ -54,6 +65,10 @@ shader_parameter/layer1_enabled = false
 shader_parameter/layer1_use_texture = false
 shader_parameter/layer1_tint = Color(1, 1, 1, 1)
 shader_parameter/layer1_uv_scale = 0.08
+shader_parameter/layer1_use_normal = false
+shader_parameter/layer1_normal_strength = 1.0
+shader_parameter/layer1_use_roughness_texture = false
+shader_parameter/layer1_roughness_texture_strength = 1.0
 shader_parameter/layer1_height_range = Vector2(0, 1)
 shader_parameter/layer1_slope_range = Vector2(0, 1)
 shader_parameter/layer1_softness = 0.08
@@ -63,6 +78,10 @@ shader_parameter/layer2_enabled = false
 shader_parameter/layer2_use_texture = false
 shader_parameter/layer2_tint = Color(1, 1, 1, 1)
 shader_parameter/layer2_uv_scale = 0.08
+shader_parameter/layer2_use_normal = false
+shader_parameter/layer2_normal_strength = 1.0
+shader_parameter/layer2_use_roughness_texture = false
+shader_parameter/layer2_roughness_texture_strength = 1.0
 shader_parameter/layer2_height_range = Vector2(0, 1)
 shader_parameter/layer2_slope_range = Vector2(0, 1)
 shader_parameter/layer2_softness = 0.08
@@ -72,6 +91,10 @@ shader_parameter/layer3_enabled = false
 shader_parameter/layer3_use_texture = false
 shader_parameter/layer3_tint = Color(1, 1, 1, 1)
 shader_parameter/layer3_uv_scale = 0.08
+shader_parameter/layer3_use_normal = false
+shader_parameter/layer3_normal_strength = 1.0
+shader_parameter/layer3_use_roughness_texture = false
+shader_parameter/layer3_roughness_texture_strength = 1.0
 shader_parameter/layer3_height_range = Vector2(0, 1)
 shader_parameter/layer3_slope_range = Vector2(0, 1)
 shader_parameter/layer3_softness = 0.08
@@ -226,7 +249,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -420)
 metadata/terrain_patch_index = 0
 
 [node name="TerrainMesh" type="MeshInstance3D" parent="Terrain/GeneratedTerrain/TerrainPatch_000" unique_id=699890682]
-material_override = SubResource("ShaderMaterial_3nsna")
+material_override = SubResource("ShaderMaterial_gnkok")
 mesh = SubResource("ArrayMesh_db0o3")
 
 [node name="TerrainCollision" type="StaticBody3D" parent="Terrain/GeneratedTerrain/TerrainPatch_000" unique_id=2094169762]
@@ -240,7 +263,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -280)
 metadata/terrain_patch_index = 1
 
 [node name="TerrainMesh" type="MeshInstance3D" parent="Terrain/GeneratedTerrain/TerrainPatch_001" unique_id=455349945]
-material_override = SubResource("ShaderMaterial_3nsna")
+material_override = SubResource("ShaderMaterial_gnkok")
 mesh = SubResource("ArrayMesh_h76rv")
 
 [node name="TerrainCollision" type="StaticBody3D" parent="Terrain/GeneratedTerrain/TerrainPatch_001" unique_id=1260506770]
@@ -254,7 +277,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -140)
 metadata/terrain_patch_index = 2
 
 [node name="TerrainMesh" type="MeshInstance3D" parent="Terrain/GeneratedTerrain/TerrainPatch_002" unique_id=265993197]
-material_override = SubResource("ShaderMaterial_3nsna")
+material_override = SubResource("ShaderMaterial_gnkok")
 mesh = SubResource("ArrayMesh_kg7lv")
 
 [node name="TerrainCollision" type="StaticBody3D" parent="Terrain/GeneratedTerrain/TerrainPatch_002" unique_id=1337714462]
@@ -267,7 +290,7 @@ shape = SubResource("HeightMapShape3D_83tks")
 metadata/terrain_patch_index = 3
 
 [node name="TerrainMesh" type="MeshInstance3D" parent="Terrain/GeneratedTerrain/TerrainPatch_003" unique_id=154337509]
-material_override = SubResource("ShaderMaterial_3nsna")
+material_override = SubResource("ShaderMaterial_gnkok")
 mesh = SubResource("ArrayMesh_v3ykv")
 
 [node name="TerrainCollision" type="StaticBody3D" parent="Terrain/GeneratedTerrain/TerrainPatch_003" unique_id=3334877]
@@ -281,7 +304,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 140)
 metadata/terrain_patch_index = 4
 
 [node name="TerrainMesh" type="MeshInstance3D" parent="Terrain/GeneratedTerrain/TerrainPatch_004" unique_id=1845583774]
-material_override = SubResource("ShaderMaterial_3nsna")
+material_override = SubResource("ShaderMaterial_gnkok")
 mesh = SubResource("ArrayMesh_hyfi8")
 
 [node name="TerrainCollision" type="StaticBody3D" parent="Terrain/GeneratedTerrain/TerrainPatch_004" unique_id=574278199]
@@ -295,7 +318,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 280)
 metadata/terrain_patch_index = 5
 
 [node name="TerrainMesh" type="MeshInstance3D" parent="Terrain/GeneratedTerrain/TerrainPatch_005" unique_id=2105263655]
-material_override = SubResource("ShaderMaterial_3nsna")
+material_override = SubResource("ShaderMaterial_gnkok")
 mesh = SubResource("ArrayMesh_2o6e4")
 
 [node name="TerrainCollision" type="StaticBody3D" parent="Terrain/GeneratedTerrain/TerrainPatch_005" unique_id=736575394]
@@ -309,7 +332,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 420)
 metadata/terrain_patch_index = 6
 
 [node name="TerrainMesh" type="MeshInstance3D" parent="Terrain/GeneratedTerrain/TerrainPatch_006" unique_id=676498609]
-material_override = SubResource("ShaderMaterial_3nsna")
+material_override = SubResource("ShaderMaterial_gnkok")
 mesh = SubResource("ArrayMesh_w4tgi")
 
 [node name="TerrainCollision" type="StaticBody3D" parent="Terrain/GeneratedTerrain/TerrainPatch_006" unique_id=295126177]

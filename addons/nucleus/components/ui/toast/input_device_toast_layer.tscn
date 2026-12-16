@@ -1,12 +1,12 @@
-[gd_scene load_steps=3 format=3]
+[gd_scene format=3 uid="uid://bwiqekvntb28n"]
 
 [ext_resource type="PackedScene" path="res://addons/nucleus/components/ui/toast/ui_toast_host.tscn" id="1_host"]
-[ext_resource type="Script" path="res://addons/nucleus/components/ui/toast/input_device_toast_binding.gd" id="2_binding"]
+[ext_resource type="Script" uid="uid://mmcs32fj4a1p" path="res://addons/nucleus/components/ui/toast/input_device_toast_binding.gd" id="2_binding"]
 
-[node name="InputDeviceToastLayer" type="Node"]
+[node name="InputDeviceToastLayer" type="Node" unique_id=1155712007]
 
-[node name="ToastHost" parent="." instance=ExtResource("1_host")]
+[node name="ToastHost" parent="." unique_id=2059622890 instance=ExtResource("1_host")]
 
-[node name="InputDeviceToastBinding" type="Node" parent="." node_paths=PackedStringArray("toast_host")]
+[node name="InputDeviceToastBinding" type="Node" parent="." unique_id=12477029 node_paths=PackedStringArray("toast_host")]
 script = ExtResource("2_binding")
 toast_host = NodePath("../ToastHost")

@@ -1,4 +1,6 @@
-[gd_scene load_steps=2 format=3]
-[ext_resource type="Script" path="res://examples/modular_building/modular_building_lab.gd" id="1"]
-[node name="ModularBuildingLab" type="Node3D"]
+[gd_scene format=3 uid="uid://3hw4ohqv12u5"]
+
+[ext_resource type="Script" uid="uid://bxg457prjyx1h" path="res://examples/modular_building/modular_building_lab.gd" id="1"]
+
+[node name="ModularBuildingLab" type="Node3D" unique_id=19523322]
 script = ExtResource("1")

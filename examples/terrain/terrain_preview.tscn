@@ -1,15 +1,15 @@
-[gd_scene load_steps=11 format=3]
+[gd_scene format=3 uid="uid://cp18osoq44aox"]
 
-[ext_resource type="Script" path="res://addons/nucleus/modules/terrain/terrain_generator_3d.gd" id="1_generator"]
-[ext_resource type="Script" path="res://addons/nucleus/modules/terrain/terrain_profile.gd" id="2_profile"]
-[ext_resource type="Script" path="res://addons/nucleus/modules/terrain/terrain_layout.gd" id="3_layout"]
-[ext_resource type="Script" path="res://addons/nucleus/modules/terrain/terrain_material_profile.gd" id="4_material"]
-[ext_resource type="Script" path="res://examples/terrain/terrain_example_runner.gd" id="5_runner"]
+[ext_resource type="Script" uid="uid://lhyo3go4gwaf" path="res://addons/nucleus/modules/terrain/terrain_generator_3d.gd" id="1_generator"]
+[ext_resource type="Script" uid="uid://wkn61u55vxtr" path="res://addons/nucleus/modules/terrain/terrain_profile.gd" id="2_profile"]
+[ext_resource type="Script" uid="uid://d3qg5wik0conq" path="res://addons/nucleus/modules/terrain/terrain_layout.gd" id="3_layout"]
+[ext_resource type="Script" uid="uid://bf5ecnojq5hrm" path="res://addons/nucleus/modules/terrain/terrain_texture_layer.gd" id="4_7xcij"]
+[ext_resource type="Script" uid="uid://bnaa1dp2d60q5" path="res://addons/nucleus/modules/terrain/terrain_material_profile.gd" id="4_material"]
+[ext_resource type="Script" uid="uid://bs1ntrxpudd64" path="res://examples/terrain/terrain_example_runner.gd" id="5_runner"]
 
 [sub_resource type="FastNoiseLite" id="FastNoiseLite_main"]
 seed = 2026
 frequency = 0.006
-fractal_octaves = 5
 
 [sub_resource type="FastNoiseLite" id="FastNoiseLite_shore"]
 seed = 90210
@@ -19,50 +19,45 @@ fractal_octaves = 3
 [sub_resource type="Resource" id="Resource_profile"]
 resource_local_to_scene = true
 script = ExtResource("2_profile")
-noise = SubResource("FastNoiseLite_main")
 size = Vector2(280, 280)
-resolution = 96
 base_height = -3.0
 height_scale = 58.0
+noise = SubResource("FastNoiseLite_main")
 shape_mode = 1
 island_inner_radius = 0.5
 island_falloff = 0.36
 edge_floor_height = -18.0
 shoreline_noise = SubResource("FastNoiseLite_shore")
-shoreline_noise_strength = 0.12
 collision_mode = 0
 
 [sub_resource type="Resource" id="Resource_layout"]
 resource_local_to_scene = true
 script = ExtResource("3_layout")
-mode = 0
 
 [sub_resource type="Resource" id="Resource_material"]
 resource_local_to_scene = true
 script = ExtResource("4_material")
 base_color = Color(0.25, 0.43, 0.2, 1)
 
-[node name="TerrainPreviewExample" type="Node3D"]
+[node name="TerrainPreviewExample" type="Node3D" unique_id=1488095737]
 
-[node name="Terrain" type="Node3D" parent="."]
+[node name="Terrain" type="Node3D" parent="." unique_id=1028863822]
 script = ExtResource("1_generator")
 profile = SubResource("Resource_profile")
 layout = SubResource("Resource_layout")
 material_profile = SubResource("Resource_material")
 preview_resolution = 20
-patches_per_frame = 1
 
-[node name="ExampleRunner" type="Node" parent="."]
+[node name="ExampleRunner" type="Node" parent="." unique_id=1054613703]
 script = ExtResource("5_runner")
 action = 0
 run_in_editor = true
 
-[node name="Sun" type="DirectionalLight3D" parent="."]
-rotation_degrees = Vector3(-55, -35, 0)
+[node name="Sun" type="DirectionalLight3D" parent="." unique_id=308219513]
+transform = Transform3D(0.81915206, 0.46984634, -0.32898995, 0, 0.57357645, 0.81915206, 0.57357645, -0.6710101, 0.46984634, 0, 0, 0)
 light_energy = 1.2
 shadow_enabled = true
 
-[node name="Camera3D" type="Camera3D" parent="."]
-position = Vector3(0, 150, 230)
-rotation_degrees = Vector3(-30, 0, 0)
+[node name="Camera3D" type="Camera3D" parent="." unique_id=931904859]
+transform = Transform3D(1, 0, 0, 0, 0.8660254, 0.5, 0, -0.5, 0.8660254, 0, 150, 230)
 current = true

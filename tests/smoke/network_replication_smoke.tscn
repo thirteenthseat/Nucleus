@@ -1,6 +1,6 @@
-[gd_scene load_steps=2 format=3]
+[gd_scene format=3 uid="uid://dm30fjytulrsp"]
 
-[ext_resource type="Script" path="res://tests/smoke/network_replication_smoke.gd" id="1"]
+[ext_resource type="Script" uid="uid://bfqhilbmf32o8" path="res://tests/smoke/network_replication_smoke.gd" id="1"]
 
-[node name="NetworkReplicationSmoke" type="Node"]
+[node name="NetworkReplicationSmoke" type="Node" unique_id=1396759599]
 script = ExtResource("1")

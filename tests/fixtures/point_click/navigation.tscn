@@ -1,14 +1,10 @@
-[gd_scene load_steps=9 format=3]
+[gd_scene format=3 uid="uid://c5s5256padvyi"]
 
-[ext_resource type="Script" path="res://addons/nucleus/components/ui/interaction/nucleus_image_screen.gd" id="1_screen"]
-[ext_resource type="Script" path="res://addons/nucleus/components/ui/interaction/nucleus_adventure_session.gd" id="2_session"]
-
-[ext_resource type="Script" path="res://addons/nucleus/components/ui/interaction/nucleus_screen_hotspot.gd" id="3_hotspot"]
-[ext_resource type="Script" path="res://addons/nucleus/components/ui/interaction/nucleus_adventure_page.gd" id="4_page"]
-
-[sub_resource type="GradientTexture2D" id="Texture"]
-width = 800
-height = 600
+[ext_resource type="Script" uid="uid://2lth0fg1pn65" path="res://addons/nucleus/components/ui/interaction/nucleus_image_screen.gd" id="1_screen"]
+[ext_resource type="Script" uid="uid://bg7thp822fess" path="res://addons/nucleus/components/ui/interaction/nucleus_adventure_session.gd" id="2_session"]
+[ext_resource type="Script" uid="uid://b45n13ounk1tf" path="res://addons/nucleus/components/ui/interaction/nucleus_screen_hotspot.gd" id="3_hotspot"]
+[ext_resource type="Script" uid="uid://cn4xf0q24ob7j" path="res://addons/nucleus/components/ui/effects/nucleus_screen_effect_pass.gd" id="4_7tn6w"]
+[ext_resource type="Script" uid="uid://m0aakpwy8hv1" path="res://addons/nucleus/components/ui/interaction/nucleus_adventure_page.gd" id="4_page"]
 
 [sub_resource type="Resource" id="Door"]
 script = ExtResource("3_hotspot")
@@ -16,11 +12,15 @@ id = &"inspect"
 bounds = Rect2(0.2, 0.2, 0.4, 0.4)
 destination = &"detail"
 
+[sub_resource type="GradientTexture2D" id="Texture"]
+width = 800
+height = 600
+
 [sub_resource type="Resource" id="Room"]
 script = ExtResource("4_page")
 id = &"room"
 image = SubResource("Texture")
-hotspots = [SubResource("Door")]
+hotspots = Array[ExtResource("3_hotspot")]([SubResource("Door")])
 left_page = &"detail"
 right_page = &"detail"
 navigation_edge_fraction = Vector2(0.07, 0.065)
@@ -32,30 +32,36 @@ image = SubResource("Texture")
 back_page = &"room"
 navigation_edge_fraction = Vector2(0.07, 0.065)
 
-[node name="NavigationFixture" type="Control"]
+[node name="NavigationFixture" type="Control" unique_id=1548630180]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 mouse_filter = 2
 
-[node name="Screen" type="Control" parent="."]
+[node name="Screen" type="Control" parent="." unique_id=822810211]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+focus_next = Callable()
+focus_mode = 2
 script = ExtResource("1_screen")
 
-[node name="Session" type="Node" parent="." node_paths=PackedStringArray("screen")]
+[node name="Session" type="Node" parent="." unique_id=384295727 node_paths=PackedStringArray("screen")]
 script = ExtResource("2_session")
 screen = NodePath("../Screen")
-pages = [SubResource("Room"), SubResource("Detail")]
+pages = Array[ExtResource("4_page")]([SubResource("Room"), SubResource("Detail")])
 initial_page = &"room"
 
-[node name="HUD" type="CanvasLayer" parent="."]
+[node name="HUD" type="CanvasLayer" parent="." unique_id=1318144803]
 layer = 10
 
-[node name="Modal" type="ColorRect" parent="HUD"]
+[node name="Modal" type="ColorRect" parent="HUD" unique_id=1401924946]
 visible = false
 anchors_preset = 15
 anchor_right = 1.0

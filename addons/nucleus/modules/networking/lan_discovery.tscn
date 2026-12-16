@@ -1,6 +1,6 @@
-[gd_scene load_steps=2 format=3]
+[gd_scene format=3 uid="uid://dy7l6j8q4hotw"]
 
-[ext_resource type="Script" path="res://addons/nucleus/modules/networking/lan_discovery.gd" id="1_discovery"]
+[ext_resource type="Script" uid="uid://c3f0ect37b5a7" path="res://addons/nucleus/modules/networking/lan_discovery.gd" id="1_discovery"]
 
-[node name="NucleusLanDiscovery" type="Node"]
+[node name="NucleusLanDiscovery" type="Node" unique_id=1604516598]
 script = ExtResource("1_discovery")

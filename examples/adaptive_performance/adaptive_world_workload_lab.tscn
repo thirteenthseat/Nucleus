@@ -1,6 +1,9 @@
-[gd_scene load_steps=2 format=3]
-[ext_resource type="Script" path="res://examples/adaptive_performance/adaptive_world_workload_lab.gd" id="1"]
-[node name="AdaptiveWorldWorkloadLab" type="Control"]
+[gd_scene format=3 uid="uid://8o5oomheifky"]
+
+[ext_resource type="Script" uid="uid://cyv3pi3vy2w60" path="res://examples/adaptive_performance/adaptive_world_workload_lab.gd" id="1"]
+
+[node name="AdaptiveWorldWorkloadLab" type="Control" unique_id=906747777]
+layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0

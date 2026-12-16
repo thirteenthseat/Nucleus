@@ -1,6 +1,6 @@
-[gd_resource type="Resource" load_steps=3 format=3]
+[gd_resource type="Resource" script_class="NucleusTerrainProfile" format=3 uid="uid://blgbn33o0h2wd"]
 
-[ext_resource type="Script" path="res://addons/nucleus/modules/terrain/terrain_profile.gd" id="1_profile"]
+[ext_resource type="Script" uid="uid://wkn61u55vxtr" path="res://addons/nucleus/modules/terrain/terrain_profile.gd" id="1_profile"]
 
 [sub_resource type="FastNoiseLite" id="FastNoiseLite_lowlands"]
 seed = 3217
@@ -15,6 +15,5 @@ size = Vector2(260, 260)
 resolution = 48
 height_scale = 17.0
 noise = SubResource("FastNoiseLite_lowlands")
-lod_levels = 2
 lod_distance_step = 110.0
 collision_resolution = 24

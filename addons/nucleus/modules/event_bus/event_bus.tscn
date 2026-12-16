@@ -1,6 +1,6 @@
-[gd_scene load_steps=2 format=3]
+[gd_scene format=3 uid="uid://2ioq6wheuvmh"]
 
-[ext_resource type="Script" path="res://addons/nucleus/modules/event_bus/event_bus.gd" id="1_bus"]
+[ext_resource type="Script" uid="uid://cxiu3piou6mjg" path="res://addons/nucleus/modules/event_bus/event_bus.gd" id="1_bus"]
 
-[node name="NucleusEventBus" type="Node"]
+[node name="NucleusEventBus" type="Node" unique_id=1883731686]
 script = ExtResource("1_bus")

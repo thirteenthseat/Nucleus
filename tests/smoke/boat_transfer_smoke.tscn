@@ -1,4 +1,6 @@
-[gd_scene load_steps=2 format=3]
-[ext_resource type="Script" path="res://tests/smoke/boat_transfer_smoke.gd" id="1"]
-[node name="BoatTransferSmoke" type="Node"]
+[gd_scene format=3 uid="uid://dgtnoxi8kd1lw"]
+
+[ext_resource type="Script" uid="uid://bu6h0jr4nykcd" path="res://tests/smoke/boat_transfer_smoke.gd" id="1"]
+
+[node name="BoatTransferSmoke" type="Node" unique_id=1861380568]
 script = ExtResource("1")

@@ -1,7 +1,7 @@
-[gd_scene load_steps=2 format=3]
+[gd_scene format=3 uid="uid://vgfdshr43f34"]
 
-[ext_resource type="Script" path="res://addons/nucleus/components/ui/effects/ui_screen_effects.gd" id="1_effects"]
+[ext_resource type="Script" uid="uid://bbtbfum88q4qw" path="res://addons/nucleus/components/ui/effects/ui_screen_effects.gd" id="1_effects"]
 
-[node name="UIScreenEffects" type="CanvasLayer"]
+[node name="UIScreenEffects" type="CanvasLayer" unique_id=902969125]
 layer = 100
 script = ExtResource("1_effects")

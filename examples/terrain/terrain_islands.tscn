@@ -46,13 +46,17 @@ resource_local_to_scene = true
 script = ExtResource("4_material")
 base_color = Color(0.25, 0.43, 0.2, 1)
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_p8ue4"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_humgm"]
 render_priority = 0
 shader = ExtResource("6_i3ggm")
 shader_parameter/base_color = Color(0.25, 0.43, 0.2, 1)
 shader_parameter/height_min = -22.0
 shader_parameter/height_max = 62.0
 shader_parameter/use_triplanar = false
+shader_parameter/detail_enabled = true
+shader_parameter/detail_fade_enabled = true
+shader_parameter/detail_distance_start = 25.0
+shader_parameter/detail_distance_end = 100.0
 shader_parameter/debug_view = 0
 shader_parameter/debug_height_bands = 6.0
 shader_parameter/debug_grid_scale = 10.0
@@ -60,6 +64,10 @@ shader_parameter/layer0_enabled = false
 shader_parameter/layer0_use_texture = false
 shader_parameter/layer0_tint = Color(1, 1, 1, 1)
 shader_parameter/layer0_uv_scale = 0.08
+shader_parameter/layer0_use_normal = false
+shader_parameter/layer0_normal_strength = 1.0
+shader_parameter/layer0_use_roughness_texture = false
+shader_parameter/layer0_roughness_texture_strength = 1.0
 shader_parameter/layer0_height_range = Vector2(0, 1)
 shader_parameter/layer0_slope_range = Vector2(0, 1)
 shader_parameter/layer0_softness = 0.08
@@ -69,6 +77,10 @@ shader_parameter/layer1_enabled = false
 shader_parameter/layer1_use_texture = false
 shader_parameter/layer1_tint = Color(1, 1, 1, 1)
 shader_parameter/layer1_uv_scale = 0.08
+shader_parameter/layer1_use_normal = false
+shader_parameter/layer1_normal_strength = 1.0
+shader_parameter/layer1_use_roughness_texture = false
+shader_parameter/layer1_roughness_texture_strength = 1.0
 shader_parameter/layer1_height_range = Vector2(0, 1)
 shader_parameter/layer1_slope_range = Vector2(0, 1)
 shader_parameter/layer1_softness = 0.08
@@ -78,6 +90,10 @@ shader_parameter/layer2_enabled = false
 shader_parameter/layer2_use_texture = false
 shader_parameter/layer2_tint = Color(1, 1, 1, 1)
 shader_parameter/layer2_uv_scale = 0.08
+shader_parameter/layer2_use_normal = false
+shader_parameter/layer2_normal_strength = 1.0
+shader_parameter/layer2_use_roughness_texture = false
+shader_parameter/layer2_roughness_texture_strength = 1.0
 shader_parameter/layer2_height_range = Vector2(0, 1)
 shader_parameter/layer2_slope_range = Vector2(0, 1)
 shader_parameter/layer2_softness = 0.08
@@ -87,6 +103,10 @@ shader_parameter/layer3_enabled = false
 shader_parameter/layer3_use_texture = false
 shader_parameter/layer3_tint = Color(1, 1, 1, 1)
 shader_parameter/layer3_uv_scale = 0.08
+shader_parameter/layer3_use_normal = false
+shader_parameter/layer3_normal_strength = 1.0
+shader_parameter/layer3_use_roughness_texture = false
+shader_parameter/layer3_roughness_texture_strength = 1.0
 shader_parameter/layer3_height_range = Vector2(0, 1)
 shader_parameter/layer3_slope_range = Vector2(0, 1)
 shader_parameter/layer3_softness = 0.08
@@ -232,7 +252,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 206.74213, 0, -262.35715)
 metadata/terrain_patch_index = 0
 
 [node name="TerrainMesh" type="MeshInstance3D" parent="Terrain/GeneratedTerrain/TerrainPatch_000" unique_id=515594766]
-material_override = SubResource("ShaderMaterial_p8ue4")
+material_override = SubResource("ShaderMaterial_humgm")
 mesh = SubResource("ArrayMesh_nef55")
 
 [node name="TerrainCollision" type="StaticBody3D" parent="Terrain/GeneratedTerrain/TerrainPatch_000" unique_id=51657355]
@@ -247,7 +267,7 @@ metadata/terrain_patch_index = 1
 
 [node name="TerrainMesh" type="MeshInstance3D" parent="Terrain/GeneratedTerrain/TerrainPatch_001" unique_id=1560843608]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 18.858162, 0)
-material_override = SubResource("ShaderMaterial_p8ue4")
+material_override = SubResource("ShaderMaterial_humgm")
 mesh = SubResource("ArrayMesh_swrsm")
 
 [node name="TerrainCollision" type="StaticBody3D" parent="Terrain/GeneratedTerrain/TerrainPatch_001" unique_id=1036719178]
@@ -261,7 +281,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 314.984, 0, 448.98938)
 metadata/terrain_patch_index = 2
 
 [node name="TerrainMesh" type="MeshInstance3D" parent="Terrain/GeneratedTerrain/TerrainPatch_002" unique_id=1894895423]
-material_override = SubResource("ShaderMaterial_p8ue4")
+material_override = SubResource("ShaderMaterial_humgm")
 mesh = SubResource("ArrayMesh_h0ap5")
 
 [node name="TerrainCollision" type="StaticBody3D" parent="Terrain/GeneratedTerrain/TerrainPatch_002" unique_id=671447539]
@@ -275,7 +295,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.232605, 0, 556.16187)
 metadata/terrain_patch_index = 3
 
 [node name="TerrainMesh" type="MeshInstance3D" parent="Terrain/GeneratedTerrain/TerrainPatch_003" unique_id=1480422757]
-material_override = SubResource("ShaderMaterial_p8ue4")
+material_override = SubResource("ShaderMaterial_humgm")
 mesh = SubResource("ArrayMesh_n8k7g")
 
 [node name="TerrainCollision" type="StaticBody3D" parent="Terrain/GeneratedTerrain/TerrainPatch_003" unique_id=1031246920]
@@ -289,7 +309,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 616.41614, 0, 195.27502)
 metadata/terrain_patch_index = 4
 
 [node name="TerrainMesh" type="MeshInstance3D" parent="Terrain/GeneratedTerrain/TerrainPatch_004" unique_id=1905689662]
-material_override = SubResource("ShaderMaterial_p8ue4")
+material_override = SubResource("ShaderMaterial_humgm")
 mesh = SubResource("ArrayMesh_uj4lx")
 
 [node name="TerrainCollision" type="StaticBody3D" parent="Terrain/GeneratedTerrain/TerrainPatch_004" unique_id=1082028693]
@@ -303,7 +323,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30.043457, 0, -499.30963)
 metadata/terrain_patch_index = 5
 
 [node name="TerrainMesh" type="MeshInstance3D" parent="Terrain/GeneratedTerrain/TerrainPatch_005" unique_id=392878031]
-material_override = SubResource("ShaderMaterial_p8ue4")
+material_override = SubResource("ShaderMaterial_humgm")
 mesh = SubResource("ArrayMesh_s0abg")
 
 [node name="TerrainCollision" type="StaticBody3D" parent="Terrain/GeneratedTerrain/TerrainPatch_005" unique_id=2072017794]

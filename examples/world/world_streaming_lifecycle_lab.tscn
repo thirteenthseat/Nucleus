@@ -1,9 +1,9 @@
-[gd_scene load_steps=3 format=3]
+[gd_scene format=3 uid="uid://cqobedylvg8ts"]
 
-[ext_resource type="Script" path="res://examples/world/world_streaming_lifecycle_lab.gd" id="1_lab"]
-[ext_resource type="Script" path="res://addons/nucleus/components/world/streaming/world_stream_lifecycle.gd" id="2_stream"]
+[ext_resource type="Script" uid="uid://bfjd4ey6gdm2r" path="res://examples/world/world_streaming_lifecycle_lab.gd" id="1_lab"]
+[ext_resource type="Script" uid="uid://ccy1063nhqmhn" path="res://addons/nucleus/components/world/streaming/world_stream_lifecycle.gd" id="2_stream"]
 
-[node name="WorldStreamingLifecycleLab" type="Control"]
+[node name="WorldStreamingLifecycleLab" type="Control" unique_id=1126596445]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -12,12 +12,10 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_lab")
 
-[node name="WorldStreamLifecycle" type="Node" parent="."]
+[node name="WorldStreamLifecycle" type="Node" parent="." unique_id=2026032170]
 script = ExtResource("2_stream")
-max_load_requests_per_frame = 1
-max_unload_requests_per_frame = 2
 
-[node name="Margin" type="MarginContainer" parent="."]
+[node name="Margin" type="MarginContainer" parent="." unique_id=1973054653]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -29,51 +27,51 @@ offset_bottom = -32.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="VBox" type="VBoxContainer" parent="Margin"]
+[node name="VBox" type="VBoxContainer" parent="Margin" unique_id=2107519416]
 layout_mode = 2
 theme_override_constants/separation = 16
 
-[node name="Title" type="Label" parent="Margin/VBox"]
+[node name="Title" type="Label" parent="Margin/VBox" unique_id=1947557661]
 layout_mode = 2
 theme_override_font_sizes/font_size = 26
 text = "Nucleus World Streaming Lifecycle Lab"
 
-[node name="Description" type="Label" parent="Margin/VBox"]
+[node name="Description" type="Label" parent="Margin/VBox" unique_id=1008675977]
 layout_mode = 2
 text = "Switch desired sets quickly to exercise bounded admission and stale completions."
 autowrap_mode = 2
 
-[node name="Actions" type="HBoxContainer" parent="Margin/VBox"]
+[node name="Actions" type="HBoxContainer" parent="Margin/VBox" unique_id=946498361]
 layout_mode = 2
 theme_override_constants/separation = 8
 
-[node name="RouteA" type="Button" parent="Margin/VBox/Actions"]
+[node name="RouteA" type="Button" parent="Margin/VBox/Actions" unique_id=472175156]
 layout_mode = 2
 text = "Route A"
 
-[node name="RouteB" type="Button" parent="Margin/VBox/Actions"]
+[node name="RouteB" type="Button" parent="Margin/VBox/Actions" unique_id=2143470325]
 layout_mode = 2
 text = "Route B"
 
-[node name="Teleport" type="Button" parent="Margin/VBox/Actions"]
+[node name="Teleport" type="Button" parent="Margin/VBox/Actions" unique_id=597801358]
 layout_mode = 2
 text = "Teleport"
 
-[node name="Clear" type="Button" parent="Margin/VBox/Actions"]
+[node name="Clear" type="Button" parent="Margin/VBox/Actions" unique_id=2062161760]
 layout_mode = 2
 text = "Clear"
 
-[node name="FailNext" type="Button" parent="Margin/VBox/Actions"]
+[node name="FailNext" type="Button" parent="Margin/VBox/Actions" unique_id=1466156431]
 layout_mode = 2
 text = "Fail next load"
 
-[node name="Retry" type="Button" parent="Margin/VBox/Actions"]
+[node name="Retry" type="Button" parent="Margin/VBox/Actions" unique_id=553835495]
 layout_mode = 2
 text = "Retry failures"
 
-[node name="Status" type="RichTextLabel" parent="Margin/VBox"]
+[node name="Status" type="RichTextLabel" parent="Margin/VBox" unique_id=1061678651]
 custom_minimum_size = Vector2(0, 180)
 layout_mode = 2
 size_flags_vertical = 3
-fit_content = true
 text = "Waiting for lifecycle state..."
+fit_content = true

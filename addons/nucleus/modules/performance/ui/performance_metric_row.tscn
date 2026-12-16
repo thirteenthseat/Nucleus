@@ -1,14 +1,14 @@
-[gd_scene load_steps=2 format=3]
+[gd_scene format=3 uid="uid://bmnrupq4r4fad"]
 
-[ext_resource type="Script" path="res://addons/nucleus/modules/performance/ui/performance_metric_row.gd" id="1_row"]
+[ext_resource type="Script" uid="uid://elteq47pwshx" path="res://addons/nucleus/modules/performance/ui/performance_metric_row.gd" id="1_row"]
 
-[node name="PerformanceMetricRow" type="HBoxContainer"]
+[node name="PerformanceMetricRow" type="HBoxContainer" unique_id=1737426934]
 custom_minimum_size = Vector2(0, 22)
 mouse_filter = 2
 theme_override_constants/separation = 8
 script = ExtResource("1_row")
 
-[node name="MetricName" type="Label" parent="."]
+[node name="MetricName" type="Label" parent="." unique_id=459209681]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
@@ -16,7 +16,7 @@ theme_override_colors/font_color = Color(0.66, 0.71, 0.77, 1)
 theme_override_font_sizes/font_size = 11
 text = "Metric"
 
-[node name="MetricValue" type="Label" parent="."]
+[node name="MetricValue" type="Label" parent="." unique_id=397737960]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(80, 0)
 layout_mode = 2
@@ -25,19 +25,17 @@ theme_override_font_sizes/font_size = 11
 text = "--"
 horizontal_alignment = 2
 
-[node name="MetricBudget" type="Label" parent="."]
+[node name="MetricBudget" type="Label" parent="." unique_id=1999915153]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(96, 0)
 layout_mode = 2
 theme_override_colors/font_color = Color(0.54, 0.6, 0.67, 1)
 theme_override_font_sizes/font_size = 10
-text = ""
 horizontal_alignment = 2
 
-[node name="MetricStatus" type="Label" parent="."]
+[node name="MetricStatus" type="Label" parent="." unique_id=1885103446]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(34, 0)
 layout_mode = 2
 theme_override_font_sizes/font_size = 9
-text = ""
 horizontal_alignment = 2

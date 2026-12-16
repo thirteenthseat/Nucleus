@@ -1,4 +1,6 @@
-[gd_scene load_steps=2 format=3]
-[ext_resource type="Script" path="res://examples/square_grid/square_grid_3d_lab.gd" id="1"]
-[node name="SquareGrid3DLab" type="Node3D"]
+[gd_scene format=3 uid="uid://cwdbwsr8wxigf"]
+
+[ext_resource type="Script" uid="uid://cqkegtvgwdp58" path="res://examples/square_grid/square_grid_3d_lab.gd" id="1"]
+
+[node name="SquareGrid3DLab" type="Node3D" unique_id=1796919603]
 script = ExtResource("1")
