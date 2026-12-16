@@ -1,27 +1,9 @@
 {
   "schema": 1,
   "version": "0.40.0-dev.1",
-  "godot": "4.7",
+  "godot": "4.8",
   "repository": "Dragonboon/Nucleus",
   "files": {
-    "LICENSE": {
-      "sha256": "c682690891eb660b631025951fcb3e2e59b65255b3486fbdef57aca4bd6b9683",
-      "size": 1067,
-      "dimension": "shared",
-      "dependencies": []
-    },
-    "README.md": {
-      "sha256": "360d572e3ea1e87d954e3c5ab7ec070a613bab67888f6bb3b3760153bbb4003e",
-      "size": 1665,
-      "dimension": "shared",
-      "dependencies": []
-    },
-    "VERSION": {
-      "sha256": "ea8d74e9cdfd603550241722aa7d503b6f47305f89c858329d9d4a424aa32664",
-      "size": 13,
-      "dimension": "shared",
-      "dependencies": []
-    },
     "components/gameplay/actions/action_channel.gd": {
       "sha256": "a2e2ccdd5be1e1f0960a0f105b0d8068a59d152769c5ffa9f2cab3420de0390b",
       "size": 2451,
@@ -955,8 +937,8 @@
       ]
     },
     "components/gameplay/camera/third_person_camera_rig_3d.tscn": {
-      "sha256": "b3166a5f48c52d2f9955eeea70dcd388baf5c50bcdc4021b1bfc2f1a0a47e5ea",
-      "size": 873,
+      "sha256": "c8927988eca8de72f118d5785f5cc95dde6b770f21e4eb6a4cc9ec179eaab2ba",
+      "size": 1019,
       "dimension": "3d",
       "dependencies": [
         "components/gameplay/camera/look_rig_3d.gd",
@@ -3528,8 +3510,8 @@
       ]
     },
     "components/ui/effects/ui_screen_effects.tscn": {
-      "sha256": "9c5d73cca40cc0657fc9f029645c86788780afc7431500f962c5a003cb8354fd",
-      "size": 245,
+      "sha256": "ed61239aef4a01d69336478c6bbe21dde842c2463950e5b23170184ea0f7bb91",
+      "size": 303,
       "dimension": "shared",
       "dependencies": [
         "components/ui/effects/ui_screen_effects.gd"
@@ -3997,8 +3979,8 @@
       ]
     },
     "components/ui/modal/ui_modal_host.tscn": {
-      "sha256": "7ababcff2b645d13d75697b6a6b1f9c845b7b33287160e547906da57256b9a41",
-      "size": 802,
+      "sha256": "1cdd1e1ced3f44a37f619e7da1f6594d7e4fabbe98087aa2ed7e0c2eeb5dee8a",
+      "size": 905,
       "dimension": "shared",
       "dependencies": [
         "components/ui/modal/ui_modal_host.gd"
@@ -4252,8 +4234,8 @@
       ]
     },
     "components/ui/toast/input_device_toast_layer.tscn": {
-      "sha256": "1331f0ae44eec13f3a9bf6cc5fdc74acc589798dc44afc5505a4eda1c52e36ab",
-      "size": 562,
+      "sha256": "9e5f83f146e03f56f79eb6d5316ba0d77a0916854d881192f7543b4756bcb009",
+      "size": 661,
       "dimension": "shared",
       "dependencies": [
         "components/ui/toast/input_device_toast_binding.gd",
@@ -4280,8 +4262,8 @@
       ]
     },
     "components/ui/toast/ui_toast_host.tscn": {
-      "sha256": "8231d7e9a56688a744a7b12cc9319991fd069df99babe3783c80c21f94941a2a",
-      "size": 582,
+      "sha256": "bca144b7ba4d2d6c1cd3a78afc48c2b6a48937cb5942ece955fc6e0e39e43b07",
+      "size": 681,
       "dimension": "shared",
       "dependencies": [
         "components/ui/toast/ui_toast_host.gd"
@@ -5519,8 +5501,8 @@
       ]
     },
     "core/audio/audio.tscn": {
-      "sha256": "e9ad0be0a525a729797e500f2b67291ba899b8a0da7696b7325a297bd99b891c",
-      "size": 828,
+      "sha256": "97e061ae254fa0c52c29a646599b1fc406ffaa205b0baa7b5282b3efd24e469b",
+      "size": 1018,
       "dimension": "shared",
       "dependencies": [
         "core/audio/audio_service.gd",
@@ -6133,8 +6115,8 @@
       ]
     },
     "core/localization/defaults/common_messages.tres": {
-      "sha256": "fe9fd4ab8ddb80e9920effe642043f1930302619dacaddbc62280c5e485233e3",
-      "size": 1810,
+      "sha256": "e7e92640648c9542f75af678b9d9fe2e6936894065af2f87f033a72eec93b926",
+      "size": 1910,
       "dimension": "shared",
       "dependencies": [
         "core/localization/localized_message.gd",
@@ -6405,8 +6387,8 @@
       ]
     },
     "core/save/defaults/default_autosave_policy.tres": {
-      "sha256": "7ae4771aa6dd07d7279b6883da02e613512bd66fcfd27b025fe27a0280b0f219",
-      "size": 412,
+      "sha256": "6b9785cc190e408949ed8d80247b1ee82cf9c398075982de1389417e12bdab18",
+      "size": 273,
       "dimension": "shared",
       "dependencies": [
         "core/save/autosave_policy.gd"
@@ -6932,104 +6914,104 @@
       ]
     },
     "core/settings/defaults/accessibility_high_contrast.tres": {
-      "sha256": "d1b36cfd2b604cd69292e24f81ce9dff8015bf98531697b17a61ff36277008af",
-      "size": 479,
+      "sha256": "f20f0a5323a988e002ab379741450079e661408a2ab08c29dd0aa287b02caeaa",
+      "size": 496,
       "dimension": "shared",
       "dependencies": [
         "core/settings/definitions/bool_setting_definition.gd"
       ]
     },
     "core/settings/defaults/accessibility_reduced_motion.tres": {
-      "sha256": "6d980288771b38391d4ac96ea19286b15ad04e029454c09759687d7ebb45a137",
-      "size": 460,
+      "sha256": "9444449e60dcefb048c03fdec53666835bb7134e3f4ccd0bccb7200c7e4431a4",
+      "size": 477,
       "dimension": "shared",
       "dependencies": [
         "core/settings/definitions/bool_setting_definition.gd"
       ]
     },
     "core/settings/defaults/accessibility_screen_flash_intensity.tres": {
-      "sha256": "75fb8e40267c432a964d5c58e7b1ef3c3da7e4ecc48d1660744dc3d5725824c6",
-      "size": 547,
+      "sha256": "1022205453dee2696373805083836d01ae13e4734fd1286c0cfe5a3f4253d0a3",
+      "size": 545,
       "dimension": "shared",
       "dependencies": [
         "core/settings/definitions/float_setting_definition.gd"
       ]
     },
     "core/settings/defaults/accessibility_ui_motion_scale.tres": {
-      "sha256": "e54018901fb2f1e74cccd7026ca7f92bc12961806356be2d6012416ed7189117",
-      "size": 517,
+      "sha256": "adde1ad2ca9444a6646cd1b018b47144e30b19b49c9a1d7b92b962a2bffe002e",
+      "size": 534,
       "dimension": "shared",
       "dependencies": [
         "core/settings/definitions/float_setting_definition.gd"
       ]
     },
     "core/settings/defaults/accessibility_ui_scale.tres": {
-      "sha256": "f88050dc3e88f44da250b4e085f1810219e5a1dcf517434e005aeb66d5df2678",
-      "size": 539,
+      "sha256": "a09ffbdfd1d00fb295c4b716ef0ff4f9b781d54388faee3ce161abf638d704a3",
+      "size": 577,
       "dimension": "shared",
       "dependencies": [
         "core/settings/definitions/float_setting_definition.gd"
       ]
     },
     "core/settings/defaults/audio_ambient_volume.tres": {
-      "sha256": "0096b261a2bbdd8bbeac77533be40a85f9513ceaabe5a2926598f49417a4ecc8",
-      "size": 505,
+      "sha256": "73226e5c465c34a700594d9836e14c91fd93d023ad9104271ccd7523401ec840",
+      "size": 490,
       "dimension": "shared",
       "dependencies": [
         "core/settings/definitions/float_setting_definition.gd"
       ]
     },
     "core/settings/defaults/audio_master_volume.tres": {
-      "sha256": "943161dbb1fdab2f46aaf3afcd8d9a3308294478c69cf5776d980a4c749bab8b",
-      "size": 494,
+      "sha256": "7f71f6c506fb990b1f254b0cddaf8744ade9787f7f8a4607d49b8b9b59320607",
+      "size": 480,
       "dimension": "shared",
       "dependencies": [
         "core/settings/definitions/float_setting_definition.gd"
       ]
     },
     "core/settings/defaults/audio_music_volume.tres": {
-      "sha256": "335306d625a5162f36e95efcf4252c317a897d87706a273fb55d8646dc24df70",
-      "size": 489,
+      "sha256": "deaad828fce50f573bccdc67af22efbb6162f0dc29d2075463bc2618e96781b2",
+      "size": 475,
       "dimension": "shared",
       "dependencies": [
         "core/settings/definitions/float_setting_definition.gd"
       ]
     },
     "core/settings/defaults/audio_muted.tres": {
-      "sha256": "4148f2d0b524be3fbb31e1bc0f00d6d5bac39a1a1753347aec25480d1b013ce9",
-      "size": 437,
+      "sha256": "daa6384f730e14a8b63c13162e03766b70f2bcb12720745fad1965601322a3c7",
+      "size": 454,
       "dimension": "shared",
       "dependencies": [
         "core/settings/definitions/bool_setting_definition.gd"
       ]
     },
     "core/settings/defaults/audio_sfx_volume.tres": {
-      "sha256": "0a4c7c78d75fb512beb3c09a88d1bdb6b80c2e79b38c044bbd6e3dcb07a8e574",
-      "size": 499,
+      "sha256": "25dcbd9400b465c3d71f2fa2dd49ce63d13a051cb45d50b36a061f32301e4668",
+      "size": 485,
       "dimension": "shared",
       "dependencies": [
         "core/settings/definitions/float_setting_definition.gd"
       ]
     },
     "core/settings/defaults/audio_ui_volume.tres": {
-      "sha256": "db6dea788721d84158319929ca8a3a4ce12797dd1f771df61fa535a4440929a1",
-      "size": 484,
+      "sha256": "77907ad80ee398da8fa070aceb562447c96c4c9e60c501ddfa15b4f6c802f08d",
+      "size": 470,
       "dimension": "shared",
       "dependencies": [
         "core/settings/definitions/float_setting_definition.gd"
       ]
     },
     "core/settings/defaults/audio_voice_volume.tres": {
-      "sha256": "9d8958bc33774c7b9b1e9871fb97aa0e9fc0ac7c6c01c85c988aa84c023526e0",
-      "size": 489,
+      "sha256": "b16339b4c79de4447b4b6fcfee291bb44cb5b8270b9eab854335e9f5f0b2d565",
+      "size": 475,
       "dimension": "shared",
       "dependencies": [
         "core/settings/definitions/float_setting_definition.gd"
       ]
     },
     "core/settings/defaults/default_settings_catalog.tres": {
-      "sha256": "c87c1e53f269788286420791ea029f0ae8e2acd1c348bbc1d01b801d67801149",
-      "size": 5350,
+      "sha256": "dad8f03ed5f2898de742662a4251344945dcd77f732dea0729beb1b722331297",
+      "size": 5736,
       "dimension": "shared",
       "dependencies": [
         "core/settings/catalog/settings_catalog.gd",
@@ -7067,8 +7049,8 @@
       ]
     },
     "core/settings/defaults/display_borderless.tres": {
-      "sha256": "8d78b24cacc86d37098dfe21f2ad9c9792477d08f971544ce14c882f15c86040",
-      "size": 448,
+      "sha256": "f0cee547dbc772dbefa165635052d59464dbd76b4c85d674085167848449027c",
+      "size": 465,
       "dimension": "shared",
       "dependencies": [
         "core/settings/definitions/bool_setting_definition.gd"
@@ -7093,8 +7075,8 @@
       ]
     },
     "core/settings/defaults/graphics_debanding_enabled.tres": {
-      "sha256": "9b649c4510862d75958dbe717a0a2a65405d7c7a2e9262717b85b75463091454",
-      "size": 427,
+      "sha256": "afbe6f7d1bb287b4b821997c92355512b037b8efe7b29053870ff1639b0ccc2e",
+      "size": 457,
       "dimension": "shared",
       "dependencies": [
         "core/settings/definitions/bool_setting_definition.gd"
@@ -7127,8 +7109,8 @@
       ]
     },
     "core/settings/defaults/graphics_render_scale.tres": {
-      "sha256": "cc8d84c9a68e60d182eed725aa08011958857fbbd741dad462f24f06c9713145",
-      "size": 506,
+      "sha256": "d2abe7b1c48971d6801240da8a4d41c0dab64283a26a3dbbfe6c16783d619348",
+      "size": 557,
       "dimension": "shared",
       "dependencies": [
         "core/settings/definitions/float_setting_definition.gd"
@@ -7153,8 +7135,8 @@
       ]
     },
     "core/settings/defaults/graphics_taa_enabled.tres": {
-      "sha256": "5f29c2d09ad4123c6c5b48ba76a410459eee394ee9e042307903d57807769f01",
-      "size": 435,
+      "sha256": "bcb6ae1280e72b0996fcf5248ddc8d11a9603be291aae1a0a41de1449b385c09",
+      "size": 464,
       "dimension": "shared",
       "dependencies": [
         "core/settings/definitions/bool_setting_definition.gd"
@@ -7169,32 +7151,32 @@
       ]
     },
     "core/settings/defaults/input_gamepad_look_deadzone.tres": {
-      "sha256": "9b27bfbcde9d6c76e5dbec2f94634a5ee72af7ebb270603b829584b92518b9d7",
-      "size": 562,
+      "sha256": "5c63b1aa581d823c85f9cdd8cee3b96f8a7695f92204c5d1b2d20c3e7de6eef6",
+      "size": 566,
       "dimension": "shared",
       "dependencies": [
         "core/settings/definitions/float_setting_definition.gd"
       ]
     },
     "core/settings/defaults/input_gamepad_look_sensitivity_scale.tres": {
-      "sha256": "97d6260793646baca79593eba3eb20cb19aacdc8aae2efbe9e29f7ad8427dea3",
-      "size": 558,
+      "sha256": "af67b381b32559ee5f8da06833670e2ce9efc17fb25331ff5eb982cb2710c373",
+      "size": 596,
       "dimension": "shared",
       "dependencies": [
         "core/settings/definitions/float_setting_definition.gd"
       ]
     },
     "core/settings/defaults/input_gamepad_move_deadzone.tres": {
-      "sha256": "6cdcfed38a8ab5bee4b9a3f6939ed9cdddebb1c1339e7a41cdae02bb31e575c8",
-      "size": 570,
+      "sha256": "ece5c9b5e2ffc9a31eba69d066320f3aeafd24f1aa51d0b36f42baad460de6ff",
+      "size": 576,
       "dimension": "shared",
       "dependencies": [
         "core/settings/definitions/float_setting_definition.gd"
       ]
     },
     "core/settings/defaults/input_mouse_look_sensitivity_scale.tres": {
-      "sha256": "65ab8ce98e4d91e78e5b80aaa55218aa992f8e5c269476d59a1646c9da7f3ee8",
-      "size": 553,
+      "sha256": "f64bb65e7747eb5870b0f9b4f0758c60153c65a6e86308962a35891d81bc774c",
+      "size": 591,
       "dimension": "shared",
       "dependencies": [
         "core/settings/definitions/float_setting_definition.gd"
@@ -7209,8 +7191,8 @@
       ]
     },
     "core/settings/defaults/localization_locale.tres": {
-      "sha256": "05df35e9836bd07f6be2cf2428177faac5053b26e71dd15463d6a72ddd638b7e",
-      "size": 447,
+      "sha256": "69994fcdb2173ba24d917041bbd520365f26ad303fdaaa81e5faa493d445d39a",
+      "size": 485,
       "dimension": "shared",
       "dependencies": [
         "core/settings/definitions/string_setting_definition.gd"
@@ -7371,32 +7353,32 @@
       ]
     },
     "core/settings/optional/environment/environment_glow_enabled.tres": {
-      "sha256": "ff1a58bb63078b4e4a62443f1a50585b2a0b63a4551a4257fc94d4dca00b49f4",
-      "size": 408,
+      "sha256": "2fafb46dd124961efe9c34628859ce61c10986dac71b439f0242b1a60ebd9b3b",
+      "size": 438,
       "dimension": "shared",
       "dependencies": [
         "core/settings/definitions/bool_setting_definition.gd"
       ]
     },
     "core/settings/optional/environment/environment_sdfgi_enabled.tres": {
-      "sha256": "72585e74ba84655fb115913f3e816a8f718b7e89252f18e245ed588c6327d507",
-      "size": 411,
+      "sha256": "50ec2878f61612e7c30d19b6df19116c3e045d0182e57ca508d91bfc911cf2a8",
+      "size": 440,
       "dimension": "shared",
       "dependencies": [
         "core/settings/definitions/bool_setting_definition.gd"
       ]
     },
     "core/settings/optional/environment/environment_ssao_enabled.tres": {
-      "sha256": "0ed8e643577b2989efd79bf2fe617233da112b0f5e30bee2596edf3dc6c87703",
-      "size": 434,
+      "sha256": "093bdf9bea41d5db2fb990c263fafaba061a42e57d4c410e1ec96e7737451634",
+      "size": 464,
       "dimension": "shared",
       "dependencies": [
         "core/settings/definitions/bool_setting_definition.gd"
       ]
     },
     "core/settings/optional/environment/environment_ssil_enabled.tres": {
-      "sha256": "5d0c99a5b85e9a68d2c6b54cf90f1c9406aa394f3785472d700c546086ea4e79",
-      "size": 434,
+      "sha256": "7e875ea003b534419bc03a031ec83ad3156aa4517bce3115258b425c4ad4a137",
+      "size": 464,
       "dimension": "shared",
       "dependencies": [
         "core/settings/definitions/bool_setting_definition.gd"
@@ -7412,8 +7394,8 @@
       ]
     },
     "core/settings/optional/environment/environment_volumetric_fog_enabled.tres": {
-      "sha256": "e62a2bd64ba39db9bd77557b194069645e7bb3fc000bf72760d9177362fc1b19",
-      "size": 438,
+      "sha256": "5fe938a288b30953868f59225569a4cdcb982ed7accb18825bff7168c6a416ed",
+      "size": 468,
       "dimension": "shared",
       "dependencies": [
         "core/settings/definitions/bool_setting_definition.gd"
@@ -7456,8 +7438,8 @@
       ]
     },
     "core/settings/settings.tscn": {
-      "sha256": "0473411ea9eec5afda8bebfe1113308bf6a9bc70c4f3d70b200546b161adccc6",
-      "size": 986,
+      "sha256": "5237de9df2db94f8a3a905d3f9f7ca526386e471ff986ba35c1685cb71608baa",
+      "size": 1033,
       "dimension": "shared",
       "dependencies": [
         "core/settings/appliers/display_settings_applier.gd",
@@ -7796,8 +7778,8 @@
       "dependencies": []
     },
     "editor/management/addon_archive.gd": {
-      "sha256": "b156ee67c743db65a017924648be45fc4638944976d7aa84dd39f880f82f5eb3",
-      "size": 7217,
+      "sha256": "afa3c1dd9115251bc165997b122e5be660aef8da78036dadf5c8a08f243b4516",
+      "size": 7368,
       "dimension": "shared",
       "dependencies": [
         "editor/management/addon_archive.gd.uid",
@@ -7814,8 +7796,8 @@
       ]
     },
     "editor/management/addon_inventory.gd": {
-      "sha256": "241adeb427b3b688d504f1c480ff2de0e86fd96d78f7dcca408613bfc85d57bf",
-      "size": 5383,
+      "sha256": "1457a940c664792b507d11cdd78ad888c6cd17e223a9e0e357aa424a1c75aebf",
+      "size": 5510,
       "dimension": "shared",
       "dependencies": [
         "editor/management/addon_inventory.gd.uid"
@@ -7883,6 +7865,12 @@
       "dependencies": [
         "editor/package_dock.gd"
       ]
+    },
+    "LICENSE": {
+      "sha256": "c682690891eb660b631025951fcb3e2e59b65255b3486fbdef57aca4bd6b9683",
+      "size": 1067,
+      "dimension": "shared",
+      "dependencies": []
     },
     "modules/ai/ai_character_setup_2d.gd": {
       "sha256": "6beae8fcff9e4ff57e465658e0ec61d403c2e77c0a71d54feff6bdd5836be96f",
@@ -8383,8 +8371,8 @@
       ]
     },
     "modules/content_packs/content_pack_manager.tscn": {
-      "sha256": "a7e6e56b8ee834bc7af41a53970787753b376eb2ff3cc4783c4bb8569f8f274b",
-      "size": 232,
+      "sha256": "cc941607f3ee340bd4268f7c5d5059aafff7a0acfde3a8f6e638ec5c1bbd46c4",
+      "size": 292,
       "dimension": "shared",
       "dependencies": [
         "modules/content_packs/content_pack_manager.gd"
@@ -8841,8 +8829,8 @@
       ]
     },
     "modules/development_tools/development_tools.tscn": {
-      "sha256": "cc648528565075fcf4f067b06d779c22a5ce11e9f2475d54fbaded9b201e3ca5",
-      "size": 2072,
+      "sha256": "0a83ecd892c4798e3049f029447d2415cac4cb2a6395b7120c0ec8fe8a4bcf5d",
+      "size": 2164,
       "dimension": "shared",
       "dependencies": [
         "modules/development_tools/adapters/default_commands.gd",
@@ -8891,8 +8879,8 @@
       ]
     },
     "modules/development_tools/ui/development_command_palette.tscn": {
-      "sha256": "62b36fba892e3d1ed0bd8b4ccbf7be8069b5976c426bc71997f47ad8e4884674",
-      "size": 5056,
+      "sha256": "c69ffdb9ea87c8685aa1a283a31176a2ce44642a47c723c072a8bc352ebbe249",
+      "size": 5430,
       "dimension": "shared",
       "dependencies": [
         "modules/development_tools/ui/development_command_palette.gd"
@@ -8947,8 +8935,8 @@
       ]
     },
     "modules/event_bus/event_bus.tscn": {
-      "sha256": "618f9be99aba651c371db293849c95f8d5442e10c0b0fd1f382d893107d47fc8",
-      "size": 206,
+      "sha256": "a9e1599969b3a5334803308465040a389421f15dd1d5bc59fde38629a4f6c343",
+      "size": 265,
       "dimension": "shared",
       "dependencies": [
         "modules/event_bus/event_bus.gd"
@@ -9402,8 +9390,8 @@
       ]
     },
     "modules/networking/lan_discovery.tscn": {
-      "sha256": "2b2bc2dd2b9a6f2dd037ec33f0855e00c216a889fcdfaea6fb3d04a64addb825",
-      "size": 227,
+      "sha256": "f9162dc0b0bb9a3bbb1e2e4e8d29510f5692169f36d748a95415cba89d33fd48",
+      "size": 287,
       "dimension": "shared",
       "dependencies": [
         "modules/networking/lan_discovery.gd"
@@ -9430,8 +9418,8 @@
       ]
     },
     "modules/networking/network_handler.tscn": {
-      "sha256": "c77bf6eed1b48454a00adf498618100d1ce262a43ca22d7c433bff24bf769708",
-      "size": 227,
+      "sha256": "791fde15247bbd5ffbdc53c3c604042d05957976877e289eea8b9d95fa3a93b5",
+      "size": 285,
       "dimension": "shared",
       "dependencies": [
         "modules/networking/network_handler.gd"
@@ -10057,32 +10045,32 @@
       ]
     },
     "modules/performance/profiles/adaptive_world_workload_default.tres": {
-      "sha256": "d380799935706b9d4850c4ad4caaba0457c9a4574919c1dd0500367532d1a414",
-      "size": 378,
+      "sha256": "edb05b61758c492e97703f4a0bfa7b190657066bad3e7b5e5ab3cc2827ae752b",
+      "size": 300,
       "dimension": "shared",
       "dependencies": [
         "modules/performance/adaptive_world_workload_profile.gd"
       ]
     },
     "modules/performance/profiles/handheld_balanced.tres": {
-      "sha256": "0b84304eee4020667f3b217b8286a82eff29d2b77a37a1febdfb8df940d1288d",
-      "size": 404,
+      "sha256": "ced23cbb04bba07783b1b958c8c6068851ac4e4f2c5e51e21f0cf6f172a76c8f",
+      "size": 443,
       "dimension": "shared",
       "dependencies": [
         "modules/performance/handheld_tuning_profile.gd"
       ]
     },
     "modules/performance/profiles/handheld_battery.tres": {
-      "sha256": "23b46f5c36fb12d9484a952552b96ce6baec6243bf22f6c13c2f3ea2394afada",
-      "size": 393,
+      "sha256": "0c6c4c2833e684297b8691eea3488ea992b208c67e7544500cdc75014b78102a",
+      "size": 445,
       "dimension": "shared",
       "dependencies": [
         "modules/performance/handheld_tuning_profile.gd"
       ]
     },
     "modules/performance/profiles/handheld_quality.tres": {
-      "sha256": "ac37189ff9221097b54ab14b771491913706c79b389f0e331e584fba5c8339b1",
-      "size": 397,
+      "sha256": "40850c48299f01cc13bfaf1d4358576e5d7c0a9bd5ea1b32921fa4dc338b716d",
+      "size": 417,
       "dimension": "shared",
       "dependencies": [
         "modules/performance/handheld_tuning_profile.gd"
@@ -10175,8 +10163,8 @@
       ]
     },
     "modules/performance/ui/performance_diagnostic_item.tscn": {
-      "sha256": "278c6f71a8c314d4a3abf03b4dd33a05e571a45c0601ccc527002a7a29307a07",
-      "size": 2272,
+      "sha256": "e070b1e0ebb646f88987ba9b112cf2ff3c070dca90bad07abedad67174ffdaf2",
+      "size": 2497,
       "dimension": "shared",
       "dependencies": [
         "modules/performance/ui/performance_diagnostic_item.gd"
@@ -10199,8 +10187,8 @@
       ]
     },
     "modules/performance/ui/performance_metric_card.tscn": {
-      "sha256": "6e8da815e3ac9994a19a839e87a562bc91255a8935f774e60c0cd46c135e1cc2",
-      "size": 2542,
+      "sha256": "333ecf72640bd783d40ee9e65b8920a6b779413bc45afd39d60b352f64c35f44",
+      "size": 2761,
       "dimension": "shared",
       "dependencies": [
         "modules/performance/ui/performance_metric_card.gd"
@@ -10223,8 +10211,8 @@
       ]
     },
     "modules/performance/ui/performance_metric_row.tscn": {
-      "sha256": "ce61336d79417746db3b380fb591887ca0dcfd23f6fe04c5ce155552f0be7bcb",
-      "size": 1321,
+      "sha256": "74b7b41412cb9721fb08e5802e164cad926788933224902802f4671aad2f6bbb",
+      "size": 1442,
       "dimension": "shared",
       "dependencies": [
         "modules/performance/ui/performance_metric_row.gd"
@@ -10247,8 +10235,8 @@
       ]
     },
     "modules/performance/ui/performance_trend_graph.tscn": {
-      "sha256": "0c6ca9da92835fc3249cb69e70320e1634f6c858010ed073cad054a4240d702c",
-      "size": 292,
+      "sha256": "a33e37eb77253333de193cb2b3ae0511a6890a8036307762009a444f23704750",
+      "size": 384,
       "dimension": "shared",
       "dependencies": [
         "modules/performance/ui/performance_trend_graph.gd"
@@ -10326,8 +10314,8 @@
       ]
     },
     "modules/platform_services/platform_service.tscn": {
-      "sha256": "ba04568c5facfaa92cad97ae7e85dcc5c4b6dec8e9bd06c7d70ea4ada1b5efcf",
-      "size": 213,
+      "sha256": "ad370c4019499f439a93b1bed3a864e399c216907aac2191fcf65bedd063108b",
+      "size": 273,
       "dimension": "shared",
       "dependencies": [
         "modules/platform_services/platform_service.gd"
@@ -10499,12 +10487,6 @@
         "modules/terrain/integration/terrain_surface_sampler_3d.gd"
       ]
     },
-    "modules/terrain/presets/README.md": {
-      "sha256": "c4f2629df31497b195c1f2ba43c5fb17c563288a8a673def4bc7a16762796054",
-      "size": 632,
-      "dimension": "3d",
-      "dependencies": []
-    },
     "modules/terrain/presets/archipelago_island.tres": {
       "sha256": "e07e85be8c7256158741d557c133da67f545f0fb9bf412b210e75f9a08e2509c",
       "size": 1155,
@@ -10522,12 +10504,18 @@
       ]
     },
     "modules/terrain/presets/lowlands.tres": {
-      "sha256": "8e5ed251c5cbdbffc09a892453337df571fa8f436304ab9e28ef15c523d4862a",
-      "size": 540,
+      "sha256": "191dfb4bc53d225c60886a06367d6cffb40daa4138b425f657f07173cf0d1fe8",
+      "size": 600,
       "dimension": "3d",
       "dependencies": [
         "modules/terrain/terrain_profile.gd"
       ]
+    },
+    "modules/terrain/presets/README.md": {
+      "sha256": "c4f2629df31497b195c1f2ba43c5fb17c563288a8a673def4bc7a16762796054",
+      "size": 632,
+      "dimension": "3d",
+      "dependencies": []
     },
     "modules/terrain/presets/rugged_mountains.tres": {
       "sha256": "2e10ca4167529a2dbf1e5fa57679fd31c4edf219913a71507a2d95a7b2ae13ec",
@@ -10987,6 +10975,18 @@
       "dependencies": [
         "plugin.gd"
       ]
+    },
+    "README.md": {
+      "sha256": "3ce9493711f6733e616ea31da15d0dea708ac8c53af885ee78c67fd06b47a83c",
+      "size": 1665,
+      "dimension": "shared",
+      "dependencies": []
+    },
+    "VERSION": {
+      "sha256": "ea8d74e9cdfd603550241722aa7d503b6f47305f89c858329d9d4a424aa32664",
+      "size": 13,
+      "dimension": "shared",
+      "dependencies": []
     }
   },
   "profiles": {

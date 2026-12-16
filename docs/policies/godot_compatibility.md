@@ -2,19 +2,21 @@
 
 ## Current support contract
 
-Nucleus currently targets the Godot 4.7 line. The CI/release-gated reference is:
+Nucleus currently targets the Godot 4.8 line. The CI/release-gated reference is:
 
 ```text
-Godot 4.7.2-stable
+Godot 4.8-stable
 ```
 
 | Godot version | Nucleus policy |
 | --- | --- |
-| 4.7.2-stable | Supported and CI-gated |
-| later 4.7.x patches | expected compatible; promote only after validation |
-| 4.7.0–4.7.1 | not guaranteed |
-| 4.8.x+ | unsupported until explicitly adopted |
-| 4.6.x and older | unsupported |
+| 4.8-stable | Supported and CI-gated |
+| later 4.8.x patches | expected compatible; promote only after validation |
+| 4.9.x+ | unsupported until explicitly adopted |
+| 4.7.x and older | unsupported; use a Nucleus revision pinned to 4.7 |
+
+The editor updater only accepts addon manifests for the running editor's minor
+line, so installations still on 4.7 stop receiving updates from 4.8 revisions.
 
 Unsupported means no compatibility promise, not necessarily a known failure.
 

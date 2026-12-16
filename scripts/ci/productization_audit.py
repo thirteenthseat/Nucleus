@@ -45,6 +45,9 @@ README_TOKENS = (
 	"LICENSE",
 )
 
+GODOT_LINE = "4.8"
+GODOT_REFERENCE = "4.8-stable"
+
 TEXT_FILES = REQUIRED_FILES + ("project.godot",)
 
 
@@ -114,12 +117,12 @@ def audit(root: Path) -> list[str]:
 			errors.append(f"README.md: missing product contract link '{token}'")
 
 	project = text_by_path.get("project.godot", "")
-	if project and '"4.7"' not in project:
-		errors.append("project.godot: expected the declared Godot 4.7 feature line")
+	if project and f'"{GODOT_LINE}"' not in project:
+		errors.append(f"project.godot: expected the declared Godot {GODOT_LINE} feature line")
 
 	compatibility = text_by_path.get("docs/policies/godot_compatibility.md", "")
-	if compatibility and "4.7.2-stable" not in compatibility:
-		errors.append("Godot compatibility policy: missing CI reference 4.7.2-stable")
+	if compatibility and GODOT_REFERENCE not in compatibility:
+		errors.append(f"Godot compatibility policy: missing CI reference {GODOT_REFERENCE}")
 	return errors
 
 
@@ -150,7 +153,7 @@ def main() -> int:
 	report.fraction("Required files", present, len(REQUIRED_FILES))
 	report.fraction("README links", readme_links, len(README_TOKENS))
 	report.metric("Version", version)
-	report.metric("Compatibility", "Godot 4.7 / reference 4.7.2-stable")
+	report.metric("Compatibility", f"Godot {GODOT_LINE} / reference {GODOT_REFERENCE}")
 	report.metric("Additional checks", "MIT license, LF, UTF-8, Git ignore, release workflow")
 	report.hint("Run scripts/package_release.py to check a real source package.")
 	return report.finish(errors)

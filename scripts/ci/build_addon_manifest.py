@@ -10,6 +10,8 @@ import re
 ROOT = Path(__file__).resolve().parents[2]
 ADDON = ROOT / 'addons/nucleus'
 OUTPUT = ADDON / 'addon_manifest.json'
+# Keep in sync with GODOT_LINE in addons/nucleus/editor/management/addon_inventory.gd.
+GODOT_LINE = '4.8'
 TEXT = {'.gd', '.tscn', '.tres', '.gdshader', '.gdshaderinc', '.cfg', '.json', '.py'}
 THREE_D_TREES = ('modules/terrain/', 'components/world/buoyancy/',
                  'components/world/ocean/', 'components/world/vegetation/')
@@ -66,7 +68,7 @@ def build() -> dict:
         if not mandatory <= selected:
             raise ValueError(f'{profile} loses core/editor dependencies: {sorted(mandatory-selected)}')
         profiles[profile] = sorted(selected)
-    return dict(schema=1, version=(ADDON/'VERSION').read_text().strip(), godot='4.7',
+    return dict(schema=1, version=(ADDON/'VERSION').read_text().strip(), godot=GODOT_LINE,
                 repository='Dragonboon/Nucleus', files=files, profiles=profiles)
 
 
@@ -77,10 +79,10 @@ def main() -> None:
     data = build()
     text = json.dumps(data, indent=2, ensure_ascii=False) + '\n'
     if args.check:
-        if not OUTPUT.exists() or OUTPUT.read_text() != text:
+        if not OUTPUT.exists() or OUTPUT.read_text(encoding='utf-8') != text:
             raise SystemExit('Stale addon_manifest.json: run scripts/ci/build_addon_manifest.py')
     else:
-        OUTPUT.write_text(text)
+        OUTPUT.write_text(text, encoding='utf-8', newline='\n')
     print('Nucleus addon manifest:', {k: len(v) for k, v in data['profiles'].items()})
 
 

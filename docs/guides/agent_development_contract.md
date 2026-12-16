@@ -190,10 +190,10 @@ signatures, node requirements, serialization exports and tests. If there is a
 conflict between docs, source and current engine behavior, investigate and
 report the mismatch; do not invent an interface.
 
-## 2. Godot 4.7 correctness and lifecycle
+## 2. Godot 4.8 correctness and lifecycle
 
 Reference: the Godot release pinned in `.github/workflows/nucleus-ci.yml` and
-`docs/policies/godot_compatibility.md` (currently `4.7.2-stable`). The current
+`docs/policies/godot_compatibility.md` (currently `4.8-stable`). The current
 development project uses Forward Plus and Jolt Physics; those are not settings to
 impose on a consuming project. Re-read the pin rather than treating this paragraph
 as an engine upgrade instruction. Do not substitute 4.6, Godot 3, engine `master`,

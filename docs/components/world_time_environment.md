@@ -1,6 +1,6 @@
 # World Time and Environment Contract
 
-Target engine: Godot 4.7.x.
+Target engine: Godot 4.8.x.
 
 ## Scope
 

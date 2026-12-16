@@ -1,6 +1,6 @@
 # Hex Grid 3D — optional runtime composition
 
-**Reference:** Godot 4.7.2. **Status:** initial hex authoring foundation, not a replacement for the physical placement solver.
+**Reference:** Godot 4.8. **Status:** initial hex authoring foundation, not a replacement for the physical placement solver.
 
 ## Why this is in Nucleus
 

@@ -39,7 +39,7 @@ Player/designer-visible requirement
 | Composable | One owner per mutable state; direct nodes and signals, no surprise Autoload |
 | Approachable | Quickstart explains scene setup and Inspector configuration |
 | Verifiable | Headless tests plus relevant gameplay, editor or graphics scene |
-| Compatible | Godot 4.7.2 APIs, stable UIDs, save data and RPC trust boundaries |
+| Compatible | Godot 4.8 APIs, stable UIDs, save data and RPC trust boundaries |
 | Economical | Modules are optional; no new per-frame loop or global service by default |
 | Extensible | Product-specific behaviors can plug into documented signals/callbacks |
 | Honest | Tests and CI status are reported only when actually observed |

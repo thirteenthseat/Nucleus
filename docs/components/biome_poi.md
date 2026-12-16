@@ -66,6 +66,6 @@ invalid input, stable seeds, split-region continuity and budget overflow.
 color-coded biome cells and camp/ruin markers. Press R to change the seed.
 Neither example is a runtime dependency.
 
-Run the pinned 4.7.2 headless runner and inspect the lab visually. POI
+Run the pinned 4.8 headless runner and inspect the lab visually. POI
 spacing and distribution are a bounded jittered grid, not a complete
 Poisson-disc sampler or a procedural village generator.

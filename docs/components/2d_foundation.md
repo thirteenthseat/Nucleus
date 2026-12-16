@@ -1,6 +1,6 @@
 # 2D gameplay integration: reusable ownership contract
 
-Reference engine: Godot **4.7.2-stable**.
+Reference engine: Godot **4.8-stable**.
 
 Nucleus is a project foundation, not a platformer/top-down engine. The same
 `NucleusCharacterMotor2D` handles movement for a `CharacterBody2D`; genre choices

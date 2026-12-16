@@ -1,6 +1,6 @@
 # Animation Integration
 
-Target engine: Godot 4.7.x.
+Target engine: Godot 4.8.x.
 
 Nucleus uses Godot's native animation stack. It does not replace:
 
@@ -380,7 +380,7 @@ without an explicit rule.
 
 ## IK, attachments and ragdoll
 
-Use native Godot 4.7 components directly:
+Use native Godot 4.8 components directly:
 
 ```text
 LookAtModifier3D
@@ -400,8 +400,8 @@ Nucleus only coordinates reusable integration points and quality policy.
 
 For biped legs, start with native `TwoBoneIK3D` and an explicitly authored knee
 pole. It solves the leg; it does not decide when a foot should be planted.
-See the [Godot 4.7 TwoBoneIK3D reference](https://docs.godotengine.org/en/4.7/classes/class_twoboneik3d.html)
-and [SkeletonModifier3D processing contract](https://docs.godotengine.org/en/4.7/classes/class_skeletonmodifier3d.html).
+See the [Godot 4.8 TwoBoneIK3D reference](https://docs.godotengine.org/en/4.8/classes/class_twoboneik3d.html)
+and [SkeletonModifier3D processing contract](https://docs.godotengine.org/en/4.8/classes/class_skeletonmodifier3d.html).
 
 Keep these responsibilities separate in the consuming character scene:
 

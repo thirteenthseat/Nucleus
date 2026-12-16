@@ -1,6 +1,6 @@
 # Spatial Rect Index 2D (P04)
 
-Target engine: Godot 4.7.2. Source:
+Target engine: Godot 4.8. Source:
 `addons/nucleus/core/utils/geometry/spatial_rect_index_2d.gd`.
 
 `NucleusSpatialRectIndex2D` is a generic, mutable, scene-independent **broad

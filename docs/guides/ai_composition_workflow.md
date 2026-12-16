@@ -1,6 +1,6 @@
 # Building game mechanics with Nucleus: AI and human workflow
 
-Nucleus is **not** a text-to-game generator. It is a Godot 4.7.2-stable project
+Nucleus is **not** a text-to-game generator. It is a Godot 4.8-stable project
 foundation that makes generated and manually authored game code easier to compose,
 reason about, test, and maintain. This document tells a coding agent *how to use
 it*, rather than encouraging the agent to invent new framework APIs.
@@ -153,7 +153,7 @@ operating contract; this guide only adds a behavior-first discovery workflow.
 
 **Create a behavior**
 
-> In this Nucleus-based Godot 4.7.2 project, implement [visible mechanic].
+> In this Nucleus-based Godot 4.8 project, implement [visible mechanic].
 > First identify the native Godot owner, existing Nucleus contract and nearest
 > tests. Keep balance/art/quest policy in the game. Build a minimal vertical
 > slice, validate negative cases and report any test not run. Do not add an

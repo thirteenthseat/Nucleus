@@ -1,6 +1,6 @@
 # Diagnostics and Logging
 
-Target engine: Godot 4.7.x.
+Target engine: Godot 4.8.x.
 
 Nucleus diagnostics stay deliberately small:
 

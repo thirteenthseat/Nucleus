@@ -1,6 +1,6 @@
 # Celestial Environment Contract
 
-Target engine: Godot 4.7.x.
+Target engine: Godot 4.8.x.
 
 This contract extends the existing world-time/environment stack without turning
 Nucleus into a sky renderer or astronomy package.

@@ -10,7 +10,7 @@ stable CharacterBody3D gameplay root
 imported/retargeted humanoid rig
 reusable AnimationTree locomotion
 GameplayAction animation overlays
-native Godot 4.7 IK/modifiers
+native Godot 4.8 IK/modifiers
 BoneAttachment3D equipment anchors
 full and partial ragdoll
 an art-swap workflow that does not rewrite movement code
@@ -182,10 +182,10 @@ Left/Right Foot
 Missing or incorrect mappings are an import problem, not a reason to hardcode
 bone-name translations in gameplay code.
 
-Godot's 4.7 retargeting documentation:
+Godot's 4.8 retargeting documentation:
 
 ```text
-https://docs.godotengine.org/en/4.7/tutorials/assets_pipeline/retargeting_3d_skeletons.html
+https://docs.godotengine.org/en/4.8/tutorials/assets_pipeline/retargeting_3d_skeletons.html
 ```
 
 ## 5. Understand the Rest Fixer options before enabling everything
@@ -309,7 +309,7 @@ HitReact
 Godot's AnimationTree documentation:
 
 ```text
-https://docs.godotengine.org/en/4.7/tutorials/animation/animation_tree.html
+https://docs.godotengine.org/en/4.8/tutorials/animation/animation_tree.html
 ```
 
 ## 9. Drive locomotion with the existing Nucleus velocity adapter
@@ -465,7 +465,7 @@ also supplies displacement.
 
 ## 14. Add head look with LookAtModifier3D
 
-Godot 4.7 Skeleton modifiers are designed to run after animation playback.
+Godot 4.8 Skeleton modifiers are designed to run after animation playback.
 
 Under the imported `Skeleton3D`, add:
 
@@ -526,7 +526,7 @@ or presentation policies. The IK solver itself is native Godot.
 
 ## 16. Pick a longer-chain solver only when needed
 
-Godot 4.7 also exposes several native choices:
+Godot 4.8 also exposes several native choices:
 
 ```text
 CCDIK3D
@@ -615,7 +615,7 @@ the generic animation component.
 Godot ragdoll tutorial:
 
 ```text
-https://docs.godotengine.org/en/4.7/tutorials/physics/ragdoll_system.html
+https://docs.godotengine.org/en/4.8/tutorials/physics/ragdoll_system.html
 ```
 
 ## 20. Add NucleusRagdollController3D

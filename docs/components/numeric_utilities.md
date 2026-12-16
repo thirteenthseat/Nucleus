@@ -72,7 +72,7 @@ the original `int` for saving, comparisons, gameplay, or financial correctness.
 bounds, zero, near-overflow multiplication, rounding carry, separators,
 precision, and `INT64_MIN` formatting.
 
-Run the repository's native headless test scene using Godot 4.7.2-stable:
+Run the repository's native headless test scene using Godot 4.8-stable:
 
 ```bash
 godot --headless --path . --import

@@ -1,7 +1,7 @@
 # Nucleus
 
 Enable **Nucleus** in Project Settings > Plugins after copying this folder into
-an existing Godot 4.7 project. No new repository or replacement project is needed.
+an existing Godot 4.8 project. No new repository or replacement project is needed.
 
 - `core/`: the six established cross-scene services and shared utilities.
 - `components/`: reusable scene-owned Nodes, Resources, UI, world and gameplay adapters.

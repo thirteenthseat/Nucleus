@@ -1,4 +1,4 @@
-# Optional PC handheld detection (Godot 4.7.2)
+# Optional PC handheld detection (Godot 4.8)
 
 `NucleusPlatform.get_handheld_info()` calls the stateless
 `NucleusHandheldDetector.detect()`. The detector uses Godot's

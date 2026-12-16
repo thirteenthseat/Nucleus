@@ -60,7 +60,7 @@ Open **Project > Project Settings > Localization > Template Generation > Generat
 and save `res://locale/messages.pot`. Godot extracts its supported scene text and
 constant `tr()`/`tr_n()` calls. The enabled addon contributes message Resources.
 
-The panel's **POT workflow** button explains this native step. Godot 4.7.2 exposes
+The panel's **POT workflow** button explains this native step. Godot 4.8 exposes
 no public full-template generation API, so the addon deliberately does not click
 private editor controls or replace native extraction with a partial scanner.
 A POT is an inventory, not a translated language file. Dynamically constructed

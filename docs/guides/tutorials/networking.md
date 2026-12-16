@@ -754,11 +754,11 @@ fleet and understand how one server process maps to matches/worlds/ports.
 Godot documentation used by this tutorial:
 
 - High-level multiplayer:
-  https://docs.godotengine.org/en/4.7/tutorials/networking/high_level_multiplayer.html
+  https://docs.godotengine.org/en/4.8/tutorials/networking/high_level_multiplayer.html
 - Dedicated-server exports:
-  https://docs.godotengine.org/en/4.7/tutorials/export/exporting_for_dedicated_servers.html
+  https://docs.godotengine.org/en/4.8/tutorials/export/exporting_for_dedicated_servers.html
 - User command-line arguments:
-  https://docs.godotengine.org/en/4.7/classes/class_os.html
+  https://docs.godotengine.org/en/4.8/classes/class_os.html
 
 For the Nucleus contracts, continue with:
 

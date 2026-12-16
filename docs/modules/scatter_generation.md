@@ -1,4 +1,4 @@
-# Optional 3D Scatter Generation (Godot 4.7.x)
+# Optional 3D Scatter Generation (Godot 4.8.x)
 
 `addons/nucleus/modules/scatter` fills the gap between world-space placement rules and low-cost
 native rendering. It is **optional**, scene-owned and game-agnostic.

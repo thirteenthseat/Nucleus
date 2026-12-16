@@ -102,8 +102,12 @@ class ConsoleReportTests(unittest.TestCase):
             (root / "README.md").write_text(
                 "\n".join(productization_audit.README_TOKENS) + "\n", encoding="utf-8"
             )
-            (root / "project.godot").write_text('features=PackedStringArray("4.7")\n', encoding="utf-8")
-            (root / "docs/policies/godot_compatibility.md").write_text("4.7.2-stable\n", encoding="utf-8")
+            (root / "project.godot").write_text(
+                f'features=PackedStringArray("{productization_audit.GODOT_LINE}")\n', encoding="utf-8"
+            )
+            (root / "docs/policies/godot_compatibility.md").write_text(
+                productization_audit.GODOT_REFERENCE + "\n", encoding="utf-8"
+            )
             code, message = self.run_cli(productization_audit, "--root", str(root))
             self.assertEqual(code, 0, message)
             self.assertIn("12/12 (100%)", message)

@@ -1,6 +1,6 @@
 # Validated Runtime Action History (P03)
 
-Target engine: Godot 4.7.2. Source:
+Target engine: Godot 4.8. Source:
 `addons/nucleus/components/gameplay/state/validated_action_history.gd`.
 
 `NucleusValidatedActionHistory` is a small `RefCounted` history for **data-only**

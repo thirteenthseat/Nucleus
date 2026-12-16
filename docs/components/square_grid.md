@@ -1,6 +1,6 @@
 # Square Grid and Modular Construction Rules
 
-Optional Godot 4.7 components, built to complement rather than replace native
+Optional Godot 4.8 components, built to complement rather than replace native
 `TileMapLayer`, `TileSet`, and `GridMap`.
 
 ## Ownership

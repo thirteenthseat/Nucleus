@@ -581,7 +581,7 @@ Do not enable it accidentally.
 
 ## 22. Add IK after base locomotion is stable
 
-Use native Godot 4.7 modifiers:
+Use native Godot 4.8 modifiers:
 
 ```text
 LookAtModifier3D

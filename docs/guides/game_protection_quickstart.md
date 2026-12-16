@@ -113,10 +113,10 @@ Steam's own documentation explains that its basic DRM wrapper prevents only casu
 
 - [Technical boundary and integration roadmap](../architecture/game_distribution_security.md)
 - [Reupload response playbook](reupload_response_playbook.md)
-- [Godot 4.7: PCK encryption and custom templates](https://docs.godotengine.org/en/4.7/engine_details/development/compiling/compiling_with_script_encryption_key.html)
-- [Godot 4.7: Windows signing](https://docs.godotengine.org/en/4.7/tutorials/export/exporting_for_windows.html)
-- [Godot 4.7: export credentials and presets](https://docs.godotengine.org/en/4.7/tutorials/export/exporting_projects.html)
-- [Godot 4.7: macOS signing/notarization](https://docs.godotengine.org/en/4.7/tutorials/export/exporting_for_macos.html)
+- [Godot 4.8: PCK encryption and custom templates](https://docs.godotengine.org/en/4.8/engine_details/development/compiling/compiling_with_script_encryption_key.html)
+- [Godot 4.8: Windows signing](https://docs.godotengine.org/en/4.8/tutorials/export/exporting_for_windows.html)
+- [Godot 4.8: export credentials and presets](https://docs.godotengine.org/en/4.8/tutorials/export/exporting_projects.html)
+- [Godot 4.8: macOS signing/notarization](https://docs.godotengine.org/en/4.8/tutorials/export/exporting_for_macos.html)
 - [Steam: DRM wrapper limitations](https://partner.steamgames.com/doc/features/drm)
 - [Steam: authentication and ownership](https://partner.steamgames.com/doc/features/auth)
 

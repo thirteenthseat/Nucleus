@@ -1,6 +1,6 @@
 # PackedScene Preflight (P05)
 
-Target engine: Godot 4.7.2. Source:
+Target engine: Godot 4.8. Source:
 `addons/nucleus/modules/development_tools/validation/packed_scene_preflight.gd`.
 
 `NucleusPackedScenePreflight.inspect()` reads a `PackedScene`'s stored

@@ -257,7 +257,7 @@ def main():
             if not path.exists() or path.read_text() != generated:
                 raise SystemExit('Stale public API inventory; regenerate with nucleus_dev.py api.')
         else:
-            path.write_text(generated)
+            path.write_text(generated, encoding='utf-8', newline='\n')
         output = {'api': SNAPSHOT, 'check': args.check}
     elif args.mode == 'api-diff':
         output = {'changes': compare(surface(ROOT, args.base), surface(ROOT))}

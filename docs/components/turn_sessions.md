@@ -2,7 +2,7 @@
 
 Nucleus ports the **mechanisms**, not the editor plugin or singleton, from the
 user-owned Turnity repository (`sempitern0/Turnity`, legacy Godot 4.3).
-The replacement is scene-owned and compatible with Godot 4.7.2.
+The replacement is scene-owned and compatible with Godot 4.8.
 
 ## Files
 
@@ -92,7 +92,7 @@ persist a mid-turn running session or support roster mutation during a run.
 ## Verification
 
 Run `godot --headless --path . res://tests/headless/test_runner.tscn`
-or open the test scene in Godot 4.7.2. The suite
+or open the test scene in Godot 4.8. The suite
 `tests/headless/turn_session_test.gd` checks ordering, initiative, parallel
 activation, finite timers, blocks, pauses and maximum-turn cleanup.
 An actual Godot execution is needed before claiming the tests pass.

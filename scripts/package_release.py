@@ -141,8 +141,8 @@ def build_manifest(
 		"source_commit": commit,
 		"dirty": dirty,
 		"godot": {
-			"reference": "4.7.2-stable",
-			"target_line": "4.7.x",
+			"reference": "4.8-stable",
+			"target_line": "4.8.x",
 		},
 		"file_count": len(file_entries),
 		"files": file_entries,

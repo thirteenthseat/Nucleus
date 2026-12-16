@@ -1,4 +1,4 @@
-# Hex Grid 2D + shared axial topology (Godot 4.7.x)
+# Hex Grid 2D + shared axial topology (Godot 4.8.x)
 
 Nucleus owns **one topology**, not a universal hex-grid game engine.
 

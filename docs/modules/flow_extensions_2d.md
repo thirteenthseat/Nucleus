@@ -51,4 +51,4 @@ The registered headless suite tests index updates, bounded placement,
 procedural cache eviction and resource-authored emissions. The additional
 laboratory in examples/bullet_field_2d exercises many active projectiles,
 but performance, GPU memory, physics and real visual behavior must be
-validated with Godot 4.7.2 and target hardware. No FPS target is guaranteed.
+validated with Godot 4.8 and target hardware. No FPS target is guaranteed.

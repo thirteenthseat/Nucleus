@@ -13,13 +13,13 @@
   <a href="https://github.com/Dragonboon/Nucleus/actions/workflows/nucleus-ci.yml">
     <img alt="Nucleus CI" src="https://github.com/Dragonboon/Nucleus/actions/workflows/nucleus-ci.yml/badge.svg?branch=main">
   </a>
-  <img alt="Godot 4.7.2" src="https://img.shields.io/badge/Godot-4.7.2-478CBF?logo=godot-engine&logoColor=white">
+  <img alt="Godot 4.8" src="https://img.shields.io/badge/Godot-4.8-478CBF?logo=godot-engine&logoColor=white">
   <img alt="Godot addon" src="https://img.shields.io/badge/type-Godot%20addon-6D5DFB">
   <img alt="Pre-1.0" src="https://img.shields.io/badge/status-pre--1.0-EA9A3A">
   <a href="LICENSE"><img alt="MIT License" src="https://img.shields.io/badge/license-MIT-2EA44F"></a>
 </p>
 
-Nucleus is a reusable **Godot 4.7 addon** for new and existing games
+Nucleus is a reusable **Godot 4.8 addon** for new and existing games
 with common infrastructure already separated into explicit ownership boundaries.
 It is not an addon framework and it does not replace Godot's scene tree, physics,
 rendering, animation, resources, multiplayer, navigation, or UI systems.
@@ -71,7 +71,7 @@ when adopting changes into an existing game.
 | Contract | Current state |
 | --- | --- |
 | Addon version | [`VERSION`](VERSION) |
-| Reference engine | Godot `4.7.2-stable` |
+| Reference engine | Godot `4.8-stable` |
 | API stability | Pre-1.0; intentional public changes may still occur |
 | Core validation | static audits + headless tests + smoke scenes |
 | Export validation | Linux, Windows and Web smoke exports |

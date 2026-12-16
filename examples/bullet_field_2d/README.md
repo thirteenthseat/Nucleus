@@ -1,6 +1,6 @@
 # Continuous bullet field lab
 
-Open `bullet_field_lab.tscn` in Godot 4.7.2. Change `target_bullet_count`,
+Open `bullet_field_lab.tscn` in Godot 4.8. Change `target_bullet_count`,
 `emission_per_frame`, `projectile_speed`, `projectile_lifetime`, `pattern_mode`
 and `petals` before running the scene. The fixture composes BulletField2D with
 reserved storage, BulletEmitter2D and native BulletMultiMesh2D; fallback circle

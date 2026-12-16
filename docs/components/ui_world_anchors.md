@@ -1,6 +1,6 @@
 # World-Space UI Anchors — Nucleus UI Contract
 
-Target: Godot 4.7.2, GDScript. Scene-owned, renderer-neutral UI behavior.
+Target: Godot 4.8, GDScript. Scene-owned, renderer-neutral UI behavior.
 
 > [!TIP]
 > **Use for:** names, health bars, and HUD labels attached to positions in 3D.

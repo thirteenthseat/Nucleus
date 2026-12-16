@@ -1,6 +1,6 @@
 # Incremental Materialization Queue
 
-Target engine: Godot 4.7.x.
+Target engine: Godot 4.8.x.
 
 `NucleusMaterializationQueue` budgets incremental **main-thread construction**.
 

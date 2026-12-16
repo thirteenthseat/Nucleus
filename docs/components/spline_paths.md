@@ -66,4 +66,4 @@ so authored curves should avoid hairpins narrower than the roadbed.
 Headless tests: `tests/headless/spline_paths_test.gd` checks geometry,
 upward normals, UV distance, transforms, budget, surface use and atomic
 rebuild failure. The interactive demo also needs visual verification in
-the pinned Godot 4.7.2 editor before release.
+the pinned Godot 4.8 editor before release.

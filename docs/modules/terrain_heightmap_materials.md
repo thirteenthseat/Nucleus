@@ -1,6 +1,6 @@
 # Terrain Heightmap and Material Quality
 
-Target engine: Godot 4.7.x.
+Target engine: Godot 4.8.x.
 
 This contract extends `addons/nucleus/modules/terrain` with reusable policies proven by a real
 heightmap-driven world consumer:

@@ -9,7 +9,7 @@ The repository is the development source; the installable product is only
 - Repository: https://github.com/Dragonboon/Nucleus
 - Issues: https://github.com/Dragonboon/Nucleus/issues
 - License: MIT; retain the complete LICENSE inside the addon.
-- Supported engine: the pinned Godot 4.7 line; reference 4.7.2-stable.
+- Supported engine: the pinned Godot 4.8 line; reference 4.8-stable.
 - Version: the exact root VERSION, addon VERSION and plugin.cfg version.
 - Description: Modular Godot foundation for existing and new projects. Includes
   six core services, composable gameplay/UI/world components, optional modules,

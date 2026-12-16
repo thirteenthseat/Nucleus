@@ -1,6 +1,6 @@
 # Camera and Game Feel Feedback
 
-Target engine: Godot 4.7.x.
+Target engine: Godot 4.8.x.
 
 The feedback layer adds presentation impulses without teaching camera systems
 what gameplay concepts such as recoil, landing, damage, or abilities mean.

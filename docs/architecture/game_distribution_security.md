@@ -31,7 +31,7 @@ Reference inspection: `sempitern0/Nucleus`, `main` at commit `0f0295895bd3d452cc
 ## Architecture
 
 ```text
-Godot 4.7 engine-native release facilities
+Godot 4.8 engine-native release facilities
   ├── exporter / encrypted PCK (optional custom engine templates)
   ├── Windows executable signing / macOS signing + notarization
   └── native resource/archive export
@@ -76,7 +76,7 @@ Each slice can be independently rejected without affecting gameplay systems. No 
 2. Generate a **unique 32-byte key** per game and control it outside Git; avoid reusable Nucleus-wide secrets.
 3. Compile matching custom release templates with `SCRIPT_AES256_ENCRYPTION_KEY`.
 4. Configure `encrypt_pck=true`, a real nonempty `encryption_include_filters`, and a release template in the game's export preset.
-5. Provide `GODOT_SCRIPT_ENCRYPTION_KEY` securely while exporting; Godot 4.7 manages sensitive values in `.godot/export_credentials.cfg` rather than the shareable preset file.
+5. Provide `GODOT_SCRIPT_ENCRYPTION_KEY` securely while exporting; Godot 4.8 manages sensitive values in `.godot/export_credentials.cfg` rather than the shareable preset file.
 6. Test encrypted exported builds and the update/DLC path, inspect final artifacts, and record the result; static option inspection alone does not establish protection.
 
 Warning: format/option support for Web/mobile differs; review the actual target's export process. Signing and encryption solve different problems.
@@ -119,7 +119,7 @@ If accepted upstream, link the quickstart from `README.md` and `docs/README.md`.
 
 ## Sources
 
-- Godot 4.7 [PCK encryption key](https://docs.godotengine.org/en/4.7/engine_details/development/compiling/compiling_with_script_encryption_key.html), [export projects and credentials](https://docs.godotengine.org/en/4.7/tutorials/export/exporting_projects.html), [Windows signing](https://docs.godotengine.org/en/4.7/tutorials/export/exporting_for_windows.html), [macOS signing](https://docs.godotengine.org/en/4.7/tutorials/export/exporting_for_macos.html).
+- Godot 4.8 [PCK encryption key](https://docs.godotengine.org/en/4.8/engine_details/development/compiling/compiling_with_script_encryption_key.html), [export projects and credentials](https://docs.godotengine.org/en/4.8/tutorials/export/exporting_projects.html), [Windows signing](https://docs.godotengine.org/en/4.8/tutorials/export/exporting_for_windows.html), [macOS signing](https://docs.godotengine.org/en/4.8/tutorials/export/exporting_for_macos.html).
 - Valve [Steam DRM wrapper](https://partner.steamgames.com/doc/features/drm) and [authentication/ownership](https://partner.steamgames.com/doc/features/auth).
 - Nucleus existing [Content Packs](../modules/content_packs.md), [Platform Services](../modules/platform_services.md), [Releasing](../guides/releasing.md).
 - GodotCon slides supplied by the project owner: *The Clone Wars: Defending Godot Games From Reupload Scams*, pp. 3-22.

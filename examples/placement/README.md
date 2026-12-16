@@ -64,7 +64,7 @@ se vuelve invalido, se rechaza indicando el motivo sin crear piezas parciales.
 
 ## Abrir
 
-En **Nucleus con Runtime Placement 3D ya integrado** (Godot 4.7.2), abre y ejecuta
+En **Nucleus con Runtime Placement 3D ya integrado** (Godot 4.8), abre y ejecuta
 `res://examples/placement/placement_lab.tscn` con F6. No cambia `project.godot`
 ni la escena principal. Puedes ejecutar este laboratorio independientemente.
 

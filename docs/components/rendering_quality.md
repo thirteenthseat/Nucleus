@@ -1,6 +1,6 @@
 # Rendering Quality and Asset Hygiene
 
-Target engine: Godot 4.7.x.
+Target engine: Godot 4.8.x.
 
 Nucleus does not replace Godot's texture importer, materials, shaders, mesh LOD,
 visibility ranges, lights, shadow renderer, or rendering method.

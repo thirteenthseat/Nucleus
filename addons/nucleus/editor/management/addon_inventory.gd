@@ -4,6 +4,8 @@ extends RefCounted
 
 const ROOT: String = "res://addons/nucleus/"
 const MANIFEST: String = "addon_manifest.json"
+## Godot minor line this addon revision targets; manifests for other lines are rejected.
+const GODOT_LINE: String = "4.8"
 const PROFILES: Array[String] = ["full", "2d", "3d"]
 const MAX_FILE_BYTES: int = 8 * 1024 * 1024
 const MAX_TOTAL_BYTES: int = 64 * 1024 * 1024
@@ -26,7 +28,7 @@ static func safe_path(path: String) -> bool:
 
 static func validate(manifest: Dictionary) -> String:
 	if (manifest.get("schema") != 1 or manifest.get("repository") != "Dragonboon/Nucleus"
-			or manifest.get("godot") != "4.7" or not manifest.get("version") is String
+			or manifest.get("godot") != GODOT_LINE or not manifest.get("version") is String
 			or not manifest.get("files") is Dictionary
 			or not manifest.get("profiles") is Dictionary):
 		return "Unsupported Nucleus inventory."

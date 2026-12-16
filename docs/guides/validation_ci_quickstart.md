@@ -23,7 +23,7 @@ and productization contract errors without pretending to be runtime validation.
 godot --headless --path . --import
 ```
 
-The release-gated reference is currently Godot `4.7.2-stable`.
+The release-gated reference is currently Godot `4.8-stable`.
 
 ## 3. Run the native test scene
 

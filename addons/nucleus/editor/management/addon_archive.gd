@@ -89,7 +89,9 @@ static func prepare(archive: String, manifest_bytes: PackedByteArray, commit: St
 	error = Inventory.verify(destination, manifest)
 	if not error.is_empty():
 		return {"error": error}
-	if DirAccess.make_dir_recursive_absolute(Manager.global(cached.get_base_dir())) != OK:
+	# Create only the parent: Windows cannot rename a folder onto an existing (even empty) one.
+	var cache_parent: String = cached.trim_suffix("/").get_base_dir()
+	if DirAccess.make_dir_recursive_absolute(Manager.global(cache_parent)) != OK:
 		return {"error": "Cannot create verified source cache."}
 	if DirAccess.rename_absolute(Manager.global(destination), Manager.global(cached)) != OK:
 		return {"error": "Cannot publish verified source cache."}

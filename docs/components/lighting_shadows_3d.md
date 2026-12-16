@@ -1,6 +1,6 @@
 # Native 3D Lighting and Shadow Quality
 
-Target engine: Godot 4.7.x.
+Target engine: Godot 4.8.x.
 
 Nucleus does not replace Godot's 3D lighting renderer.
 

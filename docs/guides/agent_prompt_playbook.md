@@ -5,7 +5,7 @@ correctness, maintainability, accessibility or test evidence. These prompts
 extend the mandatory [agent operating contract](../../AGENTS.md); they do not
 replace or override it.
 
-Nucleus is a Godot 4.7.2-stable **foundation, not a game generator**. Native
+Nucleus is a Godot 4.8-stable **foundation, not a game generator**. Native
 Godot owns engine primitives, Nucleus owns reusable contracts, and each game
 owns its rules, levels, art and interaction design. A good prompt makes that
 boundary explicit and asks for a small, observable result.
@@ -40,7 +40,7 @@ refer to the same accepted constraints rather than reposting the entire plan.
 
 ~~~text
 Project: [game repository and branch, or Nucleus itself].
-Engine: the version pinned by this checkout (currently Godot 4.7.2).
+Engine: the version pinned by this checkout (currently Godot 4.8).
 Game concept: [genre, 2D/3D, camera, platform, one-sentence player loop].
 Current goal: [one player-visible behavior].
 Constraints: [controls, save/network needs, art assets, target hardware].

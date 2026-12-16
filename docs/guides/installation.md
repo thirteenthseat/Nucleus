@@ -6,7 +6,7 @@ starter, replace `project.godot`, or create another game repository.
 ## Requirements and installation
 
 Use the engine declared in [Godot compatibility](../policies/godot_compatibility.md):
-Godot **4.7.2-stable** is the tested reference.
+Godot **4.8-stable** is the tested reference.
 
 1. Download the versioned addon ZIP and verify its SHA-256 checksum.
 2. Extract it into the existing project root. It contains `addons/` directly.

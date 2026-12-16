@@ -1,6 +1,6 @@
 # Optional Performance Section Profiling
 
-Target: Nucleus on Godot 4.7.2-stable.
+Target: Nucleus on Godot 4.8-stable.
 
 `NucleusPerformanceSectionProfiler` is an opt-in, scene-owned instrument for
 **authored synchronous sections** and sampler-window frame hitches. It extends

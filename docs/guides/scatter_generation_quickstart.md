@@ -1,6 +1,6 @@
 # Scatter Generation Quickstart
 
-Target: Godot 4.7.x. Read `docs/modules/scatter_generation.md` for the contract.
+Target: Godot 4.8.x. Read `docs/modules/scatter_generation.md` for the contract.
 
 ## Setup
 

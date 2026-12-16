@@ -107,7 +107,7 @@ The uploaded **RuptureCore** C# project, copyright Kextex (2026), includes
 prefractured assets, plane cutting, capping with LibTessDotNet, shard backends,
 physics clustering and global budgets. Its plugin LICENSE.txt is MIT.
 This GDScript module is an independently designed subset of those ideas rather
-than a source-level C# port. Godot 4.7.2 is Nucleus's target, whereas the
+than a source-level C# port. Godot 4.8 is Nucleus's target, whereas the
 uploaded demo's csproj targets Godot .NET 4.6.3.
 
 Tests: `tests/headless/destructible_mesh_test.gd` and
