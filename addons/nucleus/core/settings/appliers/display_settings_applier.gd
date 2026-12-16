@@ -10,9 +10,26 @@ const EMBEDDED_WINDOW_WARNING: String = (
 	+ "Disable 'Embed Game on Next Play' to validate this setting."
 )
 
+## Window modes the display setting can store; minimized is never persisted.
+const PERSISTED_WINDOW_MODES: Array[int] = [
+	DisplayServer.WINDOW_MODE_WINDOWED,
+	DisplayServer.WINDOW_MODE_MAXIMIZED,
+	DisplayServer.WINDOW_MODE_FULLSCREEN,
+	DisplayServer.WINDOW_MODE_EXCLUSIVE_FULLSCREEN,
+]
+const FULLSCREEN_WINDOW_MODES: Array[int] = [
+	DisplayServer.WINDOW_MODE_FULLSCREEN,
+	DisplayServer.WINDOW_MODE_EXCLUSIVE_FULLSCREEN,
+]
+## Some platforms finish window-mode transitions asynchronously; resize events
+## inside this window after Nucleus applies a mode are not treated as external.
+const OWN_WINDOW_MODE_GRACE_MSEC: int = 1000
+
 var _settings: NucleusSettingsService
 var _temporary_owner: WeakRef
 var _temporary_render_scale: float = -1.0
+var _adopting_window_mode: bool = false
+var _ignore_external_window_mode_until_msec: int = 0
 
 
 func _ready() -> void:
@@ -29,6 +46,7 @@ func _ready() -> void:
 
 	_settings.setting_changed.connect(_on_setting_changed)
 	_settings.settings_loaded.connect(_apply_all)
+	get_tree().root.size_changed.connect(_on_root_size_changed)
 
 	if _settings.is_initialized():
 		_apply_all()
@@ -123,8 +141,42 @@ func _on_setting_changed(
 			_apply_debanding(value)
 
 
+## Persists a window mode that changed outside Nucleus, such as Godot 4.8's
+## built-in [code]ui_toggle_fullscreen[/code] shortcut (Alt+Enter). Only transitions
+## into or out of fullscreen are adopted: manual maximize/restore keeps the stored
+## preference, as before. Returns true when the stored setting changed.
+func adopt_external_window_mode(mode: int) -> bool:
+	if _settings == null or not _settings.is_initialized():
+		return false
+	if mode not in PERSISTED_WINDOW_MODES:
+		return false
+	var stored: int = _settings.get_int(
+		NucleusSettingIds.DISPLAY_WINDOW_MODE,
+		DisplayServer.WINDOW_MODE_WINDOWED,
+	)
+	if mode == stored:
+		return false
+	if mode not in FULLSCREEN_WINDOW_MODES and stored not in FULLSCREEN_WINDOW_MODES:
+		return false
+	_adopting_window_mode = true
+	var error: Error = _settings.set_value(NucleusSettingIds.DISPLAY_WINDOW_MODE, mode)
+	_adopting_window_mode = false
+	return error == OK
+
+
+func _on_root_size_changed() -> void:
+	if NucleusPlatform.uses_managed_window_mode() or Engine.is_embedded_in_editor():
+		return
+	if Time.get_ticks_msec() < _ignore_external_window_mode_until_msec:
+		return
+	adopt_external_window_mode(DisplayServer.window_get_mode())
+
+
 @warning_ignore("int_as_enum_without_cast")
 func _apply_window_mode(value: int) -> void:
+	# The window already has this mode: it is the source of the change.
+	if _adopting_window_mode:
+		return
 	if NucleusPlatform.uses_managed_window_mode():
 		return
 	if DisplayServer.window_get_mode() == value:
@@ -132,6 +184,7 @@ func _apply_window_mode(value: int) -> void:
 	if Engine.is_embedded_in_editor():
 		NucleusLog.warning(EMBEDDED_WINDOW_WARNING, LOG_CONTEXT)
 		return
+	_ignore_external_window_mode_until_msec = Time.get_ticks_msec() + OWN_WINDOW_MODE_GRACE_MSEC
 	DisplayServer.window_set_mode(value)
 
 

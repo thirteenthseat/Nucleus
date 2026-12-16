@@ -24,6 +24,13 @@ func _run() -> void:
 			"Single Nucleus dock contains management and localization.")
 		_check(dock != null and not dock._updater.busy,
 			"Opening the dock performs no background update requests.")
+		_check(dock != null and dock.get_parent() is EditorDock,
+			"Nucleus registers through the native EditorDock API.")
+		EditorInterface.set_plugin_enabled("nucleus", false)
+		await get_tree().process_frame
+		_check(EditorInterface.get_base_control().find_child("NucleusEditorDock", true, false)
+			== null, "Disabling the plugin removes its EditorDock.")
+		EditorInterface.set_plugin_enabled("nucleus", true)
 		_check(ProjectSettings.get_setting(PluginScript.OWNED_SETTING, {}).size() == 6,
 			"Activation owns six new services.")
 		ProjectSettings.set_setting("probe/phase", 1)

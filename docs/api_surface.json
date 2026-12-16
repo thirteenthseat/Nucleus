@@ -5091,6 +5091,7 @@
       "path": "addons/nucleus/core/settings/appliers/display_settings_applier.gd",
       "members": {
         "signal:temporary_render_scale_revoked": "signal temporary_render_scale_revoked(reason: StringName)",
+        "method:adopt_external_window_mode": "func adopt_external_window_mode(mode: int) -> bool",
         "method:request_temporary_render_scale": "func request_temporary_render_scale(requester: Node, value: float) -> Error",
         "method:release_temporary_render_scale": "func release_temporary_render_scale(requester: Node) -> Error",
         "method:get_effective_render_scale": "func get_effective_render_scale() -> float",

@@ -400,18 +400,20 @@ func _test_workflow_and_persistence(lab: Node3D) -> void:
 	_check(lab.call("_restore_document", saved_before) == OK,
 		"Workflow fixture restores the original world")
 
-	if NucleusSave.is_initialized():
+	# Autoload identifiers are not compiled in --script mode; resolve the service at runtime.
+	var save_service: Node = root.get_node_or_null("NucleusSave")
+	if save_service != null and save_service.is_initialized():
 		var slot := "placement_lab_smoke_%d" % Time.get_ticks_usec()
 		var world_data: Dictionary = lab.call("_capture_document")
-		var stored := NucleusSave.save_manual(slot, {"world": world_data})
+		var stored: NucleusSaveResult = save_service.save_manual(slot, {"world": world_data})
 		_check(stored.succeeded(), "NucleusSave accepts the authored world payload")
 		if stored.succeeded():
-			var loaded := NucleusSave.load_manual(slot)
+			var loaded: NucleusSaveResult = save_service.load_manual(slot)
 			_check(loaded.succeeded(), "NucleusSave returns an integrity-checked world")
 			if loaded.succeeded():
 				_check(loaded.document.payload.get("world") == world_data,
 					"Persistence returns identical stable IDs and transforms")
-		NucleusSave.delete_slot(slot)
+		save_service.delete_slot(slot)
 	else:
 		_check(false, "Placement Lab project must initialize NucleusSave")
 

@@ -115,6 +115,24 @@ A game can build presets by assigning several ordinary setting values; `Custom`
 is presentation state derived from whether the active values still match a known
 game-owned bundle.
 
+### Built-in fullscreen shortcut (Godot 4.8)
+
+Godot 4.8 toggles fullscreen with the native `ui_toggle_fullscreen` action
+(Alt+Enter; Ctrl+Cmd+F on macOS) unless the host disables
+`display/window/size/enable_toggle_fullscreen_shortcut`. Nucleus does not change
+that host setting. When `manage_project_preferences` is enabled, the display
+applier adopts window-mode changes made outside Nucleus into the stored
+`display/window_mode` preference, so the next launch keeps the player's choice:
+
+- only transitions into or out of fullscreen/exclusive fullscreen are adopted;
+  manual maximize/restore and minimize keep the authored preference;
+- resize events during the first second after Nucleus applies a mode itself are
+  ignored, because some platforms finish the transition asynchronously;
+- managed platforms (Web, mobile) and editor-embedded runs are never adopted.
+
+Call `NucleusDisplaySettingsApplier.adopt_external_window_mode(mode)` from a
+game-owned window integration that changes the mode through another path.
+
 ### Godot editor game embedding
 
 Godot 4.7 enables game embedding by default. Embedded runs do not support window

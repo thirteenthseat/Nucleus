@@ -9,6 +9,7 @@ var _evaluations: int = 0
 func _ready() -> void:
 	await _check_pool_sleep()
 	await _check_collision_release()
+	await _check_native_query_results()
 	await _check_scheduling()
 	if _failures.is_empty():
 		print("Physics lifecycle composition: PASS")
@@ -168,4 +169,101 @@ func _check_collision_release() -> void:
 		_failures.append("Reacquire did not restore the same native collision shape.")
 	pool.queue_free()
 	area.queue_free()
+	await _ticks()
+
+
+func _static_box_3d(position: Vector3, size: Vector3) -> StaticBody3D:
+	var body := StaticBody3D.new()
+	var shape := CollisionShape3D.new()
+	var box := BoxShape3D.new()
+	box.size = size
+	shape.shape = box
+	body.add_child(shape)
+	body.position = position
+	add_child(body)
+	return body
+
+
+func _static_box_2d(position: Vector2, size: Vector2) -> StaticBody2D:
+	var body := StaticBody2D.new()
+	var shape := CollisionShape2D.new()
+	var rect := RectangleShape2D.new()
+	rect.size = size
+	shape.shape = rect
+	body.add_child(shape)
+	body.position = position
+	add_child(body)
+	return body
+
+
+# Exercises the Godot 4.8 `*_into` query paths with real hits and misses, including
+# a miss after a hit, where the reused native result keeps stale collider data.
+func _check_native_query_results() -> void:
+	var base3 := Vector3(500.0, 0.0, 0.0)
+	var blocker3 := _static_box_3d(base3, Vector3.ONE * 2.0)
+	var target3 := _static_box_3d(base3 + Vector3(0.0, 0.0, 10.0), Vector3.ONE)
+	var targetable3 := NucleusTargetable.new()
+	targetable3.target_point = target3
+	target3.add_child(targetable3)
+	var base2 := Vector2(5000.0, 0.0)
+	var blocker2 := _static_box_2d(base2, Vector2(20.0, 20.0))
+	var target2 := _static_box_2d(base2 + Vector2(0.0, 100.0), Vector2(10.0, 10.0))
+	var targetable2 := NucleusTargetable.new()
+	targetable2.target_point = target2
+	target2.add_child(targetable2)
+	var origin3 := Node3D.new()
+	add_child(origin3)
+	var origin2 := Node2D.new()
+	add_child(origin2)
+	await _ticks()
+
+	var space3 := get_viewport().world_3d.direct_space_state
+	var sphere := SphereShape3D.new()
+	sphere.radius = 0.25
+	var blocked3 := Transform3D(Basis.IDENTITY, base3)
+	var free3 := Transform3D(Basis.IDENTITY, base3 + Vector3(0.0, 0.0, -20.0))
+	if NucleusPlacementQueries3D.is_transform_free(space3, sphere, blocked3):
+		_failures.append("3D placement must report an occupied transform.")
+	if not NucleusPlacementQueries3D.is_transform_free(space3, sphere, free3):
+		_failures.append("3D placement must report an empty transform.")
+	var candidates3: Array[Transform3D] = [blocked3, free3]
+	if NucleusPlacementQueries3D.find_first_free_index(space3, sphere, candidates3) != 1:
+		_failures.append("3D placement must skip the blocked candidate.")
+
+	var space2 := get_viewport().world_2d.direct_space_state
+	var circle := CircleShape2D.new()
+	circle.radius = 2.0
+	var blocked2 := Transform2D(0.0, base2)
+	var free2 := Transform2D(0.0, base2 + Vector2(0.0, -200.0))
+	if NucleusPlacementQueries2D.is_transform_free(space2, circle, blocked2):
+		_failures.append("2D placement must report an occupied transform.")
+	var candidates2: Array[Transform2D] = [blocked2, free2]
+	if NucleusPlacementQueries2D.find_first_free_index(space2, circle, candidates2) != 1:
+		_failures.append("2D placement must skip the blocked candidate.")
+
+	var sight3 := NucleusTargetLineOfSightFilter3D.new()
+	sight3.ray_origin = origin3
+	sight3.exclude_origin_collision_object = false
+	origin3.global_position = base3 + Vector3(0.0, 0.0, 4.0)
+	if not sight3.accepts(null, targetable3, {}):
+		_failures.append("3D line of sight must accept a visible target.")
+	origin3.global_position = base3 + Vector3(0.0, 0.0, -4.0)
+	if sight3.accepts(null, targetable3, {}):
+		_failures.append("3D line of sight must reject an occluded target.")
+
+	var sight2 := NucleusTargetLineOfSightFilter2D.new()
+	sight2.ray_origin = origin2
+	sight2.exclude_origin_collision_object = false
+	origin2.global_position = base2 + Vector2(0.0, 40.0)
+	if not sight2.accepts(null, targetable2, {}):
+		_failures.append("2D line of sight must accept a visible target.")
+	origin2.global_position = base2 + Vector2(0.0, -40.0)
+	if sight2.accepts(null, targetable2, {}):
+		_failures.append("2D line of sight must reject an occluded target.")
+
+	# Filters are Nodes used here outside the tree, so they are freed explicitly.
+	sight3.free()
+	sight2.free()
+	for node: Node in [blocker3, target3, blocker2, target2, origin3, origin2]:
+		node.queue_free()
 	await _ticks()

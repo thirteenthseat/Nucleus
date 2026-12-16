@@ -77,26 +77,28 @@ static func evaluate_hit(
 		exclude,
 	)
 	query.collide_with_areas = false
+	var sample := PhysicsIntersectRayResult3D.new()
 	for offset: Vector3 in offsets:
 		var p: Vector3 = pos + flat_basis * offset
 		query.from = p + Vector3.UP * profile.support_cast_above
 		query.to = p - Vector3.UP * profile.support_cast_below
-		var sample: Dictionary = space.intersect_ray(query)
-		if sample.is_empty():
+		# A miss leaves the previous values in `sample`; only the returned bool is trusted.
+		if not space.intersect_ray_into(query, sample):
 			return _reject(&"unsupported_footprint")
-		if not _allowed_support(profile, sample.get("collider")):
+		if not _allowed_support(profile, sample.collider):
 			return _reject(&"forbidden_support")
-		if not _required_tags_match(profile, sample):
+		if not _required_tags_match_values(profile, sample.collider, sample.position,
+				sample.normal, sample.collider_shape, sample.collider_face_index):
 			return _reject(&"surface_tags")
-		var sample_owner := NucleusPlaceable3D.find_for_collider(sample.get("collider"))
+		var sample_owner := NucleusPlaceable3D.find_for_collider(sample.collider)
 		if sample_owner != reference_owner:
 			return _reject(&"mixed_support")
-		var sample_normal: Vector3 = sample.get("normal", Vector3.ZERO)
+		var sample_normal: Vector3 = sample.normal
 		if not _valid_normal(sample_normal):
 			return _reject(&"unsupported_footprint")
 		if _slope_degrees(sample_normal) > profile.max_slope_degrees:
 			return _reject(&"steep_surface")
-		var sample_position: Vector3 = sample.get("position", Vector3.INF)
+		var sample_position: Vector3 = sample.position
 		if not _finite(sample_position):
 			return _reject(&"unsupported_footprint")
 		sample_heights.append(sample_position.y)
@@ -224,14 +226,28 @@ static func _allowed_support(profile: NucleusPlacementProfile3D, collider: Objec
 
 
 static func _required_tags_match(profile: NucleusPlacementProfile3D, hit: Dictionary) -> bool:
-	if profile.required_surface_tags.is_empty():
-		return true
-	var semantic := NucleusSurfaceResolver3D.resolve_collider(
+	return _required_tags_match_values(
+		profile,
 		hit.get("collider"),
 		hit.get("position", Vector3.ZERO),
 		hit.get("normal", Vector3.UP),
 		int(hit.get("shape", -1)),
 		int(hit.get("face_index", -1)),
+	)
+
+
+static func _required_tags_match_values(
+	profile: NucleusPlacementProfile3D,
+	collider: Object,
+	position: Vector3,
+	normal: Vector3,
+	shape: int,
+	face_index: int,
+) -> bool:
+	if profile.required_surface_tags.is_empty():
+		return true
+	var semantic := NucleusSurfaceResolver3D.resolve_collider(
+		collider, position, normal, shape, face_index
 	)
 	return semantic != null and semantic.has_all_tags(profile.required_surface_tags)
 

@@ -1865,8 +1865,8 @@
       ]
     },
     "components/gameplay/movement/placement_3d/placement_solver_3d.gd": {
-      "sha256": "d73e0f4ca20fd836dbf1bca1321280599b3623d8a4ee5874e89580e6e5201323",
-      "size": 9550,
+      "sha256": "89b7cb4164a88d749d48c3b8fd1b059f35cd8bbbd2a91b13866401da9b998c69",
+      "size": 9983,
       "dimension": "3d",
       "dependencies": [
         "components/gameplay/movement/placement_3d/placeable_3d.gd",
@@ -1919,8 +1919,8 @@
       ]
     },
     "components/gameplay/movement/placement_queries_2d.gd": {
-      "sha256": "6b61e887e1750c4948bb79f8b850a8e040e39b23295c4e61eb3843bd9c6295ed",
-      "size": 1980,
+      "sha256": "065689410f1ae05e6d9a330694a7c46bd951b0dd3b998dbc170d97a94a2d5db6",
+      "size": 2278,
       "dimension": "2d",
       "dependencies": [
         "components/gameplay/movement/placement_queries_2d.gd.uid"
@@ -1935,8 +1935,8 @@
       ]
     },
     "components/gameplay/movement/placement_queries_3d.gd": {
-      "sha256": "b1c0b1f42084438ab8fd0e22735f01aa510be06b0ddad578a52b9ec03ae78689",
-      "size": 1977,
+      "sha256": "d019c9a0c0daa0bb128f80b346efa9f70793a5ca98baaaf784d9452700050a7e",
+      "size": 2275,
       "dimension": "3d",
       "dependencies": [
         "components/gameplay/movement/placement_queries_3d.gd.uid"
@@ -2754,8 +2754,8 @@
       ]
     },
     "components/gameplay/targeting/filters/target_line_of_sight_filter_2d.gd": {
-      "sha256": "0d19bb5c5b810b5e9b489635869b07f224b3293246fa2651056f612cf4791a5a",
-      "size": 1606,
+      "sha256": "b9b88c6c5cc719de65d2e43a4c9b6b92925bbeceb8cf3294f82c0b7273644e92",
+      "size": 1614,
       "dimension": "2d",
       "dependencies": [
         "components/gameplay/targeting/filters/target_line_of_sight_filter_2d.gd.uid",
@@ -2775,8 +2775,8 @@
       ]
     },
     "components/gameplay/targeting/filters/target_line_of_sight_filter_3d.gd": {
-      "sha256": "6bfb4c2961069a1b65afb8ae135a3a711245d610ce4195595a6f53e9b5d7d994",
-      "size": 1606,
+      "sha256": "7cf97ee214ac042ec1df5e17127aad3142f3c9c66ee6146e84f74db0c7b8baec",
+      "size": 1614,
       "dimension": "3d",
       "dependencies": [
         "components/gameplay/targeting/filters/target_line_of_sight_filter_3d.gd.uid",
@@ -6764,8 +6764,8 @@
       ]
     },
     "core/settings/appliers/display_settings_applier.gd": {
-      "sha256": "0cfe5b33e8201e6967c0c8249125ebe1c1e2127fb275fcb6cce6cf6b64b7bd60",
-      "size": 7265,
+      "sha256": "4cba26f3e7abcc6ff1ec97b314bb8d6e4c88846a334473dc5e696cffcb5a46fd",
+      "size": 9432,
       "dimension": "shared",
       "dependencies": [
         "core/diagnostics/nucleus_log.gd",
@@ -10951,8 +10951,8 @@
       "dependencies": []
     },
     "plugin.gd": {
-      "sha256": "c077fff7fc51ff3f5fcd7f0077dad435bf8fd67d2e41ff0a6f62a5a1abdac780",
-      "size": 5995,
+      "sha256": "8c460b8dc49e306fd46c9110e1e92b2b79b763498a286f7810bd2dd594dca7d4",
+      "size": 6240,
       "dimension": "shared",
       "dependencies": [
         "core/application/application.gd",

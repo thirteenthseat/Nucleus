@@ -51,14 +51,11 @@ func accepts(
 	query.collide_with_bodies = collide_with_bodies
 	query.collide_with_areas = collide_with_areas
 
-	var result: Dictionary = origin.get_world_2d().direct_space_state.intersect_ray(
-		query
-	)
-
-	if result.is_empty():
+	var result := PhysicsIntersectRayResult2D.new()
+	if not origin.get_world_2d().direct_space_state.intersect_ray_into(query, result):
 		return true
 
-	var collider: Variant = result.get("collider")
+	var collider: Object = result.collider
 
 	if not collider is Node:
 		return false

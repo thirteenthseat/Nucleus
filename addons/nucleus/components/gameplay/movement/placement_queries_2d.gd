@@ -27,7 +27,7 @@ static func is_transform_free(
 		collide_with_areas,
 		margin,
 	)
-	return space_state.intersect_shape(query, 1).is_empty()
+	return not space_state.intersect_shape_into(query, _single_hit_result())
 
 
 static func find_first_free_index(
@@ -53,10 +53,12 @@ static func find_first_free_index(
 		margin,
 	)
 
+	# One result object for every candidate; only the returned bool is trusted.
+	var result := _single_hit_result()
 	for index: int in range(candidates.size()):
 		query.transform = candidates[index]
 
-		if space_state.intersect_shape(query, 1).is_empty():
+		if not space_state.intersect_shape_into(query, result):
 			return index
 
 	return -1
@@ -80,3 +82,9 @@ static func _create_query(
 	query.collide_with_areas = collide_with_areas
 	query.margin = maxf(margin, 0.0)
 	return query
+
+
+static func _single_hit_result() -> PhysicsIntersectShapeResult2D:
+	var result := PhysicsIntersectShapeResult2D.new()
+	result.max_intersections = 1
+	return result

@@ -17,6 +17,7 @@ const CatalogPanel = preload("res://addons/nucleus/editor/localization/catalog_p
 const MessageParser = preload("res://addons/nucleus/editor/localization/message_parser.gd")
 
 var _dock: Control
+var _editor_dock: EditorDock
 var _catalog: VBoxContainer
 var _parser: EditorTranslationParserPlugin
 var _files: EditorFileDialog
@@ -27,7 +28,13 @@ var _result: AcceptDialog
 func _enter_tree() -> void:
 	_dock = Dock.new()
 	_dock.name = "Nucleus"
-	add_control_to_dock(DOCK_SLOT_RIGHT_UL, _dock)
+	_editor_dock = EditorDock.new()
+	_editor_dock.name = "NucleusEditorDock"
+	_editor_dock.title = "Nucleus"
+	_editor_dock.layout_key = "nucleus"
+	_editor_dock.default_slot = EditorDock.DOCK_SLOT_RIGHT_UL
+	_editor_dock.add_child(_dock)
+	add_dock(_editor_dock)
 	_catalog = CatalogPanel.new()
 	_catalog.register_requested.connect(_show_translation_files)
 	_catalog.sources_requested.connect(_show_translation_folder)
@@ -52,9 +59,9 @@ func _enter_tree() -> void:
 
 
 func _exit_tree() -> void:
-	if is_instance_valid(_dock):
-		remove_control_from_docks(_dock)
-		_dock.queue_free()
+	if is_instance_valid(_editor_dock):
+		remove_dock(_editor_dock)
+		_editor_dock.queue_free()
 	if _parser != null:
 		remove_translation_parser_plugin(_parser)
 	remove_tool_menu_item("Nucleus: Register PO/MO translations")
