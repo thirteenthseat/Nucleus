@@ -535,6 +535,41 @@
       "game_owns": "Confirmed events, text, numeric precision and styles"
     },
     {
+      "domain": "UI",
+      "need": "Menus with several screens, back and remembered focus",
+      "nucleus_role": "Stack screens that keep focus and ask to go back",
+      "guide": "docs/components/menus_and_local_play.md",
+      "game_owns": "Layout, art, text and navigation order"
+    },
+    {
+      "domain": "Core",
+      "need": "Add the game's own preferences to the settings",
+      "nucleus_role": "Compose a game catalog over the framework one through a project setting",
+      "guide": "docs/components/settings_and_input.md",
+      "game_owns": "Which preferences exist, their defaults and their screen"
+    },
+    {
+      "domain": "Core",
+      "need": "Press-to-join lobby and pause when a gamepad disconnects",
+      "nucleus_role": "Seat one device per player, freeze while one is missing and recover it under a new id",
+      "guide": "docs/components/menus_and_local_play.md",
+      "game_owns": "Characters, teams, rules and the message shown"
+    },
+    {
+      "domain": "UI",
+      "need": "Show the right keys for each device and player",
+      "nucleus_role": "Draw bindings inside localized help lines, global or per seat",
+      "guide": "docs/components/menus_and_local_play.md",
+      "game_owns": "Glyph art, wording and actions"
+    },
+    {
+      "domain": "UI",
+      "need": "Pixel art that fills the window with whole scales",
+      "nucleus_role": "Grow the viewport to window / whole scale on every resize",
+      "guide": "docs/components/menus_and_local_play.md",
+      "game_owns": "Base size, art and what the extra border shows"
+    },
+    {
       "domain": "Core",
       "need": "Import gettext translations and extract source templates from scenes and message Resources",
       "nucleus_role": "Compose native PO/MO loading and extraction with optional editor tools and live text bindings",

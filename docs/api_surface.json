@@ -1570,6 +1570,7 @@
         "export:projectile_radius": "@export var projectile_radius: float = 3.0",
         "export:projectile_color": "@export var projectile_color: Color = Color.WHITE",
         "export:simulation_enabled": "@export var simulation_enabled: bool = true",
+        "export:simulation_time_scale": "@export_range(0.0, 4.0, 0.01, \"or_greater\") var simulation_time_scale: float = 1.0",
         "export:draw_enabled": "@export var draw_enabled: bool = true",
         "export:cull_outside_bounds": "@export var cull_outside_bounds: bool = false",
         "export:simulation_bounds": "@export var simulation_bounds: Rect2 = Rect2(-2048, -2048, 4096, 4096)",
@@ -1585,8 +1586,13 @@
         "method:bullet_id_at": "func bullet_id_at(index: int) -> int",
         "method:bullet_position_at": "func bullet_position_at(index: int) -> Vector2",
         "method:bullet_previous_at": "func bullet_previous_at(index: int) -> Vector2",
+        "method:bullet_velocity_at": "func bullet_velocity_at(index: int) -> Vector2",
+        "method:set_bullet_velocity": "func set_bullet_velocity(index: int, velocity: Vector2) -> bool",
+        "method:shift_bullet": "func shift_bullet(index: int, offset: Vector2) -> bool",
+        "method:indices_in_circle": "func indices_in_circle(center: Vector2, radius: float) -> PackedInt32Array",
         "method:get_bullet": "func get_bullet(index: int) -> Dictionary",
-        "method:query_swept_circle": "func query_swept_circle(center: Vector2, radius: float) -> PackedInt32Array"
+        "method:query_swept_circle": "func query_swept_circle(center: Vector2, radius: float) -> PackedInt32Array",
+        "method:query_swept_rings": "func query_swept_rings( center: Vector2, inner_radius: float, outer_radius: float, inner: PackedInt32Array, outer: PackedInt32Array, ) -> void"
       }
     },
     "NucleusBulletMultiMesh2D": {
@@ -1995,6 +2001,7 @@
         "export:attribute_set": "@export var attribute_set: NucleusAttributeSet",
         "export:known_effects": "@export var known_effects: Array[NucleusStatusEffectDefinition] = []",
         "export:immune_tags": "@export var immune_tags: Array[StringName] = []",
+        "export:manual_clock": "@export var manual_clock: bool = false",
         "method:can_apply_effect": "func can_apply_effect( definition: NucleusStatusEffectDefinition, ) -> Error",
         "method:apply_effect": "func apply_effect( definition: NucleusStatusEffectDefinition, context: Dictionary = {}, ) -> Error",
         "method:remove_effect": "func remove_effect( effect_id: StringName, reason: StringName = REMOVE_MANUAL, ) -> bool",
@@ -2009,6 +2016,7 @@
         "method:register_definition": "func register_definition( definition: NucleusStatusEffectDefinition, ) -> Error",
         "method:capture_state": "func capture_state() -> Dictionary",
         "method:restore_state": "func restore_state(data: Dictionary) -> void",
+        "method:advance": "func advance(delta: float) -> Error",
         "method:advance_turns": "func advance_turns(steps: int = 1) -> Error"
       }
     },
@@ -2371,10 +2379,12 @@
         "export:duration": "@export_range(0.001, 3600.0, 0.001, \"or_greater\") var duration: float = 1.0",
         "export:ignore_time_scale": "@export var ignore_time_scale: bool = false",
         "export:emit_progress": "@export var emit_progress: bool = false",
+        "export:manual_clock": "@export var manual_clock: bool = false",
         "method:start": "func start(custom_duration: float = -1.0) -> void",
         "method:try_start": "func try_start(custom_duration: float = -1.0) -> bool",
         "method:restart": "func restart(custom_duration: float = -1.0) -> void",
         "method:cancel": "func cancel() -> void",
+        "method:advance": "func advance(delta: float) -> Error",
         "method:is_ready": "func is_ready() -> bool",
         "method:is_running": "func is_running() -> bool",
         "method:get_time_left": "func get_time_left() -> float",
@@ -2513,6 +2523,19 @@
         "method:refresh": "func refresh() -> void"
       }
     },
+    "NucleusUIOptionStepper": {
+      "path": "addons/nucleus/components/ui/controls/ui_option_stepper.gd",
+      "members": {
+        "signal:value_chosen": "signal value_chosen(value: Variant)",
+        "export:arrow_color": "@export var arrow_color: Color = Color.WHITE",
+        "export:arrow_zone": "@export_range(4.0, 128.0, 1.0, \"or_greater\") var arrow_zone: float = 20.0",
+        "method:set_options": "func set_options(options: Dictionary) -> void",
+        "method:value": "func value() -> Variant",
+        "method:show_value": "func show_value(wanted: Variant) -> void",
+        "method:choose": "func choose(wanted: Variant) -> void",
+        "method:step": "func step(direction: int) -> void"
+      }
+    },
     "NucleusUIAnimatedValue": {
       "path": "addons/nucleus/components/ui/data/ui_animated_value.gd",
       "members": {
@@ -2547,6 +2570,19 @@
         "export:animate_changes": "@export var animate_changes: bool = true",
         "export:snap_initial": "@export var snap_initial: bool = true",
         "method:refresh": "func refresh(animated: bool = false) -> Error"
+      }
+    },
+    "NucleusPixelPerfectScaler": {
+      "path": "addons/nucleus/components/ui/display/pixel_perfect_scaler.gd",
+      "members": {
+        "export:mode": "@export var mode: Mode = Mode.PIXEL_PERFECT",
+        "export:setting_id": "@export var setting_id: StringName = SETTING_ID",
+        "export:base_size": "@export var base_size: Vector2i = Vector2i.ZERO",
+        "method:filled_size": "static func filled_size(window_size: Vector2i, base: Vector2i) -> Vector2i",
+        "method:apply_to": "static func apply_to(window: Window, to_mode: Mode, base: Vector2i) -> void",
+        "method:project_base_size": "static func project_base_size() -> Vector2i",
+        "method:current_mode": "func current_mode() -> Mode",
+        "method:apply": "func apply() -> void"
       }
     },
     "NucleusScreenEffectPass": {
@@ -2700,6 +2736,7 @@
         "method:focus_first": "func focus_first() -> Control",
         "method:focus_last": "func focus_last() -> Control",
         "method:restore_focus": "func restore_focus() -> Control",
+        "method:focus_preferred": "func focus_preferred() -> void",
         "method:release_focus": "func release_focus() -> void"
       }
     },
@@ -2713,6 +2750,14 @@
         "export:context_root": "@export var context_root: Node",
         "export:disable_when_unavailable": "@export var disable_when_unavailable: bool = true",
         "method:refresh": "func refresh() -> void"
+      }
+    },
+    "NucleusUIInputGlyph": {
+      "path": "addons/nucleus/components/ui/input/ui_input_glyph.gd",
+      "members": {
+        "method:width": "func width() -> float",
+        "method:height": "func height() -> float",
+        "method:draw_on": "func draw_on(canvas: CanvasItem, at: Vector2, alpha: float = 1.0) -> void"
       }
     },
     "NucleusInputGlyphBinding": {
@@ -2751,6 +2796,24 @@
         "method:resolve_event": "func resolve_event( event: InputEvent, gamepad_family: int = NucleusInputTypes.GamepadFamily.GENERIC, ) -> Texture2D",
         "method:resolve_key": "func resolve_key( key: StringName, source: int, gamepad_family: int = NucleusInputTypes.GamepadFamily.GENERIC, ) -> Texture2D",
         "method:event_key": "static func event_key(event: InputEvent) -> StringName"
+      }
+    },
+    "NucleusUIInputPromptLine": {
+      "path": "addons/nucleus/components/ui/input/ui_input_prompt_line.gd",
+      "members": {
+        "export:template": "@export var template: String = \"\"",
+        "export:actions": "@export var actions: Array[StringName] = []",
+        "export:profile": "@export var profile: NucleusInputGlyphProfile",
+        "export:style": "@export var style: StringName = &\"Label\"",
+        "export:wraps": "@export var wraps: bool = false",
+        "export:line_height": "@export_range(8.0, 128.0, 1.0, \"or_greater\") var line_height: float = 26.0",
+        "export:alignment": "@export var alignment: HorizontalAlignment = HORIZONTAL_ALIGNMENT_CENTER",
+        "export:word_space": "@export_range(0.0, 32.0, 1.0, \"or_greater\") var word_space: float = 4.0",
+        "export:glyph_gap": "@export_range(0.0, 32.0, 1.0, \"or_greater\") var glyph_gap: float = 1.0",
+        "method:say": "func say(new_template: String, keys: Array[StringName] = []) -> void",
+        "method:follow_seat": "func follow_seat(seat: NucleusLocalSeat) -> void",
+        "method:text": "func text() -> String",
+        "method:refresh": "func refresh() -> void"
       }
     },
     "NucleusAdventurePage": {
@@ -3077,6 +3140,28 @@
         "method:show_page_by_name": "func show_page_by_name( page_name: StringName, animated: bool = true, ) -> Error",
         "method:next_page": "func next_page(animated: bool = true) -> Error",
         "method:previous_page": "func previous_page(animated: bool = true) -> Error"
+      }
+    },
+    "NucleusUIScreen": {
+      "path": "addons/nucleus/components/ui/navigation/ui_screen.gd",
+      "members": {
+        "signal:back_requested": "signal back_requested",
+        "export:initial_focus": "@export var initial_focus: Control",
+        "export:back_action": "@export var back_action: StringName = &\"ui_cancel\"",
+        "export:back_button": "@export var back_button: BaseButton",
+        "method:focus_default": "func focus_default() -> void"
+      }
+    },
+    "NucleusUIScreenStack": {
+      "path": "addons/nucleus/components/ui/navigation/ui_screen_stack.gd",
+      "members": {
+        "signal:screen_changed": "signal screen_changed(screen: NucleusUIScreen)",
+        "method:push": "func push(screen: NucleusUIScreen) -> Error",
+        "method:push_scene": "func push_scene(scene: PackedScene) -> NucleusUIScreen",
+        "method:pop": "func pop() -> bool",
+        "method:pop_to_root": "func pop_to_root() -> bool",
+        "method:current": "func current() -> NucleusUIScreen",
+        "method:depth": "func depth() -> int"
       }
     },
     "NucleusUIPresenter": {
@@ -4527,6 +4612,27 @@
         "method:get_player_for_gamepad": "func get_player_for_gamepad( device_id: int, ) -> NucleusLocalPlayerInput"
       }
     },
+    "NucleusLocalLobby": {
+      "path": "addons/nucleus/core/input/local/local_lobby.gd",
+      "members": {
+        "signal:changed": "signal changed",
+        "method:source_of": "static func source_of(event: InputEvent) -> int",
+        "method:device_of": "static func device_of(event: InputEvent) -> int",
+        "method:seat_count": "func seat_count() -> int",
+        "method:join": "func join(source: int, device_id: int) -> int",
+        "method:leave": "func leave(seat: int) -> void",
+        "method:seat_for": "func seat_for(source: int, device_id: int) -> int",
+        "method:confirm": "func confirm(seat: int) -> void",
+        "method:unready": "func unready(seat: int) -> bool",
+        "method:cancel": "func cancel(seat: int) -> void",
+        "method:unready_all": "func unready_all() -> void",
+        "method:is_taken": "func is_taken(seat: int) -> bool",
+        "method:is_ready": "func is_ready(seat: int) -> bool",
+        "method:occupied": "func occupied() -> Array[int]",
+        "method:can_start": "func can_start() -> bool",
+        "method:build_seats": "func build_seats() -> Array[NucleusLocalSeat]"
+      }
+    },
     "NucleusLocalPlayerInput": {
       "path": "addons/nucleus/core/input/local/local_player_input.gd",
       "members": {
@@ -4542,6 +4648,38 @@
         "method:get_binding_text": "func get_binding_text( action: StringName, binding_index: int = 0, ) -> String",
         "method:start_vibration": "func start_vibration( weak_strength: float = 0.5, strong_strength: float = 0.5, duration: float = 0.65, ) -> Error",
         "method:stop_vibration": "func stop_vibration() -> void"
+      }
+    },
+    "NucleusLocalSeat": {
+      "path": "addons/nucleus/core/input/local/local_seat.gd",
+      "members": {
+        "export:source": "@export var source: int = NucleusInputTypes.Source.KEYBOARD_MOUSE",
+        "export:device_id": "@export var device_id: int = -1",
+        "export:slot": "@export var slot: int = -1",
+        "method:slot_of": "static func slot_of(seat: NucleusLocalSeat, index: int) -> int"
+      }
+    },
+    "NucleusLocalSeatGuard": {
+      "path": "addons/nucleus/core/input/local/local_seat_guard.gd",
+      "members": {
+        "signal:seat_bound": "signal seat_bound(index: int, input: NucleusLocalPlayerInput)",
+        "signal:seat_lost": "signal seat_lost(index: int)",
+        "signal:seat_restored": "signal seat_restored(index: int)",
+        "signal:freeze_changed": "signal freeze_changed(frozen: bool, first_missing: int)",
+        "export:freeze_tree": "@export var freeze_tree: bool = true",
+        "method:bind": "func bind(seats: Array) -> Error",
+        "method:is_frozen": "func is_frozen() -> bool",
+        "method:is_missing": "func is_missing(index: int) -> bool",
+        "method:refresh": "func refresh() -> void",
+        "method:release": "func release() -> void",
+        "method:pick_pad": "func pick_pad(index: int) -> int"
+      }
+    },
+    "NucleusStickSteps": {
+      "path": "addons/nucleus/core/input/local/stick_steps.gd",
+      "members": {
+        "method:feed": "func feed(device_id: int, axis: int, value: float) -> Vector2i",
+        "method:forget": "func forget(device_id: int) -> void"
       }
     },
     "NucleusInputRebindCapture": {
@@ -5145,6 +5283,7 @@
       "members": {
         "export:schema_version": "@export_range(1, 2147483647, 1, \"or_greater\") var schema_version: int = 1",
         "export:settings": "@export var settings: Array[NucleusSettingDefinition] = []",
+        "method:compose": "static func compose( base: NucleusSettingsCatalog, extension: NucleusSettingsCatalog, ) -> NucleusSettingsCatalog",
         "method:build_index": "func build_index() -> Dictionary[StringName, NucleusSettingDefinition]",
         "method:get_validation_errors": "func get_validation_errors() -> PackedStringArray"
       }

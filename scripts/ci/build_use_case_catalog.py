@@ -96,7 +96,7 @@ def main() -> int:
             ])
         report.hint("Catalog matches the current routing registry.")
         return report.finish([])
-    output.write_text(expected, encoding="utf-8")
+    output.write_text(expected, encoding="utf-8", newline="\n")
     report.metric("Written", f"{len(expected.encode('utf-8'))} bytes")
     return report.finish([])
 

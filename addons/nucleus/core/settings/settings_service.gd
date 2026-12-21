@@ -16,6 +16,9 @@ signal settings_reset(section: StringName)
 signal persistence_failed(error: Error)
 
 const LOG_CONTEXT: StringName = &"Settings"
+## Project setting with the path of an optional game-owned catalog. Its definitions extend the
+## framework catalog, or replace the ones with the same id.
+const GAME_CATALOG_SETTING: String = "nucleus/settings/game_catalog"
 
 @export var catalog: NucleusSettingsCatalog
 @export var settings_file_path: String = ""
@@ -42,6 +45,8 @@ func _enter_tree() -> void:
 
 
 func _ready() -> void:
+	_add_game_catalog()
+
 	if not _validate_catalog():
 		return
 
@@ -304,6 +309,27 @@ func _load_initial_values() -> void:
 	if should_rewrite_file:
 		_dirty = true
 		save_now()
+
+
+## A wrong game catalog is reported and left out: the framework settings must keep working.
+func _add_game_catalog() -> void:
+	var path: String = str(ProjectSettings.get_setting(GAME_CATALOG_SETTING, ""))
+	if path.is_empty():
+		return
+
+	var game_catalog: NucleusSettingsCatalog
+	if ResourceLoader.exists(path):
+		game_catalog = load(path) as NucleusSettingsCatalog
+	if game_catalog == null:
+		NucleusLog.error("'%s' is not a settings catalog." % path, LOG_CONTEXT)
+		return
+
+	var errors: PackedStringArray = game_catalog.get_validation_errors()
+	if not errors.is_empty():
+		NucleusLog.error("%s: %s" % [path, ", ".join(errors)], LOG_CONTEXT)
+		return
+
+	catalog = NucleusSettingsCatalog.compose(catalog, game_catalog)
 
 
 func _validate_catalog() -> bool:

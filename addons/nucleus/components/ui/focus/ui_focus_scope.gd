@@ -54,6 +54,11 @@ func restore_focus() -> Control:
 	return focus_first()
 
 
+## Focuses what showing the scope would: the last control, the initial one, or the first.
+func focus_preferred() -> void:
+	_focus_preferred()
+
+
 func release_focus() -> void:
 	if _viewport:
 		_viewport.gui_release_focus()

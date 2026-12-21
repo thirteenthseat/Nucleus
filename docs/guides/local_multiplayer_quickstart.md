@@ -10,6 +10,9 @@ For the build-along version, see:
 
 [`tutorials/local_multiplayer.md`](tutorials/local_multiplayer.md)
 
+For a ready lobby model and automatic pause while a pad is missing, see
+[menus and local play](../components/menus_and_local_play.md).
+
 ## Single-player hot-swap
 
 A one-player session can keep one stable `NucleusLocalPlayerInput` object while

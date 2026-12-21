@@ -100,6 +100,9 @@ jobs:
           python3 scripts/ci/check_addon_management.py "${{ steps.godot.outputs.bin }}" \
             "dist/releases/Nucleus-$(cat VERSION).zip"
 
+      - name: Validate the game kit in an independent project
+        run: python3 scripts/ci/check_game_kit.py "${{ steps.godot.outputs.bin }}"
+
       - name: Run native headless test scene
         run: |
           python3 scripts/ci/run_godot_checked.py "${{ steps.godot.outputs.bin }}" \

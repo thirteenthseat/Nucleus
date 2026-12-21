@@ -32,13 +32,21 @@ static func event_to_text(
 static func _key_to_text(event: InputEventKey) -> String:
 	var key_label: Key = event.key_label
 
-	if key_label == KEY_NONE and event.physical_keycode != KEY_NONE:
+	if (
+			key_label == KEY_NONE
+			and event.physical_keycode != KEY_NONE
+			and DisplayServer.get_name() != "headless"
+	):
 		key_label = DisplayServer.keyboard_get_label_from_physical(
 			event.physical_keycode
 		)
 
 	if key_label == KEY_NONE:
 		key_label = event.keycode
+
+	# Headless and some platforms cannot map a physical key to the current layout.
+	if key_label == KEY_NONE:
+		key_label = event.physical_keycode
 
 	var parts := PackedStringArray()
 

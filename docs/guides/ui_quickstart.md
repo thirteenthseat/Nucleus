@@ -52,6 +52,14 @@ for the full composition, APIs, limitations and validation checklist.
 Visual test scene: `examples/ui/world_anchor_lab.tscn`. It generates eight moving
 3D entities with nameplates and lets you inspect collision handling in-game.
 
+## Menus by depth and lines of keys
+
+`NucleusUIScreenStack` with `NucleusUIScreen` gives back, focus and state for full
+screens. `NucleusUIOptionStepper` picks a value in one row and
+`NucleusUIInputPromptLine` writes help with the keys of the device in use. See
+[menus and local play](../components/menus_and_local_play.md) and
+`examples/ui/local_menu_lab.tscn`.
+
 ## Input prompts and glyphs
 
 `NucleusInputGlyphBinding` follows the active keyboard/gamepad/touch source and

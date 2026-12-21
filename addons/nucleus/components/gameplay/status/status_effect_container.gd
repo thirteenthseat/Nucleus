@@ -27,6 +27,12 @@ const SOURCE_PREFIX: String = "status:"
 @export var attribute_set: NucleusAttributeSet
 @export var known_effects: Array[NucleusStatusEffectDefinition] = []
 @export var immune_tags: Array[StringName] = []
+## Effects measured in seconds age only through [method advance], for simulations that own
+## their time. Pause, time scale and [code]ignore_time_scale[/code] do not apply then.
+@export var manual_clock: bool = false:
+	set(value):
+		manual_clock = value
+		_refresh_processing()
 
 var _definitions: Dictionary[StringName, NucleusStatusEffectDefinition] = {}
 var _active: Dictionary[StringName, NucleusActiveStatusEffect] = {}
@@ -326,8 +332,25 @@ func _process(delta: float) -> void:
 		else delta
 	)
 
+	_advance_seconds(game_delta, real_delta)
+
+
+## Ages effects measured in seconds by their owner's own time. Needs [member manual_clock].
+func advance(delta: float) -> Error:
+	if not manual_clock:
+		return ERR_UNAVAILABLE
+	if not is_finite(delta) or delta < 0.0:
+		return ERR_INVALID_PARAMETER
+	_advance_seconds(delta, delta)
+	return OK
+
+
+func _advance_seconds(game_delta: float, real_delta: float) -> void:
 	for active: NucleusActiveStatusEffect in get_effects():
 		if active.definition.duration_unit != NucleusStatusEffectDefinition.DurationUnit.SECONDS:
+			continue
+		# A tick or expiry listener may have removed or replaced it.
+		if _active.get(active.get_effect_id()) != active:
 			continue
 		var effect_delta: float = (
 			real_delta
@@ -576,7 +599,7 @@ func _refresh_processing() -> void:
 		if active.definition.duration_unit == NucleusStatusEffectDefinition.DurationUnit.SECONDS:
 			has_seconds = true
 			break
-	set_process(has_seconds)
+	set_process(has_seconds and not manual_clock)
 
 
 func _find_attribute_set() -> NucleusAttributeSet:

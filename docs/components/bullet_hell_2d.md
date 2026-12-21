@@ -128,6 +128,31 @@ emitter and reserved buffers. Compare frame times, allocations, material/texture
 cost and hit-query cost on each target platform before committing to a bullet
 count. CI export success does not certify GPU throughput or gameplay readability.
 
+## Slowing, bending and moving bullets
+
+Added in `0.41.0-dev.1`. Bullets still fly straight between changes; the game decides
+when to change them.
+
+| Need | Use |
+| --- | --- |
+| Slow or speed up the whole field | `simulation_time_scale` (movement and lifetime together) |
+| Bend or reflect one bullet | `bullet_velocity_at(i)` + `set_bullet_velocity(i, velocity)` |
+| Push or hold back one bullet | `shift_bullet(i, offset)`; the sweep of this step covers it |
+| Find the bullets to change | `indices_in_circle(center, radius)` |
+| Hits and near misses together | `query_swept_rings(center, inner, outer, hits, near)` |
+
+Indices are dense and change after a removal: walk them backwards when removing, and
+keep ids for anything that lasts. A gravity well:
+
+```gdscript
+for i: int in field.indices_in_circle(center, radius):
+	var pull: Vector2 = (center - field.bullet_position_at(i)).normalized() * force * delta
+	field.set_bullet_velocity(i, field.bullet_velocity_at(i) + pull)
+```
+
+`query_swept_rings()` gives the same ids, in the same order, as two
+`query_swept_circle()` calls, in one pass and without allocating.
+
 ## Complete reusable hit queries
 
 Use `NucleusBulletTargetBatch2D.query_bullet_hits_into(field, results)` for complete

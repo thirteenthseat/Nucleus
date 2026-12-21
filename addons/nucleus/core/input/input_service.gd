@@ -14,6 +14,17 @@ signal bindings_reset(action: StringName)
 const LOG_CONTEXT: StringName = &"Input"
 const MOUSE_MOTION_ACTIVITY_THRESHOLD: float = 2.0
 const JOYPAD_MOTION_ACTIVITY_THRESHOLD: float = 0.55
+## System keys pressed while playing with any device: they never select the keyboard.
+const SYSTEM_KEYS: Array[Key] = [
+	KEY_VOLUMEDOWN,
+	KEY_VOLUMEMUTE,
+	KEY_VOLUMEUP,
+	KEY_MEDIAPLAY,
+	KEY_MEDIASTOP,
+	KEY_MEDIAPREVIOUS,
+	KEY_MEDIANEXT,
+	KEY_MEDIARECORD,
+]
 
 var allow_ui_action_rebinding: bool = false
 
@@ -36,6 +47,9 @@ func _enter_tree() -> void:
 
 
 func _ready() -> void:
+	# Scenes receive _input() before Autoloads and may consume the event there. The window
+	# reports it first, so a consumed press still selects its device.
+	get_window().window_input.connect(observe)
 	NucleusSettings.setting_changed.connect(_on_setting_changed)
 
 	if NucleusSettings.is_initialized():
@@ -53,6 +67,12 @@ func _exit_tree() -> void:
 
 
 func _input(event: InputEvent) -> void:
+	observe(event)
+
+
+## Updates the active device from an event that did not travel through the main window, such
+## as one pushed into a SubViewport or replayed by a test. Repeating an event is harmless.
+func observe(event: InputEvent) -> void:
 	var detected_source: int = _detect_meaningful_source(event)
 
 	if detected_source == NucleusInputTypes.Source.ANY:
@@ -559,7 +579,7 @@ func _detect_meaningful_source(event: InputEvent) -> int:
 			return NucleusInputTypes.Source.KEYBOARD_MOUSE
 
 	if event is InputEventKey:
-		if event.pressed and not event.echo:
+		if event.pressed and not event.echo and not _is_system_key(event):
 			return NucleusInputTypes.Source.KEYBOARD_MOUSE
 
 	elif event is InputEventMouseButton:
@@ -589,6 +609,10 @@ func _detect_meaningful_source(event: InputEvent) -> int:
 		return NucleusInputTypes.Source.TOUCH
 
 	return NucleusInputTypes.Source.ANY
+
+
+func _is_system_key(event: InputEventKey) -> bool:
+	return event.keycode in SYSTEM_KEYS or event.physical_keycode in SYSTEM_KEYS
 
 
 func _set_active_source(source: int) -> void:

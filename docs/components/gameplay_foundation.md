@@ -66,6 +66,12 @@ Do not route ordinary nearby interaction through the global EventBus.
 Cooldown and lifetime are generic timing components. They remain mechanic-
 agnostic and reusable by actions, spawned objects, UI, or game-specific logic.
 
+`NucleusCooldown` follows the engine clock by default. A simulation that owns its time
+(seeded replays, host-authoritative play, turns) sets `manual_clock` before starting it
+and calls `advance(delta)` from its own step. It then uses no Timer, works outside the
+tree and ignores pause and time scale. A cooldown assigned to a `NucleusGameplayAction`
+behaves the same way.
+
 ## State machine
 
 `NucleusStateMachine` owns one scene-local FSM. States encapsulate behavior and

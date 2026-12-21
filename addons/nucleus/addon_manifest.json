@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "version": "0.40.0-dev.1",
+  "version": "0.41.0-dev.1",
   "godot": "4.8",
   "repository": "Dragonboon/Nucleus",
   "files": {
@@ -2044,8 +2044,8 @@
       ]
     },
     "components/gameplay/pooling/bullet_field_2d.gd": {
-      "sha256": "eb44c6b7b376d18dba59b105529f7d088bfe7b7e80f68c94037602b726f96e40",
-      "size": 5882,
+      "sha256": "e6a2c24be3d88eb6a649a9c7021ffd2b8ab9b5b8370b9c5ffc66232455f7d067",
+      "size": 8639,
       "dimension": "2d",
       "dependencies": [
         "components/gameplay/pooling/bullet_field_2d.gd.uid"
@@ -2556,8 +2556,8 @@
       ]
     },
     "components/gameplay/status/status_effect_container.gd": {
-      "sha256": "b6bdaab581fdbe32b28886c400172f79ed11854cc8efbf82dc1996a9e810eb87",
-      "size": 13108,
+      "sha256": "ce3a12152d1deddb76bc4dbf9d46ef690e8c3e283cdc437f3be7ef615c95dd66",
+      "size": 13940,
       "dimension": "shared",
       "dependencies": [
         "components/gameplay/attributes/attribute_set.gd",
@@ -3213,8 +3213,8 @@
       ]
     },
     "components/gameplay/timing/cooldown.gd": {
-      "sha256": "990917f8130bbbb0e97c93283ccb5e28ae1a3daca806e0c2debbaa955ab97039",
-      "size": 2457,
+      "sha256": "8d5a58039af3b111392ee75a1dd25e8411a262e781ab509f4e8d712597df5749",
+      "size": 3673,
       "dimension": "shared",
       "dependencies": [
         "components/gameplay/timing/cooldown.gd.uid",
@@ -3404,6 +3404,22 @@
         "components/ui/accessibility/ui_accessibility_metadata.gd"
       ]
     },
+    "components/ui/controls/ui_option_stepper.gd": {
+      "sha256": "1a10428f45e50adfbf47a103c79d45a80f2b939eec51e70a317e262d7f3b61e7",
+      "size": 2692,
+      "dimension": "shared",
+      "dependencies": [
+        "components/ui/controls/ui_option_stepper.gd.uid"
+      ]
+    },
+    "components/ui/controls/ui_option_stepper.gd.uid": {
+      "sha256": "447c3973241ad91ff5fddf572231a2a8146c2357491a29afe6473c98f83099d8",
+      "size": 20,
+      "dimension": "shared",
+      "dependencies": [
+        "components/ui/controls/ui_option_stepper.gd"
+      ]
+    },
     "components/ui/data/ui_animated_value.gd": {
       "sha256": "112c1c30b536da9d91ccd2899d7b4df4f93a07f5c784ec4f314ac98a898c20a1",
       "size": 2752,
@@ -3455,6 +3471,22 @@
       "dimension": "shared",
       "dependencies": [
         "components/ui/data/ui_value_pool_progress_binding.gd"
+      ]
+    },
+    "components/ui/display/pixel_perfect_scaler.gd": {
+      "sha256": "020509800dc43a7378a6a6fb97aab137830c3b55d98bd7e08b4ca3c308f19a80",
+      "size": 3196,
+      "dimension": "shared",
+      "dependencies": [
+        "components/ui/display/pixel_perfect_scaler.gd.uid"
+      ]
+    },
+    "components/ui/display/pixel_perfect_scaler.gd.uid": {
+      "sha256": "427bb867e4ac7e5ea64357e145674224c7f6f018ea6652e1ac2e471487b7e1f0",
+      "size": 20,
+      "dimension": "shared",
+      "dependencies": [
+        "components/ui/display/pixel_perfect_scaler.gd"
       ]
     },
     "components/ui/effects/nucleus_screen_effect_pass.gd": {
@@ -3615,8 +3647,8 @@
       ]
     },
     "components/ui/focus/ui_focus_scope.gd": {
-      "sha256": "3c6168c0574256167cc0c25d46f5bd5857443e1f714cc58eebbef1024f931b1b",
-      "size": 3063,
+      "sha256": "de45e48deed31ceb1cdc36bbb43956b205bba53bf3fe43f51995d457ddbd5df2",
+      "size": 3207,
       "dimension": "shared",
       "dependencies": [
         "components/ui/focus/ui_focus_scope.gd.uid",
@@ -3651,14 +3683,32 @@
         "components/ui/gameplay/action_button_binding.gd"
       ]
     },
+    "components/ui/input/ui_input_glyph.gd": {
+      "sha256": "69f1bb435529dcae56ac7c9536c0be4bee68ef9cd4bd21d4d8dd796fda0e1748",
+      "size": 1429,
+      "dimension": "shared",
+      "dependencies": [
+        "components/ui/input/ui_input_glyph.gd.uid",
+        "components/ui/input/ui_input_prompt_line.gd"
+      ]
+    },
+    "components/ui/input/ui_input_glyph.gd.uid": {
+      "sha256": "eb374f81f0ef00899cdff14aacd700da21d7fb27da9556ec5a508a0a888ca075",
+      "size": 20,
+      "dimension": "shared",
+      "dependencies": [
+        "components/ui/input/ui_input_glyph.gd"
+      ]
+    },
     "components/ui/input/ui_input_glyph_binding.gd": {
-      "sha256": "bae95051e9dd24ae8431df3e20399356cf049ad72d70e952bd467bdf2e5f2b58",
-      "size": 3154,
+      "sha256": "7b3658c22f7cb8c3c25c5c981d05fe50cee48e130780c570d7e2c861a6e1f0db",
+      "size": 4177,
       "dimension": "shared",
       "dependencies": [
         "components/ui/input/ui_input_glyph_binding.gd.uid",
         "components/ui/input/ui_input_glyph_profile.gd",
-        "core/input/input_types.gd"
+        "core/input/input_types.gd",
+        "core/input/local/local_player_input.gd"
       ]
     },
     "components/ui/input/ui_input_glyph_binding.gd.uid": {
@@ -3703,6 +3753,28 @@
       "dimension": "shared",
       "dependencies": [
         "components/ui/input/ui_input_glyph_profile.gd"
+      ]
+    },
+    "components/ui/input/ui_input_prompt_line.gd": {
+      "sha256": "cb6109681658aee76aac80d309521e165a05ea54f262abd865e06bcffd1f180f",
+      "size": 7600,
+      "dimension": "shared",
+      "dependencies": [
+        "components/ui/input/ui_input_glyph.gd",
+        "components/ui/input/ui_input_glyph_profile.gd",
+        "components/ui/input/ui_input_prompt_line.gd.uid",
+        "core/input/gamepad.gd",
+        "core/input/input_labels.gd",
+        "core/input/input_types.gd",
+        "core/input/local/local_seat.gd"
+      ]
+    },
+    "components/ui/input/ui_input_prompt_line.gd.uid": {
+      "sha256": "ee13d002a79e58e71fed5c62c00151d47141f8ce1ede97a9aa983aeb72228454",
+      "size": 20,
+      "dimension": "shared",
+      "dependencies": [
+        "components/ui/input/ui_input_prompt_line.gd"
       ]
     },
     "components/ui/interaction/nucleus_adventure_page.gd": {
@@ -4073,6 +4145,42 @@
       "dimension": "shared",
       "dependencies": [
         "components/ui/navigation/ui_page_controller.gd"
+      ]
+    },
+    "components/ui/navigation/ui_screen.gd": {
+      "sha256": "a170567efe00a9a92bf4978b7c0d5bf314523721e39e20ebcb8e938b49683200",
+      "size": 1540,
+      "dimension": "shared",
+      "dependencies": [
+        "components/ui/focus/ui_focus_scope.gd",
+        "components/ui/navigation/ui_screen.gd.uid",
+        "components/ui/navigation/ui_screen_stack.gd"
+      ]
+    },
+    "components/ui/navigation/ui_screen.gd.uid": {
+      "sha256": "ba91f8c3ab35f8134f5912bf01a1d0a7c3119639183b83d9776794b3464ea15a",
+      "size": 20,
+      "dimension": "shared",
+      "dependencies": [
+        "components/ui/navigation/ui_screen.gd"
+      ]
+    },
+    "components/ui/navigation/ui_screen_stack.gd": {
+      "sha256": "307873c40bafffadb448910d630fac824cca0a098409b3c96a138a3e71354f82",
+      "size": 2033,
+      "dimension": "shared",
+      "dependencies": [
+        "components/ui/navigation/ui_page_controller.gd",
+        "components/ui/navigation/ui_screen.gd",
+        "components/ui/navigation/ui_screen_stack.gd.uid"
+      ]
+    },
+    "components/ui/navigation/ui_screen_stack.gd.uid": {
+      "sha256": "82c52ad0c089d06f0d2f0075c374702c3089960729b06fd7e7dc504f92dd11cc",
+      "size": 20,
+      "dimension": "shared",
+      "dependencies": [
+        "components/ui/navigation/ui_screen_stack.gd"
       ]
     },
     "components/ui/presentation/ui_presenter.gd": {
@@ -5675,13 +5783,14 @@
       ]
     },
     "core/input/bindings/input_prompt_binding.gd": {
-      "sha256": "92949a277645055d2af17b41a614f2b2b270400ceb6749314269af3605fca27c",
-      "size": 1688,
+      "sha256": "985362c6ff7f66c21e59672e905b7a35faab964eeeb0dc8b0ac6b412ecaeaa1b",
+      "size": 2691,
       "dimension": "shared",
       "dependencies": [
         "core/diagnostics/nucleus_log.gd",
         "core/input/bindings/input_prompt_binding.gd.uid",
-        "core/input/input_types.gd"
+        "core/input/input_types.gd",
+        "core/input/local/local_player_input.gd"
       ]
     },
     "core/input/bindings/input_prompt_binding.gd.uid": {
@@ -5848,8 +5957,8 @@
       ]
     },
     "core/input/input_labels.gd": {
-      "sha256": "c8cbe90e71908be7ff42cd866ee321d4416a982a7ff5c2bb52c13aa089cec47b",
-      "size": 1882,
+      "sha256": "fa554df65f0e8267e1a9399fd797ca273f5fd2a428800a9d62cedeca91536c20",
+      "size": 2084,
       "dimension": "shared",
       "dependencies": [
         "core/input/gamepad.gd",
@@ -5866,8 +5975,8 @@
       ]
     },
     "core/input/input_service.gd": {
-      "sha256": "495ec6e4ac464eb674c1e52987f2b7fa584d1d6e7ac0563182bf55d727fa7453",
-      "size": 16961,
+      "sha256": "7f92d6dde377b5ec47f90e1c8efb6d398e8a70cc41f4c59ef4c25859ce3b46dd",
+      "size": 17821,
       "dimension": "shared",
       "dependencies": [
         "core/diagnostics/nucleus_log.gd",
@@ -5938,6 +6047,24 @@
         "core/input/local/local_input_session.gd"
       ]
     },
+    "core/input/local/local_lobby.gd": {
+      "sha256": "b14662905030bfd121ac17df3b8bc51053b3c4c9cc2c50621563ef465c5ad279",
+      "size": 4160,
+      "dimension": "shared",
+      "dependencies": [
+        "core/input/input_types.gd",
+        "core/input/local/local_lobby.gd.uid",
+        "core/input/local/local_seat.gd"
+      ]
+    },
+    "core/input/local/local_lobby.gd.uid": {
+      "sha256": "0402b8fef35024f83f77693225ef027f6ab31896d2bb52732e1ff78600743c3e",
+      "size": 20,
+      "dimension": "shared",
+      "dependencies": [
+        "core/input/local/local_lobby.gd"
+      ]
+    },
     "core/input/local/local_player_input.gd": {
       "sha256": "013babd06bfed17f31a6d92723990d22784b147a654f28ce8585e127921c6953",
       "size": 5897,
@@ -5956,6 +6083,59 @@
       "dimension": "shared",
       "dependencies": [
         "core/input/local/local_player_input.gd"
+      ]
+    },
+    "core/input/local/local_seat.gd": {
+      "sha256": "d42d79d3523a7e02a2b1bb7e258a214544a941cc0655ab05b6e8a378677693a6",
+      "size": 844,
+      "dimension": "shared",
+      "dependencies": [
+        "core/input/input_types.gd",
+        "core/input/local/local_seat.gd.uid"
+      ]
+    },
+    "core/input/local/local_seat.gd.uid": {
+      "sha256": "14e3adcf94e6e79c246fef20696f69e3e5e9babd81bfe79670275fb999c81776",
+      "size": 20,
+      "dimension": "shared",
+      "dependencies": [
+        "core/input/local/local_seat.gd"
+      ]
+    },
+    "core/input/local/local_seat_guard.gd": {
+      "sha256": "0bfbe08d863bc29aaf4c48db1be2fb4f139759f44e122f2a371ea99415436d46",
+      "size": 5876,
+      "dimension": "shared",
+      "dependencies": [
+        "core/input/input_types.gd",
+        "core/input/local/local_input_session.gd",
+        "core/input/local/local_player_input.gd",
+        "core/input/local/local_seat.gd",
+        "core/input/local/local_seat_guard.gd.uid"
+      ]
+    },
+    "core/input/local/local_seat_guard.gd.uid": {
+      "sha256": "203d6ab164f556d47e6521980b1ca505f67edb7d92521a42095b80bcb9103a54",
+      "size": 19,
+      "dimension": "shared",
+      "dependencies": [
+        "core/input/local/local_seat_guard.gd"
+      ]
+    },
+    "core/input/local/stick_steps.gd": {
+      "sha256": "661e588ae9a9b030529486b01fc8102f87fc665013ac51c32d9984eb30571e6f",
+      "size": 1241,
+      "dimension": "shared",
+      "dependencies": [
+        "core/input/local/stick_steps.gd.uid"
+      ]
+    },
+    "core/input/local/stick_steps.gd.uid": {
+      "sha256": "676b2c5a350c717945b3ceeac6f465608ddda03b94db4d55679afe88b85b8ceb",
+      "size": 20,
+      "dimension": "shared",
+      "dependencies": [
+        "core/input/local/stick_steps.gd"
       ]
     },
     "core/input/rebinding/input_rebind_capture.gd": {
@@ -6897,8 +7077,8 @@
       ]
     },
     "core/settings/catalog/settings_catalog.gd": {
-      "sha256": "5a9fc054c95f00a2495d436379dd30f2cafd9f06dffe82ec56b986375f8df82e",
-      "size": 1560,
+      "sha256": "3c8e384c77440770818cb622257f8aba2b08328243bb7ef47abd3358f00809c6",
+      "size": 2717,
       "dimension": "shared",
       "dependencies": [
         "core/settings/catalog/settings_catalog.gd.uid",
@@ -7352,6 +7532,15 @@
         "core/settings/definitions/vector2i_setting_definition.gd"
       ]
     },
+    "core/settings/optional/display/display_pixel_scaling.tres": {
+      "sha256": "e3edda8ddb798b6b4d6a1836c310cf610e488b8ef5019960fb52afcc0db96abf",
+      "size": 894,
+      "dimension": "shared",
+      "dependencies": [
+        "core/settings/definitions/int_option_setting_definition.gd",
+        "core/settings/definitions/int_setting_option.gd"
+      ]
+    },
     "core/settings/optional/environment/environment_glow_enabled.tres": {
       "sha256": "2fafb46dd124961efe9c34628859ce61c10986dac71b439f0242b1a60ebd9b3b",
       "size": 438,
@@ -7465,8 +7654,8 @@
       ]
     },
     "core/settings/settings_service.gd": {
-      "sha256": "3d9294085a1a9001e4529ce18159c9ae27b9369cfd94001fb42d377dea615ad1",
-      "size": 8239,
+      "sha256": "1df8de57b4ea7f3538e7592473d648afcde677d1eb627289a095926aff3df550",
+      "size": 9204,
       "dimension": "shared",
       "dependencies": [
         "core/diagnostics/nucleus_log.gd",
@@ -10945,7 +11134,7 @@
       ]
     },
     "plugin.cfg": {
-      "sha256": "82e4845ed61fa33bdce73b6e0d56be209339c83f63532cd21ae92174c99e63d3",
+      "sha256": "39c54be07762c5112cf7b67ba68036ff531289c0901c99443322e66aeee612ea",
       "size": 167,
       "dimension": "shared",
       "dependencies": []
@@ -10983,7 +11172,7 @@
       "dependencies": []
     },
     "VERSION": {
-      "sha256": "ea8d74e9cdfd603550241722aa7d503b6f47305f89c858329d9d4a424aa32664",
+      "sha256": "20c82aa18591692189a6067f29bbf6481a8e6e14cb304a9edaf531585a457eb2",
       "size": 13,
       "dimension": "shared",
       "dependencies": []
@@ -11361,12 +11550,16 @@
       "components/ui/accessibility/ui_accessibility_binding.gd.uid",
       "components/ui/accessibility/ui_accessibility_metadata.gd",
       "components/ui/accessibility/ui_accessibility_metadata.gd.uid",
+      "components/ui/controls/ui_option_stepper.gd",
+      "components/ui/controls/ui_option_stepper.gd.uid",
       "components/ui/data/ui_animated_value.gd",
       "components/ui/data/ui_animated_value.gd.uid",
       "components/ui/data/ui_refresh_coalescer.gd",
       "components/ui/data/ui_refresh_coalescer.gd.uid",
       "components/ui/data/ui_value_pool_progress_binding.gd",
       "components/ui/data/ui_value_pool_progress_binding.gd.uid",
+      "components/ui/display/pixel_perfect_scaler.gd",
+      "components/ui/display/pixel_perfect_scaler.gd.uid",
       "components/ui/effects/nucleus_screen_effect_pass.gd",
       "components/ui/effects/nucleus_screen_effect_pass.gd.uid",
       "components/ui/effects/nucleus_screen_shader_stack.gd",
@@ -11388,12 +11581,16 @@
       "components/ui/focus/ui_focus_scope.gd.uid",
       "components/ui/gameplay/action_button_binding.gd",
       "components/ui/gameplay/action_button_binding.gd.uid",
+      "components/ui/input/ui_input_glyph.gd",
+      "components/ui/input/ui_input_glyph.gd.uid",
       "components/ui/input/ui_input_glyph_binding.gd",
       "components/ui/input/ui_input_glyph_binding.gd.uid",
       "components/ui/input/ui_input_glyph_entry.gd",
       "components/ui/input/ui_input_glyph_entry.gd.uid",
       "components/ui/input/ui_input_glyph_profile.gd",
       "components/ui/input/ui_input_glyph_profile.gd.uid",
+      "components/ui/input/ui_input_prompt_line.gd",
+      "components/ui/input/ui_input_prompt_line.gd.uid",
       "components/ui/interaction/nucleus_adventure_page.gd",
       "components/ui/interaction/nucleus_adventure_page.gd.uid",
       "components/ui/interaction/nucleus_adventure_session.gd",
@@ -11435,6 +11632,10 @@
       "components/ui/motion/ui_transition_profile.gd.uid",
       "components/ui/navigation/ui_page_controller.gd",
       "components/ui/navigation/ui_page_controller.gd.uid",
+      "components/ui/navigation/ui_screen.gd",
+      "components/ui/navigation/ui_screen.gd.uid",
+      "components/ui/navigation/ui_screen_stack.gd",
+      "components/ui/navigation/ui_screen_stack.gd.uid",
       "components/ui/presentation/ui_presenter.gd",
       "components/ui/presentation/ui_presenter.gd.uid",
       "components/ui/presentation/ui_resource_load_binding.gd",
@@ -11649,8 +11850,16 @@
       "core/input/local/local_input_reader.gd.uid",
       "core/input/local/local_input_session.gd",
       "core/input/local/local_input_session.gd.uid",
+      "core/input/local/local_lobby.gd",
+      "core/input/local/local_lobby.gd.uid",
       "core/input/local/local_player_input.gd",
       "core/input/local/local_player_input.gd.uid",
+      "core/input/local/local_seat.gd",
+      "core/input/local/local_seat.gd.uid",
+      "core/input/local/local_seat_guard.gd",
+      "core/input/local/local_seat_guard.gd.uid",
+      "core/input/local/stick_steps.gd",
+      "core/input/local/stick_steps.gd.uid",
       "core/input/rebinding/input_rebind_capture.gd",
       "core/input/rebinding/input_rebind_capture.gd.uid",
       "core/loading/load_entry.gd",
@@ -11807,6 +12016,7 @@
       "core/settings/definitions/string_setting_definition.gd.uid",
       "core/settings/definitions/vector2i_setting_definition.gd",
       "core/settings/definitions/vector2i_setting_definition.gd.uid",
+      "core/settings/optional/display/display_pixel_scaling.tres",
       "core/settings/optional/environment/environment_glow_enabled.tres",
       "core/settings/optional/environment/environment_sdfgi_enabled.tres",
       "core/settings/optional/environment/environment_ssao_enabled.tres",
@@ -12488,12 +12698,16 @@
       "components/ui/accessibility/ui_accessibility_binding.gd.uid",
       "components/ui/accessibility/ui_accessibility_metadata.gd",
       "components/ui/accessibility/ui_accessibility_metadata.gd.uid",
+      "components/ui/controls/ui_option_stepper.gd",
+      "components/ui/controls/ui_option_stepper.gd.uid",
       "components/ui/data/ui_animated_value.gd",
       "components/ui/data/ui_animated_value.gd.uid",
       "components/ui/data/ui_refresh_coalescer.gd",
       "components/ui/data/ui_refresh_coalescer.gd.uid",
       "components/ui/data/ui_value_pool_progress_binding.gd",
       "components/ui/data/ui_value_pool_progress_binding.gd.uid",
+      "components/ui/display/pixel_perfect_scaler.gd",
+      "components/ui/display/pixel_perfect_scaler.gd.uid",
       "components/ui/effects/nucleus_screen_effect_pass.gd",
       "components/ui/effects/nucleus_screen_effect_pass.gd.uid",
       "components/ui/effects/nucleus_screen_shader_stack.gd",
@@ -12515,12 +12729,16 @@
       "components/ui/focus/ui_focus_scope.gd.uid",
       "components/ui/gameplay/action_button_binding.gd",
       "components/ui/gameplay/action_button_binding.gd.uid",
+      "components/ui/input/ui_input_glyph.gd",
+      "components/ui/input/ui_input_glyph.gd.uid",
       "components/ui/input/ui_input_glyph_binding.gd",
       "components/ui/input/ui_input_glyph_binding.gd.uid",
       "components/ui/input/ui_input_glyph_entry.gd",
       "components/ui/input/ui_input_glyph_entry.gd.uid",
       "components/ui/input/ui_input_glyph_profile.gd",
       "components/ui/input/ui_input_glyph_profile.gd.uid",
+      "components/ui/input/ui_input_prompt_line.gd",
+      "components/ui/input/ui_input_prompt_line.gd.uid",
       "components/ui/interaction/nucleus_adventure_page.gd",
       "components/ui/interaction/nucleus_adventure_page.gd.uid",
       "components/ui/interaction/nucleus_adventure_session.gd",
@@ -12562,6 +12780,10 @@
       "components/ui/motion/ui_transition_profile.gd.uid",
       "components/ui/navigation/ui_page_controller.gd",
       "components/ui/navigation/ui_page_controller.gd.uid",
+      "components/ui/navigation/ui_screen.gd",
+      "components/ui/navigation/ui_screen.gd.uid",
+      "components/ui/navigation/ui_screen_stack.gd",
+      "components/ui/navigation/ui_screen_stack.gd.uid",
       "components/ui/presentation/ui_presenter.gd",
       "components/ui/presentation/ui_presenter.gd.uid",
       "components/ui/presentation/ui_resource_load_binding.gd",
@@ -12680,8 +12902,16 @@
       "core/input/local/local_input_reader.gd.uid",
       "core/input/local/local_input_session.gd",
       "core/input/local/local_input_session.gd.uid",
+      "core/input/local/local_lobby.gd",
+      "core/input/local/local_lobby.gd.uid",
       "core/input/local/local_player_input.gd",
       "core/input/local/local_player_input.gd.uid",
+      "core/input/local/local_seat.gd",
+      "core/input/local/local_seat.gd.uid",
+      "core/input/local/local_seat_guard.gd",
+      "core/input/local/local_seat_guard.gd.uid",
+      "core/input/local/stick_steps.gd",
+      "core/input/local/stick_steps.gd.uid",
       "core/input/rebinding/input_rebind_capture.gd",
       "core/input/rebinding/input_rebind_capture.gd.uid",
       "core/loading/load_entry.gd",
@@ -12838,6 +13068,7 @@
       "core/settings/definitions/string_setting_definition.gd.uid",
       "core/settings/definitions/vector2i_setting_definition.gd",
       "core/settings/definitions/vector2i_setting_definition.gd.uid",
+      "core/settings/optional/display/display_pixel_scaling.tres",
       "core/settings/optional/environment/environment_glow_enabled.tres",
       "core/settings/optional/environment/environment_sdfgi_enabled.tres",
       "core/settings/optional/environment/environment_ssao_enabled.tres",
@@ -13463,12 +13694,16 @@
       "components/ui/accessibility/ui_accessibility_binding.gd.uid",
       "components/ui/accessibility/ui_accessibility_metadata.gd",
       "components/ui/accessibility/ui_accessibility_metadata.gd.uid",
+      "components/ui/controls/ui_option_stepper.gd",
+      "components/ui/controls/ui_option_stepper.gd.uid",
       "components/ui/data/ui_animated_value.gd",
       "components/ui/data/ui_animated_value.gd.uid",
       "components/ui/data/ui_refresh_coalescer.gd",
       "components/ui/data/ui_refresh_coalescer.gd.uid",
       "components/ui/data/ui_value_pool_progress_binding.gd",
       "components/ui/data/ui_value_pool_progress_binding.gd.uid",
+      "components/ui/display/pixel_perfect_scaler.gd",
+      "components/ui/display/pixel_perfect_scaler.gd.uid",
       "components/ui/effects/nucleus_screen_effect_pass.gd",
       "components/ui/effects/nucleus_screen_effect_pass.gd.uid",
       "components/ui/effects/nucleus_screen_shader_stack.gd",
@@ -13490,12 +13725,16 @@
       "components/ui/focus/ui_focus_scope.gd.uid",
       "components/ui/gameplay/action_button_binding.gd",
       "components/ui/gameplay/action_button_binding.gd.uid",
+      "components/ui/input/ui_input_glyph.gd",
+      "components/ui/input/ui_input_glyph.gd.uid",
       "components/ui/input/ui_input_glyph_binding.gd",
       "components/ui/input/ui_input_glyph_binding.gd.uid",
       "components/ui/input/ui_input_glyph_entry.gd",
       "components/ui/input/ui_input_glyph_entry.gd.uid",
       "components/ui/input/ui_input_glyph_profile.gd",
       "components/ui/input/ui_input_glyph_profile.gd.uid",
+      "components/ui/input/ui_input_prompt_line.gd",
+      "components/ui/input/ui_input_prompt_line.gd.uid",
       "components/ui/interaction/nucleus_adventure_page.gd",
       "components/ui/interaction/nucleus_adventure_page.gd.uid",
       "components/ui/interaction/nucleus_adventure_session.gd",
@@ -13537,6 +13776,10 @@
       "components/ui/motion/ui_transition_profile.gd.uid",
       "components/ui/navigation/ui_page_controller.gd",
       "components/ui/navigation/ui_page_controller.gd.uid",
+      "components/ui/navigation/ui_screen.gd",
+      "components/ui/navigation/ui_screen.gd.uid",
+      "components/ui/navigation/ui_screen_stack.gd",
+      "components/ui/navigation/ui_screen_stack.gd.uid",
       "components/ui/presentation/ui_presenter.gd",
       "components/ui/presentation/ui_presenter.gd.uid",
       "components/ui/presentation/ui_resource_load_binding.gd",
@@ -13743,8 +13986,16 @@
       "core/input/local/local_input_reader.gd.uid",
       "core/input/local/local_input_session.gd",
       "core/input/local/local_input_session.gd.uid",
+      "core/input/local/local_lobby.gd",
+      "core/input/local/local_lobby.gd.uid",
       "core/input/local/local_player_input.gd",
       "core/input/local/local_player_input.gd.uid",
+      "core/input/local/local_seat.gd",
+      "core/input/local/local_seat.gd.uid",
+      "core/input/local/local_seat_guard.gd",
+      "core/input/local/local_seat_guard.gd.uid",
+      "core/input/local/stick_steps.gd",
+      "core/input/local/stick_steps.gd.uid",
       "core/input/rebinding/input_rebind_capture.gd",
       "core/input/rebinding/input_rebind_capture.gd.uid",
       "core/loading/load_entry.gd",
@@ -13901,6 +14152,7 @@
       "core/settings/definitions/string_setting_definition.gd.uid",
       "core/settings/definitions/vector2i_setting_definition.gd",
       "core/settings/definitions/vector2i_setting_definition.gd.uid",
+      "core/settings/optional/display/display_pixel_scaling.tres",
       "core/settings/optional/environment/environment_glow_enabled.tres",
       "core/settings/optional/environment/environment_sdfgi_enabled.tres",
       "core/settings/optional/environment/environment_ssao_enabled.tres",

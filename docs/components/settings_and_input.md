@@ -95,6 +95,24 @@ actually intends to expose.
 A different scene may therefore have a different `Environment` or no environment
 applier at all. That is expected.
 
+### Game-owned catalog
+
+A game adds its own preferences, or changes the default of a Nucleus one, without
+editing the addon. Create a `NucleusSettingsCatalog` with only those definitions and
+name it in `project.godot`:
+
+```ini
+[nucleus]
+
+settings/game_catalog="res://game/settings/game_settings.tres"
+```
+
+`NucleusSettings` composes it over the framework catalog at startup: new ids are added
+and repeated ids are replaced. The shared resources are not modified. Values live in the
+same file, with the same `get_value`, `set_value`, reset and signals. A missing or
+invalid catalog is reported and ignored, so the framework settings keep working. The
+setting is read once, before the first scene.
+
 ### Defaults and precedence
 
 Use this precedence model when a consuming game customizes Nucleus:
@@ -161,7 +179,9 @@ It builds on Godot's `Input` and `InputMap` rather than replacing them.
 The public surface includes:
 
 - semantic default action identifiers;
-- active input-source/device tracking;
+- active input-source/device tracking, also for events that a scene consumes in
+  `_input()`: the main window reports them first. Volume and media keys never select
+  the keyboard. Pass events from a `SubViewport` or a replay to `observe(event)`;
 - keyboard/mouse, gamepad, and touch as first-class sources;
 - gamepad family metadata and vibration;
 - runtime rebinding serialization;
@@ -288,6 +308,9 @@ globally swap every player to the last active device.
 
 Do not solve couch multiplayer by forking InputMap per player unless a real game
 requirement cannot be represented by the existing session/reader model.
+
+A "press to join" screen, seats that travel to the game, and pausing while a pad is
+missing are covered by [menus and local play](menus_and_local_play.md).
 
 ## Mobile/touch rule
 

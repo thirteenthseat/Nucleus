@@ -15,6 +15,7 @@ actual levels, art, player flow and performance targets.
 | Adaptive controller and visual quality | `examples/adaptive_performance/adaptive_quality_lab.tscn` | Simulated policy, opt-in effective scale change, restore |
 | Actual adaptive work | `examples/adaptive_performance/adaptive_measured_lab.tscn` | Real workload measurements, not synthetic FPS claims |
 | Opt-in world background budgets | `examples/adaptive_performance/adaptive_world_workload_lab.tscn` | Critical queue untouched while optional work scales |
+| Menu stack, key prompts, lobby and reconnection | `examples/ui/local_menu_lab.tscn` | Prompts change with the device, back restores focus, unplugging a pad freezes the game |
 | UI anchors projected in 3D | `examples/ui/world_anchor_lab.tscn` | Occlusion, bounds and viewport projection |
 | World/biomes and persistent objects | `examples/world_composition/world_composition_lab.tscn` | Unload/reload, persistent IDs, authored layout |
 | Terrain authoring and inspection | `examples/terrain/terrain_debug_lab.tscn` | Real terrain material, navigation/debug data |

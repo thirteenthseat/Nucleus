@@ -93,7 +93,8 @@
       "docs/components/ui_and_accessibility.md"
     ],
     "addons/nucleus/components/ui/input": [
-      "docs/components/ui_and_accessibility.md"
+      "docs/components/ui_and_accessibility.md",
+      "docs/components/menus_and_local_play.md"
     ],
     "addons/nucleus/components/ui/interaction": [
       "docs/components/ui_and_accessibility.md",
@@ -113,7 +114,8 @@
       "docs/components/ui_and_accessibility.md"
     ],
     "addons/nucleus/components/ui/navigation": [
-      "docs/components/ui_and_accessibility.md"
+      "docs/components/ui_and_accessibility.md",
+      "docs/components/menus_and_local_play.md"
     ],
     "addons/nucleus/components/ui/presentation": [
       "docs/components/ui_and_accessibility.md",
@@ -185,7 +187,8 @@
     ],
     "addons/nucleus/core/input": [
       "docs/components/settings_and_input.md",
-      "docs/components/accessibility_preferences.md"
+      "docs/components/accessibility_preferences.md",
+      "docs/components/menus_and_local_play.md"
     ],
     "addons/nucleus/core/loading": [
       "docs/components/resource_loading.md",
@@ -296,6 +299,12 @@
     ],
     "addons/nucleus/modules/localization": [
       "docs/components/localization_pipeline.md"
+    ],
+    "addons/nucleus/components/ui/controls": [
+      "docs/components/menus_and_local_play.md"
+    ],
+    "addons/nucleus/components/ui/display": [
+      "docs/components/menus_and_local_play.md"
     ]
   }
 }

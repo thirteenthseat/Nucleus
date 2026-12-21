@@ -10,6 +10,8 @@ signal bullet_expired(bullet_id: int)
 @export var projectile_radius: float = 3.0
 @export var projectile_color: Color = Color.WHITE
 @export var simulation_enabled: bool = true
+## Share of each step that passes for the bullets: 0.5 flies half as far and expires later.
+@export_range(0.0, 4.0, 0.01, "or_greater") var simulation_time_scale: float = 1.0
 @export var draw_enabled: bool = true
 @export var cull_outside_bounds: bool = false
 @export var simulation_bounds: Rect2 = Rect2(-2048, -2048, 4096, 4096)
@@ -26,6 +28,7 @@ var _admitted_this_frame: int = 0
 
 func _physics_process(delta: float) -> void:
 	_admitted_this_frame = 0
+	delta *= simulation_time_scale
 	if not simulation_enabled or not is_finite(delta) or delta < 0.0:
 		return
 	var expired := PackedInt32Array()
@@ -179,6 +182,42 @@ func bullet_previous_at(index: int) -> Vector2:
 	return _previous[index] if index >= 0 and index < _active else Vector2.ZERO
 
 
+func bullet_velocity_at(index: int) -> Vector2:
+	return _velocity[index] if index >= 0 and index < _active else Vector2.ZERO
+
+
+## Redirects one bullet from its next step on. Indices change after any removal.
+func set_bullet_velocity(index: int, velocity: Vector2) -> bool:
+	if index < 0 or index >= _active or not velocity.is_finite():
+		return false
+	_velocity[index] = velocity
+	return true
+
+
+## Moves one bullet without changing where its current sweep starts, so the hits of this step
+## cover the whole displacement.
+func shift_bullet(index: int, offset: Vector2) -> bool:
+	if index < 0 or index >= _active or not offset.is_finite():
+		return false
+	_position[index] += offset
+	if draw_enabled:
+		queue_redraw()
+	return true
+
+
+## Dense indices of the bullets whose centre is within `radius`, in ascending order. Walk them
+## backwards to remove some of them.
+func indices_in_circle(center: Vector2, radius: float) -> PackedInt32Array:
+	var result := PackedInt32Array()
+	if not center.is_finite() or not is_finite(radius) or radius < 0.0:
+		return result
+	var squared := radius * radius
+	for i in range(_active):
+		if _position[i].distance_squared_to(center) <= squared:
+			result.append(i)
+	return result
+
+
 func get_bullet(index: int) -> Dictionary:
 	if index < 0 or index >= _active:
 		return {}
@@ -210,6 +249,43 @@ func query_swept_circle(center: Vector2, radius: float) -> PackedInt32Array:
 		if center.distance_squared_to(closest) <= squared:
 			result.append(_ids[i])
 	return result
+
+
+## Both query_swept_circle() results in one pass, for hits and near misses. `inner` and `outer`
+## are cleared and refilled so a caller can reuse them every step; `outer` includes `inner`.
+func query_swept_rings(
+	center: Vector2,
+	inner_radius: float,
+	outer_radius: float,
+	inner: PackedInt32Array,
+	outer: PackedInt32Array,
+) -> void:
+	inner.clear()
+	outer.clear()
+	if not center.is_finite() or not is_finite(inner_radius) or not is_finite(outer_radius):
+		return
+	if inner_radius < 0.0 or outer_radius < inner_radius:
+		return
+	var margin := maxf(projectile_radius, 0.0)
+	var inner_squared := (inner_radius + margin) * (inner_radius + margin)
+	var outer_squared := (outer_radius + margin) * (outer_radius + margin)
+	var left := center.x - outer_radius - margin - 0.001
+	var right := center.x + outer_radius + margin + 0.001
+	for i in range(_active):
+		var a := _previous[i]
+		var b := _position[i]
+		if (a.x < left and b.x < left) or (a.x > right and b.x > right):
+			continue
+		var ab := b - a
+		var length_sq := ab.length_squared()
+		var fraction := 0.0
+		if length_sq > 0.0:
+			fraction = clampf((center - a).dot(ab) / length_sq, 0.0, 1.0)
+		var distance_sq := center.distance_squared_to(a + ab * fraction)
+		if distance_sq <= outer_squared:
+			outer.append(_ids[i])
+			if distance_sq <= inner_squared:
+				inner.append(_ids[i])
 
 
 func _draw() -> void:

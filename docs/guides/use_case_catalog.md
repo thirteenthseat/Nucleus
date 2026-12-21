@@ -1,6 +1,6 @@
 # Game Development Use Cases
 
-**78 game-development scenarios · five capability areas · one source of truth**
+**83 game-development scenarios · five capability areas · one source of truth**
 
 > [!TIP]
 > **Start with the feature you want.** Find its row, follow the existing
@@ -43,6 +43,8 @@
 | Respect reduced motion and accessibility options | [Read neutral preferences and connect visuals to adapters](../components/accessibility_preferences.md) | Accessibility presentation and gameplay assistance |
 | Diagnose errors and log important operations | [Use diagnostic scopes, reports and logging](../components/diagnostics.md) | Relevant failure messages and privacy |
 | Format large numbers or bound integer arithmetic | [Use NumberFormatter and BoundedIntMath without game-specific counters](../components/numeric_utilities.md) | Displayed units, numeric limits and economy policy |
+| Add the game's own preferences to the settings | [Compose a game catalog over the framework one through a project setting](../components/settings_and_input.md) | Which preferences exist, their defaults and their screen |
+| Press-to-join lobby and pause when a gamepad disconnects | [Seat one device per player, freeze while one is missing and recover it under a new id](../components/menus_and_local_play.md) | Characters, teams, rules and the message shown |
 | Import gettext translations and extract source templates from scenes and message Resources | [Compose native PO/MO loading and extraction with optional editor tools and live text bindings](../guides/localization_workflow.md) | Translation content, source scope, fonts, language review and runtime arguments |
 
 ## 🟩 Gameplay
@@ -84,6 +86,9 @@
 | Select thousands of objects in a 2D editor | [Use SpatialRectIndex2D as broad phase before exact hit testing](../components/spatial_rect_index_2d.md) | Object IDs, draw order and precision selection |
 | Show active input glyphs and prompts | [Use input-source-aware UI adapters](../guides/settings_input_quickstart.md) | Localized action labels and glyph art |
 | Show floating damage, healing or collection numbers in a 2D world | [Bound scene-owned Labels and Tweens with configurable presentation](../components/presentation_2d.md) | Confirmed events, text, numeric precision and styles |
+| Menus with several screens, back and remembered focus | [Stack screens that keep focus and ask to go back](../components/menus_and_local_play.md) | Layout, art, text and navigation order |
+| Show the right keys for each device and player | [Draw bindings inside localized help lines, global or per seat](../components/menus_and_local_play.md) | Glyph art, wording and actions |
+| Pixel art that fills the window with whole scales | [Grow the viewport to window / whole scale on every resize](../components/menus_and_local_play.md) | Base size, art and what the extra border shows |
 
 ## 🟨 World
 

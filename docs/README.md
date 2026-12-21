@@ -30,6 +30,7 @@ rules.
 | Goal | Read |
 | --- | --- |
 | Create a game from Nucleus | [`guides/installation.md`](guides/installation.md) |
+| Give a new game tests and agent instructions | [`guides/game_kit.md`](guides/game_kit.md) |
 | Understand the baseline architecture | [`guides/foundation_quickstart.md`](guides/foundation_quickstart.md) |
 | Choose a consolidated interactive lab | [`guides/lab_guide.md`](guides/lab_guide.md) |
 | Learn by building | [`guides/tutorials/README.md`](guides/tutorials/README.md) |
@@ -59,6 +60,7 @@ discovery routes for machine-assisted tools. It does not execute code.
 | --- | --- |
 | Settings, input, rebinding and device hot-swap | [`guides/settings_input_quickstart.md`](guides/settings_input_quickstart.md) |
 | UI, focus, accessibility and presentation | [`guides/ui_quickstart.md`](guides/ui_quickstart.md) |
+| Menu stack, key prompts, pixel scale and local lobby | [`components/menus_and_local_play.md`](components/menus_and_local_play.md) |
 | Audio, save and localization | [`guides/runtime_services_quickstart.md`](guides/runtime_services_quickstart.md) |
 | Save directories, formats, security, backups and migrations | [`addons/nucleus/components/save_system.md`](addons/nucleus/components/save_system.md) |
 | Continue/resume newest save | [`addons/nucleus/components/save_resume.md`](addons/nucleus/components/save_resume.md) |

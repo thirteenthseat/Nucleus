@@ -8,6 +8,33 @@ var schema_version: int = 1
 @export var settings: Array[NucleusSettingDefinition] = []
 
 
+## Returns `base` plus the definitions of `extension`, which replaces those with the same id.
+## Neither catalog is modified.
+static func compose(
+	base: NucleusSettingsCatalog,
+	extension: NucleusSettingsCatalog,
+) -> NucleusSettingsCatalog:
+	if base == null or extension == null:
+		return base if extension == null else extension
+
+	var replacements: Dictionary[StringName, NucleusSettingDefinition] = extension.build_index()
+	var base_ids: Dictionary[StringName, NucleusSettingDefinition] = base.build_index()
+	var result := NucleusSettingsCatalog.new()
+	result.schema_version = maxi(base.schema_version, extension.schema_version)
+
+	for setting: NucleusSettingDefinition in base.settings:
+		var setting_id: StringName = setting.get_id() if setting else &""
+		result.settings.append(replacements.get(setting_id, setting))
+
+	# Invalid and repeated definitions are kept so validation can report them.
+	for setting: NucleusSettingDefinition in extension.settings:
+		var setting_id: StringName = setting.get_id() if setting else &""
+		if not base_ids.has(setting_id) or replacements[setting_id] != setting:
+			result.settings.append(setting)
+
+	return result
+
+
 ## Creates an identifier-to-definition lookup table.
 func build_index() -> Dictionary[StringName, NucleusSettingDefinition]:
 	var index: Dictionary[StringName, NucleusSettingDefinition] = {}

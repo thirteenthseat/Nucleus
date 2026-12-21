@@ -33,6 +33,8 @@ const SUITES: Array[Script] = [
 	preload("res://tests/headless/network_clock_sync_test.gd"),
 	preload("res://tests/headless/input_binding_codec_test.gd"),
 	preload("res://tests/headless/input_defaults_test.gd"),
+	preload("res://tests/headless/production_feedback_test.gd"),
+	preload("res://tests/headless/local_menu_kit_test.gd"),
 	preload("res://tests/headless/settings_graphics_test.gd"),
 	preload("res://tests/headless/accessibility_input_test.gd"),
 	preload("res://tests/headless/performance_diagnostics_test.gd"),

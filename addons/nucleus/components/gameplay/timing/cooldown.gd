@@ -4,6 +4,9 @@ extends Node
 ##
 ## Cooldown state can be captured/restored so action sets compose directly with
 ## the existing NucleusSaveSession participant model.
+##
+## With [member manual_clock] the owner of a deterministic, turn-based or networked
+## simulation supplies the time through [method advance]; no Timer or frame is involved.
 
 signal started(duration: float)
 signal progress_changed(progress: float)
@@ -14,8 +17,18 @@ signal canceled
 var duration: float = 1.0
 @export var ignore_time_scale: bool = false
 @export var emit_progress: bool = false
+## Time passes only through [method advance]. Changing it cancels a running cooldown.
+@export var manual_clock: bool = false:
+	set(value):
+		if value == manual_clock:
+			return
+		if is_running():
+			cancel()
+		manual_clock = value
 
 var _timer: Timer
+var _manual_left: float = 0.0
+var _manual_total: float = 0.0
 
 
 func _enter_tree() -> void:
@@ -48,10 +61,16 @@ func start(custom_duration: float = -1.0) -> void:
 		else duration
 	)
 
-	_timer.start(maxf(0.001, resolved_duration))
-	set_process(emit_progress)
+	resolved_duration = maxf(0.001, resolved_duration)
 
-	started.emit(_timer.wait_time)
+	if manual_clock:
+		_manual_total = resolved_duration
+		_manual_left = resolved_duration
+	else:
+		_timer.start(resolved_duration)
+		set_process(emit_progress)
+
+	started.emit(resolved_duration)
 
 	if emit_progress:
 		progress_changed.emit(0.0)
@@ -70,38 +89,57 @@ func restart(custom_duration: float = -1.0) -> void:
 
 
 func cancel() -> void:
-	if _timer.is_stopped():
+	if not is_running():
 		return
 
-	_timer.stop()
+	if manual_clock:
+		_manual_left = 0.0
+	else:
+		_timer.stop()
 	set_process(false)
 	canceled.emit()
 
 
+## Advances a [member manual_clock] cooldown by its owner's own time.
+func advance(delta: float) -> Error:
+	if not manual_clock:
+		return ERR_UNAVAILABLE
+	if not is_finite(delta) or delta < 0.0:
+		return ERR_INVALID_PARAMETER
+	if not is_running() or delta == 0.0:
+		return OK
+	_manual_left = maxf(0.0, _manual_left - delta)
+	if is_running():
+		if emit_progress:
+			progress_changed.emit(get_progress())
+	else:
+		_on_timeout()
+	return OK
+
+
 func is_ready() -> bool:
-	return _timer.is_stopped()
+	return not is_running()
 
 
 func is_running() -> bool:
-	return not _timer.is_stopped()
+	if manual_clock:
+		return _manual_left > 0.0
+	return _timer != null and not _timer.is_stopped()
 
 
 func get_time_left() -> float:
-	return _timer.time_left
+	if manual_clock:
+		return _manual_left
+	return _timer.time_left if _timer else 0.0
 
 
 func get_progress() -> float:
-	if _timer.is_stopped():
+	if not is_running():
 		return 1.0
 
-	if _timer.wait_time <= 0.0:
-		return 1.0
+	var total: float = _manual_total if manual_clock else _timer.wait_time
 
-	return clampf(
-		1.0 - _timer.time_left / _timer.wait_time,
-		0.0,
-		1.0,
-	)
+	return clampf(1.0 - get_time_left() / total, 0.0, 1.0)
 
 
 func capture_state() -> Dictionary:

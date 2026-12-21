@@ -77,7 +77,8 @@ DamageResolver; it does not bypass mitigation/shield rules. See
 
 Turn requirements and end-of-turn action effects live in
 [generic turn sessions](turn_sessions.md). A status definition can now opt into
-`DurationUnit.TURNS` while the default remains seconds. Its container advances
+`DurationUnit.TURNS` while the default remains seconds. With `manual_clock`, effects
+in seconds age only through `advance(delta)`, for simulations that own their time. Its container advances
 turn-based effects only via `advance_turns()` or an explicit
 `NucleusTurnStatusBinding`; real-time `_process` skips those effects.
 Turn-based tick intervals must be whole numbers. For action ordering, place a
