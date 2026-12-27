@@ -35,8 +35,9 @@ func _bind() -> void:
 
 
 func _exit_tree() -> void:
-	_active_before_exit = _active
+	var was_enabled: bool = _active
 	disable_binding()
+	_active_before_exit = was_enabled
 	if is_instance_valid(controller):
 		if controller.render_scale_recommended.is_connected(_on_recommendation):
 			controller.render_scale_recommended.disconnect(_on_recommendation)
@@ -65,6 +66,7 @@ func enable_binding() -> Error:
 
 
 func disable_binding() -> void:
+	_active_before_exit = false
 	if is_instance_valid(display_applier):
 		display_applier.release_temporary_render_scale(self)
 	if _active:

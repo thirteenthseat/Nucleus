@@ -362,6 +362,16 @@ func _test_local_player() -> void:
 		component.call("unbind_local_player_input")
 		component.reparent(_home)
 		expect_true(component.get("local_player_input") == null, "Unbound, it stays unbound.")
+		component.call("bind_local_player_input", player)
+		_home.remove_child(component)
+		var other: NucleusLocalPlayerInput = _player()
+		component.call("bind_local_player_input", other)
+		_home.add_child(component)
+		expect_true(component.get("local_player_input") == other, "A change made outside stays.")
+		_home.remove_child(component)
+		component.call("unbind_local_player_input")
+		_home.add_child(component)
+		expect_true(component.get("local_player_input") == null, "Unbinding outside too.")
 	_close()
 
 
@@ -455,6 +465,23 @@ func _test_adaptive_bindings() -> void:
 	binding.disable_binding()
 	stage.reparent(_home)
 	expect_false(binding.is_binding_enabled(), "Turned off, it stays off.")
+	expect_equal(binding.enable_binding(), OK, "It starts again.")
+	_home.remove_child(stage)
+	binding.disable_binding()
+	_home.add_child(stage)
+	expect_false(binding.is_binding_enabled(), "Turned off outside, it stays off.")
+	var quality := NucleusAdaptiveQualityBinding.new()
+	quality.controller = controller
+	quality.display_applier = _tree.root.get_node(
+		"NucleusSettings/DisplaySettingsApplier") as NucleusDisplaySettingsApplier
+	_home.add_child(quality)
+	expect_equal(quality.enable_binding(), OK, "The quality binding starts.")
+	quality.reparent(_away)
+	expect_true(quality.is_binding_enabled(), "And is on after moving.")
+	_away.remove_child(quality)
+	quality.disable_binding()
+	_away.add_child(quality)
+	expect_false(quality.is_binding_enabled(), "Turned off outside, it stays off too.")
 	_close()
 
 

@@ -1169,8 +1169,8 @@
       ]
     },
     "components/gameplay/control/motion_input.gd": {
-      "sha256": "c82bae716f65a1d2c1e88c63f8cae4bfdaf9f7a01b1f6ad11346788732172386",
-      "size": 5208,
+      "sha256": "b33a47c3f00839d44483da16de773ffdd7bccada0d3b92c665f378ea5c0878f5",
+      "size": 5265,
       "dimension": "shared",
       "dependencies": [
         "components/gameplay/control/motion_input.gd.uid",
@@ -1629,8 +1629,8 @@
       ]
     },
     "components/gameplay/interaction/interaction_input.gd": {
-      "sha256": "01d55dca8d2c5fda989d726d373b30ef82791e7db280e69d14fd37d17e0f312c",
-      "size": 2291,
+      "sha256": "0ac623826dc41bae28fc6ef410cd3c18a63dddee5121026d8cc2e71b74a2ed27",
+      "size": 2348,
       "dimension": "shared",
       "dependencies": [
         "components/gameplay/interaction/interactable.gd",
@@ -10313,8 +10313,8 @@
       ]
     },
     "modules/performance/adaptive_quality_binding.gd": {
-      "sha256": "a363b8a97e9dde2b8ab932ecafd9a1133e4fa0e4069d5308921b1f880d31b65a",
-      "size": 2848,
+      "sha256": "e4fbbe41564e2d0adb678425535545c41076715a750e48c63fa0a12324c38382",
+      "size": 2914,
       "dimension": "shared",
       "dependencies": [
         "core/settings/appliers/display_settings_applier.gd",
@@ -10331,8 +10331,8 @@
       ]
     },
     "modules/performance/adaptive_world_workload_binding.gd": {
-      "sha256": "707470183acfa1322a4f2388eaa1eeccdb66a7bb3337db449200b8e74575ad6f",
-      "size": 8334,
+      "sha256": "76330075b4c0d81f8f74e286d8b1d2e0d7b74e372d06bf8e660c73efbb8b11d0",
+      "size": 8401,
       "dimension": "shared",
       "dependencies": [
         "components/world/streaming/world_stream_lifecycle.gd",

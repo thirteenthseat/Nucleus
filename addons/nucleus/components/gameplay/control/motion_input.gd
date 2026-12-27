@@ -47,12 +47,12 @@ func _input(event: InputEvent) -> void:
 func _enter_tree() -> void:
 	if _player_before_exit != null:
 		bind_local_player_input(_player_before_exit)
-		_player_before_exit = null
 
 
 func _exit_tree() -> void:
-	_player_before_exit = local_player_input
+	var player_input: NucleusLocalPlayerInput = local_player_input
 	unbind_local_player_input()
+	_player_before_exit = player_input
 
 
 func bind_local_player_input(
@@ -74,6 +74,7 @@ func bind_local_player_input(
 
 
 func unbind_local_player_input() -> void:
+	_player_before_exit = null
 	if (
 		local_player_input
 		and local_player_input.input_received.is_connected(

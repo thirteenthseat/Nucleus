@@ -48,8 +48,9 @@ func _bind() -> void:
 
 
 func _exit_tree() -> void:
-	_enabled_before_exit = _enabled
+	var was_enabled: bool = _enabled
 	disable_binding()
+	_enabled_before_exit = was_enabled
 	if is_instance_valid(controller):
 		if controller.decision_observed.is_connected(_on_decision):
 			controller.decision_observed.disconnect(_on_decision)
@@ -101,6 +102,7 @@ func enable_binding() -> Error:
 
 
 func disable_binding() -> void:
+	_enabled_before_exit = false
 	if not _enabled:
 		return
 	for entry: Dictionary in _entries:
