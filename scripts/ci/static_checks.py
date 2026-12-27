@@ -3,10 +3,8 @@
 
 from __future__ import annotations
 
-import ast
 import argparse
 import re
-import sys
 from collections import Counter
 from pathlib import Path
 
@@ -60,20 +58,12 @@ NUCLEUS_OWNED_API_RULES = (
 	),
 	(
 		re.compile(r"\bDisplayServer\.window_set_vsync_mode\s*\("),
-		frozenset({
-			"addons/nucleus/core/settings/appliers/display_settings_applier.gd",
-			# Measures without any limit, in its own process and never in a game.
-			"addons/nucleus/agent/godot/bench.gd",
-		}),
+		frozenset({"addons/nucleus/core/settings/appliers/display_settings_applier.gd"}),
 		"use NucleusSettings; VSync is owned by its display applier",
 	),
 	(
 		re.compile(r"\bEngine\.max_fps\s*="),
-		frozenset({
-			"addons/nucleus/core/settings/appliers/display_settings_applier.gd",
-			# Measures without any limit, in its own process and never in a game.
-			"addons/nucleus/agent/godot/bench.gd",
-		}),
+		frozenset({"addons/nucleus/core/settings/appliers/display_settings_applier.gd"}),
 		"use NucleusSettings; the frame limit is owned by its display applier",
 	),
 	(
@@ -270,31 +260,6 @@ def check_test_contract(repository_root: Path) -> list[str]:
 	return errors
 
 
-def check_agent_kit(repository_root: Path) -> list[str]:
-	"""The kit ships with the addon but no game, runtime or editor code may depend on it."""
-	addon = repository_root / "addons/nucleus"
-	kit = addon / "agent"
-	if not kit.is_dir():
-		return []
-	errors: list[str] = []
-	if not (kit / ".gdignore").is_file():
-		errors.append("addons/nucleus/agent: .gdignore is missing; games would export the kit")
-	for path in sorted(addon.rglob("*")):
-		if path.is_relative_to(kit) or path.suffix not in {".gd", ".tscn", ".tres", ".cfg"}:
-			continue
-		if "nucleus/agent" in path.read_text(encoding="utf-8"):
-			errors.append(f"{path.relative_to(repository_root).as_posix()}: refers to the agent kit")
-	for path in sorted(kit.rglob("*.py")):
-		for node in ast.walk(ast.parse(path.read_text(encoding="utf-8"))):
-			names = [alias.name for alias in node.names] if isinstance(node, ast.Import) else (
-				[node.module or ""] if isinstance(node, ast.ImportFrom) else [])
-			for name in names:
-				if name.split(".")[0] not in sys.stdlib_module_names | {"kit", "commands"}:
-					errors.append(f"{path.relative_to(repository_root).as_posix()}: "
-						f"depends on {name}; only the standard library is allowed")
-	return errors
-
-
 def main() -> int:
 	parser = argparse.ArgumentParser()
 	parser.add_argument(
@@ -315,7 +280,6 @@ def main() -> int:
 
 	errors.extend(check_uid_contract(repository_root))
 	errors.extend(check_test_contract(repository_root))
-	errors.extend(check_agent_kit(repository_root))
 
 	gd_count = sum(path.suffix == ".gd" for path in files)
 	owned_count = sum(

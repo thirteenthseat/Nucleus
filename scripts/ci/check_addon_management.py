@@ -8,7 +8,6 @@ from pathlib import Path
 import shutil
 import struct
 import subprocess
-import sys
 import tempfile
 import zipfile
 
@@ -93,9 +92,6 @@ enabled=PackedStringArray("res://addons/nucleus/plugin.cfg")
                             *flags], check=True, timeout=240)
 
         run('--import')
-        # Working with the agent kit first must not block the manager afterwards.
-        subprocess.run([sys.executable, str(source/'agent/nucleus.py'), 'find', 'inventory'],
-                       check=True, timeout=60)
         run('--script', 'res://management_probe.gd', '--', 'profiles')
         run('--script', 'res://management_probe.gd', '--', 'updates')
         # Physically prune each dimension again, then clean-import and load every

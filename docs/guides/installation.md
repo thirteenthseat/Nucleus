@@ -18,9 +18,6 @@ When using a source checkout, copy only `addons/nucleus/`. Localization authorin
 is integrated into the **Nucleus dock > Localization** tab; there is one plugin
 to enable. Python and GNU gettext are needed only for catalog creation/update.
 
-The addon also carries an optional [agent kit](agent_kit.md) for people and coding agents.
-It needs Python 3.11 or later; without Python the addon works exactly the same.
-
 Use **Nucleus dock > Manage** to preview and apply the **Full**, **2D only** or
 **3D only** profile, check stable `main`, download/verify an update and apply it.
 See [addon management](addon_management.md) for dependency checks and recovery.

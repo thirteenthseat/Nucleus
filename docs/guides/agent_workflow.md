@@ -24,9 +24,6 @@ Unavailable device/export evidence:
 
 ## Discover and retrieve focused context
 
-Start with the [agent kit](agent_kit.md), which also works inside an installed game. The
-command below is for maintaining Nucleus: it returns whole owners with tests and dependencies.
-
 ```bash
 python3 tools/development/nucleus_dev.py context NucleusAdventureSession
 python3 tools/development/nucleus_dev.py context inventory

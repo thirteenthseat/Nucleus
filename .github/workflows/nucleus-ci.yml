@@ -14,23 +14,6 @@ env:
   GODOT_VERSION: 4.8-stable
 
 jobs:
-  agent-kit-windows:
-    name: Agent kit on Windows
-    runs-on: windows-latest
-    timeout-minutes: 10
-
-    steps:
-      - name: Check out repository
-        uses: actions/checkout@v5
-
-      - name: Set up Python
-        uses: actions/setup-python@v6
-        with:
-          python-version: "3.11"
-
-      - name: Test the kit
-        run: python -m unittest discover -s scripts/ci -p test_agent_kit.py
-
   validate:
     name: Static, headless, and export validation
     runs-on: ubuntu-24.04
@@ -44,11 +27,6 @@ jobs:
         run: |
           python3 tools/development/nucleus_dev.py api --check
           python3 -m unittest discover -s scripts/ci -p test_nucleus_dev.py
-
-      - name: Agent kit
-        run: |
-          python3 scripts/ci/build_agent_routes.py --check
-          python3 -m unittest discover -s scripts/ci -p test_agent_kit.py
 
       - name: Static repository checks
         run: |
@@ -121,14 +99,6 @@ jobs:
         run: |
           python3 scripts/ci/check_addon_management.py "${{ steps.godot.outputs.bin }}" \
             "dist/releases/Nucleus-$(cat VERSION).zip"
-
-      - name: Validate the game kit in an independent project
-        run: python3 scripts/ci/check_game_kit.py "${{ steps.godot.outputs.bin }}"
-
-      - name: Create a playable game and check it in a virtual display
-        run: |
-          sudo apt-get install -y xvfb libgl1-mesa-dri libglx-mesa0
-          python3 scripts/ci/check_new_game.py "${{ steps.godot.outputs.bin }}"
 
       - name: Run native headless test scene
         run: |

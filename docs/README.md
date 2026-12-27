@@ -30,9 +30,6 @@ rules.
 | Goal | Read |
 | --- | --- |
 | Create a game from Nucleus | [`guides/installation.md`](guides/installation.md) |
-| Know what Nucleus uses of Godot 4.8 | [`guides/godot_4_8.md`](guides/godot_4_8.md) |
-| Find a class, read its contract or diagnose a game from the installed addon | [`guides/agent_kit.md`](guides/agent_kit.md) |
-| Give a new game tests and agent instructions | [`guides/game_kit.md`](guides/game_kit.md) |
 | Understand the baseline architecture | [`guides/foundation_quickstart.md`](guides/foundation_quickstart.md) |
 | Choose a consolidated interactive lab | [`guides/lab_guide.md`](guides/lab_guide.md) |
 | Learn by building | [`guides/tutorials/README.md`](guides/tutorials/README.md) |

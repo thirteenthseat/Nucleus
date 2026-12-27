@@ -3,47 +3,12 @@
 from __future__ import annotations
 
 import argparse
-import json
-import os
 from pathlib import Path
 import subprocess
-import sys
 import tempfile
 import zipfile
 
 ROOT = Path(__file__).resolve().parents[2]
-
-
-def check_agent_kit(host: Path, engine: str) -> None:
-    """The kit works from the installed copy, leaves nothing behind."""
-    environ = os.environ | {"GODOT": str(Path(engine).resolve())}
-
-    def kit(*flags: str) -> dict:
-        done = subprocess.run(
-            [sys.executable, str(host / "addons/nucleus/agent/nucleus.py"), *flags, "--json"],
-            cwd=host.parent, env=environ, capture_output=True, text=True, timeout=120)
-        return json.loads(done.stdout)
-
-    assert kit("find", "inventory")["data"]["hits"][0]["class"].startswith("NucleusInventory")
-    problems = [c for c in kit("doctor")["data"]["checks"] if c["status"] == "fail"]
-    assert not problems, problems
-    assert not list((host / "addons").rglob("__pycache__")), "Bytecode would block addon updates"
-
-
-def check_export(host: Path, engine: str) -> None:
-    """A preset that exports everything still leaves the kit out."""
-    (host / "export_presets.cfg").write_text(
-        '[preset.0]\nname="Linux"\nplatform="Linux"\nrunnable=true\n'
-        'export_filter="all_resources"\ninclude_filter=""\nexclude_filter=""\n'
-        'export_path=""\n\n[preset.0.options]\n\nbinary_format/architecture="x86_64"\n')
-    package = host / "game.zip"
-    subprocess.run([engine, "--headless", "--path", str(host), "--export-pack", "Linux",
-                    str(package)], check=True, timeout=240, capture_output=True)
-    with zipfile.ZipFile(package) as exported:
-        names = exported.namelist()
-    assert any(name.startswith("addons/nucleus/core/") for name in names), "Empty export"
-    assert not [n for n in names if n.startswith("addons/nucleus/agent")], "The kit was exported"
-    print("Nucleus export without the agent kit: PASS")
 
 
 def main() -> None:
@@ -110,7 +75,6 @@ keep="existing project data"
 
         run("--editor")  # Real plugin activation in a host with no baseline Autoloads.
         run("--quit-after", "120")  # Six services and component imports without dev-repository dependencies.
-        check_agent_kit(host, args.engine)  # While the services are active.
         run("--editor")  # Persisted ownership across restart + adopt/replace cleanup.
         project = (host / "project.godot").read_text()
         for token in ('config/name="Existing host project"',
@@ -120,7 +84,6 @@ keep="existing project data"
                       'buses/default_bus_layout="res://host_buses.tres"'):
             assert token in project, f"Host configuration changed: {token}"
         assert 'manage_project_preferences' not in project
-        check_export(host, args.engine)
         print("Nucleus packaged addon integration: PASS")
 
 
