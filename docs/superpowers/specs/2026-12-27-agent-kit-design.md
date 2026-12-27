@@ -209,6 +209,23 @@ Las dos últimas duraciones son aproximadas: un límite de uso las interrumpió 
 `find` con palabras no vistas: 5 de 7, y 2 de 3 necesidades sin pieza reconocidas. **No alcanza el
 90 %** de la entrega 1. Las consultas de la medición final formarán la siguiente reserva.
 
+### Medición final (27 de diciembre)
+
+| Tarea | Minutos antes | Minutos después | Tokens antes | Tokens después | API o rutas equivocadas | Comprobaciones |
+| --- | --- | --- | --- | --- | --- | --- |
+| Arena desde cero | 7,9 | 5,1 | 239 000 | 176 000 | 3 → 1 | 118 → 156 |
+| Enemigo nuevo | unos 4 | 5,0 | 157 000 | 160 000 | 1 → 1 | 151 → 173 |
+| Ajuste en la pausa | unos 4 | 3,6 | 169 000 | 163 000 | 2 → 3 | 155 → 150 |
+
+- **Solo hay un ahorro claro al empezar un juego**, y se debe a la plantilla: el agente partió de ella.
+- **En tareas pequeñas no se aprecia ahorro.** Una fue más lenta y la otra algo más rápida, dentro de lo que
+  cambia de una pasada a otra. Los dos tiempos iniciales son aproximados.
+- La pieza que antes escribían los agentes para el ajuste, ahora la encuentran hecha.
+- Hay una pasada por tarea: orienta, no demuestra.
+
+`find` con palabras no vistas en ninguna de las dos rondas: 13 de 16 (81 %) y 6 de 10 necesidades sin
+pieza reconocidas. **El objetivo del 90 % sigue sin cumplirse.**
+
 ## 10. Entregas
 
 Cada una es una rama revisable, con sus pruebas, y sirve aunque no llegue la siguiente.

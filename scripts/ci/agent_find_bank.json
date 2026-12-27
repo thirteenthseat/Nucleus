@@ -435,6 +435,99 @@
   {
    "query": "keep distance stop range steering",
    "accept": []
+  },
+  {
+   "query": "title screen main menu",
+   "accept": [
+    "NucleusUIScreen",
+    "NucleusUIScreenStack"
+   ]
+  },
+  {
+   "query": "gamepad menu focus",
+   "accept": [
+    "NucleusUIScreen",
+    "NucleusUIFocusScope"
+   ]
+  },
+  {
+   "query": "health and damage",
+   "accept": [
+    "NucleusValuePool",
+    "NucleusDamageReceiver"
+   ]
+  },
+  {
+   "query": "melee attack hit",
+   "accept": [
+    "NucleusHitbox2D",
+    "NucleusHurtbox2D",
+    "NucleusHitPayload",
+    "NucleusDamageReceiver"
+   ]
+  },
+  {
+   "query": "projectile",
+   "accept": [
+    "NucleusBulletField2D"
+   ]
+  },
+  {
+   "query": "enemy chase steering",
+   "accept": [
+    "NucleusCrowdMotionSource2D",
+    "NucleusMotionSource2D"
+   ]
+  },
+  {
+   "query": "area damage explosion in a circle",
+   "accept": [
+    "NucleusDamageReceiver",
+    "NucleusHitPayload"
+   ]
+  },
+  {
+   "query": "option with values in a menu, change with left and right",
+   "accept": [
+    "NucleusUIOptionStepper",
+    "NucleusUISettingStepper"
+   ]
+  },
+  {
+   "query": "save a game preference",
+   "accept": [
+    "NucleusUISettingStepper",
+    "NucleusSettingsService",
+    "NucleusSettingsCatalog"
+   ]
+  },
+  {
+   "query": "hit flash feedback",
+   "accept": []
+  },
+  {
+   "query": "game session win lose",
+   "accept": []
+  },
+  {
+   "query": "telegraph warning before attack",
+   "accept": []
+  },
+  {
+   "query": "stop at a distance from target",
+   "accept": []
+  },
+  {
+   "query": "enemigo que explota",
+   "accept": []
+  },
+  {
+   "query": "arrive keep distance steering",
+   "accept": []
+  },
+  {
+   "query": "particles burst effect",
+   "accept": []
   }
  ]
 }

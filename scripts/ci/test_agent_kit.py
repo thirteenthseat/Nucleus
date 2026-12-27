@@ -95,10 +95,10 @@ class Find(unittest.TestCase):
         self.assertGreaterEqual(self.found('tuning')[0], 0.94)
 
     def test_reserved_questions(self):
-        """Words of agents at work, never used to tune. First result: 5 of 7, and 2 of 3 absent.
-        The aim is 0.9: raise the floor when it improves, never lower it."""
+        """Words of agents at work, never used to tune. At first sight: 5 of 7 and then
+        8 of 9, and 6 of 10 absent. The aim is 0.9: raise the floor when it improves."""
         present, absent = self.found('reserved')
-        self.assertGreaterEqual(present, 0.7)
+        self.assertGreaterEqual(present, 0.8)
         self.assertGreaterEqual(absent, 0.6)
 
     def test_every_expected_class_exists(self):
