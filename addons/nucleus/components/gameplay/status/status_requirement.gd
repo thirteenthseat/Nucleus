@@ -13,6 +13,11 @@ extends NucleusActionRequirement
 @export var blocked_tags: Array[StringName] = []
 
 
+func _enter_tree() -> void:
+	if is_node_ready():
+		_bind()
+
+
 func _ready() -> void:
 	if status_container == null:
 		status_container = _find_status_container()
@@ -22,6 +27,13 @@ func _ready() -> void:
 			"%s requires a NucleusStatusEffectContainer." % get_path(),
 			&"StatusRequirement",
 		)
+		return
+
+	_bind()
+
+
+func _bind() -> void:
+	if status_container == null:
 		return
 
 	status_container.effects_changed.connect(

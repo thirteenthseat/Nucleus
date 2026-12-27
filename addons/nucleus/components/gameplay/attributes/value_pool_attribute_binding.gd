@@ -17,6 +17,11 @@ extends Node
 @export var preserve_ratio: bool = true
 
 
+func _enter_tree() -> void:
+	if is_node_ready():
+		_bind()
+
+
 func _ready() -> void:
 	_resolve_dependencies()
 
@@ -25,6 +30,13 @@ func _ready() -> void:
 			"%s requires AttributeSet and ValuePool." % get_path(),
 			&"PoolAttributeBinding",
 		)
+		return
+
+	_bind()
+
+
+func _bind() -> void:
+	if attribute_set == null or target_pool == null:
 		return
 
 	attribute_set.attribute_changed.connect(

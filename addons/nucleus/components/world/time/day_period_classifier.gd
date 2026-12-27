@@ -47,6 +47,12 @@ var current_period: DayPeriod = DayPeriod.NIGHT
 var _initialized: bool = false
 
 
+func _enter_tree() -> void:
+	if is_node_ready() and not Engine.is_editor_hint():
+		_connect_clock()
+		refresh()
+
+
 func _ready() -> void:
 	if Engine.is_editor_hint():
 		return

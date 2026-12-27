@@ -52,6 +52,14 @@ var _baseline_captured: bool = false
 var _connected_profile: NucleusViewportShadowQualityProfile3D
 
 
+func _enter_tree() -> void:
+	if is_node_ready() and not Engine.is_editor_hint():
+		_resolve_viewport()
+		_capture_authored_state()
+		_connect_profile()
+		_apply_quality()
+
+
 func _ready() -> void:
 	if Engine.is_editor_hint():
 		return

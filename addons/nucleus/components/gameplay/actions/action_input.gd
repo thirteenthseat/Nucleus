@@ -25,6 +25,11 @@ signal input_execution_finished(
 var _using_motion_stream: bool = false
 
 
+func _enter_tree() -> void:
+	if is_node_ready():
+		_bind()
+
+
 func _ready() -> void:
 	if gameplay_action == null:
 		gameplay_action = get_parent() as NucleusGameplayAction
@@ -50,6 +55,13 @@ func _ready() -> void:
 			"%s has no InputMap action assigned." % get_path(),
 			&"ActionInput",
 		)
+
+	_bind()
+
+
+func _bind() -> void:
+	if gameplay_action == null:
+		return
 
 	if motion_input:
 		motion_input.input_event_received.connect(

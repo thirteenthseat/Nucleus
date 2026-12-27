@@ -96,6 +96,13 @@ var _auto_preview_queued: bool = false
 var _debug_refresh_queued: bool = false
 
 
+func _enter_tree() -> void:
+	if is_node_ready():
+		_connect_resource(profile)
+		_connect_resource(layout)
+		_connect_resource(material_profile)
+
+
 func _ready() -> void:
 	_connect_resource(profile)
 	_connect_resource(layout)

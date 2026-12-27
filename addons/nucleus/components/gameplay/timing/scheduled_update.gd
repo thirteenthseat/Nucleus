@@ -15,6 +15,11 @@ var phase: float = -1.0
 var _token: int = -1
 
 
+func _enter_tree() -> void:
+	if is_node_ready():
+		_bind()
+
+
 func _ready() -> void:
 	if scheduler == null:
 		scheduler = _find_scheduler_ancestor()
@@ -24,6 +29,13 @@ func _ready() -> void:
 			"%s requires a NucleusUpdateScheduler." % get_path(),
 			&"ScheduledUpdate",
 		)
+		return
+
+	_bind()
+
+
+func _bind() -> void:
+	if scheduler == null:
 		return
 
 	_token = scheduler.register_task(

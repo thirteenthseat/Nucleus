@@ -52,6 +52,11 @@ var target_distance: float = 4.0
 var _excluded_target_rid: RID
 
 
+func _enter_tree() -> void:
+	if is_node_ready():
+		_bind()
+
+
 func _ready() -> void:
 	_resolve_dependencies()
 	_validate_rig()
@@ -74,18 +79,22 @@ func _ready() -> void:
 		look_rig.yaw_target = self
 		look_rig.pitch_target = self
 
-	if motion_input:
-		motion_input.input_event_received.connect(
-			_on_input_event
-		)
-
-	_refresh_target_exclusion()
+	_bind()
 
 	if camera and make_current_on_ready:
 		camera.make_current()
 
 	if target:
 		snap_to_target()
+
+
+func _bind() -> void:
+	if motion_input:
+		motion_input.input_event_received.connect(
+			_on_input_event
+		)
+
+	_refresh_target_exclusion()
 
 
 func _exit_tree() -> void:

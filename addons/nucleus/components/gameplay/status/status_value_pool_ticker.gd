@@ -14,6 +14,11 @@ extends Node
 @export var allow_positive_overflow: bool = false
 
 
+func _enter_tree() -> void:
+	if is_node_ready():
+		_bind()
+
+
 func _ready() -> void:
 	_resolve_dependencies()
 
@@ -22,6 +27,13 @@ func _ready() -> void:
 			"%s requires StatusEffectContainer and ValuePool." % get_path(),
 			&"StatusPoolTicker",
 		)
+		return
+
+	_bind()
+
+
+func _bind() -> void:
+	if status_container == null or target_pool == null:
 		return
 
 	status_container.effect_ticked.connect(

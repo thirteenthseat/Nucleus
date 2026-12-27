@@ -12,6 +12,11 @@ extends NucleusActionRequirement
 @export var maximum_value: float = 0.0
 
 
+func _enter_tree() -> void:
+	if is_node_ready():
+		_bind()
+
+
 func _ready() -> void:
 	if attribute_set == null:
 		attribute_set = _find_attribute_set()
@@ -29,6 +34,13 @@ func _ready() -> void:
 			% [attribute_id, get_path()],
 			&"AttributeRequirement",
 		)
+		return
+
+	_bind()
+
+
+func _bind() -> void:
+	if attribute_set == null or not attribute_set.has_attribute(attribute_id):
 		return
 
 	attribute_set.attribute_changed.connect(

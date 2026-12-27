@@ -17,6 +17,11 @@ signal stale_completion_ignored(
 var _tracked_jobs: Dictionary = {}
 
 
+func _enter_tree() -> void:
+	if is_node_ready():
+		_connect_dependencies()
+
+
 func _ready() -> void:
 	_connect_dependencies()
 

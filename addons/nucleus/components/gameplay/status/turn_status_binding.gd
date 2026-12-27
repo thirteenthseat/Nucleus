@@ -10,9 +10,22 @@ enum Clock { PARTICIPANT_OPPORTUNITY, EVERY_OPPORTUNITY, COMPLETED_ROUND }
 @export var clock: Clock = Clock.PARTICIPANT_OPPORTUNITY
 
 
+func _enter_tree() -> void:
+	if is_node_ready():
+		_bind()
+
+
 func _ready() -> void:
 	if session == null or container == null:
 		return
+
+	_bind()
+
+
+func _bind() -> void:
+	if session == null or container == null:
+		return
+
 	session.turn_ended.connect(_on_turn_ended)
 	session.turn_skipped.connect(_on_turn_skipped)
 	session.round_ended.connect(_on_round_ended)

@@ -33,15 +33,24 @@ var rotation_response: float = 12.0
 		_refresh_processing()
 
 
+func _enter_tree() -> void:
+	if is_node_ready():
+		_bind()
+
+
 func _ready() -> void:
 	_resolve_dependencies()
 
+	_bind()
+
+	_refresh_processing()
+
+
+func _bind() -> void:
 	if motor:
 		motor.movement_updated.connect(
 			_on_movement_updated
 		)
-
-	_refresh_processing()
 
 
 func _exit_tree() -> void:

@@ -42,7 +42,7 @@ var _last_real_usec: int = 0
 
 func _enter_tree() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
-	set_process(false)
+	_refresh_processing()
 
 
 func _ready() -> void:

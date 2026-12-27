@@ -41,6 +41,11 @@ var _sampler_connected: bool = false
 var _last_frame_sequence: int = 0
 
 
+func _enter_tree() -> void:
+	if is_node_ready():
+		_connect_sampler()
+
+
 func _ready() -> void:
 	_connect_sampler()
 

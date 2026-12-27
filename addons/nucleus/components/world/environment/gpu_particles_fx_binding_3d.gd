@@ -22,6 +22,12 @@ var _base_amount: int = 1
 var _base_amount_captured: bool = false
 
 
+func _enter_tree() -> void:
+	if is_node_ready() and not Engine.is_editor_hint():
+		_connect_volume()
+		apply_now()
+
+
 func _ready() -> void:
 	if Engine.is_editor_hint():
 		return

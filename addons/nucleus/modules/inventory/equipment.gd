@@ -77,6 +77,11 @@ var _slot_definitions: Dictionary[StringName, NucleusEquipmentSlotDefinition] = 
 var _equipped: Dictionary[StringName, Dictionary] = {}
 
 
+func _enter_tree() -> void:
+	if is_node_ready() and not Engine.is_editor_hint():
+		_connect_inventory()
+
+
 func _ready() -> void:
 	_rebuild_slots()
 

@@ -48,7 +48,7 @@ var _progress: float = 0.0
 
 func _enter_tree() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
-	set_process(false)
+	set_process(is_busy())
 
 
 func _process(_delta: float) -> void:

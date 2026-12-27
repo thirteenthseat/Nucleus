@@ -8,7 +8,7 @@ var _epoch: int = 0
 var _expected: Dictionary = {}
 var _ready_peers: Dictionary = {}
 
-func _ready() -> void:
+func _enter_tree() -> void:
 	multiplayer.peer_disconnected.connect(remove_peer)
 
 func _exit_tree() -> void:

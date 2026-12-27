@@ -17,11 +17,21 @@ var _enabled: bool = true
 var _latest_decision: Dictionary = {}
 
 
+func _enter_tree() -> void:
+	if is_node_ready():
+		_bind()
+
+
 func _ready() -> void:
 	if profile == null:
 		profile = NucleusAdaptivePerformanceProfile.new()
 	_policy = NucleusAdaptivePerformancePolicy.new(profile)
 	_enabled = start_enabled
+
+	_bind()
+
+
+func _bind() -> void:
 	if is_instance_valid(sampler):
 		if not sampler.snapshot_sampled.is_connected(submit_snapshot):
 			sampler.snapshot_sampled.connect(submit_snapshot)

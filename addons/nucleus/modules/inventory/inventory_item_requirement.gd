@@ -8,6 +8,11 @@ extends NucleusActionRequirement
 var amount: int = 1
 
 
+func _enter_tree() -> void:
+	if is_node_ready():
+		_bind()
+
+
 func _ready() -> void:
 	if inventory == null:
 		inventory = _find_inventory()
@@ -17,6 +22,13 @@ func _ready() -> void:
 			"%s requires a NucleusInventory." % get_path(),
 			&"InventoryItemRequirement",
 		)
+		return
+
+	_bind()
+
+
+func _bind() -> void:
+	if inventory == null:
 		return
 
 	inventory.changed.connect(_on_inventory_changed)

@@ -7,6 +7,11 @@ extends NucleusActionRequirement
 @export var blocked_states: Array[StringName] = []
 
 
+func _enter_tree() -> void:
+	if is_node_ready():
+		_bind()
+
+
 func _ready() -> void:
 	if state_machine == null:
 		state_machine = _find_state_machine()
@@ -16,6 +21,13 @@ func _ready() -> void:
 			"%s requires a NucleusStateMachine." % get_path(),
 			&"StateRequirement",
 		)
+		return
+
+	_bind()
+
+
+func _bind() -> void:
+	if state_machine == null:
 		return
 
 	state_machine.state_changed.connect(

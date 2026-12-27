@@ -68,16 +68,25 @@ var _air_jumps_used: int = 0
 var _was_on_floor: bool = false
 
 
+func _enter_tree() -> void:
+	if is_node_ready():
+		_bind()
+
+
 func _ready() -> void:
 	_resolve_dependencies()
 
+	_bind()
+
+	if body:
+		_was_on_floor = body.is_on_floor()
+
+
+func _bind() -> void:
 	if motion_input:
 		motion_input.input_event_received.connect(
 			_on_input_event
 		)
-
-	if body:
-		_was_on_floor = body.is_on_floor()
 
 
 func _exit_tree() -> void:

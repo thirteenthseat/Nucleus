@@ -7,6 +7,11 @@ extends NucleusActionRequirement
 @export_range(1, 999, 1, "or_greater") var minimum_rank: int = 1
 
 
+func _enter_tree() -> void:
+	if is_node_ready():
+		_bind()
+
+
 func _ready() -> void:
 	if unlock_graph == null:
 		NucleusLog.warning(
@@ -14,6 +19,14 @@ func _ready() -> void:
 			&"UnlockRequirement",
 		)
 		return
+
+	_bind()
+
+
+func _bind() -> void:
+	if unlock_graph == null:
+		return
+
 	if not unlock_graph.unlock_changed.is_connected(_on_unlock_changed):
 		unlock_graph.unlock_changed.connect(_on_unlock_changed)
 

@@ -11,6 +11,11 @@ extends NucleusSurfaceSource3D
 		update_configuration_warnings()
 
 
+func _enter_tree() -> void:
+	if is_node_ready():
+		_connect_profile(profile)
+
+
 func _ready() -> void:
 	_connect_profile(profile)
 

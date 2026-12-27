@@ -31,6 +31,12 @@ var _canvas: Node2D
 var _had_visible_stamps: bool = false
 
 
+func _enter_tree() -> void:
+	if is_node_ready() and not Engine.is_editor_hint():
+		_connect_buffer()
+		_request_redraw()
+
+
 func _ready() -> void:
 	_configure_viewport()
 

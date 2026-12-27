@@ -11,18 +11,31 @@ signal effective_scale_changed(value: float)
 @export var start_enabled: bool = false
 
 var _active: bool = false
+var _active_before_exit: bool = false
+
+
+func _enter_tree() -> void:
+	if is_node_ready():
+		_bind()
+		if _active_before_exit:
+			enable_binding()
 
 
 func _ready() -> void:
-	if is_instance_valid(controller):
-		controller.render_scale_recommended.connect(_on_recommendation)
-	if is_instance_valid(display_applier):
-		display_applier.temporary_render_scale_revoked.connect(_on_revoked)
+	_bind()
 	if start_enabled:
 		enable_binding()
 
 
+func _bind() -> void:
+	if is_instance_valid(controller):
+		controller.render_scale_recommended.connect(_on_recommendation)
+	if is_instance_valid(display_applier):
+		display_applier.temporary_render_scale_revoked.connect(_on_revoked)
+
+
 func _exit_tree() -> void:
+	_active_before_exit = _active
 	disable_binding()
 	if is_instance_valid(controller):
 		if controller.render_scale_recommended.is_connected(_on_recommendation):

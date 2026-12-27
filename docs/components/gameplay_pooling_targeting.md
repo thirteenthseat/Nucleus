@@ -27,6 +27,11 @@ reserve/acquire
 owns instances. 2D/3D spawners apply transform before activation so a pooled
 object cannot briefly wake at its previous location.
 
+The pool moves its instances in the tree on reserve and release. Components keep
+their connections and running timers when they move, so a cooldown or a status
+effect also survives a release: cancel it when `NucleusPoolable` says that the
+object was released or acquired.
+
 Pool reset must remove source-owned gameplay state before the next activation.
 
 ## Targeting model

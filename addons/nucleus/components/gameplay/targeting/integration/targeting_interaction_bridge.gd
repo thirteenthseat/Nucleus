@@ -10,6 +10,11 @@ extends Node
 var _tracker: NucleusInteractionCandidateTracker
 
 
+func _enter_tree() -> void:
+	if is_node_ready():
+		_bind()
+
+
 func _ready() -> void:
 	_resolve_dependencies()
 
@@ -23,6 +28,13 @@ func _ready() -> void:
 	_tracker = NucleusInteractionCandidateTracker.new(
 		interactor
 	)
+
+	_bind()
+
+
+func _bind() -> void:
+	if agent == null or _tracker == null:
+		return
 
 	agent.current_changed.connect(_on_current_changed)
 	agent.target_locked.connect(_on_lock_changed)

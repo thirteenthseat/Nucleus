@@ -90,6 +90,13 @@ var _has_state: bool = false
 var _dirty: bool = true
 
 
+func _enter_tree() -> void:
+	if is_node_ready() and not Engine.is_editor_hint():
+		_connect_clock()
+		_sync_scheduler_task()
+		refresh_now()
+
+
 func _ready() -> void:
 	if Engine.is_editor_hint():
 		return

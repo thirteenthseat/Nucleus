@@ -15,6 +15,11 @@ var damage_per_stack: float = 1.0
 @export var additional_tags: Array[StringName] = []
 
 
+func _enter_tree() -> void:
+	if is_node_ready():
+		_bind()
+
+
 func _ready() -> void:
 	_resolve_dependencies()
 
@@ -24,6 +29,13 @@ func _ready() -> void:
 			% get_path(),
 			&"StatusDamageTicker",
 		)
+		return
+
+	_bind()
+
+
+func _bind() -> void:
+	if status_container == null or receiver == null:
 		return
 
 	status_container.effect_ticked.connect(

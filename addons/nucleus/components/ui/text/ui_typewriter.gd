@@ -46,7 +46,8 @@ var _last_tick_usec: int = 0
 
 func _enter_tree() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
-	set_process(false)
+	_last_tick_usec = Time.get_ticks_usec()
+	set_process(_revealing)
 
 
 func _ready() -> void:

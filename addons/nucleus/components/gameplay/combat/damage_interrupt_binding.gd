@@ -9,6 +9,11 @@ extends Node
 @export var interrupt_priority: int = 1
 
 
+func _enter_tree() -> void:
+	if is_node_ready():
+		_bind()
+
+
 func _ready() -> void:
 	if resolver == null or channel == null:
 		NucleusLog.warning(
@@ -16,6 +21,14 @@ func _ready() -> void:
 			&"DamageInterrupt",
 		)
 		return
+
+	_bind()
+
+
+func _bind() -> void:
+	if resolver == null or channel == null:
+		return
+
 	if not resolver.damage_resolved.is_connected(_on_damage_resolved):
 		resolver.damage_resolved.connect(_on_damage_resolved)
 

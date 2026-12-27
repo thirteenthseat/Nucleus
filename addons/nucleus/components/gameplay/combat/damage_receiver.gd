@@ -37,6 +37,10 @@ var _invulnerability_timer: Timer
 
 
 func _enter_tree() -> void:
+	# Moving the node in the tree keeps its timer.
+	if _invulnerability_timer != null:
+		return
+
 	_invulnerability_timer = Timer.new()
 	_invulnerability_timer.name = "InvulnerabilityTimer"
 	_invulnerability_timer.one_shot = true

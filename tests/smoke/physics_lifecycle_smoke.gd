@@ -11,6 +11,8 @@ func _ready() -> void:
 	await _check_collision_release()
 	await _check_native_query_results()
 	await _check_scheduling()
+	await _check_sensor_reentry()
+	await _check_decal_reentry()
 	if _failures.is_empty():
 		print("Physics lifecycle composition: PASS")
 	else:
@@ -45,6 +47,76 @@ func _check_pool_sleep() -> void:
 			_failures.append("Acquired %s must restore awake baseline." % body.get_class())
 		body.queue_free()
 		await _ticks()
+
+
+## Moved in the tree, as a pool does, a sensor senses again what it already sensed.
+func _check_sensor_reentry() -> void:
+	for flat: bool in [true, false]:
+		var stage: Node = Node2D.new() if flat else Node3D.new()
+		var other: Node = Node2D.new() if flat else Node3D.new()
+		add_child(stage)
+		add_child(other)
+		var shape: Node = CollisionShape2D.new() if flat else CollisionShape3D.new()
+		shape.set("shape", RectangleShape2D.new() if flat else BoxShape3D.new())
+		var body: Node = CharacterBody2D.new() if flat else CharacterBody3D.new()
+		body.add_child(shape)
+		body.add_child(NucleusTargetable.new())
+		body.add_child(NucleusInteractable.new())
+		stage.add_child(body)
+		var ray: Node = RayCast2D.new() if flat else RayCast3D.new()
+		ray.set("position", Vector2(0, -40) if flat else Vector3(0, 4, 0))
+		ray.set("target_position", Vector2(0, 60) if flat else Vector3(0, -6, 0))
+		var ray_sensor: Node = (
+			NucleusTargetRaySensor2D.new() if flat else NucleusTargetRaySensor3D.new())
+		ray.add_child(ray_sensor)
+		var area_sensor: Node = (
+			NucleusTargetAreaSensor2D.new() if flat else NucleusTargetAreaSensor3D.new())
+		area_sensor.set("detect_areas", false)
+		area_sensor.add_child(shape.duplicate())
+		var interaction: Node = (
+			NucleusInteractionArea2D.new() if flat else NucleusInteractionArea3D.new())
+		interaction.add_child(shape.duplicate())
+		var interactor := NucleusInteractor.new()
+		stage.add_child(interactor)
+		interaction.set("interactor", interactor)
+		for sensor: Node in [ray_sensor, area_sensor]:
+			var agent := NucleusTargetingAgent.new()
+			stage.add_child(agent)
+			sensor.set("agent", agent)
+		stage.add_child(ray)
+		stage.add_child(area_sensor)
+		stage.add_child(interaction)
+		await _ticks(6)
+		for moved: bool in [false, true]:
+			if moved:
+				for node: Node in [ray, area_sensor, interaction]:
+					node.reparent(other)
+				await _ticks(6)
+			var when: String = "%s, moved: %s" % [body.get_class(), moved]
+			for sensor: Node in [ray_sensor, area_sensor]:
+				var agent := sensor.get("agent") as NucleusTargetingAgent
+				if agent.get_candidates().size() != 1:
+					_failures.append("%s must sense its target (%s)." % [sensor.get_class(), when])
+			if interactor.current == null:
+				_failures.append("The interaction area must find its interactable (%s)." % when)
+		stage.queue_free()
+		other.queue_free()
+		await _ticks()
+
+
+func _check_decal_reentry() -> void:
+	var decal := NucleusSmartDecal3D.new()
+	decal.fade_after = 0.1
+	decal.fade_duration = 0.05
+	add_child(decal)
+	var other := Node3D.new()
+	add_child(other)
+	decal.start_lifetime()
+	decal.reparent(other)
+	await get_tree().create_timer(0.4).timeout
+	if is_instance_valid(decal):
+		_failures.append("A decal that moved must still expire.")
+	other.queue_free()
 
 
 func _check_scheduling() -> void:

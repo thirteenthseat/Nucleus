@@ -89,6 +89,11 @@ var _last_emitted_intensity: float = -1.0
 var _connected_quality_profile: NucleusFxQualityProfile
 
 
+func _enter_tree() -> void:
+	if is_node_ready():
+		_connect_quality_profile()
+
+
 func _ready() -> void:
 	_connect_quality_profile()
 

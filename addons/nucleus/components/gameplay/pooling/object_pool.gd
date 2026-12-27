@@ -47,6 +47,8 @@ var _incremental_prewarm_running: bool = false
 
 
 func _enter_tree() -> void:
+	if _inactive_root != null:
+		return
 	_inactive_root = Node.new()
 	_inactive_root.name = "_PoolInactive"
 	add_child(_inactive_root)
@@ -66,6 +68,16 @@ func _ready() -> void:
 		)
 		return
 
+	_auto_prewarm()
+
+
+func _notification(what: int) -> void:
+	# Leaving the tree freed the instances, so a moved pool fills itself again.
+	if what == NOTIFICATION_POST_ENTER_TREE and is_node_ready():
+		_auto_prewarm()
+
+
+func _auto_prewarm() -> void:
 	if auto_prewarm and prewarm_count > 0:
 		if auto_prewarm_instances_per_frame > 0:
 			_run_auto_incremental_prewarm.call_deferred()
@@ -498,6 +510,7 @@ func _prune_invalid() -> void:
 
 func _free_owned_instances() -> void:
 	_incremental_prewarm_running = false
+	_prune_invalid()
 	var instances: Array[Node] = []
 
 	for instance: Node in _available:

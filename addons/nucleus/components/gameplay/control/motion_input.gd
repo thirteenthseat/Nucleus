@@ -32,6 +32,8 @@ signal local_player_input_changed(
 
 var local_player_input: NucleusLocalPlayerInput
 
+var _player_before_exit: NucleusLocalPlayerInput
+
 var _pointer_delta: Vector2 = Vector2.ZERO
 
 
@@ -42,7 +44,14 @@ func _input(event: InputEvent) -> void:
 	_route_event(event)
 
 
+func _enter_tree() -> void:
+	if _player_before_exit != null:
+		bind_local_player_input(_player_before_exit)
+		_player_before_exit = null
+
+
 func _exit_tree() -> void:
+	_player_before_exit = local_player_input
 	unbind_local_player_input()
 
 

@@ -33,6 +33,11 @@ var _stage_controls: Dictionary = {}
 var _screen_target: Control
 
 
+func _enter_tree() -> void:
+	if is_node_ready():
+		rebuild()
+
+
 func _ready() -> void:
 	rebuild()
 

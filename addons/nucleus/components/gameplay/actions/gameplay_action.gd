@@ -66,6 +66,13 @@ func _ready() -> void:
 	availability_changed.emit(_last_available)
 
 
+func _notification(what: int) -> void:
+	# The parts are in the tree again by now, so their checks can use it.
+	if what == NOTIFICATION_POST_ENTER_TREE and is_node_ready():
+		_connect_parts()
+		_refresh_availability()
+
+
 func _exit_tree() -> void:
 	_disconnect_parts()
 

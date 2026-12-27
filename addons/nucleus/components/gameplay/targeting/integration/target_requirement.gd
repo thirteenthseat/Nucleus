@@ -16,6 +16,11 @@ extends NucleusActionRequirement
 var _observed_target: NucleusTargetable
 
 
+func _enter_tree() -> void:
+	if is_node_ready():
+		_bind()
+
+
 func _ready() -> void:
 	if agent == null:
 		agent = NucleusTargetResolver.find_agent(self)
@@ -25,6 +30,13 @@ func _ready() -> void:
 			"%s requires a NucleusTargetingAgent." % get_path(),
 			&"TargetRequirement",
 		)
+		return
+
+	_bind()
+
+
+func _bind() -> void:
+	if agent == null:
 		return
 
 	agent.current_changed.connect(_on_targeting_changed)

@@ -236,6 +236,7 @@ var _traces: Array[Dictionary] = []
 var _diagnostic_history: Array[Dictionary] = []
 var _custom_probes: Dictionary = {}
 var _published_probe_names: Dictionary = {}
+var _published_probe_types: Dictionary = {}
 var _registered_summary_names: Array[StringName] = []
 var _latest_snapshot: NucleusPerformanceSnapshot
 var _latest_diagnostics: Array[NucleusPerformanceDiagnostic] = []
@@ -243,6 +244,11 @@ var _latest_diagnostics: Array[NucleusPerformanceDiagnostic] = []
 var _frame_intervals_ms: Array[float] = []
 var _frame_interval_sum_ms: float = 0.0
 var _frame_interval_max_ms: float = 0.0
+
+
+func _enter_tree() -> void:
+	if is_node_ready():
+		_publish_monitors()
 
 
 func _ready() -> void:
@@ -253,13 +259,31 @@ func _ready() -> void:
 		set_process(false)
 		return
 
-	if publish_summary_monitors:
-		_register_summary_monitors()
+	_publish_monitors()
 
 	if start_enabled:
 		start_sampling()
 	else:
 		set_process(false)
+
+
+func _publish_monitors() -> void:
+	if debug_build_only and not OS.is_debug_build():
+		return
+	if publish_summary_monitors:
+		_register_summary_monitors()
+	for id: StringName in _published_probe_types:
+		var monitor_name := _probe_monitor_name(id)
+		var callable: Callable = _custom_probes[id]
+		if (
+			_published_probe_names.has(id)
+			or Performance.has_custom_monitor(monitor_name)
+			or not callable.is_valid()
+		):
+			continue
+		var monitor_type: int = _published_probe_types[id]
+		Performance.add_custom_monitor(monitor_name, callable, [], monitor_type)
+		_published_probe_names[id] = monitor_name
 
 
 func _exit_tree() -> void:
@@ -373,12 +397,14 @@ func register_probe(
 			monitor_type,
 		)
 		_published_probe_names[id] = monitor_name
+		_published_probe_types[id] = monitor_type
 
 	return OK
 
 
 func unregister_probe(id: StringName) -> void:
 	_custom_probes.erase(id)
+	_published_probe_types.erase(id)
 
 	if not _published_probe_names.has(id):
 		return

@@ -63,6 +63,12 @@ extends Node
 		_apply_if_runtime()
 
 
+func _enter_tree() -> void:
+	if is_node_ready() and not Engine.is_editor_hint():
+		_connect_sources()
+		apply_now()
+
+
 func _ready() -> void:
 	if Engine.is_editor_hint():
 		return

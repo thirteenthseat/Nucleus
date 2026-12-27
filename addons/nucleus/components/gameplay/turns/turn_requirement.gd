@@ -6,9 +6,22 @@ extends NucleusActionRequirement
 @export var participant: NucleusTurnParticipant
 
 
+func _enter_tree() -> void:
+	if is_node_ready():
+		_bind()
+
+
 func _ready() -> void:
 	if session == null or participant == null:
 		return
+
+	_bind()
+
+
+func _bind() -> void:
+	if session == null or participant == null:
+		return
+
 	session.turn_started.connect(_on_turn_started)
 	session.turn_ended.connect(_on_turn_ended)
 	session.session_ended.connect(_on_session_ended)

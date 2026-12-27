@@ -19,7 +19,16 @@ var _bound_save_session: NucleusSaveSession
 var _bound_participant_id: StringName = &""
 
 
+func _enter_tree() -> void:
+	if is_node_ready():
+		_bind()
+
+
 func _ready() -> void:
+	_bind()
+
+
+func _bind() -> void:
 	if not get_tree().node_added.is_connected(_on_node_added):
 		get_tree().node_added.connect(_on_node_added)
 

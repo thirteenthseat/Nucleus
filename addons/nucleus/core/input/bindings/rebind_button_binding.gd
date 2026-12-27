@@ -33,6 +33,10 @@ var joypad_axis_capture_threshold: float = 0.7
 @export var unbound_text: String = "Unbound"
 
 
+func _enter_tree() -> void:
+	if is_node_ready():
+		_bind()
+
 
 func _ready() -> void:
 	if target == null:
@@ -53,6 +57,13 @@ func _ready() -> void:
 		return
 
 	_resolve_capture()
+
+	_bind()
+
+
+func _bind() -> void:
+	if target == null or capture == null or action == &"":
+		return
 
 	target.pressed.connect(begin_rebind)
 	NucleusInput.action_binding_changed.connect(

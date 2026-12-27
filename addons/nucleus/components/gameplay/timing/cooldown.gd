@@ -32,6 +32,9 @@ var _manual_total: float = 0.0
 
 
 func _enter_tree() -> void:
+	# Moving the node in the tree keeps its timer.
+	if _timer != null:
+		return
 	_timer = Timer.new()
 	_timer.name = "CooldownTimer"
 	_timer.one_shot = true

@@ -16,6 +16,14 @@ signal capabilities_changed
 @export var use_standalone_fallback: bool = true
 
 var _owned_fallback: NucleusNullPlatformProvider
+var _initialized_before_exit: bool = false
+
+
+func _enter_tree() -> void:
+	if is_node_ready():
+		_connect_provider()
+		if _initialized_before_exit:
+			initialize_provider()
 
 
 func _ready() -> void:
@@ -27,6 +35,7 @@ func _ready() -> void:
 
 
 func _exit_tree() -> void:
+	_initialized_before_exit = provider != null and provider.is_initialized()
 	_disconnect_provider()
 
 	if provider != null and provider.is_initialized():

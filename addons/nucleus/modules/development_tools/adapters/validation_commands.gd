@@ -63,6 +63,8 @@ func _exit_tree() -> void:
 		return
 	for id: StringName in _registered_ids:
 		_registry.unregister_command(id)
+	_registered_ids.clear()
+	request_ready()
 
 
 func _register(command: NucleusDevelopmentCommand) -> void:

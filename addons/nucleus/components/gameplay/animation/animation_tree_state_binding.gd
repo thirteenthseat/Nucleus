@@ -30,6 +30,11 @@ extends Node
 var _map: Dictionary[StringName, StringName] = {}
 
 
+func _enter_tree() -> void:
+	if is_node_ready() and not Engine.is_editor_hint():
+		_bind()
+
+
 func _ready() -> void:
 	if Engine.is_editor_hint():
 		return
@@ -46,6 +51,13 @@ func _ready() -> void:
 
 	if activate_tree_on_ready:
 		animation_tree.active = true
+
+	_bind()
+
+
+func _bind() -> void:
+	if state_machine == null or animation_tree == null:
+		return
 
 	state_machine.state_changed.connect(_on_state_changed)
 	state_machine.states_initialized.connect(_on_states_initialized)

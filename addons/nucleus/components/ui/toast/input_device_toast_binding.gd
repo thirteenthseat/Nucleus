@@ -20,6 +20,11 @@ var duration: float = 3.0
 @export var priority: int = 10
 
 
+func _enter_tree() -> void:
+	if is_node_ready():
+		_bind()
+
+
 func _ready() -> void:
 	_resolve_host()
 
@@ -28,6 +33,13 @@ func _ready() -> void:
 			"%s requires a NucleusUIToastHost." % get_path(),
 			&"InputDeviceToast",
 		)
+		return
+
+	_bind()
+
+
+func _bind() -> void:
+	if toast_host == null:
 		return
 
 	NucleusInput.gamepad_connected.connect(_on_gamepad_connected)

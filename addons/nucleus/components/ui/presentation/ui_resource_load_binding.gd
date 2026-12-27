@@ -30,6 +30,11 @@ var _pending_processed: int = 0
 var _pending_total: int = 0
 
 
+func _enter_tree() -> void:
+	if is_node_ready():
+		_bind()
+
+
 func _ready() -> void:
 	if source == null:
 		source = get_parent() as NucleusResourceLoadQueue
@@ -46,6 +51,13 @@ func _ready() -> void:
 			"%s requires at least one loading presentation target." % get_path(),
 			&"UIResourceLoadBinding",
 		)
+		return
+
+	_bind()
+
+
+func _bind() -> void:
+	if source == null or not _has_presentation_target():
 		return
 
 	_connect_source()

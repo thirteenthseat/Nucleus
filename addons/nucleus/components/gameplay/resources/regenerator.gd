@@ -41,6 +41,9 @@ var _delay_timer: Timer
 func _enter_tree() -> void:
 	if Engine.is_editor_hint():
 		return
+	# Moving the node in the tree keeps its timers.
+	if _tick_timer != null:
+		return
 
 	_tick_timer = Timer.new()
 	_tick_timer.name = "RegenerationTickTimer"

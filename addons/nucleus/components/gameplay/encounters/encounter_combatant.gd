@@ -11,6 +11,11 @@ signal defeated(instance_id: StringName, participant_id: StringName)
 var _reported: bool = false
 
 
+func _enter_tree() -> void:
+	if is_node_ready() and health != null:
+		health.depleted.connect(_on_depleted)
+
+
 func _ready() -> void:
 	if health != null:
 		health.depleted.connect(_on_depleted)

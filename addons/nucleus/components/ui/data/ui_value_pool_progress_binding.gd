@@ -11,6 +11,12 @@ extends Node
 @export var snap_initial: bool = true
 
 
+func _enter_tree() -> void:
+	if is_node_ready():
+		_bind()
+		_refresh_initial.call_deferred()
+
+
 func _ready() -> void:
 	if target == null:
 		target = get_parent() as NucleusUIProgressFeedback
@@ -22,11 +28,17 @@ func _ready() -> void:
 		)
 		return
 
-	source.value_changed.connect(_on_value_changed)
-	source.limits_changed.connect(_on_limits_changed)
-
+	_bind()
 	if snap_initial:
 		call_deferred("_refresh_initial")
+
+
+func _bind() -> void:
+	if not _is_configured():
+		return
+
+	source.value_changed.connect(_on_value_changed)
+	source.limits_changed.connect(_on_limits_changed)
 
 
 func _exit_tree() -> void:

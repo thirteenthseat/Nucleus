@@ -40,9 +40,18 @@ var player: NucleusLocalPlayerInput:
 			refresh()
 
 
+func _enter_tree() -> void:
+	if is_node_ready():
+		_bind()
+
+
 func _ready() -> void:
 	_resolve_targets()
 
+	_bind()
+
+
+func _bind() -> void:
 	NucleusInput.input_source_changed.connect(_on_input_source_changed)
 	NucleusInput.active_gamepad_changed.connect(_on_active_gamepad_changed)
 	NucleusInput.action_binding_changed.connect(_on_action_binding_changed)

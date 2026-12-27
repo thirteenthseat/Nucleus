@@ -36,6 +36,11 @@ var _rng := RandomNumberGenerator.new()
 var _wait_remaining: float = 0.0
 
 
+func _enter_tree() -> void:
+	if is_node_ready() and not Engine.is_editor_hint():
+		_connect_follower()
+
+
 func _ready() -> void:
 	if Engine.is_editor_hint():
 		set_physics_process(false)

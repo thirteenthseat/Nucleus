@@ -16,6 +16,11 @@ signal execution_finished(
 @export var disable_when_unavailable: bool = true
 
 
+func _enter_tree() -> void:
+	if is_node_ready():
+		_bind()
+
+
 func _ready() -> void:
 	if target == null:
 		target = get_parent() as BaseButton
@@ -39,6 +44,13 @@ func _ready() -> void:
 
 	if context_root == null:
 		context_root = self
+
+	_bind()
+
+
+func _bind() -> void:
+	if target == null or gameplay_action == null:
+		return
 
 	target.pressed.connect(_on_pressed)
 	gameplay_action.availability_changed.connect(

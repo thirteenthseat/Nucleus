@@ -32,16 +32,22 @@ var _gamepad_to_player: Dictionary[int, int] = {}
 
 func _enter_tree() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
+	if is_node_ready():
+		_bind()
 
 
 func _ready() -> void:
+	_bind()
+
+	if reserve_keyboard_mouse_player:
+		join_keyboard_mouse(keyboard_mouse_player_index)
+
+
+func _bind() -> void:
 	NucleusInput.gamepad_connected.connect(_on_gamepad_connected)
 	NucleusInput.gamepad_disconnected.connect(_on_gamepad_disconnected)
 	NucleusInput.input_source_changed.connect(_on_input_source_changed)
 	NucleusInput.active_gamepad_changed.connect(_on_active_gamepad_changed)
-
-	if reserve_keyboard_mouse_player:
-		join_keyboard_mouse(keyboard_mouse_player_index)
 
 
 func _exit_tree() -> void:

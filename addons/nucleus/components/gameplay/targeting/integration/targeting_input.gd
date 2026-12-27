@@ -22,6 +22,11 @@ extends Node
 var _using_motion_stream: bool = false
 
 
+func _enter_tree() -> void:
+	if is_node_ready():
+		_bind()
+
+
 func _ready() -> void:
 	if agent == null:
 		agent = NucleusTargetResolver.find_agent(self)
@@ -34,6 +39,13 @@ func _ready() -> void:
 			"%s requires a NucleusTargetingAgent." % get_path(),
 			&"TargetingInput",
 		)
+		return
+
+	_bind()
+
+
+func _bind() -> void:
+	if agent == null:
 		return
 
 	if motion_input:

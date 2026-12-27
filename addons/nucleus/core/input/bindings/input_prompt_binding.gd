@@ -23,6 +23,11 @@ var player: NucleusLocalPlayerInput:
 			_update_text()
 
 
+func _enter_tree() -> void:
+	if is_node_ready():
+		_bind()
+
+
 func _ready() -> void:
 	if target == null:
 		target = get_parent() as Label
@@ -41,6 +46,10 @@ func _ready() -> void:
 	NucleusInput.action_binding_changed.connect(
 		_on_action_binding_changed
 	)
+	_bind()
+
+
+func _bind() -> void:
 	if player != null and not player.device_changed.is_connected(_on_player_device_changed):
 		player.device_changed.connect(_on_player_device_changed)
 

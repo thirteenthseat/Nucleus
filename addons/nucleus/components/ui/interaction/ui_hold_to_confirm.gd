@@ -44,6 +44,11 @@ func _ready() -> void:
 	_set_progress(0.0)
 
 
+func _exit_tree() -> void:
+	# The button release may never arrive, and a hold must not complete by itself.
+	cancel()
+
+
 func _process(_delta: float) -> void:
 	if not _holding:
 		set_process(false)

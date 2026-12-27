@@ -13,6 +13,11 @@ extends Node
 var _blocker_id: StringName
 
 
+func _enter_tree() -> void:
+	if is_node_ready():
+		_bind()
+
+
 func _ready() -> void:
 	_resolve_dependencies()
 
@@ -33,6 +38,13 @@ func _ready() -> void:
 	_blocker_id = StringName(
 		"status_gate:%s" % get_instance_id()
 	)
+
+	_bind()
+
+
+func _bind() -> void:
+	if status_container == null or action_set == null or _blocker_id == &"":
+		return
 
 	status_container.effects_changed.connect(_refresh)
 	action_set.action_registered.connect(

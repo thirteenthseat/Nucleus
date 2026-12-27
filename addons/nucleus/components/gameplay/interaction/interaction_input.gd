@@ -17,6 +17,8 @@ signal interaction_input(
 
 var local_player_input: NucleusLocalPlayerInput
 
+var _player_before_exit: NucleusLocalPlayerInput
+
 
 func _ready() -> void:
 	if interactor == null:
@@ -29,7 +31,14 @@ func _ready() -> void:
 		)
 
 
+func _enter_tree() -> void:
+	if _player_before_exit != null:
+		bind_local_player_input(_player_before_exit)
+		_player_before_exit = null
+
+
 func _exit_tree() -> void:
+	_player_before_exit = local_player_input
 	unbind_local_player_input()
 
 

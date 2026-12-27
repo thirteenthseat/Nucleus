@@ -50,6 +50,9 @@ func _ready() -> void:
 func _exit_tree() -> void:
 	if _tracker:
 		_tracker.clear()
+	# Back in the tree, the same collider has to be sensed again.
+	_current_collider = null
+	_current_target = null
 
 
 func _physics_process(_delta: float) -> void:

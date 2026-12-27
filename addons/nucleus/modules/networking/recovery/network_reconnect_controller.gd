@@ -44,6 +44,8 @@ var _owns_connection: bool = false
 
 func _enter_tree() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
+	if is_node_ready():
+		_connect_handler_signals()
 
 
 func _ready() -> void:

@@ -11,6 +11,11 @@ var reserve: float = 0.0
 var _last_paid_amount: float = 0.0
 
 
+func _enter_tree() -> void:
+	if is_node_ready():
+		_bind()
+
+
 func _ready() -> void:
 	if target_pool == null:
 		target_pool = _find_value_pool()
@@ -20,6 +25,13 @@ func _ready() -> void:
 			"%s requires a NucleusValuePool." % get_path(),
 			&"ValuePoolCost",
 		)
+		return
+
+	_bind()
+
+
+func _bind() -> void:
+	if target_pool == null:
 		return
 
 	target_pool.value_changed.connect(

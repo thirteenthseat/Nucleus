@@ -17,9 +17,21 @@ var _previous_mode: int = Input.MOUSE_MODE_VISIBLE
 var _resume_should_capture: bool = false
 
 
+func _enter_tree() -> void:
+	if is_node_ready():
+		_bind()
+
+
 func _ready() -> void:
 	_previous_mode = NucleusCursor.get_mode()
 
+	_bind()
+
+	if capture_on_ready:
+		capture()
+
+
+func _bind() -> void:
 	if release_on_application_pause:
 		NucleusApp.application_paused.connect(
 			_on_application_paused
@@ -29,9 +41,6 @@ func _ready() -> void:
 		NucleusApp.application_resumed.connect(
 			_on_application_resumed
 		)
-
-	if capture_on_ready:
-		capture()
 
 
 func _exit_tree() -> void:

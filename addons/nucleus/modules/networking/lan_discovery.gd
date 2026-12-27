@@ -28,6 +28,8 @@ var _timer: Timer
 func _enter_tree() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 
+	if _timer != null:
+		return
 	_timer = Timer.new()
 	_timer.name = "LanBroadcastTimer"
 	_timer.one_shot = false

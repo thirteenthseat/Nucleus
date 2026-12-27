@@ -27,10 +27,19 @@ signal transition_failed(
 @export var fallback_state_id: StringName = &""
 
 
+func _enter_tree() -> void:
+	if is_node_ready() and not Engine.is_editor_hint():
+		_bind()
+
+
 func _ready() -> void:
 	if Engine.is_editor_hint():
 		return
 
+	_bind()
+
+
+func _bind() -> void:
 	if (
 		brain != null
 		and not brain.decision_changed.is_connected(

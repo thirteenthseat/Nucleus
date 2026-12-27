@@ -62,7 +62,16 @@ var _accumulated_delta: float = 0.0
 var _manual_interval: float = 0.0
 
 
+func _enter_tree() -> void:
+	if is_node_ready():
+		_bind()
+
+
 func _ready() -> void:
+	_bind()
+
+
+func _bind() -> void:
 	_capture_animation_tree_mode()
 	_capture_modifier_states()
 	_connect_profile()

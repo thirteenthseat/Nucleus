@@ -14,9 +14,19 @@ var high_contrast_enabled: bool = false
 var _initialized: bool = false
 
 
+func _enter_tree() -> void:
+	if is_node_ready():
+		_bind()
+		refresh()
+
+
 func _ready() -> void:
-	NucleusSettings.setting_changed.connect(_on_setting_changed)
+	_bind()
 	refresh(true)
+
+
+func _bind() -> void:
+	NucleusSettings.setting_changed.connect(_on_setting_changed)
 
 
 func _exit_tree() -> void:

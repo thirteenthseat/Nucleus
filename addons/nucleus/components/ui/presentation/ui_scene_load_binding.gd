@@ -14,12 +14,24 @@ signal loading_finished(scene_path: String, succeeded: bool)
 @export var reset_after_finish: bool = false
 
 
+func _enter_tree() -> void:
+	if is_node_ready():
+		_bind()
+
+
 func _ready() -> void:
 	if progress_feedback == null and progress_target == null:
 		NucleusLog.error(
 			"%s requires a progress feedback component or Range." % get_path(),
 			&"UISceneLoadBinding",
 		)
+		return
+
+	_bind()
+
+
+func _bind() -> void:
+	if progress_feedback == null and progress_target == null:
 		return
 
 	NucleusSceneFlow.transition_started.connect(_on_transition_started)

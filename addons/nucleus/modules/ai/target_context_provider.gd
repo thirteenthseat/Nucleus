@@ -24,6 +24,11 @@ extends NucleusAIContextProvider
 @export var target_distance_key: StringName = &"target_distance"
 
 
+func _enter_tree() -> void:
+	if is_node_ready() and not Engine.is_editor_hint():
+		_connect_targeting_agent()
+
+
 func _ready() -> void:
 	if Engine.is_editor_hint():
 		return

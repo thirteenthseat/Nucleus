@@ -18,22 +18,37 @@ const _OWNER_KEY: StringName = &"nucleus_adaptive_world_workload_owner"
 @export var start_enabled: bool = false
 
 var _enabled: bool = false
+var _enabled_before_exit: bool = false
 var _entries: Array[Dictionary] = []
 var _pressure: float = 0.0
+
+
+func _notification(what: int) -> void:
+	# Targets that move with it are in the tree again by now.
+	if what == NOTIFICATION_POST_ENTER_TREE and is_node_ready():
+		_bind()
+		if _enabled_before_exit:
+			enable_binding()
 
 
 func _ready() -> void:
 	if profile == null:
 		profile = NucleusAdaptiveWorldWorkloadProfile.new()
-	if is_instance_valid(controller):
-		controller.decision_observed.connect(_on_decision)
-		controller.adaptation_enabled_changed.connect(_on_controller_enabled)
-		controller.observation_reset.connect(_on_controller_reset)
+
+	_bind()
 	if start_enabled:
 		enable_binding()
 
 
+func _bind() -> void:
+	if is_instance_valid(controller):
+		controller.decision_observed.connect(_on_decision)
+		controller.adaptation_enabled_changed.connect(_on_controller_enabled)
+		controller.observation_reset.connect(_on_controller_reset)
+
+
 func _exit_tree() -> void:
+	_enabled_before_exit = _enabled
 	disable_binding()
 	if is_instance_valid(controller):
 		if controller.decision_observed.is_connected(_on_decision):
