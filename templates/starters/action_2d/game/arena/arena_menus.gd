@@ -30,7 +30,8 @@ func _unhandled_input(event: InputEvent) -> void:
 
 
 func _pause() -> void:
-	if not arena.director.running or NucleusSceneFlow.is_busy():
+	# Already paused, perhaps in the settings: nothing to open on top.
+	if get_tree().paused or not arena.director.running or NucleusSceneFlow.is_busy():
 		return
 	get_tree().paused = true
 	pause_screen.show()

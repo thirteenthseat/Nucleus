@@ -26,7 +26,8 @@
   ]
  ],
  "renamed": {
-  "gitignore": ".gitignore"
+  "gitignore": ".gitignore",
+  "presets.cfg": "export_presets.cfg"
  },
  "view_files": [
   "arena_view.gd",

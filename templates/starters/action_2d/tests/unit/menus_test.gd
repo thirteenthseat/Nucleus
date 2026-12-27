@@ -100,6 +100,8 @@ func _test_pause() -> void:
 	screen.settings_requested.emit()
 	var settings := arena.get_node("Menus/SettingsScreen") as NucleusUIScreen
 	expect_true(settings.visible and not screen.visible, "Settings take the place of the pause.")
+	NucleusInput.gamepad_disconnected.emit(0, "pad")
+	expect_false(screen.visible, "Losing the pad there does not open the pause on top.")
 	settings.back_requested.emit()
 	await next_frame()
 	expect_true(tree.paused and screen.visible, "And give it back, still paused.")
