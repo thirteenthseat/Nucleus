@@ -3,6 +3,8 @@
 from __future__ import annotations
 
 import argparse
+import json
+import os
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 import shutil
@@ -40,6 +42,56 @@ func _ready() -> void:
 	rows.add_child(keys)
 	push(screen)
 '''
+
+
+def check_agent_commands(game: Path, engine: str) -> None:
+    """`check` and `test` against the real engine: they pass, and they fail when they must."""
+    def kit(*flags: str) -> tuple[int, dict]:
+        done = subprocess.run(
+            [sys.executable, str(game / "addons/nucleus/agent/nucleus.py"), *flags, "--json"],
+            env=os.environ | {"GODOT": engine}, capture_output=True, text=True, timeout=400)
+        assert done.stdout, done.stderr
+        return done.returncode, json.loads(done.stdout)
+
+    bad = game / "game/bad.gd"
+    code, report = kit("check")
+    assert code == 1 and "belongs to NucleusSettings" in report["data"]["errors"][0], report
+    bad.write_text("extends Node\n\n\nfunc half(a: int) -> int:\n\treturn a / 2\n", encoding="utf-8")
+    code, report = kit("check")
+    assert code == 1 and not report["data"]["errors"], report
+    assert report["data"]["warnings"][0].startswith("game/bad.gd:5"), report
+    assert kit("check", "--allow-warnings")[0] == 0
+    bad.write_text("extends Node\nvar a: int = nothing\n", encoding="utf-8")
+    code, report = kit("check")
+    assert code == 1 and any("bad.gd" in line for line in report["data"]["errors"]), report
+    bad.write_text("class_name Purse\nextends RefCounted\n\n\nstatic func coins() -> int:\n"
+                   "\treturn 3\n", encoding="utf-8")
+    assert kit("check")[0] == 0, kit("check")
+
+    unit = game / "tests/unit"
+    (unit / "purse_test.gd").write_text(
+        'extends "res://tests/test_case.gd"\n\n\nfunc run() -> Dictionary:\n'
+        '\texpect_equal(Purse.coins(), 3, "Coins.")\n\treturn finish()\n', encoding="utf-8")
+    (unit / "apart_test.gd").write_text(
+        'extends "res://tests/test_case.gd"\n\n\nfunc run() -> Dictionary:\n'
+        '\texpect_true(true, "Alone.")\n\treturn finish()\n', encoding="utf-8")
+    code, report = kit("test")
+    assert code == 0 and report["data"]["suites"] == [
+        "apart_test.gd", "architecture_test.gd", "purse_test.gd"], report
+    assert kit("test")[1]["data"]["suites"] == []
+    source = bad.read_text(encoding="utf-8")
+    bad.write_text(source.replace("return 3", "return 2"), encoding="utf-8")
+    code, report = kit("test")
+    assert code == 1 and report["data"]["failed"] == ["purse_test.gd"], report
+    assert "apart_test.gd" not in report["data"]["suites"], report
+    bad.write_text(source.replace("return 3", "return [][1]"), encoding="utf-8")
+    code, report = kit("test")
+    assert code == 1 and report["data"]["failed"] == ["purse_test.gd"], report
+    bad.write_text(source, encoding="utf-8")
+    assert kit("test")[0] == 0, "A suite that failed comes back until it passes"
+    assert kit("test", "missing_test.gd")[0] == 2
+    assert not list((game / "addons").rglob("__pycache__"))
+    print("Nucleus agent kit, check and test: PASS")
 
 
 def main() -> None:
@@ -93,6 +145,7 @@ def main() -> None:
         (game / "game/bad.gd").write_text(
             "extends Node\n\n\nfunc _ready() -> void:\n\tEngine.max_fps = 30\n", encoding="utf-8")
         expect(run(suite), 1, "res://game/bad.gd:5 belongs to NucleusSettings")
+        check_agent_commands(game, engine)
     print("Nucleus game kit: PASS")
 
 

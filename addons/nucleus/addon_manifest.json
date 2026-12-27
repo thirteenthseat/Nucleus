@@ -40,6 +40,12 @@
       "dimension": "shared",
       "dependencies": []
     },
+    "agent/commands/check.py": {
+      "sha256": "f4cf034d86920bcee9a16c9ed6d05b526f5311920e7a8a9bea8e48dc0c9842d8",
+      "size": 3361,
+      "dimension": "shared",
+      "dependencies": []
+    },
     "agent/commands/doctor.py": {
       "sha256": "c46380347cc4c6432a82a31a0c4e1121c97a7c6788b74623e7f1d5eab87e9b96",
       "size": 5730,
@@ -49,6 +55,12 @@
     "agent/commands/find.py": {
       "sha256": "19a00853425e76c290eb805b1c370bcaa676a8670f5d22e0445c91c469d0b79e",
       "size": 2120,
+      "dimension": "shared",
+      "dependencies": []
+    },
+    "agent/commands/test.py": {
+      "sha256": "0d6d583757ed4db3954550efec85d48600f018b091ceb53c0b8f15eb1d226e1c",
+      "size": 6867,
       "dimension": "shared",
       "dependencies": []
     },
@@ -64,15 +76,27 @@
       "dimension": "shared",
       "dependencies": []
     },
+    "agent/godot/compile.gd": {
+      "sha256": "a202dad3c0de920b5bafe5180d754f5d76c0cff21613cc2503a80ec7911eef8d",
+      "size": 755,
+      "dimension": "shared",
+      "dependencies": []
+    },
     "agent/kit/__init__.py": {
       "sha256": "01d490f661c00bde866194c03aaeb8b7d8b28bacc508e827f370cdbf34b60971",
       "size": 61,
       "dimension": "shared",
       "dependencies": []
     },
+    "agent/kit/affected.py": {
+      "sha256": "ebb9365f00f54f930908c8762c742be06b061762c209498d62979c7c96e12709",
+      "size": 5090,
+      "dimension": "shared",
+      "dependencies": []
+    },
     "agent/kit/engine.py": {
-      "sha256": "6b1086d0272975f000cb8d04d2d10f67facd648da72e1c6900f69a1c747891e4",
-      "size": 1760,
+      "sha256": "4857f16f4845576399b3715988cfe92f303313786cdc6e2cc9b39f9e2f1f5427",
+      "size": 5001,
       "dimension": "shared",
       "dependencies": []
     },
@@ -89,8 +113,8 @@
       "dependencies": []
     },
     "agent/kit/project.py": {
-      "sha256": "a13f36069218aa9c7f77888da5909eb2d664192df96e306f14f3e193fa5cd276",
-      "size": 3257,
+      "sha256": "edada2f56554e32cdfa02747c9626ec4e9724c2e99fd616dc0cf1acf9e36d337",
+      "size": 4614,
       "dimension": "shared",
       "dependencies": []
     },
@@ -11277,11 +11301,15 @@
       "agent/.gdignore",
       "agent/commands/__init__.py",
       "agent/commands/api.py",
+      "agent/commands/check.py",
       "agent/commands/doctor.py",
       "agent/commands/find.py",
+      "agent/commands/test.py",
       "agent/data/routes.json",
       "agent/data/synonyms.json",
+      "agent/godot/compile.gd",
       "agent/kit/__init__.py",
+      "agent/kit/affected.py",
       "agent/kit/engine.py",
       "agent/kit/errors.py",
       "agent/kit/index.py",
@@ -12539,11 +12567,15 @@
       "agent/.gdignore",
       "agent/commands/__init__.py",
       "agent/commands/api.py",
+      "agent/commands/check.py",
       "agent/commands/doctor.py",
       "agent/commands/find.py",
+      "agent/commands/test.py",
       "agent/data/routes.json",
       "agent/data/synonyms.json",
+      "agent/godot/compile.gd",
       "agent/kit/__init__.py",
+      "agent/kit/affected.py",
       "agent/kit/engine.py",
       "agent/kit/errors.py",
       "agent/kit/index.py",
@@ -13521,11 +13553,15 @@
       "agent/.gdignore",
       "agent/commands/__init__.py",
       "agent/commands/api.py",
+      "agent/commands/check.py",
       "agent/commands/doctor.py",
       "agent/commands/find.py",
+      "agent/commands/test.py",
       "agent/data/routes.json",
       "agent/data/synonyms.json",
+      "agent/godot/compile.gd",
       "agent/kit/__init__.py",
+      "agent/kit/affected.py",
       "agent/kit/engine.py",
       "agent/kit/errors.py",
       "agent/kit/index.py",

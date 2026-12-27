@@ -67,8 +67,9 @@ your own: implement the smallest version that keeps it open and ask.
 ## Verify and deliver
 
 ```bash
-godot --headless --path . --import
-godot --headless --path . res://tests/test_runner.tscn            # -- --suites=a_test.gd
+python addons/nucleus/agent/nucleus.py check          # errors, warnings and the rules above
+python addons/nucleus/agent/nucleus.py test           # what your change may break; --all before a merge
+godot --headless --path . res://tests/test_runner.tscn            # the same suites, without Python
 godot --path . res://tests/walkthrough/main_walkthrough.tscn      # -- --out=<folder>
 ```
 

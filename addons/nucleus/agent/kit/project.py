@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 from dataclasses import dataclass, field
+import os
 from pathlib import Path
 import re
 import tomllib
@@ -9,7 +10,8 @@ import tomllib
 from kit.errors import KitError
 
 SETTINGS = 'agent.toml'
-KNOWN_SETTINGS = {'engine': str}
+# What a game may set, and what it means when it does not.
+KNOWN_SETTINGS = {'engine': '', 'suites': 'tests/unit', 'runner': 'tests/test_runner.tscn'}
 AUTOLOADS = {
     'NucleusApp': 'core/application/application.gd',
     'NucleusSettings': 'core/settings/settings.tscn',
@@ -49,9 +51,37 @@ class Project:
             if key not in KNOWN_SETTINGS:
                 raise KitError(f'{SETTINGS} has an unknown setting "{key}". '
                                f'Known: {", ".join(KNOWN_SETTINGS)}')
-            if not isinstance(value, KNOWN_SETTINGS[key]):
+            if not isinstance(value, str):
                 raise KitError(f'{SETTINGS}: "{key}" must be text')
         return settings
+
+    def setting(self, name: str) -> str:
+        return self.settings.get(name, KNOWN_SETTINGS[name])
+
+    def work(self) -> Path:
+        """Folder for logs and records, shared with the addon manager and ignored by Godot."""
+        folder = self.root / '.nucleus'
+        (folder / 'agent').mkdir(parents=True, exist_ok=True)
+        (folder / '.gdignore').touch()
+        ignored = folder / 'agent/.gitignore'
+        if not ignored.exists():
+            ignored.write_text('*\n', encoding='utf-8')
+        return folder / 'agent'
+
+    def files(self) -> list[str]:
+        """Every source file that Godot can see, from the root of the project."""
+        found = []
+        for folder, folders, names in os.walk(self.root):
+            here = Path(folder)
+            # Not even its subfolders exist for the engine.
+            if '.gdignore' in names:
+                folders.clear()
+                continue
+            folders[:] = sorted(name for name in folders if not name.startswith('.'))
+            if here == self.root:
+                folders[:] = [name for name in folders if name not in OUTSIDE - {'addons'}]
+            found += [(here / name).relative_to(self.root).as_posix() for name in sorted(names)]
+        return found
 
     def configuration(self) -> str:
         return (self.root / 'project.godot').read_text(encoding='utf-8', errors='replace')

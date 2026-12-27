@@ -13,7 +13,7 @@ ADDON = ROOT / 'addons/nucleus'
 BANK = Path(__file__).with_name('agent_find_bank.json')
 sys.dont_write_bytecode = True
 sys.path.insert(0, str(ADDON / 'agent'))
-from kit import engine, index, report, surface  # noqa: E402
+from kit import affected, engine, index, report, surface  # noqa: E402
 from kit.errors import KitError  # noqa: E402
 from kit.project import AUTOLOADS, Project  # noqa: E402
 
@@ -173,6 +173,80 @@ class Engine(unittest.TestCase):
                 engine.locate(project, {'GODOT': str(root / 'gone')})
             with self.assertRaises(KitError):
                 engine.locate(Project(root, ADDON, {}), {'PATH': ''})
+
+
+class EngineOutput(unittest.TestCase):
+    def test_problems_carry_their_place_once(self):
+        text = ('WARNING: Integer division.\n     at: f (res://game/a.gd:4)\n' * 2
+                + 'ERROR: Failed loading resource: res://b.tres.\n   at: x (core/io.cpp:3)\n')
+        self.assertEqual(engine.problems(text), [
+            'game/a.gd:4  WARNING: Integer division.',
+            'ERROR: Failed loading resource: res://b.tres.'])
+
+    def test_a_script_error_is_a_failure_with_code_zero(self):
+        self.assertTrue(engine.Outcome(0, 'SCRIPT ERROR: Invalid call.', 1.0).broken)
+        self.assertTrue(engine.Outcome(0, '', 1.0, timed_out=True).broken)
+        self.assertFalse(engine.Outcome(0, 'ERROR: expected by a test', 1.0).broken)
+
+
+    @unittest.skipIf(os.name == 'nt', 'The fake engine is a POSIX script')
+    def test_the_limit_ends_children_too(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            fake = root / 'fake'
+            fake.write_text('#!/bin/sh\nsleep 30 & echo $! > "$0.pid"\nwait\n')
+            fake.chmod(0o755)
+            done = engine.run(Project(root, ADDON, {}), fake, [], 1)
+            self.assertTrue(done.timed_out)
+            self.assertLess(done.seconds, 10)
+            child = Path(f'/proc/{(root / "fake.pid").read_text().strip()}/stat')
+            if child.exists():  # A container may leave it as a zombie.
+                self.assertEqual(child.read_text().rsplit(')', 1)[1].split()[0], 'Z')
+
+
+class Affected(unittest.TestCase):
+    FILES = {
+        'project.godot': '', 'addons/x/x.gd': 'class_name X\n',
+        'tests/test_case.gd': 'extends RefCounted\nvar a: Loner\n',
+        'tests/helper.gd': 'const C := preload("res://game/catalog.gd")\n',
+        'tests/unit/card_test.gd': 'extends "res://tests/test_case.gd"\n'
+                                   'const H := preload("res://tests/helper.gd")\n',
+        'tests/unit/move_test.gd': 'extends "res://tests/test_case.gd"\nvar m := Motor.new()\n',
+        'tests/unit/menu_test.gd': 'extends "res://tests/test_case.gd"\n'
+                                   '# Motor in a comment\nvar s := load("uid://menu1")\n',
+        'game/catalog.gd': 'const FOLDER := "res://game/cards/"\n',
+        'game/cards/shield.tres': '[ext_resource path="res://game/effect.gd"]\n',
+        'game/effect.gd': 'extends Resource\n', 'game/motor.gd': 'class_name Motor\n',
+        'game/loner.gd': 'class_name Loner\n',
+        'game/menu.tscn': '[gd_scene format=3 uid="uid://menu1"]\n',
+        'game/words.csv': 'a,b\n', 'art/.gdignore': '', 'art/raw.gd': '', 'notes.md': '',
+    }
+
+    def graph(self, folder):
+        root = Path(folder)
+        for name, text in self.FILES.items():
+            (root / name).parent.mkdir(parents=True, exist_ok=True)
+            (root / name).write_text(text, encoding='utf-8')
+        project = Project(root, root / 'addons/nucleus', {})
+        self.names = sorted(affected.snapshot(project))
+        suites = sorted(p.name for p in (root / 'tests/unit').iterdir())
+        return affected.Graph(project, self.names, suites)
+
+    def test_follows_classes_folders_data_helpers_and_identifiers(self):
+        with tempfile.TemporaryDirectory() as folder:
+            graph = self.graph(folder)
+            self.assertEqual(graph.suites_for({'game/motor.gd'}), (['move_test.gd'], []))
+            self.assertEqual(graph.suites_for({'game/menu.tscn'}), (['menu_test.gd'], []))
+            self.assertEqual(graph.suites_for({'game/effect.gd'}), ([], ['card_test.gd']))
+            self.assertNotIn('art/raw.gd', self.names)
+            self.assertNotIn('notes.md', self.names)
+
+    def test_what_it_cannot_place_runs_everything(self):
+        with tempfile.TemporaryDirectory() as folder:
+            graph = self.graph(folder)
+            for name in ('game/words.csv', 'game/loner.gd', 'project.godot', 'addons/x/x.gd',
+                         'tests/test_case.gd', 'game/deleted.gd'):
+                self.assertEqual(graph.suites_for({name}), ([], graph.suites), name)
 
 
 class Doctor(unittest.TestCase):

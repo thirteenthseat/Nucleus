@@ -10,6 +10,8 @@ Python the addon installs, updates and runs exactly the same, and exported games
 python addons/nucleus/agent/nucleus.py find "enemy waves"
 python addons/nucleus/agent/nucleus.py api NucleusEncounterDirector
 python addons/nucleus/agent/nucleus.py doctor
+python addons/nucleus/agent/nucleus.py check
+python addons/nucleus/agent/nucleus.py test
 ```
 
 | Command | Answers |
@@ -17,6 +19,8 @@ python addons/nucleus/agent/nucleus.py doctor
 | `find "<need>"` | Up to five classes that already own a need, what the game still decides, and the guide. English or Spanish |
 | `api <Class>` | Base class, exports, signals and public methods, and where the game already uses it |
 | `doctor` | Whether Python, Godot, the addon folder, the services, the display and the export presets are ready, with the fix of each problem |
+| `check` | Errors and warnings of every script, scene, resource and shader of the game, and the rules of its `architecture_test.gd`. `--allow-warnings` fails only on errors |
+| `test` | The suites that lean on what changed since they last passed, plus those that failed. `--all` runs everything; a name runs that suite |
 
 ## Reading the answer
 
@@ -29,6 +33,20 @@ python addons/nucleus/agent/nucleus.py doctor
 `find` matches words, not meaning. Ask for the mechanism ("weighted random") rather than the theme
 ("treasure chest"), and read the class before using it: a match is a lead, not proof.
 
+## Which suites `test` runs
+
+It follows classes, paths, `uid://`, folders and data from each suite. The closest suites run first,
+and when one fails the others wait: the answer comes sooner. A suite that failed comes back until
+it passes. A change that it cannot place, such as a table of texts, runs everything.
+
+It reads names, not behaviour, so it can miss a far effect. Run `test --all` before a merge. Suites
+run in several processes, each with its own user data, never with the saves of the player. Logs
+and records live in `.nucleus/agent/`, which ignores itself in Git.
+
+The [game kit](game_kit.md) brings a runner that fits. Another one works if it accepts
+`--suites=a_test.gd,b_test.gd` after `--`, prints `tests: PASS (N checks` when all is well and one
+`  - a_test.gd: reason` for each failure. Its place goes in `agent.toml`.
+
 ## Which Godot it uses
 
 In this order: the `GODOT` environment variable, `engine` in `agent.toml`, and the `PATH`. `agent.toml` is
@@ -36,6 +54,8 @@ optional and belongs to the game, next to `project.godot`. Relative paths start 
 
 ```toml
 engine = "../../Godot_v4.8-stable_win64_console.exe"
+suites = "tests/unit"
+runner = "tests/test_runner.tscn"
 ```
 
 ## Adding a command

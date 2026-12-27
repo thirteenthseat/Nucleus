@@ -104,6 +104,8 @@ func capture(picture: String) -> void:
 
 
 func _start() -> void:
+	# The base does nothing; every walkthrough that extends it waits.
+	@warning_ignore("redundant_await")
 	await play()
 	_end()
 
