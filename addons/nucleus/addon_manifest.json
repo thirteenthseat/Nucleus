@@ -3513,11 +3513,12 @@
       ]
     },
     "components/ui/controls/ui_option_stepper.gd": {
-      "sha256": "1a10428f45e50adfbf47a103c79d45a80f2b939eec51e70a317e262d7f3b61e7",
-      "size": 2692,
+      "sha256": "4c43f9f3e2d6cd7087973ecceacfcd373967e680a09292a88d27b8f4591dd8c1",
+      "size": 3841,
       "dimension": "shared",
       "dependencies": [
-        "components/ui/controls/ui_option_stepper.gd.uid"
+        "components/ui/controls/ui_option_stepper.gd.uid",
+        "core/input/local/stick_steps.gd"
       ]
     },
     "components/ui/controls/ui_option_stepper.gd.uid": {

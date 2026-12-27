@@ -46,6 +46,7 @@ func run() -> Dictionary:
 	_test_stack()
 	_test_back()
 	_test_stepper()
+	_test_stepper_stick()
 	_test_prompt_line()
 	_test_pixel_scale()
 	_test_lobby()
@@ -152,6 +153,48 @@ func _test_stepper() -> void:
 	stepper.set_options({})
 	expect_true(stepper.value() == null and stepper.text.is_empty(), "Options can be emptied.")
 	free_test_node(stepper)
+
+
+func _test_stepper_stick() -> void:
+	var bound: Array[InputEvent] = []
+	for data: Array in [[&"ui_left", -1.0], [&"ui_right", 1.0]]:
+		var event: InputEventJoypadMotion = _motion(JOY_AXIS_LEFT_X, data[1])
+		event.device = -1
+		InputMap.action_add_event(data[0], event)
+		bound.append(event)
+	var stepper := NucleusUIOptionStepper.new()
+	attach_test_node(stepper)
+	stepper.set_options({0: "Off", 1: "Low", 2: "Mid", 3: "Full"})
+	for amount: float in [0.2, 0.55, 0.7, 0.9, 1.0]:
+		stepper._gui_input(_motion(JOY_AXIS_LEFT_X, amount))
+	expect_equal(stepper.value(), 1, "One gradual push is one step.")
+	stepper._gui_input(_motion(JOY_AXIS_LEFT_X, 0.0))
+	stepper._gui_input(_motion(JOY_AXIS_LEFT_X, 1.0))
+	expect_equal(stepper.value(), 2, "Letting go allows the next step.")
+	stepper._gui_input(_motion(JOY_AXIS_LEFT_X, -1.0))
+	expect_equal(stepper.value(), 1, "A flick to the other side steps back.")
+	stepper._gui_input(_motion(JOY_AXIS_LEFT_X, 0.0))
+	stepper._gui_input(_motion(JOY_AXIS_LEFT_Y, 0.9))
+	stepper._gui_input(_motion(JOY_AXIS_LEFT_X, 0.6))
+	expect_equal(stepper.value(), 1, "A push that is mostly vertical changes nothing.")
+	stepper._gui_input(_motion(JOY_AXIS_LEFT_Y, 0.0))
+	expect_equal(stepper.value(), 2, "Rolling it to the right is a push to the right.")
+	stepper.notification(Control.NOTIFICATION_FOCUS_EXIT)
+	stepper._gui_input(_motion(JOY_AXIS_LEFT_X, 1.0))
+	expect_equal(stepper.value(), 3, "Leaving the row forgets a release it never saw.")
+	InputMap.action_erase_event(&"ui_left", bound[0])
+	InputMap.action_erase_event(&"ui_right", bound[1])
+	stepper._gui_input(_motion(JOY_AXIS_LEFT_X, 0.0))
+	stepper._gui_input(_motion(JOY_AXIS_LEFT_X, 1.0))
+	expect_equal(stepper.value(), 3, "A stick that the game did not bind does nothing.")
+	free_test_node(stepper)
+
+
+func _motion(axis: JoyAxis, amount: float) -> InputEventJoypadMotion:
+	var event := InputEventJoypadMotion.new()
+	event.axis = axis
+	event.axis_value = amount
+	return event
 
 
 func _test_prompt_line() -> void:
