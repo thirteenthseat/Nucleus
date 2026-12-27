@@ -158,6 +158,13 @@
     },
     {
       "domain": "Gameplay",
+      "need": "Stealth: enemies that notice, hear, search and give up",
+      "nucleus_role": "Compose perception over targeting, a shared profile and noise emitters",
+      "guide": "docs/components/perception.md",
+      "game_owns": "Movement, attacks, warnings between enemies and what each noise is worth"
+    },
+    {
+      "domain": "Gameplay",
       "need": "Repeated projectiles, enemies or pickups",
       "nucleus_role": "Use spawner and object-pool contracts where warranted",
       "guide": "docs/components/gameplay_pooling_targeting.md",

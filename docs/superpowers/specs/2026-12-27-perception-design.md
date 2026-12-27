@@ -1,6 +1,6 @@
 # Percepción de enemigos: diseño
 
-Fecha: 27 de diciembre de 2026. Estado: **pendiente de aprobación**.
+Fecha: 27 de diciembre de 2026. Estado: **aprobado y construido**.
 
 ## 1. Para qué
 

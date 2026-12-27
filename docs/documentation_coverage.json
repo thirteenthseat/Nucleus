@@ -64,6 +64,9 @@
     "addons/nucleus/components/gameplay/status": [
       "docs/components/gameplay_actions_attributes_status.md"
     ],
+    "addons/nucleus/components/gameplay/perception": [
+      "docs/components/perception.md"
+    ],
     "addons/nucleus/components/gameplay/targeting": [
       "docs/components/gameplay_pooling_targeting.md"
     ],

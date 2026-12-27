@@ -75,6 +75,7 @@ discovery routes for machine-assisted tools. It does not execute code.
 | Reusable grounded or floating 2D movement | [2D foundation](addons/nucleus/components/2d_foundation.md) |
 | In-game 3D placement and editing | [Runtime placement](addons/nucleus/components/runtime_placement_3d.md) |
 | Actions, attributes and status effects | [`guides/actions_attributes_status_quickstart.md`](guides/actions_attributes_status_quickstart.md) |
+| Enemies that notice, hear and search | [`components/perception.md`](components/perception.md) |
 | Pooling and targeting | [`guides/pooling_targeting_quickstart.md`](guides/pooling_targeting_quickstart.md) |
 | Humanoid ragdoll authoring | [`guides/ragdoll_authoring_quickstart.md`](guides/ragdoll_authoring_quickstart.md) |
 

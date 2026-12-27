@@ -69,6 +69,9 @@ local multiplayer contexts, and pooled projectile/action contexts.
 Do not make consumers query physics again if the TargetingAgent already owns the
 required selection.
 
+Selection has no memory: a target behind a wall is dropped at once. For enemies that notice
+little by little, remember and hear, add [perception](perception.md) on top.
+
 ## Extension rule
 
 New acquisition behavior should normally be a sensor, filter, or scorer.

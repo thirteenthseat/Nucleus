@@ -2025,6 +2025,98 @@
         "components/gameplay/movement/top_down_motor_2d.gd"
       ]
     },
+    "components/gameplay/perception/awareness.gd": {
+      "sha256": "c956af61b4614acaa7b68010dc8ec49c3095f7b7e14d094190c5fee5bbeae8f9",
+      "size": 2744,
+      "dimension": "shared",
+      "dependencies": [
+        "components/gameplay/perception/awareness.gd.uid",
+        "components/gameplay/perception/perception.gd",
+        "components/gameplay/perception/perception_profile.gd"
+      ]
+    },
+    "components/gameplay/perception/awareness.gd.uid": {
+      "sha256": "0a2d0257cfb775b9bae21758129745358b7c6e05e23c2fb69b042080427c3094",
+      "size": 20,
+      "dimension": "shared",
+      "dependencies": [
+        "components/gameplay/perception/awareness.gd"
+      ]
+    },
+    "components/gameplay/perception/noise.gd": {
+      "sha256": "c60e83c14d4374f2365f3b34151ae50719b4989d2c7bcb538fb1d2874bbf7188",
+      "size": 876,
+      "dimension": "shared",
+      "dependencies": [
+        "components/gameplay/perception/noise.gd.uid"
+      ]
+    },
+    "components/gameplay/perception/noise.gd.uid": {
+      "sha256": "5d55915b890b4d2f68c01d84f4bae7935b9807300744ed5993742855f4c13a6f",
+      "size": 20,
+      "dimension": "shared",
+      "dependencies": [
+        "components/gameplay/perception/noise.gd"
+      ]
+    },
+    "components/gameplay/perception/noise_emitter.gd": {
+      "sha256": "d0e79ffe6175f1f19525c0683fda47f8b34c5bae20d55328990e74ada8a4f6c6",
+      "size": 1113,
+      "dimension": "shared",
+      "dependencies": [
+        "components/gameplay/perception/noise.gd",
+        "components/gameplay/perception/noise_emitter.gd.uid",
+        "components/gameplay/perception/perception.gd"
+      ]
+    },
+    "components/gameplay/perception/noise_emitter.gd.uid": {
+      "sha256": "d59e0da332e7e9796699b0e051f3c65286fc104214fdf1dfda2a44155c669b93",
+      "size": 20,
+      "dimension": "shared",
+      "dependencies": [
+        "components/gameplay/perception/noise_emitter.gd"
+      ]
+    },
+    "components/gameplay/perception/perception.gd": {
+      "sha256": "68b081fb99956be742974f33058e7a9c1c81a9d7184482251b1361d950171056",
+      "size": 6610,
+      "dimension": "shared",
+      "dependencies": [
+        "components/gameplay/perception/awareness.gd",
+        "components/gameplay/perception/noise.gd",
+        "components/gameplay/perception/noise_emitter.gd",
+        "components/gameplay/perception/perception.gd.uid",
+        "components/gameplay/perception/perception_profile.gd",
+        "components/gameplay/targeting/targetable.gd",
+        "components/gameplay/targeting/targeting_agent.gd",
+        "core/utils/collections/array_utils.gd",
+        "core/utils/nodes/node_utils.gd"
+      ]
+    },
+    "components/gameplay/perception/perception.gd.uid": {
+      "sha256": "755c7118b423556600c8f36b48cadfc91aab28da51fe78d9cba9a4c4718c7e1b",
+      "size": 20,
+      "dimension": "shared",
+      "dependencies": [
+        "components/gameplay/perception/perception.gd"
+      ]
+    },
+    "components/gameplay/perception/perception_profile.gd": {
+      "sha256": "77b318e48a8b1a45da8f3f48ae614c8873f151dd442e6f511bd1f8015300508f",
+      "size": 1718,
+      "dimension": "shared",
+      "dependencies": [
+        "components/gameplay/perception/perception_profile.gd.uid"
+      ]
+    },
+    "components/gameplay/perception/perception_profile.gd.uid": {
+      "sha256": "6d0cb63c4ffb920857369146750121ee05683ecab2b6d443cbffcc51d46db465",
+      "size": 20,
+      "dimension": "shared",
+      "dependencies": [
+        "components/gameplay/perception/perception_profile.gd"
+      ]
+    },
     "components/gameplay/pooling/bullet_action_effect_2d.gd": {
       "sha256": "2635b465f5502dad3ab16e9d52041191f352e1d0d7cce5a169c7e98635caf3c2",
       "size": 1395,
@@ -3175,10 +3267,11 @@
       ]
     },
     "components/gameplay/targeting/targetable.gd": {
-      "sha256": "2e24eebfc94ab363f4c286d351928c6775547f1afbc4ca061d4b5960a2ef26db",
-      "size": 2407,
+      "sha256": "e2fe538b2dbaa9df0e86123138d457cdaf58a27f085ea3a6d9eb881b84ccdc2f",
+      "size": 2625,
       "dimension": "shared",
       "dependencies": [
+        "components/gameplay/perception/perception.gd",
         "components/gameplay/targeting/targetable.gd.uid",
         "core/utils/collections/array_utils.gd"
       ]
@@ -8451,6 +8544,25 @@
         "modules/ai/navigation/navigation_wander_3d.gd"
       ]
     },
+    "modules/ai/perception_context_provider.gd": {
+      "sha256": "9629c38aac8594d701a317e31577722694146ca53e3bd1c604e8bd2dd6ea6a03",
+      "size": 2194,
+      "dimension": "shared",
+      "dependencies": [
+        "components/gameplay/perception/awareness.gd",
+        "components/gameplay/perception/perception.gd",
+        "modules/ai/ai_context_provider.gd",
+        "modules/ai/perception_context_provider.gd.uid"
+      ]
+    },
+    "modules/ai/perception_context_provider.gd.uid": {
+      "sha256": "ff11b48562acce8e8d2f01b5266581ef1ef793b48ce13c02cdbd51d3b9364c9d",
+      "size": 20,
+      "dimension": "shared",
+      "dependencies": [
+        "modules/ai/perception_context_provider.gd"
+      ]
+    },
     "modules/ai/state_binding.gd": {
       "sha256": "9deee3ad001a3b17cd3e17dbb51c41a0480d2ded6e1032dcf5d7c635cd2f23a9",
       "size": 194,
@@ -11447,6 +11559,16 @@
       "components/gameplay/movement/platformer_motor_2d.gd.uid",
       "components/gameplay/movement/top_down_motor_2d.gd",
       "components/gameplay/movement/top_down_motor_2d.gd.uid",
+      "components/gameplay/perception/awareness.gd",
+      "components/gameplay/perception/awareness.gd.uid",
+      "components/gameplay/perception/noise.gd",
+      "components/gameplay/perception/noise.gd.uid",
+      "components/gameplay/perception/noise_emitter.gd",
+      "components/gameplay/perception/noise_emitter.gd.uid",
+      "components/gameplay/perception/perception.gd",
+      "components/gameplay/perception/perception.gd.uid",
+      "components/gameplay/perception/perception_profile.gd",
+      "components/gameplay/perception/perception_profile.gd.uid",
       "components/gameplay/pooling/bullet_action_effect_2d.gd",
       "components/gameplay/pooling/bullet_action_effect_2d.gd.uid",
       "components/gameplay/pooling/bullet_emitter_2d.gd",
@@ -12163,6 +12285,8 @@
       "modules/ai/navigation/navigation_wander_2d.gd.uid",
       "modules/ai/navigation/navigation_wander_3d.gd",
       "modules/ai/navigation/navigation_wander_3d.gd.uid",
+      "modules/ai/perception_context_provider.gd",
+      "modules/ai/perception_context_provider.gd.uid",
       "modules/ai/state_binding.gd",
       "modules/ai/state_binding.gd.uid",
       "modules/ai/state_machine_bridge.gd",
@@ -12617,6 +12741,16 @@
       "components/gameplay/movement/platformer_motor_2d.gd.uid",
       "components/gameplay/movement/top_down_motor_2d.gd",
       "components/gameplay/movement/top_down_motor_2d.gd.uid",
+      "components/gameplay/perception/awareness.gd",
+      "components/gameplay/perception/awareness.gd.uid",
+      "components/gameplay/perception/noise.gd",
+      "components/gameplay/perception/noise.gd.uid",
+      "components/gameplay/perception/noise_emitter.gd",
+      "components/gameplay/perception/noise_emitter.gd.uid",
+      "components/gameplay/perception/perception.gd",
+      "components/gameplay/perception/perception.gd.uid",
+      "components/gameplay/perception/perception_profile.gd",
+      "components/gameplay/perception/perception_profile.gd.uid",
       "components/gameplay/pooling/bullet_action_effect_2d.gd",
       "components/gameplay/pooling/bullet_action_effect_2d.gd.uid",
       "components/gameplay/pooling/bullet_emitter_2d.gd",
@@ -13207,6 +13341,8 @@
       "modules/ai/navigation/navigation_queries_2d.gd.uid",
       "modules/ai/navigation/navigation_wander_2d.gd",
       "modules/ai/navigation/navigation_wander_2d.gd.uid",
+      "modules/ai/perception_context_provider.gd",
+      "modules/ai/perception_context_provider.gd.uid",
       "modules/ai/state_binding.gd",
       "modules/ai/state_binding.gd.uid",
       "modules/ai/state_machine_bridge.gd",
@@ -13625,6 +13761,16 @@
       "components/gameplay/movement/placement_queries_3d.gd.uid",
       "components/gameplay/movement/planar_motion_source_3d.gd",
       "components/gameplay/movement/planar_motion_source_3d.gd.uid",
+      "components/gameplay/perception/awareness.gd",
+      "components/gameplay/perception/awareness.gd.uid",
+      "components/gameplay/perception/noise.gd",
+      "components/gameplay/perception/noise.gd.uid",
+      "components/gameplay/perception/noise_emitter.gd",
+      "components/gameplay/perception/noise_emitter.gd.uid",
+      "components/gameplay/perception/perception.gd",
+      "components/gameplay/perception/perception.gd.uid",
+      "components/gameplay/perception/perception_profile.gd",
+      "components/gameplay/perception/perception_profile.gd.uid",
       "components/gameplay/pooling/object_pool.gd",
       "components/gameplay/pooling/object_pool.gd.uid",
       "components/gameplay/pooling/poolable.gd",
@@ -14287,6 +14433,8 @@
       "modules/ai/navigation/navigation_queries_3d.gd.uid",
       "modules/ai/navigation/navigation_wander_3d.gd",
       "modules/ai/navigation/navigation_wander_3d.gd.uid",
+      "modules/ai/perception_context_provider.gd",
+      "modules/ai/perception_context_provider.gd.uid",
       "modules/ai/state_binding.gd",
       "modules/ai/state_binding.gd.uid",
       "modules/ai/state_machine_bridge.gd",

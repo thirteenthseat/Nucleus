@@ -35,6 +35,10 @@ signal metadata_changed
 
 @export var tags: Array[StringName] = []
 
+## How easily it is noticed: lower it when crouching or in the dark. 0 is unseen. Only
+## NucleusPerception reads it; it does not change what can be targeted.
+@export_range(0.0, 1.0, 0.01) var visibility: float = 1.0
+
 
 func _ready() -> void:
 	if target == null:

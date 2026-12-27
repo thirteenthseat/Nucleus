@@ -1553,6 +1553,71 @@
         "method:set_speed_multiplier": "func set_speed_multiplier(multiplier: float) -> void"
       }
     },
+    "NucleusAwareness": {
+      "path": "addons/nucleus/components/gameplay/perception/awareness.gd",
+      "members": {
+        "signal:state_changed": "signal state_changed(current: State, previous: State)",
+        "method:step": "func step(delta: float, strength: float) -> void",
+        "method:add": "func add(amount: float) -> void",
+        "method:make_certain": "func make_certain() -> void",
+        "method:remember": "func remember(position: Vector3) -> void",
+        "method:give_up": "func give_up() -> void",
+        "method:reset": "func reset() -> void"
+      }
+    },
+    "NucleusNoise": {
+      "path": "addons/nucleus/components/gameplay/perception/noise.gd",
+      "members": {
+        "method:has_tag": "func has_tag(tag: StringName) -> bool"
+      }
+    },
+    "NucleusNoiseEmitter": {
+      "path": "addons/nucleus/components/gameplay/perception/noise_emitter.gd",
+      "members": {
+        "export:source": "@export var source: Node",
+        "export:origin": "@export var origin: Node",
+        "method:make_noise": "func make_noise(radius: float, tags: Array[StringName] = []) -> int"
+      }
+    },
+    "NucleusPerception": {
+      "path": "addons/nucleus/components/gameplay/perception/perception.gd",
+      "members": {
+        "signal:state_changed": "signal state_changed(current: NucleusAwareness.State, previous: NucleusAwareness.State)",
+        "signal:noise_heard": "signal noise_heard(noise: NucleusNoise)",
+        "export:targeting_agent": "@export var targeting_agent: NucleusTargetingAgent",
+        "export:profile": "@export var profile: NucleusPerceptionProfile",
+        "export:source": "@export var source: Node",
+        "export:enabled": "@export var enabled: bool = true",
+        "method:get_state": "func get_state() -> NucleusAwareness.State",
+        "method:get_certainty": "func get_certainty() -> float",
+        "method:is_seeing": "func is_seeing() -> bool",
+        "method:get_target": "func get_target() -> NucleusTargetable",
+        "method:has_last_known_position": "func has_last_known_position() -> bool",
+        "method:get_last_known_position_2d": "func get_last_known_position_2d() -> Vector2",
+        "method:get_last_known_position_3d": "func get_last_known_position_3d() -> Vector3",
+        "method:alert_to_2d": "func alert_to_2d(position: Vector2) -> void",
+        "method:alert_to_3d": "func alert_to_3d(position: Vector3) -> void",
+        "method:give_up": "func give_up() -> void",
+        "method:reset": "func reset() -> void",
+        "method:hear": "func hear(noise: NucleusNoise) -> bool"
+      }
+    },
+    "NucleusPerceptionProfile": {
+      "path": "addons/nucleus/components/gameplay/perception/perception_profile.gd",
+      "members": {
+        "export:notice_seconds": "@export_range(0.01, 60.0, 0.01, \"or_greater\") var notice_seconds: float = 0.7",
+        "export:forget_seconds": "@export_range(0.01, 60.0, 0.01, \"or_greater\") var forget_seconds: float = 2.2",
+        "export:suspicion_at": "@export_range(0.01, 1.0, 0.01) var suspicion_at: float = 0.35",
+        "export:suspicion_seconds": "@export_range(0.0, 600.0, 0.1, \"or_greater\") var suspicion_seconds: float = 4.0",
+        "export:search_seconds": "@export_range(0.0, 600.0, 0.1, \"or_greater\") var search_seconds: float = 15.0",
+        "export:sight_distance": "@export_range(0.0, 100000.0, 0.1, \"or_greater\") var sight_distance: float = 0.0",
+        "export:strength_at_limit": "@export_range(0.01, 1.0, 0.01) var strength_at_limit: float = 0.25",
+        "export:hearing": "@export_range(0.0, 10.0, 0.01, \"or_greater\") var hearing: float = 1.0",
+        "export:wall_mask": "@export_flags_3d_physics var wall_mask: int = 0",
+        "export:through_walls": "@export_range(0.0, 1.0, 0.01) var through_walls: float = 0.5",
+        "export:ignored_noise_tags": "@export var ignored_noise_tags: Array[StringName] = []"
+      }
+    },
     "NucleusBulletActionEffect2D": {
       "path": "addons/nucleus/components/gameplay/pooling/bullet_action_effect_2d.gd",
       "members": {
@@ -2317,6 +2382,7 @@
         "export:enabled": "@export var enabled: bool = true",
         "export:priority": "@export var priority: float = 0.0",
         "export:tags": "@export var tags: Array[StringName] = []",
+        "export:visibility": "@export_range(0.0, 1.0, 0.01) var visibility: float = 1.0",
         "method:can_be_targeted": "func can_be_targeted( _requester: Node, _context: Dictionary = {}, ) -> bool",
         "method:has_tag": "func has_tag(tag: StringName) -> bool",
         "method:has_any_tag": "func has_any_tag(query_tags: Array[StringName]) -> bool",
@@ -5871,6 +5937,13 @@
         "export:active": "@export var active: bool = true",
         "method:start_wandering": "func start_wandering() -> void",
         "method:stop_wandering": "func stop_wandering( clear_follower_target: bool = true, ) -> void"
+      }
+    },
+    "NucleusAIPerceptionContextProvider": {
+      "path": "addons/nucleus/modules/ai/perception_context_provider.gd",
+      "members": {
+        "export:perception": "@export var perception: NucleusPerception",
+        "method:contribute": "func contribute(context: Dictionary) -> void"
       }
     },
     "NucleusAIStateBinding": {
