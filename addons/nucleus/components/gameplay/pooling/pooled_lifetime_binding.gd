@@ -1,6 +1,8 @@
 class_name NucleusPooledLifetimeBinding
 extends Node
 ## Reuses NucleusLifetime by returning its target to a pool on expiry.
+##
+## The pool moves its instances around the tree, so the connections last as long as the nodes.
 
 @export var poolable: NucleusPoolable
 @export var lifetime: NucleusLifetime
@@ -33,19 +35,6 @@ func _ready() -> void:
 	lifetime.expired.connect(
 		_on_expired
 	)
-
-
-
-func _exit_tree() -> void:
-	if poolable:
-		if poolable.acquired.is_connected(_on_acquired):
-			poolable.acquired.disconnect(_on_acquired)
-
-		if poolable.released.is_connected(_on_released):
-			poolable.released.disconnect(_on_released)
-
-	if lifetime and lifetime.expired.is_connected(_on_expired):
-		lifetime.expired.disconnect(_on_expired)
 
 
 func _on_acquired(_context: Dictionary) -> void:

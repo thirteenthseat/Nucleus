@@ -20,6 +20,9 @@ var _timer: Timer
 
 
 func _enter_tree() -> void:
+	# Moving the node in the tree keeps its timer.
+	if _timer != null:
+		return
 	_timer = Timer.new()
 	_timer.name = "LifetimeTimer"
 	_timer.one_shot = true
