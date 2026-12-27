@@ -4,6 +4,24 @@
   "godot": "4.8",
   "repository": "Dragonboon/Nucleus",
   "files": {
+    "LICENSE": {
+      "sha256": "5405fc8d6e80b2d9d6a953565b5147a2b3745e4324faf9bfba020b1b76a4fff0",
+      "size": 1072,
+      "dimension": "shared",
+      "dependencies": []
+    },
+    "README.md": {
+      "sha256": "e23cd1b692db123e7c25b03e1d7266fac01ed53a398f6bcbe99a35a931103a4f",
+      "size": 1669,
+      "dimension": "shared",
+      "dependencies": []
+    },
+    "VERSION": {
+      "sha256": "20c82aa18591692189a6067f29bbf6481a8e6e14cb304a9edaf531585a457eb2",
+      "size": 13,
+      "dimension": "shared",
+      "dependencies": []
+    },
     "components/gameplay/actions/action_channel.gd": {
       "sha256": "a2e2ccdd5be1e1f0960a0f105b0d8068a59d152769c5ffa9f2cab3420de0390b",
       "size": 2451,
@@ -3405,11 +3423,12 @@
       ]
     },
     "components/ui/controls/ui_option_stepper.gd": {
-      "sha256": "1a10428f45e50adfbf47a103c79d45a80f2b939eec51e70a317e262d7f3b61e7",
-      "size": 2692,
+      "sha256": "4c43f9f3e2d6cd7087973ecceacfcd373967e680a09292a88d27b8f4591dd8c1",
+      "size": 3841,
       "dimension": "shared",
       "dependencies": [
-        "components/ui/controls/ui_option_stepper.gd.uid"
+        "components/ui/controls/ui_option_stepper.gd.uid",
+        "core/input/local/stick_steps.gd"
       ]
     },
     "components/ui/controls/ui_option_stepper.gd.uid": {
@@ -8055,12 +8074,6 @@
         "editor/package_dock.gd"
       ]
     },
-    "LICENSE": {
-      "sha256": "5405fc8d6e80b2d9d6a953565b5147a2b3745e4324faf9bfba020b1b76a4fff0",
-      "size": 1072,
-      "dimension": "shared",
-      "dependencies": []
-    },
     "modules/ai/ai_character_setup_2d.gd": {
       "sha256": "6beae8fcff9e4ff57e465658e0ec61d403c2e77c0a71d54feff6bdd5836be96f",
       "size": 10917,
@@ -10676,6 +10689,12 @@
         "modules/terrain/integration/terrain_surface_sampler_3d.gd"
       ]
     },
+    "modules/terrain/presets/README.md": {
+      "sha256": "c4f2629df31497b195c1f2ba43c5fb17c563288a8a673def4bc7a16762796054",
+      "size": 632,
+      "dimension": "3d",
+      "dependencies": []
+    },
     "modules/terrain/presets/archipelago_island.tres": {
       "sha256": "e07e85be8c7256158741d557c133da67f545f0fb9bf412b210e75f9a08e2509c",
       "size": 1155,
@@ -10699,12 +10718,6 @@
       "dependencies": [
         "modules/terrain/terrain_profile.gd"
       ]
-    },
-    "modules/terrain/presets/README.md": {
-      "sha256": "c4f2629df31497b195c1f2ba43c5fb17c563288a8a673def4bc7a16762796054",
-      "size": 632,
-      "dimension": "3d",
-      "dependencies": []
     },
     "modules/terrain/presets/rugged_mountains.tres": {
       "sha256": "2e10ca4167529a2dbf1e5fa57679fd31c4edf219913a71507a2d95a7b2ae13ec",
@@ -11164,18 +11177,6 @@
       "dependencies": [
         "plugin.gd"
       ]
-    },
-    "README.md": {
-      "sha256": "e23cd1b692db123e7c25b03e1d7266fac01ed53a398f6bcbe99a35a931103a4f",
-      "size": 1669,
-      "dimension": "shared",
-      "dependencies": []
-    },
-    "VERSION": {
-      "sha256": "20c82aa18591692189a6067f29bbf6481a8e6e14cb304a9edaf531585a457eb2",
-      "size": 13,
-      "dimension": "shared",
-      "dependencies": []
     }
   },
   "profiles": {
