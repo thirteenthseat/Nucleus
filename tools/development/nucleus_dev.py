@@ -8,13 +8,14 @@ import re
 import statistics
 import subprocess
 import sys
+import unicodedata
 
 ROOT = Path(__file__).resolve().parents[2]
 SNAPSHOT = 'docs/api_surface.json'
 
 
 def read_json(root, path):
-    return json.loads((root / path).read_text())
+    return json.loads((root / path).read_text(encoding='utf-8'))
 
 
 def declaration(lines, start):
@@ -96,9 +97,37 @@ def references(root, classes):
     found = {}
     for folder in ('tests/headless', 'tests/smoke', 'examples'):
         for path in sorted((root / folder).rglob('*.gd')):
-            names = set(re.findall(r'\bNucleus\w+\b', path.read_text())) & classes
+            names = set(re.findall(r'\bNucleus\w+\b', path.read_text(encoding='utf-8'))) & classes
             found[path.relative_to(root).as_posix()] = names
     return found
+
+
+STOP_WORDS = set("""a an and as at by for from i in into is it me my of on or our that the their them this to
+when with de del el en es la las le lo los mi que se si su sus un una unos y al con cuando para por como hace
+me can want need quiero necesito""".split())
+
+
+def words(text):
+    """Lowercase words without accents, cut to a stem so that `opens`, `opened` and `opening` meet."""
+    plain = unicodedata.normalize('NFKD', text).encode('ascii', 'ignore').decode().casefold()
+    found = {w for w in re.findall(r'[a-z0-9]+', plain) if w not in STOP_WORDS}
+    return {w[:5] if len(w) > 5 else w.rstrip('s') if len(w) > 3 else w for w in found}
+
+
+def rank_needs(cases, query):
+    """Needs of the registry, best first. A rare word weighs more than a common one."""
+    asked = words(query)
+    entries = [(case, words(' '.join([case['need'], case.get('need_es', ''), case.get('words', '')])),
+                words(case['need'] + ' ' + case.get('need_es', ''))) for case in cases]
+    rows = []
+    for order, (case, everything, title) in enumerate(entries):
+        score = 0.0
+        for word in asked & everything:
+            rarity = math.log(1 + len(entries) / sum(word in other for _, other, _ in entries))
+            score += rarity * (1.25 if word in title else 1.0)
+        if score:
+            rows.append((-score, order, case))
+    return [row[2] for row in sorted(rows, key=lambda row: row[:2])]
 
 
 def context(root, query):
@@ -108,12 +137,22 @@ def context(root, query):
     inventory = read_json(root, 'addons/nucleus/addon_manifest.json')['files']
     refs = references(root, set(api))
     terms = query.casefold().split()
+    needs = rank_needs(cases, query)[:5]
+    # The system of a better need goes first: 5 for the best one, then 4...
+    favored = {}
+    for place, case in enumerate(needs):
+        for name in case.get('classes', []):
+            favored[name] = max(favored.get(name, 0), len(needs) - place)
     rows = []
     for owner, guides in coverage.items():
         names = [n for n, data in api.items() if data['path'].startswith(owner + '/')]
         routes = [c for c in cases if c['guide'] in guides]
         haystack = json.dumps([owner, guides, names, routes]).casefold()
-        score = sum(t in haystack for t in terms)
+        # Autoloads have no class: they count through the folder that their need documents.
+        best = max([favored.get(n, 0) for n in names]
+                   + [len(needs) - i for i, c in enumerate(needs) if c['guide'] in guides
+                      and not set(c.get('classes', [])) & set(api)], default=0)
+        score = 100 * best + sum(t in haystack for t in terms)
         if score:
             classes = {n: api[n] for n in names}
             paths = {v['path'] for v in classes.values()}
@@ -128,6 +167,8 @@ def context(root, query):
     rows.sort(key=lambda r: (-r[0], r[1]['owner_path']))
     return {'query': query, 'evidence': 'References are discovery hints, not proof of behavior or ownership.',
             'contract': 'docs/guides/agent_development_contract.md',
+            'needs': [{key: case.get(key) for key in ('need', 'need_es', 'classes', 'game_owns', 'guide')}
+                      for case in needs],
             'capabilities': [r[1] for r in rows[:3]]}
 
 

@@ -1,601 +1,1435 @@
 {
   "schema_version": 1,
   "intent": "Human and AI discovery by requested game behavior",
+  "missing": [
+    "quests and objectives (misiones)",
+    "checkpoints (puntos de control)",
+    "weapons, ammunition and reloading (armas)",
+    "shops and crafting (tiendas, fabricación)",
+    "a finished first-person or vehicle controller"
+  ],
   "cases": [
     {
       "domain": "Core",
       "need": "Start a game, handle app pause/quit",
       "nucleus_role": "Use lifecycle hooks without making a global GameManager",
       "guide": "docs/components/core_runtime.md",
-      "game_owns": "Game boot scene and state transitions"
+      "game_owns": "Game boot scene and state transitions",
+      "classes": [
+        "NucleusApp"
+      ],
+      "need_es": "Arrancar el juego, pausa y cierre de la aplicación",
+      "words": "quit exit focus lifecycle salir cerrar inicio"
     },
     {
       "domain": "Core",
       "need": "Player changes resolution or fullscreen",
       "nucleus_role": "Persist user intent and apply via settings owners",
       "guide": "docs/components/settings_and_input.md",
-      "game_owns": "Graphics presets and art-quality tradeoffs"
+      "game_owns": "Graphics presets and art-quality tradeoffs",
+      "classes": [
+        "NucleusSettings",
+        "NucleusSettingIds"
+      ],
+      "need_es": "Resolución, pantalla completa y opciones gráficas",
+      "words": "vsync window options fullscreen opciones ventana"
     },
     {
       "domain": "Core",
       "need": "Rebind keyboard, mouse, gamepad controls",
       "nucleus_role": "Use semantic input and device ownership",
       "guide": "docs/guides/settings_input_quickstart.md",
-      "game_owns": "Names and meaning of game actions"
+      "game_owns": "Names and meaning of game actions",
+      "classes": [
+        "NucleusInputRebindCapture",
+        "NucleusInputRebindButtonBinding",
+        "NucleusResetInputBindingsBinding"
+      ],
+      "need_es": "Cambiar los controles de teclado, ratón y mando",
+      "words": "remap keys reasignar teclas"
     },
     {
       "domain": "Core",
       "need": "Local co-op with multiple gamepads",
       "nucleus_role": "Assign devices to seats, avoid global last-device assumptions",
       "guide": "docs/guides/local_multiplayer_quickstart.md",
-      "game_owns": "Players, splitscreen and game modes"
+      "game_owns": "Players, splitscreen and game modes",
+      "classes": [
+        "NucleusLocalInputSession",
+        "NucleusLocalSeat",
+        "NucleusLocalPlayerInput"
+      ],
+      "need_es": "Cooperativo local con varios mandos",
+      "words": "split screen couch multiplayer jugadores pantalla dividida"
     },
     {
       "domain": "Core",
       "need": "Play an impact sound or music",
       "nucleus_role": "Use audio routing and one-shot policies",
       "guide": "docs/guides/audio_quickstart.md",
-      "game_owns": "Sound assets, mixing and when to play"
+      "game_owns": "Sound assets, mixing and when to play",
+      "classes": [
+        "NucleusAudio",
+        "NucleusAudioCue",
+        "NucleusMusicService",
+        "NucleusAudioOneShotPool"
+      ],
+      "need_es": "Reproducir sonidos y música",
+      "words": "sfx sound volume bus effect sonido efecto volumen canción"
     },
     {
       "domain": "Core",
       "need": "Switch menus, levels or restart",
       "nucleus_role": "Use SceneFlow transitions instead of manual global switching",
       "guide": "docs/guides/scene_flow_quickstart.md",
-      "game_owns": "Target scenes and player progress"
+      "game_owns": "Target scenes and player progress",
+      "classes": [
+        "NucleusSceneFlow",
+        "NucleusSceneTransitionProfile"
+      ],
+      "need_es": "Cambiar de escena, nivel o menú, o reiniciar",
+      "words": "change scene level transition fade restart transición"
     },
     {
       "domain": "Core",
       "need": "Save and resume an adventure",
       "nucleus_role": "Use Save contracts, codecs, sessions and latest-slot loading",
       "guide": "docs/components/save_system.md",
-      "game_owns": "Serializable schema and migrations"
+      "game_owns": "Serializable schema and migrations",
+      "classes": [
+        "NucleusSave",
+        "NucleusSaveSession",
+        "NucleusSaveProfile",
+        "NucleusAutosavePolicy"
+      ],
+      "need_es": "Guardar y cargar la partida",
+      "words": "save load game progress autosave slot persistence guardar cargar progreso autoguardado ranura"
     },
     {
       "domain": "Core",
       "need": "Keep persistent object IDs stable",
       "nucleus_role": "Separate persistent identity from instance and peer IDs",
       "guide": "docs/modules/persistent_world_state.md",
-      "game_owns": "What must survive between sessions"
+      "game_owns": "What must survive between sessions",
+      "classes": [
+        "NucleusWorldEntity",
+        "NucleusWorldRegion"
+      ],
+      "need_es": "Identificadores estables para objetos que se guardan",
+      "words": "persistent id uuid collected opened recogido abierto"
     },
     {
       "domain": "Core",
       "need": "Show a loading overlay or preload scenes",
       "nucleus_role": "Use resource batch loading and progress presentation",
       "guide": "docs/guides/resource_loading_quickstart.md",
-      "game_owns": "Assets to load and UX thresholds"
+      "game_owns": "Assets to load and UX thresholds",
+      "classes": [
+        "NucleusResourceLoadQueue",
+        "NucleusLoadPlan",
+        "NucleusLoadEntry",
+        "NucleusWarmupSequence"
+      ],
+      "need_es": "Pantalla de carga y precarga de recursos",
+      "words": "loading screen preload async threaded precargar"
     },
     {
       "domain": "Core",
       "need": "Translate UI and gameplay text",
       "nucleus_role": "Use localization adapters and keys",
       "guide": "docs/guides/localization_quickstart.md",
-      "game_owns": "Translation content and typography"
+      "game_owns": "Translation content and typography",
+      "classes": [
+        "NucleusLocalization",
+        "NucleusLocalizedMessage",
+        "NucleusLocalizedTextBinding",
+        "NucleusLocaleOptionBinding"
+      ],
+      "need_es": "Traducir la interfaz y los textos",
+      "words": "language translate locale idioma traducción selector"
     },
     {
       "domain": "Core",
       "need": "Respect reduced motion and accessibility options",
       "nucleus_role": "Read neutral preferences and connect visuals to adapters",
       "guide": "docs/components/accessibility_preferences.md",
-      "game_owns": "Accessibility presentation and gameplay assistance"
+      "game_owns": "Accessibility presentation and gameplay assistance",
+      "classes": [
+        "NucleusMotionPolicy",
+        "NucleusUIAccessibilityPolicy",
+        "NucleusUIAccessibilityMetadata"
+      ],
+      "need_es": "Movimiento reducido y accesibilidad",
+      "words": "reduced motion contrast scale accesible contraste screen reader lector pantalla"
     },
     {
       "domain": "Core",
       "need": "Diagnose errors and log important operations",
       "nucleus_role": "Use diagnostic scopes, reports and logging",
       "guide": "docs/components/diagnostics.md",
-      "game_owns": "Relevant failure messages and privacy"
+      "game_owns": "Relevant failure messages and privacy",
+      "classes": [
+        "NucleusLog",
+        "NucleusFileLogger"
+      ],
+      "need_es": "Registrar errores y operaciones importantes",
+      "words": "debug print logging log depurar"
     },
     {
       "domain": "Core",
       "need": "Format large numbers or bound integer arithmetic",
       "nucleus_role": "Use NumberFormatter and BoundedIntMath without game-specific counters",
       "guide": "docs/components/numeric_utilities.md",
-      "game_owns": "Displayed units, numeric limits and economy policy"
+      "game_owns": "Displayed units, numeric limits and economy policy",
+      "classes": [
+        "NucleusNumberFormatter",
+        "NucleusBoundedIntMath"
+      ],
+      "need_es": "Formatear números grandes y aritmética con límites",
+      "words": "thousands abbreviate currency miles moneda"
     },
     {
       "domain": "Gameplay",
       "need": "Health, stamina, shield or mana",
       "nucleus_role": "Compose ValuePool and optional regeneration",
       "guide": "docs/components/gameplay_foundation.md",
-      "game_owns": "Resource rules and balancing"
+      "game_owns": "Resource rules and balancing",
+      "classes": [
+        "NucleusValuePool",
+        "NucleusRegenerator"
+      ],
+      "need_es": "Vida, resistencia, escudo o maná",
+      "words": "hp health bar stamina regeneration salud regenerar"
     },
     {
       "domain": "Gameplay",
       "need": "Hits, damage, invulnerability",
       "nucleus_role": "Compose hit payloads, damage receivers and collision nodes",
       "guide": "docs/components/gameplay_foundation.md",
-      "game_owns": "Hitbox shape, damage formulas and teams"
+      "game_owns": "Hitbox shape, damage formulas and teams",
+      "classes": [
+        "NucleusHitbox2D",
+        "NucleusHurtbox2D",
+        "NucleusHitbox3D",
+        "NucleusHurtbox3D",
+        "NucleusDamageReceiver"
+      ],
+      "need_es": "Golpes, daño e invulnerabilidad",
+      "words": "damage hit collision enemy attack contact spikes golpear pinchos contacto trampa perder lose hurts"
     },
     {
       "domain": "Gameplay",
       "need": "Attack, dodge, cast or use an ability",
       "nucleus_role": "Compose actions, requirements and effects",
       "guide": "docs/components/gameplay_actions_attributes_status.md",
-      "game_owns": "Timing, damage and animation choreography"
+      "game_owns": "Timing, damage and animation choreography",
+      "classes": [
+        "NucleusGameplayAction",
+        "NucleusActionChannel",
+        "NucleusActionSet"
+      ],
+      "need_es": "Atacar, esquivar o usar una habilidad",
+      "words": "ability skill cast dodge windup recovery combo esquiva hechizo ataque"
     },
     {
       "domain": "Gameplay",
       "need": "Buffs, debuffs, poison and temporary modifiers",
       "nucleus_role": "Use status and attribute contracts",
       "guide": "docs/components/gameplay_actions_attributes_status.md",
-      "game_owns": "Status effects and combat balance"
+      "game_owns": "Status effects and combat balance",
+      "classes": [
+        "NucleusStatusEffectContainer",
+        "NucleusStatusEffectDefinition",
+        "NucleusAttributeSet",
+        "NucleusAttributeModifier"
+      ],
+      "need_es": "Mejoras, penalizaciones, veneno y atributos",
+      "words": "buff debuff poison stats modifier estado estadísticas aturdir"
     },
     {
       "domain": "Gameplay",
       "need": "Finite player or enemy states",
       "nucleus_role": "Use scene-owned FSM with guarded transitions",
       "guide": "docs/components/gameplay_foundation.md",
-      "game_owns": "Concrete state rules and animations"
+      "game_owns": "Concrete state rules and animations",
+      "classes": [
+        "NucleusStateMachine",
+        "NucleusState"
+      ],
+      "need_es": "Máquina de estados de jugador o enemigo",
+      "words": "fsm states machine idle run estados"
     },
     {
       "domain": "Gameplay",
       "need": "Third-person character movement",
       "nucleus_role": "Connect semantic input, native body motor and camera rig",
       "guide": "docs/components/gameplay_movement_camera.md",
-      "game_owns": "Locomotion feel, speeds and traversal specifics"
+      "game_owns": "Locomotion feel, speeds and traversal specifics",
+      "classes": [
+        "NucleusCharacterMotor3D",
+        "NucleusPlanarMotionSource3D",
+        "NucleusThirdPersonCameraRig3D",
+        "NucleusMovementFacing3D"
+      ],
+      "need_es": "Mover un personaje en 3D, tercera persona",
+      "words": "third person movement character walk jump camera orbit andar saltar moverse"
     },
     {
       "domain": "Gameplay",
       "need": "2D platformer or top-down controls",
       "nucleus_role": "Use 2D movement and input foundation",
       "guide": "docs/components/2d_foundation.md",
-      "game_owns": "Platforming rules and camera feel"
+      "game_owns": "Platforming rules and camera feel",
+      "classes": [
+        "NucleusPlatformerMotor2D",
+        "NucleusTopDownMotor2D",
+        "NucleusMotionInput"
+      ],
+      "need_es": "Mover un personaje en 2D: plataformas o vista cenital",
+      "words": "platformer jump top-down coyote movement walk saltar andar moverse"
     },
     {
       "domain": "Gameplay",
       "need": "Interaction prompt and usable objects",
       "nucleus_role": "Compose interactable discovery and explicit actions",
       "guide": "docs/components/gameplay_foundation.md",
-      "game_owns": "Interaction ranges, costs and effects"
+      "game_owns": "Interaction ranges, costs and effects",
+      "classes": [
+        "NucleusInteractable",
+        "NucleusInteractor",
+        "NucleusInteractionArea2D",
+        "NucleusInteractionArea3D",
+        "NucleusInteractionInput"
+      ],
+      "need_es": "Interactuar con objetos, puertas o personajes",
+      "words": "use press button pick up door interact usar pulsar recoger puerta interacción recoge llave key pickup"
     },
     {
       "domain": "Gameplay",
       "need": "Enemies detecting and selecting targets",
       "nucleus_role": "Use sensors and composable filters/scorers",
       "guide": "docs/components/gameplay_pooling_targeting.md",
-      "game_owns": "Aggro rules and combat behavior"
+      "game_owns": "Aggro rules and combat behavior",
+      "classes": [
+        "NucleusTargetingAgent",
+        "NucleusTargetable",
+        "NucleusTargetAreaSensor2D",
+        "NucleusTargetAreaSensor3D"
+      ],
+      "need_es": "Elegir un objetivo, fijarlo o detectarlo",
+      "words": "lock-on target nearest select vision cone turret torreta fijar apuntar cercano"
     },
     {
       "domain": "Gameplay",
       "need": "Conversations with answers, conditions and memory",
       "nucleus_role": "Write a .talk script and carry it with the dialogue player and view",
       "guide": "docs/modules/dialogue.md",
-      "game_owns": "Story, look, voices, portraits and what each notice does"
+      "game_owns": "Story, look, voices, portraits and what each notice does",
+      "classes": [
+        "NucleusDialoguePlayer",
+        "NucleusDialogueView",
+        "NucleusDialogueMemory"
+      ],
+      "need_es": "Conversaciones con respuestas, condiciones y memoria",
+      "words": "dialogue dialog npc talk choices conversation script diálogo hablar personaje"
     },
     {
       "domain": "Gameplay",
       "need": "Stealth: enemies that notice, hear, search and give up",
       "nucleus_role": "Compose perception over targeting, a shared profile and noise emitters",
       "guide": "docs/components/perception.md",
-      "game_owns": "Movement, attacks, warnings between enemies and what each noise is worth"
+      "game_owns": "Movement, attacks, warnings between enemies and what each noise is worth",
+      "classes": [
+        "NucleusPerception",
+        "NucleusNoiseEmitter",
+        "NucleusPerceptionProfile"
+      ],
+      "need_es": "Enemigos que te notan, oyen, buscan y se rinden",
+      "words": "stealth hear noise sight alert search awareness sigilo ruido ver oír alerta esconderse oigan oye escuchar oído escuchan"
     },
     {
       "domain": "Gameplay",
       "need": "Repeated projectiles, enemies or pickups",
       "nucleus_role": "Use spawner and object-pool contracts where warranted",
       "guide": "docs/components/gameplay_pooling_targeting.md",
-      "game_owns": "Spawn composition and capacity"
+      "game_owns": "Spawn composition and capacity",
+      "classes": [
+        "NucleusObjectPool",
+        "NucleusSpawner2D",
+        "NucleusSpawner3D",
+        "NucleusPooledLifetimeBinding"
+      ],
+      "need_es": "Crear y reutilizar proyectiles, enemigos u objetos",
+      "words": "pool pooling spawn bullets reuse instantiate reutilizar generar aparecer"
     },
     {
       "domain": "Gameplay",
       "need": "Respawn or vehicle exit without clipping",
       "nucleus_role": "Use real-shape placement queries in 2D or 3D",
       "guide": "docs/components/safe_placement_queries.md",
-      "game_owns": "Ordered candidate transforms and failure handling"
+      "game_owns": "Ordered candidate transforms and failure handling",
+      "classes": [
+        "NucleusPlacementQueries2D",
+        "NucleusPlacementQueries3D"
+      ],
+      "need_es": "Reaparecer o salir de un vehículo sin quedarse dentro de una pared",
+      "words": "respawn spawn safe stuck clip reaparición atascado"
     },
     {
       "domain": "Gameplay",
       "need": "Undo a game action after validation",
       "nucleus_role": "Use data-only validated history only when native UndoRedo is insufficient",
       "guide": "docs/components/validated_action_history.md",
-      "game_owns": "State schema, atomic restore and side effects"
+      "game_owns": "State schema, atomic restore and side effects",
+      "classes": [
+        "NucleusValidatedActionHistory"
+      ],
+      "need_es": "Deshacer y rehacer una acción del juego",
+      "words": "undo redo history command historial"
     },
     {
       "domain": "Gameplay",
       "need": "Retarget a camera and add shake",
       "nucleus_role": "Use camera and gameplay feedback components",
       "guide": "docs/components/camera_game_feel.md",
-      "game_owns": "Intensity, accessibility and art direction"
+      "game_owns": "Intensity, accessibility and art direction",
+      "classes": [
+        "NucleusCameraFollow2D",
+        "NucleusCameraFeedback2D",
+        "NucleusCameraFeedback3D",
+        "NucleusCameraImpulseProfile2D",
+        "NucleusCameraImpulseProfile3D"
+      ],
+      "need_es": "Cámara que sigue y tiembla",
+      "words": "camera shake follow screen shake trauma smooth temblor sacudida seguir"
     },
     {
       "domain": "Gameplay",
       "need": "AnimationTree character state integration",
       "nucleus_role": "Compose animation adapters rather than replacing AnimationTree",
       "guide": "docs/components/animation_integration.md",
-      "game_owns": "Animation assets and transition semantics"
+      "game_owns": "Animation assets and transition semantics",
+      "classes": [
+        "NucleusAnimationTreeStateBinding",
+        "NucleusCharacterAnimationSetup3D",
+        "NucleusAnimationOneShotController"
+      ],
+      "need_es": "Unir animaciones al estado del personaje",
+      "words": "animation blend tree one shot event animación mezcla"
     },
     {
       "domain": "Gameplay",
       "need": "Ragdoll on death or impact",
       "nucleus_role": "Use humanoid ragdoll authoring helpers with native physics",
       "guide": "docs/components/ragdoll_authoring_3d.md",
-      "game_owns": "Rig, reactions and cinematic choices"
+      "game_owns": "Rig, reactions and cinematic choices",
+      "classes": [
+        "NucleusRagdollSetup3D",
+        "NucleusRagdollController3D"
+      ],
+      "need_es": "Muñeco de trapo al morir o recibir un impacto",
+      "words": "ragdoll death physics bones huesos muerte"
     },
     {
       "domain": "Gameplay",
       "need": "Compose a grounded or floating 2D character",
       "nucleus_role": "Use CharacterMotor2D with native motion_mode and shared intent sources",
       "guide": "docs/components/2d_foundation.md",
-      "game_owns": "Jump rules, sprites, combat and level design"
+      "game_owns": "Jump rules, sprites, combat and level design",
+      "classes": [
+        "NucleusCharacterMotor2D",
+        "NucleusMotionSource2D",
+        "NucleusMovementFacing2D"
+      ],
+      "need_es": "Componer un personaje 2D en suelo o flotando",
+      "words": "character body velocity knockback empuje personaje"
     },
     {
       "domain": "UI",
       "need": "Build image-driven point-and-click screens with resolution-independent hotspots",
       "nucleus_role": "Compose image-screen interaction with native Control input",
       "guide": "docs/components/image_screen_interaction.md",
-      "game_owns": "Artwork, room graph, puzzle rules, accessible focus UI and save flags"
+      "game_owns": "Artwork, room graph, puzzle rules, accessible focus UI and save flags",
+      "classes": [
+        "NucleusAdventureSession",
+        "NucleusImageScreen",
+        "NucleusScreenHotspot"
+      ],
+      "need_es": "Aventura de apuntar y pulsar con imágenes",
+      "words": "point and click hotspot puzzle aventura gráfica"
     },
     {
       "domain": "UI",
       "need": "Menus and keyboard/gamepad focus",
       "nucleus_role": "Use focus, navigation and modal ownership",
       "guide": "docs/components/ui_and_accessibility.md",
-      "game_owns": "Menu hierarchy and visual theme"
+      "game_owns": "Menu hierarchy and visual theme",
+      "classes": [
+        "NucleusUIFocusScope",
+        "NucleusUIFeedbackProfile"
+      ],
+      "need_es": "Foco de menús con teclado y mando",
+      "words": "menu focus gamepad navigation grab navegar botones"
     },
     {
       "domain": "UI",
       "need": "Responsive HUD and safe area",
       "nucleus_role": "Compose UI layout and scale policies",
       "guide": "docs/components/ui_and_accessibility.md",
-      "game_owns": "Breakpoints, art and hierarchy"
+      "game_owns": "Breakpoints, art and hierarchy",
+      "classes": [
+        "NucleusUISafeArea",
+        "NucleusUIBreakpoints",
+        "NucleusUIResponsiveVisibility"
+      ],
+      "need_es": "Interfaz que se adapta a la pantalla y zona segura",
+      "words": "responsive hud notch layout aspect móvil adaptar"
     },
     {
       "domain": "UI",
       "need": "Inventory slots, health bars and data-bound widgets",
       "nucleus_role": "Bind presentation to game-owned state",
       "guide": "docs/components/ui_runtime_bindings.md",
-      "game_owns": "Inventory or combat semantics"
+      "game_owns": "Inventory or combat semantics",
+      "classes": [
+        "NucleusUIValuePoolProgressBinding",
+        "NucleusUIAnimatedValue"
+      ],
+      "need_es": "Barra de vida y controles unidos a datos",
+      "words": "health bar progress hud bind update barra progreso contador"
     },
     {
       "domain": "UI",
       "need": "World-space NPC nameplates and health bars",
       "nucleus_role": "Use world anchor projection and layout separation",
       "guide": "docs/components/ui_world_anchors.md",
-      "game_owns": "Label design, visibility authorization"
+      "game_owns": "Label design, visibility authorization",
+      "classes": [
+        "NucleusUIWorldAnchor3D"
+      ],
+      "need_es": "Nombres y barras de vida sobre personajes 3D",
+      "words": "nameplate label above head world space etiqueta encima cabeza"
     },
     {
       "domain": "UI",
       "need": "Toasts, prompts and tooltips",
       "nucleus_role": "Use scene-owned feedback and tooltip components",
       "guide": "docs/components/ui_and_accessibility.md",
-      "game_owns": "Wording, timing and priority"
+      "game_owns": "Wording, timing and priority",
+      "classes": [
+        "NucleusUIToastHost",
+        "NucleusUIToastRequest",
+        "NucleusUITooltipBinding"
+      ],
+      "need_es": "Avisos, notificaciones y ayudas emergentes",
+      "words": "toast notification popup message tooltip aviso mensaje notificación"
     },
     {
       "domain": "UI",
       "need": "Screen flashes, fades and reduced-motion variants",
       "nucleus_role": "Use UI motion and effects adapters",
       "guide": "docs/components/ui_and_accessibility.md",
-      "game_owns": "Effects art and intensity"
+      "game_owns": "Effects art and intensity",
+      "classes": [
+        "NucleusUIScreenEffects",
+        "NucleusScreenShaderStack"
+      ],
+      "need_es": "Destellos, fundidos y efectos de pantalla",
+      "words": "flash fade vignette damage overlay post process destello fundido viñeta"
     },
     {
       "domain": "UI",
       "need": "Large scrolling equipment or item lists",
       "nucleus_role": "Use UI virtualization and refresh coalescing",
       "guide": "docs/components/runtime_optimization.md",
-      "game_owns": "List content and item selection rules"
+      "game_owns": "List content and item selection rules",
+      "classes": [
+        "NucleusUIVirtualList"
+      ],
+      "need_es": "Listas muy largas sin ir lento",
+      "words": "virtual list scroll thousands inventory lista desplazar"
     },
     {
       "domain": "UI",
       "need": "Touch screen controls",
       "nucleus_role": "Use mobile touch input and semantic actions",
       "guide": "docs/guides/mobile_quickstart.md",
-      "game_owns": "Touch layout, gestures and ergonomics"
+      "game_owns": "Touch layout, gestures and ergonomics",
+      "classes": [
+        "NucleusVirtualStick",
+        "NucleusTouchActionButton",
+        "NucleusTouchLookArea"
+      ],
+      "need_es": "Controles táctiles en pantalla",
+      "words": "touch joystick mobile virtual palanca móvil táctil"
     },
     {
       "domain": "UI",
       "need": "Select thousands of objects in a 2D editor",
       "nucleus_role": "Use SpatialRectIndex2D as broad phase before exact hit testing",
       "guide": "docs/components/spatial_rect_index_2d.md",
-      "game_owns": "Object IDs, draw order and precision selection"
+      "game_owns": "Object IDs, draw order and precision selection",
+      "classes": [
+        "NucleusSpatialRectIndex2D"
+      ],
+      "need_es": "Buscar entre miles de rectángulos 2D",
+      "words": "spatial index quadtree selection rectángulo selección"
     },
     {
       "domain": "UI",
       "need": "Show active input glyphs and prompts",
       "nucleus_role": "Use input-source-aware UI adapters",
       "guide": "docs/guides/settings_input_quickstart.md",
-      "game_owns": "Localized action labels and glyph art"
+      "game_owns": "Localized action labels and glyph art",
+      "classes": [
+        "NucleusUIInputGlyph",
+        "NucleusInputGlyphProfile"
+      ],
+      "need_es": "Iconos del botón del dispositivo activo",
+      "words": "button icon glyph prompt keyboard xbox icono tecla"
     },
     {
       "domain": "World",
       "need": "Procedural hills, islands and heightmaps",
       "nucleus_role": "Use terrain profiles, generation and heightfield preprocessing",
       "guide": "docs/modules/terrain_generation.md",
-      "game_owns": "Biome, geography and terrain art direction"
+      "game_owns": "Biome, geography and terrain art direction",
+      "classes": [
+        "NucleusTerrainGenerator3D",
+        "NucleusTerrainProfile",
+        "NucleusTerrainStreamer3D"
+      ],
+      "need_es": "Terreno procedural: colinas, islas y mapas de altura",
+      "words": "terrain heightmap procedural noise landscape terreno montaña isla"
     },
     {
       "domain": "World",
       "need": "Remove heightmap needle peaks",
       "nucleus_role": "Apply explicit heightfield slope constraints after shaping",
       "guide": "docs/modules/terrain_heightfield_constraints.md",
-      "game_owns": "Physical slope budget and authored source"
+      "game_owns": "Physical slope budget and authored source",
+      "classes": [
+        "NucleusTerrainHeightmapProcessor"
+      ],
+      "need_es": "Quitar picos de un mapa de altura",
+      "words": "heightmap spikes smooth slope suavizar pendiente"
     },
     {
       "domain": "World",
       "need": "Mask vegetation, danger or building zones",
       "nucleus_role": "Read WorldMask3D scalar textures in world coordinates",
       "guide": "docs/components/world_fields.md",
-      "game_owns": "Meaning of each mask channel"
+      "game_owns": "Meaning of each mask channel",
+      "classes": [
+        "NucleusWorldMask3D"
+      ],
+      "need_es": "Marcar zonas de vegetación, peligro o construcción",
+      "words": "mask zone painting máscara zona"
     },
     {
       "domain": "World",
       "need": "Scatter rocks, grass and props deterministically",
       "nucleus_role": "Compose region, profile, variants and scatter batches",
       "guide": "docs/modules/scatter_generation.md",
-      "game_owns": "Biome frequency and visual assets"
+      "game_owns": "Biome frequency and visual assets",
+      "classes": [
+        "NucleusScatterRegion3D",
+        "NucleusScatterProfile3D",
+        "NucleusScatterVariant3D"
+      ],
+      "need_es": "Repartir rocas, hierba y objetos",
+      "words": "scatter grass trees multimesh foliage hierba árboles esparcir vegetación"
     },
     {
       "domain": "World",
       "need": "Stream regions in and out near the player",
       "nucleus_role": "Use lifecycle requests and asynchronous materialization",
       "guide": "docs/components/world_streaming.md",
-      "game_owns": "Interest distances, retention and world topology"
+      "game_owns": "Interest distances, retention and world topology",
+      "classes": [
+        "NucleusWorldStreamLifecycle",
+        "NucleusWorldStreamMaterializationBinding"
+      ],
+      "need_es": "Cargar y soltar zonas del mundo cerca del jugador",
+      "words": "streaming chunks open world región mundo abierto trozos"
     },
     {
       "domain": "World",
       "need": "Stagger scene construction to avoid spikes",
       "nucleus_role": "Use materialization jobs and frame budgets",
       "guide": "docs/components/materialization_queue.md",
-      "game_owns": "What work can be incremental"
+      "game_owns": "What work can be incremental",
+      "classes": [
+        "NucleusMaterializationQueue",
+        "NucleusMaterializationJob"
+      ],
+      "need_es": "Construir la escena poco a poco para evitar tirones",
+      "words": "incremental instantiate hitch spread frames tirón repartir"
     },
     {
       "domain": "World",
       "need": "Weather, time of day and world clock",
       "nucleus_role": "Use world time, schedules and celestial drivers",
       "guide": "docs/components/world_time_environment.md",
-      "game_owns": "Weather states, seasons and climate"
+      "game_owns": "Weather states, seasons and climate",
+      "classes": [
+        "NucleusWorldClock",
+        "NucleusDayPeriodClassifier",
+        "NucleusDaylightDriver3D",
+        "NucleusCelestialDriver3D"
+      ],
+      "need_es": "Hora del día, reloj del mundo y luz del cielo",
+      "words": "day night cycle weather sun time día noche ciclo clima sol"
     },
     {
       "domain": "World",
       "need": "Dynamic light and shadow quality",
       "nucleus_role": "Use lighting/rendering profiles and audits",
       "guide": "docs/components/lighting_shadows_3d.md",
-      "game_owns": "Art direction and platform budgets"
+      "game_owns": "Art direction and platform budgets",
+      "classes": [
+        "NucleusLightQualityController3D",
+        "NucleusViewportShadowQualityController3D"
+      ],
+      "need_es": "Calidad de luces y sombras según el equipo",
+      "words": "shadow light quality budget sombras luces calidad"
     },
     {
       "domain": "World",
       "need": "Footsteps, wet surfaces or impact responses",
       "nucleus_role": "Resolve semantic surfaces and dispatch game effects",
       "guide": "docs/components/world_surfaces.md",
-      "game_owns": "Surface library, audio and effects"
+      "game_owns": "Surface library, audio and effects",
+      "classes": [
+        "NucleusSurfaceResolver3D",
+        "NucleusSurfaceProfile",
+        "NucleusSurfaceProvider3D"
+      ],
+      "need_es": "Pasos e impactos según el suelo",
+      "words": "footstep surface ground material wet pisadas pasos superficie suelo mojado"
     },
     {
       "domain": "World",
       "need": "Boat flotation or floating objects",
       "nucleus_role": "Use analytical surface sampling plus buoyancy contracts",
       "guide": "docs/components/world_buoyancy.md",
-      "game_owns": "Wave math, boat steering and tuning"
+      "game_owns": "Wave math, boat steering and tuning",
+      "classes": [
+        "NucleusBuoyancy3D"
+      ],
+      "need_es": "Barcos y objetos que flotan",
+      "words": "boat water float ship barco agua flotar"
     },
     {
       "domain": "World",
       "need": "Footprints, wakes, rain impacts or temporary marks",
       "nucleus_role": "Use bounded world stamp buffers and viewport rendering",
       "guide": "docs/components/world_feedback.md",
-      "game_owns": "Stamp textures, shape and response policy"
+      "game_owns": "Stamp textures, shape and response policy",
+      "classes": [
+        "NucleusWorldStampBuffer3D",
+        "NucleusWorldStamp3D"
+      ],
+      "need_es": "Huellas, estelas y marcas temporales",
+      "words": "footprints trail wake snow huella rastro nieve"
     },
     {
       "domain": "World",
       "need": "Repeated lightweight surface FX",
       "nucleus_role": "Use transient surface batches instead of thousands of Nodes",
       "guide": "docs/components/world_scheduling_and_batched_fx.md",
-      "game_owns": "Effect spawning and artistic timing"
+      "game_owns": "Effect spawning and artistic timing",
+      "classes": [
+        "NucleusTransientSurfaceBatch3D",
+        "NucleusFxSpawnBudget",
+        "NucleusLocalFxVolume3D"
+      ],
+      "need_es": "Muchos efectos ligeros repetidos",
+      "words": "particles fx batch budget partículas efectos"
     },
     {
       "domain": "World",
       "need": "Decals that adapt to uneven ground",
       "nucleus_role": "Use smart decals and ground sampling",
       "guide": "docs/components/world_decals.md",
-      "game_owns": "Materials, duration and placement context"
+      "game_owns": "Materials, duration and placement context",
+      "classes": [
+        "NucleusSmartDecal3D"
+      ],
+      "need_es": "Marcas y calcomanías sobre suelo irregular",
+      "words": "decal bullet hole blood shadow calcomanía sangre"
     },
     {
       "domain": "World",
       "need": "Choosing a visual/collision LOD",
       "nucleus_role": "Use rendering quality and explicit scene-owned policies",
       "guide": "docs/components/rendering_quality.md",
-      "game_owns": "LOD thresholds and hardware targets"
+      "game_owns": "LOD thresholds and hardware targets",
+      "classes": [
+        "NucleusGeometryQualityController3D",
+        "NucleusMaterialQualityController3D"
+      ],
+      "need_es": "Niveles de detalle de modelos y materiales",
+      "words": "lod distance mesh quality detalle distancia"
     },
     {
       "domain": "World",
       "need": "Place, move or rotate 3D objects during play",
       "nucleus_role": "Use PlacementSession3D and existing shape/surface validation",
       "guide": "docs/components/runtime_placement_3d.md",
-      "game_owns": "Assets, costs, permissions and persistent placement records"
+      "game_owns": "Assets, costs, permissions and persistent placement records",
+      "classes": [
+        "NucleusPlacementSession3D",
+        "NucleusPlaceable3D",
+        "NucleusPlacementBrush3D"
+      ],
+      "need_es": "Colocar y girar objetos 3D jugando",
+      "words": "build mode construct place furniture snap construir muebles colocar"
     },
     {
       "domain": "World",
       "need": "Build a 2D hex board or query hex neighbors",
       "nucleus_role": "Use shared axial topology with optional CanvasItem board presentation",
       "guide": "docs/components/hex_grid_2d.md",
-      "game_owns": "Tile assets, turn rules, passability and path costs"
+      "game_owns": "Tile assets, turn rules, passability and path costs",
+      "classes": [
+        "NucleusHexBoard2D",
+        "NucleusHexLayout"
+      ],
+      "need_es": "Tablero hexagonal 2D",
+      "words": "hex grid tile neighbors hexágono casilla"
     },
     {
       "domain": "World",
       "need": "Build a layered 3D hex board",
       "nucleus_role": "Use the XZ adapter and scene-owned board over shared axial topology",
       "guide": "docs/components/hex_grid_3d.md",
-      "game_owns": "Meshes, collision, layer rules and persistence"
+      "game_owns": "Meshes, collision, layer rules and persistence",
+      "classes": [
+        "NucleusHexBoard3D",
+        "NucleusHexLayout3D"
+      ],
+      "need_es": "Tablero hexagonal 3D por capas",
+      "words": "hex grid layers hexágono capas"
     },
     {
       "domain": "Optional modules",
       "need": "Enemy decision utility and path following",
       "nucleus_role": "Compose utility AI with native navigation and scheduled evaluations",
       "guide": "docs/modules/ai_navigation.md",
-      "game_owns": "Behaviors, context scores and factions"
+      "game_owns": "Behaviors, context scores and factions",
+      "classes": [
+        "NucleusAIUtilityBrain",
+        "NucleusAIUtilityOption",
+        "NucleusNavigationFollower2D",
+        "NucleusNavigationFollower3D"
+      ],
+      "need_es": "Enemigos que deciden y siguen caminos",
+      "words": "enemy ai pathfinding chase patrol navigation utility perseguir patrullar camino inteligencia"
     },
     {
       "domain": "Optional modules",
       "need": "Carry, stack and equip items",
       "nucleus_role": "Use inventory and equipment contracts",
       "guide": "docs/modules/inventory_equipment.md",
-      "game_owns": "Items, slots, restrictions and UX"
+      "game_owns": "Items, slots, restrictions and UX",
+      "classes": [
+        "NucleusInventory",
+        "NucleusItemDefinition",
+        "NucleusEquipment"
+      ],
+      "need_es": "Llevar, apilar y equipar objetos",
+      "words": "inventory items slots stack equipment backpack inventario mochila objetos equipo"
     },
     {
       "domain": "Optional modules",
       "need": "Roll reproducible rewards or procedural drops",
       "nucleus_role": "Use loot/probability helpers with server-side authority when online",
       "guide": "docs/modules/probability_loot.md",
-      "game_owns": "Reward tables, rarity and economy"
+      "game_owns": "Reward tables, rarity and economy",
+      "classes": [
+        "NucleusLootTable",
+        "NucleusLootRoller",
+        "NucleusLootEntry"
+      ],
+      "need_es": "Botín y recompensas al azar",
+      "words": "loot drop random rarity weighted chest azar cofre rareza"
     },
     {
       "domain": "Optional modules",
       "need": "Join LAN or host a multiplayer session",
       "nucleus_role": "Use network transport/bootstrap helpers",
       "guide": "docs/modules/networking.md",
-      "game_owns": "Authentication, routing and session policy"
+      "game_owns": "Authentication, routing and session policy",
+      "classes": [
+        "NucleusNetworkHandler",
+        "NucleusLanDiscovery"
+      ],
+      "need_es": "Partida en red local o por internet",
+      "words": "multiplayer lan online host join server multijugador servidor unirse"
     },
     {
       "domain": "Optional modules",
       "need": "Reconnect after losing a multiplayer connection",
       "nucleus_role": "Use network recovery policy and restoration callbacks",
       "guide": "docs/modules/network_recovery.md",
-      "game_owns": "Reauthentication and reconciling game state"
+      "game_owns": "Reauthentication and reconciling game state",
+      "classes": [
+        "NucleusNetworkReconnectController",
+        "NucleusNetworkReconnectPolicy"
+      ],
+      "need_es": "Reconectar tras perder la conexión",
+      "words": "reconnect disconnect timeout reconexión"
     },
     {
       "domain": "Optional modules",
       "need": "Estimate server simulation time",
       "nucleus_role": "Use network clock sync over an authenticated transport",
       "guide": "docs/modules/network_clock_sync.md",
-      "game_owns": "Trusted timestamps and authority"
+      "game_owns": "Trusted timestamps and authority",
+      "classes": [
+        "NucleusNetworkClockSync"
+      ],
+      "need_es": "Estimar el tiempo del servidor",
+      "words": "clock latency ping sync reloj latencia"
     },
     {
       "domain": "Optional modules",
       "need": "Replicate transform, intent and resolved state",
       "nucleus_role": "Use native replication plus intent and snapshot helpers",
       "guide": "docs/modules/online_replication.md",
-      "game_owns": "Validation, prediction and combat outcomes"
+      "game_owns": "Validation, prediction and combat outcomes",
+      "classes": [
+        "NucleusNetworkTransformReplicator2D",
+        "NucleusNetworkTransformReplicator3D",
+        "NucleusNetworkIntentChannel"
+      ],
+      "need_es": "Sincronizar movimiento y acciones en red",
+      "words": "replicate sync interpolation prediction replicar interpolación predicción"
     },
     {
       "domain": "Optional modules",
       "need": "Send only spatially relevant entities per peer",
       "nucleus_role": "Use server-owned interest grid and admission controller",
       "guide": "docs/modules/network_interest_management.md",
-      "game_owns": "Authorization and spawn visibility"
+      "game_owns": "Authorization and spawn visibility",
+      "classes": [
+        "NucleusNetworkInterestController3D",
+        "NucleusNetworkInterestGrid3D"
+      ],
+      "need_es": "Enviar a cada jugador solo lo cercano",
+      "words": "interest relevance bandwidth visibility ancho banda"
     },
     {
       "domain": "Optional modules",
       "need": "Support achievements and platform features",
       "nucleus_role": "Use platform-service provider boundary",
       "guide": "docs/modules/platform_services.md",
-      "game_owns": "Account, store and SDK dependencies"
+      "game_owns": "Account, store and SDK dependencies",
+      "classes": [
+        "NucleusPlatformService",
+        "NucleusPlatformProvider"
+      ],
+      "need_es": "Logros y servicios de cada plataforma",
+      "words": "achievements steam leaderboard logros"
     },
     {
       "domain": "Optional modules",
       "need": "Load DLC or data-only community content",
       "nucleus_role": "Use content-pack trust boundaries",
       "guide": "docs/modules/content_packs.md",
-      "game_owns": "Content policies and moderation"
+      "game_owns": "Content policies and moderation",
+      "classes": [
+        "NucleusContentPackManager",
+        "NucleusDataModPack"
+      ],
+      "need_es": "Contenido descargable y mods de datos",
+      "words": "dlc mod pck expansion descargable"
     },
     {
       "domain": "Optional modules",
       "need": "Measure framerate, stutter, memory and work",
       "nucleus_role": "Use performance sampler, monitors and reports",
       "guide": "docs/modules/performance.md",
-      "game_owns": "Budget, representative workload and decisions"
+      "game_owns": "Budget, representative workload and decisions",
+      "classes": [
+        "NucleusPerformanceSampler",
+        "NucleusPerformanceProfile",
+        "NucleusPerformancePanel"
+      ],
+      "need_es": "Medir fotogramas, tirones y memoria",
+      "words": "fps stutter memory benchmark rendimiento fotogramas"
     },
     {
       "domain": "Optional modules",
       "need": "Find expensive code sections and frame hitches",
       "nucleus_role": "Use optional section profiling beside native profiler",
       "guide": "docs/modules/performance_sections.md",
-      "game_owns": "Instrumented sections and performance targets"
+      "game_owns": "Instrumented sections and performance targets",
+      "classes": [
+        "NucleusPerformanceSectionProfiler"
+      ],
+      "need_es": "Encontrar qué parte del código es lenta",
+      "words": "profile slow hitch section lento perfilar"
     },
     {
       "domain": "Optional modules",
       "need": "Reduce update spikes and node churn",
       "nucleus_role": "Use schedulers, reusable physics queries, pool prewarm and the live workload lab",
       "guide": "docs/components/runtime_optimization.md",
-      "game_owns": "Permissible latency and gameplay rules"
+      "game_owns": "Permissible latency and gameplay rules",
+      "classes": [
+        "NucleusUpdateScheduler",
+        "NucleusUIRefreshCoalescer"
+      ],
+      "need_es": "Repartir actualizaciones para evitar picos",
+      "words": "update throttle tick rate many entities frecuencia repartir"
     },
     {
       "domain": "Optional modules",
       "need": "Build safe editor commands",
       "nucleus_role": "Use explicit development command registry, never eval",
       "guide": "docs/modules/development_tools.md",
-      "game_owns": "Permitted operations and trust"
+      "game_owns": "Permitted operations and trust",
+      "classes": [
+        "NucleusDevelopmentCommand",
+        "NucleusDevelopmentCommandRegistry",
+        "NucleusDevelopmentCommandPalette"
+      ],
+      "need_es": "Consola y órdenes de desarrollo",
+      "words": "console cheat debug command consola trucos órdenes"
     },
     {
       "domain": "Optional modules",
       "need": "Validate a PackedScene before editor placement",
       "nucleus_role": "Inspect stored SceneState without instantiation",
       "guide": "docs/modules/packed_scene_preflight.md",
-      "game_owns": "Shape compatibility and authored metadata"
+      "game_owns": "Shape compatibility and authored metadata",
+      "classes": [
+        "NucleusPackedScenePreflight"
+      ],
+      "need_es": "Revisar una escena antes de colocarla",
+      "words": "validate scene preflight check validar"
     },
     {
       "domain": "Optional modules",
       "need": "Communicate across distant independent systems",
       "nucleus_role": "Use optional EventBus only when local signals are insufficient",
       "guide": "docs/modules/event_bus.md",
-      "game_owns": "Event semantics and ownership"
+      "game_owns": "Event semantics and ownership",
+      "classes": [
+        "NucleusEventBus"
+      ],
+      "need_es": "Comunicar sistemas lejanos e independientes",
+      "words": "event bus global signal message eventos señal"
     },
     {
       "domain": "Optional modules",
       "need": "Capture stable world flags and state",
       "nucleus_role": "Use persistent world state with stable IDs",
       "guide": "docs/modules/persistent_world_state.md",
-      "game_owns": "What the world must remember"
+      "game_owns": "What the world must remember",
+      "classes": [
+        "NucleusWorldStateService",
+        "NucleusPropertyStateAdapter",
+        "NucleusWorldEntity"
+      ],
+      "need_es": "Recordar cómo quedó el mundo",
+      "words": "flags world state doors chests persist puertas cofres recordar"
     },
     {
       "domain": "Gameplay",
       "need": "Animate four/eight-direction 2D sprites with temporary actions",
       "nucleus_role": "Select native AnimatedSprite2D clips with explicit profile and lifecycle",
       "guide": "docs/components/presentation_2d.md",
-      "game_owns": "Art, motion and aim sources, action semantics and terminal states"
+      "game_owns": "Art, motion and aim sources, action semantics and terminal states",
+      "classes": [
+        "NucleusDirectionalSpriteAnimator2D",
+        "NucleusDirectionalSpriteProfile2D"
+      ],
+      "need_es": "Animar sprites 2D en cuatro u ocho direcciones",
+      "words": "sprite direction walk animation animatedsprite dirección animar"
     },
     {
       "domain": "UI",
       "need": "Show floating damage, healing or collection numbers in a 2D world",
       "nucleus_role": "Bound scene-owned Labels and Tweens with configurable presentation",
       "guide": "docs/components/presentation_2d.md",
-      "game_owns": "Confirmed events, text, numeric precision and styles"
+      "game_owns": "Confirmed events, text, numeric precision and styles",
+      "classes": [
+        "NucleusFloatingTextPresenter2D",
+        "NucleusFloatingTextProfile2D"
+      ],
+      "need_es": "Números flotantes de daño o premio en 2D",
+      "words": "damage numbers popup floating text números daño flotante"
     },
     {
       "domain": "UI",
       "need": "Menus with several screens, back and remembered focus",
       "nucleus_role": "Stack screens that keep focus and ask to go back",
       "guide": "docs/components/menus_and_local_play.md",
-      "game_owns": "Layout, art, text and navigation order"
+      "game_owns": "Layout, art, text and navigation order",
+      "classes": [
+        "NucleusUIScreenStack",
+        "NucleusUIScreen",
+        "NucleusUIModalHost",
+        "NucleusUIDialog"
+      ],
+      "need_es": "Menús con varias pantallas, volver y ventanas",
+      "words": "menu pause back modal dialog confirm screens pausa atrás menú ventana confirmar"
     },
     {
       "domain": "Core",
       "need": "Add the game's own preferences to the settings",
       "nucleus_role": "Compose a game catalog over the framework one through a project setting",
       "guide": "docs/components/settings_and_input.md",
-      "game_owns": "Which preferences exist, their defaults and their screen"
+      "game_owns": "Which preferences exist, their defaults and their screen",
+      "classes": [
+        "NucleusSettingsCatalog",
+        "NucleusBoolSettingDefinition",
+        "NucleusFloatSettingDefinition",
+        "NucleusUISettingStepper",
+        "NucleusRangeSettingBinding"
+      ],
+      "need_es": "Menú de opciones y preferencias propias",
+      "words": "options menu volume slider preferences settings opciones volumen deslizador ajustes"
     },
     {
       "domain": "Core",
       "need": "Press-to-join lobby and pause when a gamepad disconnects",
       "nucleus_role": "Seat one device per player, freeze while one is missing and recover it under a new id",
       "guide": "docs/components/menus_and_local_play.md",
-      "game_owns": "Characters, teams, rules and the message shown"
+      "game_owns": "Characters, teams, rules and the message shown",
+      "classes": [
+        "NucleusLocalLobby",
+        "NucleusLocalSeatGuard"
+      ],
+      "need_es": "Sala para unirse pulsando y aviso de mando desconectado",
+      "words": "press to join lobby controller disconnected sala mando"
     },
     {
       "domain": "UI",
       "need": "Show the right keys for each device and player",
       "nucleus_role": "Draw bindings inside localized help lines, global or per seat",
       "guide": "docs/components/menus_and_local_play.md",
-      "game_owns": "Glyph art, wording and actions"
+      "game_owns": "Glyph art, wording and actions",
+      "classes": [
+        "NucleusUIInputPromptLine",
+        "NucleusInputLabels"
+      ],
+      "need_es": "Mostrar las teclas correctas a cada jugador",
+      "words": "prompt press key hint tecla botón pista"
     },
     {
       "domain": "UI",
       "need": "Pixel art that fills the window with whole scales",
       "nucleus_role": "Grow the viewport to window / whole scale on every resize",
       "guide": "docs/components/menus_and_local_play.md",
-      "game_owns": "Base size, art and what the extra border shows"
+      "game_owns": "Base size, art and what the extra border shows",
+      "classes": [
+        "NucleusPixelPerfectScaler"
+      ],
+      "need_es": "Pixel art a escala entera",
+      "words": "pixel perfect integer scale viewport píxel escala"
     },
     {
       "domain": "Core",
       "need": "Import gettext translations and extract source templates from scenes and message Resources",
       "nucleus_role": "Compose native PO/MO loading and extraction with optional editor tools and live text bindings",
       "guide": "docs/guides/localization_workflow.md",
-      "game_owns": "Translation content, source scope, fonts, language review and runtime arguments"
+      "game_owns": "Translation content, source scope, fonts, language review and runtime arguments",
+      "classes": [
+        "NucleusTranslationTemplates",
+        "NucleusLocalizationProjectTools"
+      ],
+      "need_es": "Extraer textos e importar traducciones gettext",
+      "words": "po pot csv extract extraer plantilla"
     },
     {
       "domain": "Gameplay",
       "need": "Emit sustained circular, shotgun, line, lotus and spiral bullet patterns",
       "nucleus_role": "Compose bounded emission, retained packed storage and native MultiMesh rendering",
       "guide": "docs/components/bullet_hell_2d.md",
-      "game_owns": "Damage, teams, collision policy, cadence and target-device budgets"
+      "game_owns": "Damage, teams, collision policy, cadence and target-device budgets",
+      "classes": [
+        "NucleusBulletField2D",
+        "NucleusBulletEmitter2D",
+        "NucleusBulletPattern2D"
+      ],
+      "need_es": "Patrones de balas en 2D",
+      "words": "bullet hell danmaku pattern shotgun spiral balas ráfaga espiral"
+    },
+    {
+      "domain": "UI",
+      "need": "Reveal text letter by letter",
+      "nucleus_role": "Compose NucleusUITypewriter",
+      "guide": "docs/components/ui_and_accessibility.md",
+      "game_owns": "Text, voices and when to continue",
+      "classes": [
+        "NucleusUITypewriter"
+      ],
+      "need_es": "Texto letra a letra",
+      "words": "typewriter text reveal characters máquina escribir texto"
+    },
+    {
+      "domain": "UI",
+      "need": "Animate controls: appear, slide, pulse",
+      "nucleus_role": "Compose NucleusUIMotion, NucleusUIMotionProfile",
+      "guide": "docs/components/ui_and_accessibility.md",
+      "game_owns": "Which controls move and the art direction",
+      "classes": [
+        "NucleusUIMotion",
+        "NucleusUIMotionProfile",
+        "NucleusUITransitionProfile"
+      ],
+      "need_es": "Animar controles de la interfaz",
+      "words": "tween button hover animation transition animar botón transición"
+    },
+    {
+      "domain": "UI",
+      "need": "Hold a button to confirm",
+      "nucleus_role": "Compose NucleusUIHoldToConfirm",
+      "guide": "docs/components/ui_and_accessibility.md",
+      "game_owns": "What is confirmed and its art",
+      "classes": [
+        "NucleusUIHoldToConfirm"
+      ],
+      "need_es": "Mantener pulsado para confirmar",
+      "words": "hold confirm press mantener confirmar"
+    },
+    {
+      "domain": "Gameplay",
+      "need": "First-person look, mouse capture and head bob",
+      "nucleus_role": "Compose NucleusLookRig3D, NucleusMouseCapture",
+      "guide": "docs/components/gameplay_movement_camera.md",
+      "game_owns": "Player scene, speeds, hands and crouching",
+      "classes": [
+        "NucleusLookRig3D",
+        "NucleusMouseCapture",
+        "NucleusCameraFov3D",
+        "NucleusCameraBob3D"
+      ],
+      "need_es": "Mirar en primera persona, ratón capturado y balanceo",
+      "words": "first person fps mouse look sensitivity view primera persona mirar ratón sensibilidad"
+    },
+    {
+      "domain": "Gameplay",
+      "need": "Cooldowns and scheduled updates",
+      "nucleus_role": "Compose NucleusCooldown, NucleusScheduledUpdate",
+      "guide": "docs/components/gameplay_foundation.md",
+      "game_owns": "Which actions wait and how long",
+      "classes": [
+        "NucleusCooldown",
+        "NucleusScheduledUpdate"
+      ],
+      "need_es": "Enfriamientos y tareas periódicas",
+      "words": "cooldown timer delay reload interval enfriamiento espera recarga temporizador"
+    },
+    {
+      "domain": "Gameplay",
+      "need": "Temporary objects and things active only near the player",
+      "nucleus_role": "Compose NucleusLifetime, NucleusActivityGate",
+      "guide": "docs/components/gameplay_foundation.md",
+      "game_owns": "Durations and distances",
+      "classes": [
+        "NucleusLifetime",
+        "NucleusActivityGate"
+      ],
+      "need_es": "Objetos con tiempo de vida o activos solo cerca",
+      "words": "lifetime expire despawn destroy disable distance caducar destruir desaparecer"
+    },
+    {
+      "domain": "Gameplay",
+      "need": "Enemy waves and encounters",
+      "nucleus_role": "Compose NucleusEncounterDirector, NucleusEncounterDefinition",
+      "guide": "docs/components/rpg_composition.md",
+      "game_owns": "Enemies, difficulty and rewards",
+      "classes": [
+        "NucleusEncounterDirector",
+        "NucleusEncounterDefinition",
+        "NucleusEncounterWave"
+      ],
+      "need_es": "Oleadas de enemigos y encuentros",
+      "words": "wave horde arena spawner round oleada horda ronda"
+    },
+    {
+      "domain": "Gameplay",
+      "need": "Experience, levels and unlockable abilities",
+      "nucleus_role": "Compose NucleusProgressionTrack, NucleusUnlockGraph",
+      "guide": "docs/components/rpg_composition.md",
+      "game_owns": "Curves, costs and content",
+      "classes": [
+        "NucleusProgressionTrack",
+        "NucleusUnlockGraph",
+        "NucleusAbilityLoadout"
+      ],
+      "need_es": "Experiencia, niveles y habilidades desbloqueables",
+      "words": "xp level up skill tree unlock experiencia nivel árbol desbloquear"
+    },
+    {
+      "domain": "Gameplay",
+      "need": "Turn-based play",
+      "nucleus_role": "Compose NucleusTurnSession, NucleusTurnParticipant",
+      "guide": "docs/components/turn_sessions.md",
+      "game_owns": "Turn order, actions and win rules",
+      "classes": [
+        "NucleusTurnSession",
+        "NucleusTurnParticipant",
+        "NucleusTurnCounter"
+      ],
+      "need_es": "Juego por turnos",
+      "words": "turn based tactics initiative turnos táctica iniciativa"
+    },
+    {
+      "domain": "World",
+      "need": "Square boards in 2D or 3D",
+      "nucleus_role": "Compose NucleusSquareBoard2D, NucleusSquareBoard3D",
+      "guide": "docs/components/square_grid.md",
+      "game_owns": "Tiles, rules and path costs",
+      "classes": [
+        "NucleusSquareBoard2D",
+        "NucleusSquareBoard3D",
+        "NucleusSquareLayout"
+      ],
+      "need_es": "Tablero cuadrado en 2D o 3D",
+      "words": "grid tile chess board cuadrícula casilla ajedrez"
+    },
+    {
+      "domain": "World",
+      "need": "Roads, walls and pipes that follow a path",
+      "nucleus_role": "Compose NucleusSplineRoad3D, NucleusSplinePathProfile3D",
+      "guide": "docs/components/spline_paths.md",
+      "game_owns": "Paths, materials and collision needs",
+      "classes": [
+        "NucleusSplineRoad3D",
+        "NucleusSplinePathProfile3D",
+        "NucleusSplinePathMeshBuilder3D"
+      ],
+      "need_es": "Caminos, muros y tubos que siguen un trazado",
+      "words": "road path curve spline mesh carretera camino curva"
+    },
+    {
+      "domain": "World",
+      "need": "Modular pieces that adapt to their neighbors",
+      "nucleus_role": "Compose NucleusModularRuleSet, NucleusModularRule",
+      "guide": "docs/components/square_grid.md",
+      "game_owns": "Meshes and building rules",
+      "classes": [
+        "NucleusModularRuleSet",
+        "NucleusModularRule",
+        "NucleusModularVariantBinding3D"
+      ],
+      "need_es": "Piezas modulares que se adaptan a las vecinas",
+      "words": "autotile walls modular building kit paredes piezas edificio"
+    },
+    {
+      "domain": "World",
+      "need": "Biomes and points of interest",
+      "nucleus_role": "Compose NucleusBiomeComposer3D, NucleusBiomeProfile3D",
+      "guide": "docs/components/biome_poi.md",
+      "game_owns": "Biome look, rarity and landmarks",
+      "classes": [
+        "NucleusBiomeComposer3D",
+        "NucleusBiomeProfile3D",
+        "NucleusPOIPlanner3D"
+      ],
+      "need_es": "Biomas y lugares de interés",
+      "words": "biome poi landmark village bioma poblado lugar"
+    },
+    {
+      "domain": "World",
+      "need": "Endless or cached 2D procedural maps",
+      "nucleus_role": "Compose NucleusProceduralGrid2D, NucleusProceduralRegionCache2D",
+      "guide": "docs/modules/flow_procedural_bullet_2d.md",
+      "game_owns": "Tiles, seeds and generation rules",
+      "classes": [
+        "NucleusProceduralGrid2D",
+        "NucleusProceduralRegionCache2D"
+      ],
+      "need_es": "Mapas 2D procedurales, infinitos o por zonas",
+      "words": "procedural 2d map seed infinite dungeon mapa semilla infinito mazmorra"
+    },
+    {
+      "domain": "Optional modules",
+      "need": "Break meshes into pieces",
+      "nucleus_role": "Compose NucleusDestructibleMesh3D, NucleusFractureProfile3D",
+      "guide": "docs/modules/destructible_meshes.md",
+      "game_owns": "When it breaks, debris budget and sound",
+      "classes": [
+        "NucleusDestructibleMesh3D",
+        "NucleusFractureProfile3D"
+      ],
+      "need_es": "Romper objetos en pedazos",
+      "words": "destroy fracture break shatter debris romper destruir fragmentos"
+    },
+    {
+      "domain": "Optional modules",
+      "need": "Phone permissions and orientation",
+      "nucleus_role": "Compose NucleusMobileOrientationPolicy, NucleusMobilePermissions",
+      "guide": "docs/modules/mobile.md",
+      "game_owns": "Which permissions and why",
+      "classes": [
+        "NucleusMobileOrientationPolicy",
+        "NucleusMobilePermissions"
+      ],
+      "need_es": "Permisos y orientación en el móvil",
+      "words": "android ios permission landscape permiso orientación móvil"
+    },
+    {
+      "domain": "Core",
+      "need": "Vibration, cursor and gamepad detection",
+      "nucleus_role": "Compose NucleusHaptics, NucleusCursor",
+      "guide": "docs/components/settings_and_input.md",
+      "game_owns": "When it vibrates and cursor art",
+      "classes": [
+        "NucleusHaptics",
+        "NucleusCursor",
+        "NucleusGamepad"
+      ],
+      "need_es": "Vibración, cursor y detección de mandos",
+      "words": "rumble vibrate haptic controller vibrar cursor mando"
+    },
+    {
+      "domain": "Core",
+      "need": "Shuffle without repeats, ids, files and other small helpers",
+      "nucleus_role": "Compose NucleusShuffleBag, NucleusUuid",
+      "guide": "docs/components/core_runtime.md",
+      "game_owns": "What to draw and when",
+      "classes": [
+        "NucleusShuffleBag",
+        "NucleusUuid",
+        "NucleusArrayUtils",
+        "NucleusNodeUtils",
+        "NucleusFileUtils"
+      ],
+      "need_es": "Barajar sin repetir, identificadores, archivos y otras utilidades",
+      "words": "random shuffle bag uuid array helper azar barajar aleatorio utilidades"
+    },
+    {
+      "domain": "Core",
+      "need": "Window, platform and handheld detection",
+      "nucleus_role": "Compose NucleusWindow, NucleusPlatform",
+      "guide": "docs/components/core_runtime.md",
+      "game_owns": "What changes on each platform",
+      "classes": [
+        "NucleusWindow",
+        "NucleusPlatform",
+        "NucleusHandheldDetector"
+      ],
+      "need_es": "Ventana, plataforma y consolas portátiles",
+      "words": "steam deck web mobile os detect plataforma portátil detectar"
+    },
+    {
+      "domain": "UI",
+      "need": "Ability buttons that show cost and cooldown",
+      "nucleus_role": "Bind a button to a gameplay action",
+      "guide": "docs/components/gameplay_actions_attributes_status.md",
+      "game_owns": "Button art, order and which abilities",
+      "classes": [
+        "NucleusActionButtonBinding"
+      ],
+      "need_es": "Botones de habilidad con coste y enfriamiento",
+      "words": "hotbar skill button ability bar icon barra habilidades"
     }
   ]
 }

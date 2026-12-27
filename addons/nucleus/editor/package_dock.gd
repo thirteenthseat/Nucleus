@@ -5,6 +5,7 @@ extends VBoxContainer
 const Inventory = preload("res://addons/nucleus/editor/management/addon_inventory.gd")
 const Manager = preload("res://addons/nucleus/editor/management/addon_manager.gd")
 const Updater = preload("res://addons/nucleus/editor/management/addon_updater.gd")
+const AgentPanel = preload("res://addons/nucleus/editor/agents/agent_panel.gd")
 
 var _manager: RefCounted = Manager.new()
 var _updater: Node
@@ -83,6 +84,9 @@ func _ready() -> void:
 	_updater.checked.connect(_checked)
 	_updater.prepared.connect(_prepared)
 	_updater.finished.connect(_refresh_busy)
+	var agents: Control = AgentPanel.new()
+	agents.name = "AI agents"
+	_tabs.add_child(agents)
 	_preview_profile()
 
 

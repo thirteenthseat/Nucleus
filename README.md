@@ -128,6 +128,8 @@ specific work that still belongs in the game.
   stamina/dodges, AI, inventory, terrain, boats, UI labels, multiplayer and tools.
 - [Ownership decision tree](docs/architecture/component_selection.md):
   when to use native Godot, an existing Nucleus contract, or game-owned code.
+- [`addons/nucleus/AGENTS.md`](addons/nucleus/AGENTS.md): index that travels with the addon.
+  The **AI agents** tab of the dock tells the agents of a game to read it.
 - [`docs/use_case_registry.json`](docs/use_case_registry.json): same problem-first
   routing data in machine-readable form for agents and maintenance tooling.
 

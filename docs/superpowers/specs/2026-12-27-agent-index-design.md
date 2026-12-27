@@ -1,6 +1,6 @@
 # Que los agentes usen Nucleus: diseño
 
-Fecha: 2026-12-27. Estado: **pendiente de aprobación**.
+Fecha: 2026-12-27. Estado: **aprobado y construido**; falta la prueba con agentes.
 
 ## 1. Para qué
 
@@ -113,7 +113,8 @@ El índice se genera; no se edita a mano. La fuente es `docs/use_case_registry.j
 una gana:
 
 - `classes`: las clases por las que se empieza, normalmente de una a cuatro.
-- `need_es` y `game_owns_es`: lo mismo en español.
+- `need_es`: la necesidad en español. Lo que queda para el juego va solo en inglés.
+- `missing`, aparte de los casos: lo que Nucleus no tiene, para no buscarlo.
 - `words`: otras palabras con las que se pide, en los dos idiomas. Solo las usa el buscador.
 
 `scripts/ci/build_agent_index.py` escribe el índice, y su `--check` falla si:

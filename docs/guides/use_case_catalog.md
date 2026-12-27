@@ -1,6 +1,6 @@
 # Game Development Use Cases
 
-**85 game-development scenarios · five capability areas · one source of truth**
+**105 game-development scenarios · five capability areas · one source of truth**
 
 > [!TIP]
 > **Start with the feature you want.** Find its row, follow the existing
@@ -46,6 +46,9 @@
 | Add the game's own preferences to the settings | [Compose a game catalog over the framework one through a project setting](../components/settings_and_input.md) | Which preferences exist, their defaults and their screen |
 | Press-to-join lobby and pause when a gamepad disconnects | [Seat one device per player, freeze while one is missing and recover it under a new id](../components/menus_and_local_play.md) | Characters, teams, rules and the message shown |
 | Import gettext translations and extract source templates from scenes and message Resources | [Compose native PO/MO loading and extraction with optional editor tools and live text bindings](../guides/localization_workflow.md) | Translation content, source scope, fonts, language review and runtime arguments |
+| Vibration, cursor and gamepad detection | [Compose NucleusHaptics, NucleusCursor](../components/settings_and_input.md) | When it vibrates and cursor art |
+| Shuffle without repeats, ids, files and other small helpers | [Compose NucleusShuffleBag, NucleusUuid](../components/core_runtime.md) | What to draw and when |
+| Window, platform and handheld detection | [Compose NucleusWindow, NucleusPlatform](../components/core_runtime.md) | What changes on each platform |
 
 ## 🟩 Gameplay
 
@@ -71,6 +74,12 @@
 | Compose a grounded or floating 2D character | [Use CharacterMotor2D with native motion_mode and shared intent sources](../components/2d_foundation.md) | Jump rules, sprites, combat and level design |
 | Animate four/eight-direction 2D sprites with temporary actions | [Select native AnimatedSprite2D clips with explicit profile and lifecycle](../components/presentation_2d.md) | Art, motion and aim sources, action semantics and terminal states |
 | Emit sustained circular, shotgun, line, lotus and spiral bullet patterns | [Compose bounded emission, retained packed storage and native MultiMesh rendering](../components/bullet_hell_2d.md) | Damage, teams, collision policy, cadence and target-device budgets |
+| First-person look, mouse capture and head bob | [Compose NucleusLookRig3D, NucleusMouseCapture](../components/gameplay_movement_camera.md) | Player scene, speeds, hands and crouching |
+| Cooldowns and scheduled updates | [Compose NucleusCooldown, NucleusScheduledUpdate](../components/gameplay_foundation.md) | Which actions wait and how long |
+| Temporary objects and things active only near the player | [Compose NucleusLifetime, NucleusActivityGate](../components/gameplay_foundation.md) | Durations and distances |
+| Enemy waves and encounters | [Compose NucleusEncounterDirector, NucleusEncounterDefinition](../components/rpg_composition.md) | Enemies, difficulty and rewards |
+| Experience, levels and unlockable abilities | [Compose NucleusProgressionTrack, NucleusUnlockGraph](../components/rpg_composition.md) | Curves, costs and content |
+| Turn-based play | [Compose NucleusTurnSession, NucleusTurnParticipant](../components/turn_sessions.md) | Turn order, actions and win rules |
 
 ## 🟪 UI
 
@@ -91,6 +100,10 @@
 | Menus with several screens, back and remembered focus | [Stack screens that keep focus and ask to go back](../components/menus_and_local_play.md) | Layout, art, text and navigation order |
 | Show the right keys for each device and player | [Draw bindings inside localized help lines, global or per seat](../components/menus_and_local_play.md) | Glyph art, wording and actions |
 | Pixel art that fills the window with whole scales | [Grow the viewport to window / whole scale on every resize](../components/menus_and_local_play.md) | Base size, art and what the extra border shows |
+| Reveal text letter by letter | [Compose NucleusUITypewriter](../components/ui_and_accessibility.md) | Text, voices and when to continue |
+| Animate controls: appear, slide, pulse | [Compose NucleusUIMotion, NucleusUIMotionProfile](../components/ui_and_accessibility.md) | Which controls move and the art direction |
+| Hold a button to confirm | [Compose NucleusUIHoldToConfirm](../components/ui_and_accessibility.md) | What is confirmed and its art |
+| Ability buttons that show cost and cooldown | [Bind a button to a gameplay action](../components/gameplay_actions_attributes_status.md) | Button art, order and which abilities |
 
 ## 🟨 World
 
@@ -113,6 +126,11 @@
 | Place, move or rotate 3D objects during play | [Use PlacementSession3D and existing shape/surface validation](../components/runtime_placement_3d.md) | Assets, costs, permissions and persistent placement records |
 | Build a 2D hex board or query hex neighbors | [Use shared axial topology with optional CanvasItem board presentation](../components/hex_grid_2d.md) | Tile assets, turn rules, passability and path costs |
 | Build a layered 3D hex board | [Use the XZ adapter and scene-owned board over shared axial topology](../components/hex_grid_3d.md) | Meshes, collision, layer rules and persistence |
+| Square boards in 2D or 3D | [Compose NucleusSquareBoard2D, NucleusSquareBoard3D](../components/square_grid.md) | Tiles, rules and path costs |
+| Roads, walls and pipes that follow a path | [Compose NucleusSplineRoad3D, NucleusSplinePathProfile3D](../components/spline_paths.md) | Paths, materials and collision needs |
+| Modular pieces that adapt to their neighbors | [Compose NucleusModularRuleSet, NucleusModularRule](../components/square_grid.md) | Meshes and building rules |
+| Biomes and points of interest | [Compose NucleusBiomeComposer3D, NucleusBiomeProfile3D](../components/biome_poi.md) | Biome look, rarity and landmarks |
+| Endless or cached 2D procedural maps | [Compose NucleusProceduralGrid2D, NucleusProceduralRegionCache2D](../modules/flow_procedural_bullet_2d.md) | Tiles, seeds and generation rules |
 
 ## 🟧 Optional modules
 
@@ -135,6 +153,8 @@
 | Validate a PackedScene before editor placement | [Inspect stored SceneState without instantiation](../modules/packed_scene_preflight.md) | Shape compatibility and authored metadata |
 | Communicate across distant independent systems | [Use optional EventBus only when local signals are insufficient](../modules/event_bus.md) | Event semantics and ownership |
 | Capture stable world flags and state | [Use persistent world state with stable IDs](../modules/persistent_world_state.md) | What the world must remember |
+| Break meshes into pieces | [Compose NucleusDestructibleMesh3D, NucleusFractureProfile3D](../modules/destructible_meshes.md) | When it breaks, debris budget and sound |
+| Phone permissions and orientation | [Compose NucleusMobileOrientationPolicy, NucleusMobilePermissions](../modules/mobile.md) | Which permissions and why |
 
 ## Limits and guardrails
 

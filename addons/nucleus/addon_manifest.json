@@ -4,6 +4,42 @@
   "godot": "4.8",
   "repository": "Dragonboon/Nucleus",
   "files": {
+    "agents/core.md": {
+      "sha256": "25d5ca184f279527c7524b693da9c78171b5e7926099226e4d560a8d2e198189",
+      "size": 4132,
+      "dimension": "shared",
+      "dependencies": []
+    },
+    "agents/gameplay.md": {
+      "sha256": "a7251db8a915cbb9b6ab90efc3d37c7bc46688d8cd8e2e92320589165cac1ba8",
+      "size": 7255,
+      "dimension": "shared",
+      "dependencies": []
+    },
+    "agents/modules.md": {
+      "sha256": "3e06622669a3f200606529b0e2cce2d2540041dc15670758b5fd2876b2d73323",
+      "size": 2455,
+      "dimension": "shared",
+      "dependencies": []
+    },
+    "agents/ui.md": {
+      "sha256": "fc57532d471abf09d8a3d09b5e967dba5f687a5bcba82fed6bac451f3a7e3ce3",
+      "size": 1487,
+      "dimension": "shared",
+      "dependencies": []
+    },
+    "agents/world.md": {
+      "sha256": "b52e501908dc506654f9dc41157fbf63b4f4ddd94854b12d5d07af10eb4a5afe",
+      "size": 235,
+      "dimension": "shared",
+      "dependencies": []
+    },
+    "AGENTS.md": {
+      "sha256": "c067efd3d9aeb179c0e1134d3aa46eb3d35c26206f3d3698a9bdacfeb4fa951d",
+      "size": 25859,
+      "dimension": "shared",
+      "dependencies": []
+    },
     "components/gameplay/actions/action_channel.gd": {
       "sha256": "a2e2ccdd5be1e1f0960a0f105b0d8068a59d152769c5ffa9f2cab3420de0390b",
       "size": 2451,
@@ -1649,8 +1685,8 @@
       ]
     },
     "components/gameplay/lifecycle/lifetime.gd": {
-      "sha256": "f7f3e98b11809a72e9857e0456e0665c0fe5570631f1c708dc89a8a5e364844d",
-      "size": 1498,
+      "sha256": "7ff6c0f2fcdf5c26eba3d4eb73027d1881d3c2f52b62adc98c4ac81602e39169",
+      "size": 1575,
       "dimension": "shared",
       "dependencies": [
         "components/gameplay/lifecycle/lifetime.gd.uid"
@@ -2260,8 +2296,8 @@
       ]
     },
     "components/gameplay/pooling/pooled_lifetime_binding.gd": {
-      "sha256": "f02c672f69a994f64946ac8296fb8ca66406e39d578bd615588fec00de13a133",
-      "size": 2108,
+      "sha256": "7bf123f41313961a7acd007c193aa8733a3076e05f091ec05d9243c3d74db783",
+      "size": 1862,
       "dimension": "shared",
       "dependencies": [
         "components/gameplay/lifecycle/lifetime.gd",
@@ -8053,6 +8089,39 @@
         "core/window/nucleus_window.gd"
       ]
     },
+    "editor/agents/agent_instructions.gd": {
+      "sha256": "1bc8db52421ac2b3307c4b46f154c52e041bdde41729bf0badea63c484e15609",
+      "size": 5074,
+      "dimension": "shared",
+      "dependencies": [
+        "editor/agents/agent_instructions.gd.uid"
+      ]
+    },
+    "editor/agents/agent_instructions.gd.uid": {
+      "sha256": "cd6f48e9452b6573881ea08afa250cc9ee85f6820f7e94cbdb7ca1eea8c32a77",
+      "size": 20,
+      "dimension": "shared",
+      "dependencies": [
+        "editor/agents/agent_instructions.gd"
+      ]
+    },
+    "editor/agents/agent_panel.gd": {
+      "sha256": "51933abb0112d4e8eb979d8b418704a4b375d1f47c9f2330f08482de71448053",
+      "size": 3756,
+      "dimension": "shared",
+      "dependencies": [
+        "editor/agents/agent_instructions.gd",
+        "editor/agents/agent_panel.gd.uid"
+      ]
+    },
+    "editor/agents/agent_panel.gd.uid": {
+      "sha256": "239e61e15396438e8972edd680ca5e3b2d2e85c771f209c6aa452499efb4d566",
+      "size": 20,
+      "dimension": "shared",
+      "dependencies": [
+        "editor/agents/agent_panel.gd"
+      ]
+    },
     "editor/localization/catalog_panel.gd": {
       "sha256": "a1020cf3dd89b4998a19f43631418cb31640e3f0a8d84d30d533b3d80b19267f",
       "size": 11199,
@@ -8173,10 +8242,11 @@
       ]
     },
     "editor/package_dock.gd": {
-      "sha256": "d92ebf276bf715fbf5298b06e3b0a98522fe99fa7a9fc5ecc144b8dd04473530",
-      "size": 8811,
+      "sha256": "f27fbc908b9ce5f4611d54178588799f948ba851e7f1906768dcd611e606fcaa",
+      "size": 8983,
       "dimension": "shared",
       "dependencies": [
+        "editor/agents/agent_panel.gd",
         "editor/management/addon_inventory.gd",
         "editor/management/addon_manager.gd",
         "editor/management/addon_updater.gd",
@@ -11487,8 +11557,8 @@
       ]
     },
     "README.md": {
-      "sha256": "e23cd1b692db123e7c25b03e1d7266fac01ed53a398f6bcbe99a35a931103a4f",
-      "size": 1669,
+      "sha256": "8827bb9b58be84e64b808e0d23dbed9ccfa2d2006dd97bcde1edb931335453cd",
+      "size": 1770,
       "dimension": "shared",
       "dependencies": []
     },
@@ -11501,9 +11571,15 @@
   },
   "profiles": {
     "full": [
+      "AGENTS.md",
       "LICENSE",
       "README.md",
       "VERSION",
+      "agents/core.md",
+      "agents/gameplay.md",
+      "agents/modules.md",
+      "agents/ui.md",
+      "agents/world.md",
       "components/gameplay/actions/action_channel.gd",
       "components/gameplay/actions/action_channel.gd.uid",
       "components/gameplay/actions/action_context_provider.gd",
@@ -12397,6 +12473,10 @@
       "core/utils/version/semantic_version.gd.uid",
       "core/window/nucleus_window.gd",
       "core/window/nucleus_window.gd.uid",
+      "editor/agents/agent_instructions.gd",
+      "editor/agents/agent_instructions.gd.uid",
+      "editor/agents/agent_panel.gd",
+      "editor/agents/agent_panel.gd.uid",
       "editor/localization/catalog_panel.gd",
       "editor/localization/catalog_panel.gd.uid",
       "editor/localization/message_parser.gd",
@@ -12782,9 +12862,15 @@
       "plugin.gd.uid"
     ],
     "2d": [
+      "AGENTS.md",
       "LICENSE",
       "README.md",
       "VERSION",
+      "agents/core.md",
+      "agents/gameplay.md",
+      "agents/modules.md",
+      "agents/ui.md",
+      "agents/world.md",
       "components/gameplay/actions/action_channel.gd",
       "components/gameplay/actions/action_channel.gd.uid",
       "components/gameplay/actions/action_context_provider.gd",
@@ -13481,6 +13567,10 @@
       "core/utils/version/semantic_version.gd.uid",
       "core/window/nucleus_window.gd",
       "core/window/nucleus_window.gd.uid",
+      "editor/agents/agent_instructions.gd",
+      "editor/agents/agent_instructions.gd.uid",
+      "editor/agents/agent_panel.gd",
+      "editor/agents/agent_panel.gd.uid",
       "editor/localization/catalog_panel.gd",
       "editor/localization/catalog_panel.gd.uid",
       "editor/localization/message_parser.gd",
@@ -13781,9 +13871,15 @@
       "plugin.gd.uid"
     ],
     "3d": [
+      "AGENTS.md",
       "LICENSE",
       "README.md",
       "VERSION",
+      "agents/core.md",
+      "agents/gameplay.md",
+      "agents/modules.md",
+      "agents/ui.md",
+      "agents/world.md",
       "components/gameplay/actions/action_channel.gd",
       "components/gameplay/actions/action_channel.gd.uid",
       "components/gameplay/actions/action_context_provider.gd",
@@ -14599,6 +14695,10 @@
       "core/utils/version/semantic_version.gd.uid",
       "core/window/nucleus_window.gd",
       "core/window/nucleus_window.gd.uid",
+      "editor/agents/agent_instructions.gd",
+      "editor/agents/agent_instructions.gd.uid",
+      "editor/agents/agent_panel.gd",
+      "editor/agents/agent_panel.gd.uid",
       "editor/localization/catalog_panel.gd",
       "editor/localization/catalog_panel.gd.uid",
       "editor/localization/message_parser.gd",

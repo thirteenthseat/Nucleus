@@ -6,6 +6,7 @@ an existing Godot 4.8 project. No new repository or replacement project is neede
 - `core/`: the six established cross-scene services and shared utilities.
 - `components/`: reusable scene-owned Nodes, Resources, UI, world and gameplay adapters.
 - `modules/`: optional capabilities, composed explicitly by the game.
+- `AGENTS.md`: index of what exists, for AI agents and people. The dock can point the project to it.
 - `editor/`: the Nucleus dock, dimensional profile manager, verified main updater
   and integrated localization tools.
 - `plugin.gd`: one editor entry, parser registration and safe Autoload cleanup.
