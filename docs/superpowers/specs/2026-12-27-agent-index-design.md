@@ -1,6 +1,6 @@
 # Que los agentes usen Nucleus: diseño
 
-Fecha: 2026-12-27. Estado: **aprobado y construido**; falta la prueba con agentes.
+Fecha: 2026-12-27. Estado: **aprobado, construido y probado con agentes**.
 
 ## 1. Para qué
 
@@ -152,6 +152,17 @@ que no la fuerza. Se cuenta si usa la pieza, si queda conectada y cuánto texto 
 - **Vale** si reutiliza en al menos 4 de 5 con índice, más que sin él, y no fuerza la sexta.
 - Son 12 encargos a agentes: gastan bastante uso. **Se pedirá permiso antes de lanzarlos.**
 - Con una repetición por tarea es una señal, no una estadística, y así se contará.
+
+**Resultado (2026-12-27).** No cumple el criterio completo: el índice no aumentó la reutilización.
+
+| | Con índice | Sin índice |
+| --- | --- | --- |
+| Reutilizan Nucleus | 5 de 5 | 5 de 5 |
+| Misión, que Nucleus no tiene | no la fuerza | no la fuerza |
+| Tokens en total | 602.000 | 617.000 |
+
+El juego era muy pequeño y el addon quedaba a la vista (Autoloads y carpeta), así que los agentes lo encontraron solos.
+Las instrucciones se dieron en el encargo, y solo hubo un intento por caso. No dice qué pasa en un juego grande.
 
 ## 8. Entrega
 
