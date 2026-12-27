@@ -46,6 +46,8 @@ func run() -> Dictionary:
 	_test_stack()
 	_test_back()
 	_test_stepper()
+	_test_stepper_stick()
+	_test_setting_stepper()
 	_test_prompt_line()
 	_test_pixel_scale()
 	_test_lobby()
@@ -152,6 +154,100 @@ func _test_stepper() -> void:
 	stepper.set_options({})
 	expect_true(stepper.value() == null and stepper.text.is_empty(), "Options can be emptied.")
 	free_test_node(stepper)
+
+
+func _test_stepper_stick() -> void:
+	var bound: Array[InputEvent] = []
+	for data: Array in [[&"ui_left", -1.0], [&"ui_right", 1.0]]:
+		var event: InputEventJoypadMotion = _motion(JOY_AXIS_LEFT_X, data[1])
+		event.device = -1
+		InputMap.action_add_event(data[0], event)
+		bound.append(event)
+	var stepper := NucleusUIOptionStepper.new()
+	attach_test_node(stepper)
+	stepper.set_options({0: "Off", 1: "Low", 2: "Mid", 3: "Full"})
+	for amount: float in [0.2, 0.55, 0.7, 0.9, 1.0]:
+		stepper._gui_input(_motion(JOY_AXIS_LEFT_X, amount))
+	expect_equal(stepper.value(), 1, "One gradual push is one step.")
+	stepper._gui_input(_motion(JOY_AXIS_LEFT_X, 0.0))
+	stepper._gui_input(_motion(JOY_AXIS_LEFT_X, 1.0))
+	expect_equal(stepper.value(), 2, "Letting go allows the next step.")
+	stepper._gui_input(_motion(JOY_AXIS_LEFT_X, -1.0))
+	expect_equal(stepper.value(), 1, "A flick to the other side steps back.")
+	stepper._gui_input(_motion(JOY_AXIS_LEFT_X, 0.0))
+	stepper._gui_input(_motion(JOY_AXIS_LEFT_Y, 0.9))
+	stepper._gui_input(_motion(JOY_AXIS_LEFT_X, 0.6))
+	expect_equal(stepper.value(), 1, "A push that is mostly vertical changes nothing.")
+	stepper._gui_input(_motion(JOY_AXIS_LEFT_Y, 0.0))
+	expect_equal(stepper.value(), 2, "Rolling it to the right is a push to the right.")
+	stepper.notification(Control.NOTIFICATION_FOCUS_EXIT)
+	stepper._gui_input(_motion(JOY_AXIS_LEFT_X, 1.0))
+	expect_equal(stepper.value(), 3, "Leaving the row forgets a release it never saw.")
+	InputMap.action_erase_event(&"ui_left", bound[0])
+	InputMap.action_erase_event(&"ui_right", bound[1])
+	stepper._gui_input(_motion(JOY_AXIS_LEFT_X, 0.0))
+	stepper._gui_input(_motion(JOY_AXIS_LEFT_X, 1.0))
+	expect_equal(stepper.value(), 3, "A stick that the game did not bind does nothing.")
+	free_test_node(stepper)
+
+
+func _test_setting_stepper() -> void:
+	var motion := (
+		preload("res://addons/nucleus/core/settings/defaults/accessibility_reduced_motion.tres")
+	)
+	var volume := preload("res://addons/nucleus/core/settings/defaults/audio_sfx_volume.tres")
+	var window := preload("res://addons/nucleus/core/settings/defaults/display_window_mode.tres")
+	var locale := preload("res://addons/nucleus/core/settings/defaults/localization_locale.tres")
+	var kept: Dictionary[StringName, Variant] = {}
+	for setting: NucleusSettingDefinition in [motion, volume, window, locale]:
+		kept[setting.get_id()] = NucleusSettings.get_value(setting.get_id())
+
+	NucleusSettings.set_value(motion.get_id(), false, false)
+	var flag: NucleusUISettingStepper = _row(motion)
+	expect_equal(flag.text, "Off", "A flag reads Off.")
+	flag.step(1)
+	expect_equal(NucleusSettings.get_value(motion.get_id()), true, "The row changes the setting.")
+	expect_equal(flag.accessibility_name, "%s: On" % motion.display_name, "Readers hear both.")
+	NucleusSettings.set_value(motion.get_id(), false, false)
+	expect_equal(flag.text, "Off", "It follows changes made elsewhere.")
+	free_test_node(flag)
+	NucleusSettings.set_value(motion.get_id(), true, false)
+
+	NucleusSettings.set_value(volume.get_id(), 0.5, false)
+	var number: NucleusUISettingStepper = _row(volume)
+	expect_equal(number.text, "50 %", "A number reads as a percentage.")
+	number.step(1)
+	expect_float(NucleusSettings.get_float(volume.get_id()), 0.6, "One step more.")
+	NucleusSettings.set_value(volume.get_id(), 0.63, false)
+	expect_equal(number.text, "60 %", "A number between two choices shows the closest.")
+	expect_float(NucleusSettings.get_float(volume.get_id()), 0.63, "Showing it changes nothing.")
+	free_test_node(number)
+
+	var options: NucleusUISettingStepper = _row(window)
+	expect_equal(options.text, "Windowed", "Options come from the setting.")
+	free_test_node(options)
+
+	NucleusSettings.set_value(locale.get_id(), "en", false)
+	var words: NucleusUISettingStepper = _row(locale, {"en": "English", "es": "Español"})
+	expect_equal(words.text, "English", "A text takes the choices of the game.")
+	free_test_node(words)
+	for id: StringName in kept:
+		NucleusSettings.set_value(id, kept[id], false)
+
+
+func _row(setting: NucleusSettingDefinition, choices: Dictionary = {}) -> NucleusUISettingStepper:
+	var row := NucleusUISettingStepper.new()
+	row.setting = setting
+	row.choices = choices
+	attach_test_node(row)
+	return row
+
+
+func _motion(axis: JoyAxis, amount: float) -> InputEventJoypadMotion:
+	var event := InputEventJoypadMotion.new()
+	event.axis = axis
+	event.axis_value = amount
+	return event
 
 
 func _test_prompt_line() -> void:

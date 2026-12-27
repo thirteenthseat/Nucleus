@@ -24,10 +24,12 @@ your own: implement the smallest version that keeps it open and ask.
 3. Before building a mechanism, look for it in Nucleus and in Godot:
 
    ```bash
-   python -X utf8 {{NUCLEUS}}/tools/development/nucleus_dev.py context "<capability or class>"
+   python addons/nucleus/agent/nucleus.py find "<what the game needs>"
+   python addons/nucleus/agent/nucleus.py api <Class>
    ```
 
-   Read the guide and the class in `addons/nucleus/`; check its real signatures.
+   Read the guide it names and the class in `addons/nucleus/`; check its real signatures.
+   If the engine or the addon misbehave, start with `nucleus.py doctor`.
 4. Say in a few lines: goal, who owns the state, what is reused, what is new, how it is checked.
 
 ## Architecture
@@ -65,8 +67,12 @@ your own: implement the smallest version that keeps it open and ask.
 ## Verify and deliver
 
 ```bash
-godot --headless --path . --import
-godot --headless --path . res://tests/test_runner.tscn            # -- --suites=a_test.gd
+python addons/nucleus/agent/nucleus.py check          # errors, warnings and the rules above
+python addons/nucleus/agent/nucleus.py test           # what your change may break; --all before a merge
+python addons/nucleus/agent/nucleus.py shot           # plays the walkthrough: look at its sheet
+python addons/nucleus/agent/nucleus.py sim <script>   # many seeded games, from tests/sim/
+python addons/nucleus/agent/nucleus.py bench          # frame times against the ones kept with --save
+godot --headless --path . res://tests/test_runner.tscn            # the same suites, without Python
 godot --path . res://tests/walkthrough/main_walkthrough.tscn      # -- --out=<folder>
 ```
 

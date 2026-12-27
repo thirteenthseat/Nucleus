@@ -7,6 +7,10 @@ signal command_unregistered(id: StringName)
 signal command_executed(entry: Dictionary)
 signal history_cleared
 
+const FUZZY_MINIMUM_LENGTH: int = 4
+const FUZZY_TWO_MISSES_LENGTH: int = 8
+const FUZZY_BEST_SCORE: int = 90
+
 @export var debug_build_only: bool = true
 @export_range(1, 500, 1) var history_capacity: int = 50
 
@@ -371,9 +375,23 @@ func _search_score(
 	if query_tokens.size() > 1:
 		for token: String in query_tokens:
 			if not haystack.contains(token):
-				return -1
+				return _fuzzy_score(command, query)
 		return 400 + query_tokens.size()
-	return -1
+	return _fuzzy_score(command, query)
+
+
+## Forgives missing or swapped letters, not wrong ones. Always below any literal match.
+func _fuzzy_score(command: NucleusDevelopmentCommand, query: String) -> int:
+	if query.length() < FUZZY_MINIMUM_LENGTH:
+		return -1
+	var fuzzy := FuzzySearch.new()
+	fuzzy.max_misses = 1 if query.length() < FUZZY_TWO_MISSES_LENGTH else 2
+	var best: int = -1
+	var names := PackedStringArray([str(command.id), command.title])
+	names.append_array(command.aliases)
+	for match_result: FuzzySearchMatch in fuzzy.search_all(query, names):
+		best = maxi(best, clampi(match_result.score, 1, FUZZY_BEST_SCORE))
+	return best
 
 
 func _sort_commands(

@@ -1,0 +1,129 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://game/arena/arena.gd" id="arena"]
+[ext_resource type="Script" path="res://game/arena/arena_view.gd" id="view"]
+[ext_resource type="Script" path="res://game/arena/arena_feedback.gd" id="feedback"]
+[ext_resource type="Script" path="res://game/arena/arena_menus.gd" id="menus"]
+[ext_resource type="Script" path="res://addons/nucleus/components/gameplay/pooling/bullet_field_2d.gd" id="bullets"]
+[ext_resource type="Script" path="res://addons/nucleus/components/gameplay/encounters/encounter_director.gd" id="director"]
+[ext_resource type="Script" path="res://addons/nucleus/components/gameplay/feedback/floating_text_presenter_2d.gd" id="points"]
+[ext_resource type="Script" path="res://addons/nucleus/components/gameplay/feedback/floating_text_profile_2d.gd" id="points_profile"]
+[ext_resource type="Script" path="res://addons/nucleus/components/gameplay/feedback/camera_feedback_2d.gd" id="shake"]
+[ext_resource type="Script" path="res://addons/nucleus/components/gameplay/feedback/camera_impulse_profile_2d.gd" id="impulse"]
+[ext_resource type="PackedScene" path="res://game/player/player.tscn" id="player"]
+[ext_resource type="PackedScene" path="res://game/enemies/enemy.tscn" id="enemy"]
+[ext_resource type="PackedScene" path="res://game/ui/hud.tscn" id="hud"]
+[ext_resource type="PackedScene" path="res://game/ui/pause_screen.tscn" id="pause"]
+[ext_resource type="PackedScene" path="res://game/ui/result_screen.tscn" id="result"]
+[ext_resource type="PackedScene" path="res://game/ui/settings_screen.tscn" id="settings"]
+[ext_resource type="Resource" path="res://game/arena/waves.tres" id="waves"]
+
+[sub_resource type="WorldBoundaryShape2D" id="Left"]
+normal = Vector2(1, 0)
+
+[sub_resource type="WorldBoundaryShape2D" id="Right"]
+normal = Vector2(-1, 0)
+
+[sub_resource type="WorldBoundaryShape2D" id="Top"]
+normal = Vector2(0, 1)
+
+[sub_resource type="WorldBoundaryShape2D" id="Bottom"]
+normal = Vector2(0, -1)
+
+[sub_resource type="Resource" id="hurt"]
+script = ExtResource("impulse")
+duration = 0.3
+position_amplitude = Vector2(10, 8)
+
+[sub_resource type="Resource" id="points_style"]
+script = ExtResource("points_profile")
+font_size = 20
+color = Color(1, 0.93, 0.6, 1)
+offset = Vector2(-14, -36)
+
+[node name="Arena" type="Node2D" node_paths=PackedStringArray("player", "bullets", "director", "enemies_root")]
+process_physics_priority = 10
+script = ExtResource("arena")
+enemy_scene = ExtResource("enemy")
+player = NodePath("Player")
+bullets = NodePath("Bullets")
+director = NodePath("Director")
+enemies_root = NodePath("Enemies")
+
+[node name="Camera" type="Camera2D" parent="."]
+position = Vector2(640, 360)
+
+[node name="Shake" type="Node" parent="Camera" node_paths=PackedStringArray("target")]
+script = ExtResource("shake")
+target = NodePath("..")
+
+[node name="View" type="Node2D" parent="." node_paths=PackedStringArray("arena")]
+script = ExtResource("view")
+arena = NodePath("..")
+
+[node name="Walls" type="StaticBody2D" parent="."]
+collision_mask = 0
+
+[node name="Left" type="CollisionShape2D" parent="Walls"]
+position = Vector2(40, 0)
+shape = SubResource("Left")
+
+[node name="Right" type="CollisionShape2D" parent="Walls"]
+position = Vector2(1240, 0)
+shape = SubResource("Right")
+
+[node name="Top" type="CollisionShape2D" parent="Walls"]
+position = Vector2(0, 80)
+shape = SubResource("Top")
+
+[node name="Bottom" type="CollisionShape2D" parent="Walls"]
+position = Vector2(0, 680)
+shape = SubResource("Bottom")
+
+[node name="Enemies" type="Node2D" parent="."]
+
+[node name="Bullets" type="Node2D" parent="."]
+script = ExtResource("bullets")
+capacity = 256
+projectile_radius = 5.0
+projectile_color = Color(0.91, 1, 0.98, 1)
+cull_outside_bounds = true
+
+[node name="Player" parent="." instance=ExtResource("player")]
+position = Vector2(640, 380)
+
+[node name="Points" type="Node2D" parent="."]
+script = ExtResource("points")
+profile = SubResource("points_style")
+
+[node name="Director" type="Node" parent="."]
+script = ExtResource("director")
+definition = ExtResource("waves")
+
+[node name="Feedback" type="Node" parent="." node_paths=PackedStringArray("arena", "points", "shake")]
+script = ExtResource("feedback")
+arena = NodePath("..")
+points = NodePath("../Points")
+shake = NodePath("../Camera/Shake")
+hurt = SubResource("hurt")
+
+[node name="HudLayer" type="CanvasLayer" parent="."]
+
+[node name="Hud" parent="HudLayer" node_paths=PackedStringArray("arena") instance=ExtResource("hud")]
+arena = NodePath("../..")
+
+[node name="Menus" type="CanvasLayer" parent="." node_paths=PackedStringArray("arena", "pause_screen", "settings_screen", "result_screen")]
+layer = 2
+script = ExtResource("menus")
+arena = NodePath("..")
+pause_screen = NodePath("PauseScreen")
+settings_screen = NodePath("SettingsScreen")
+result_screen = NodePath("ResultScreen")
+
+[node name="PauseScreen" parent="Menus" instance=ExtResource("pause")]
+process_mode = 2
+
+[node name="SettingsScreen" parent="Menus" instance=ExtResource("settings")]
+process_mode = 2
+
+[node name="ResultScreen" parent="Menus" instance=ExtResource("result")]

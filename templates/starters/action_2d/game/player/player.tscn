@@ -1,0 +1,55 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://game/player/player.gd" id="1"]
+[ext_resource type="Script" path="res://game/player/player_view.gd" id="2"]
+[ext_resource type="Script" path="res://addons/nucleus/components/gameplay/control/motion_input.gd" id="3"]
+[ext_resource type="Script" path="res://addons/nucleus/components/gameplay/movement/character_motor_2d.gd" id="4"]
+[ext_resource type="Script" path="res://addons/nucleus/components/gameplay/resources/value_pool.gd" id="5"]
+[ext_resource type="Script" path="res://addons/nucleus/components/gameplay/combat/damage_receiver.gd" id="6"]
+[ext_resource type="Script" path="res://addons/nucleus/components/gameplay/timing/cooldown.gd" id="7"]
+
+[sub_resource type="CircleShape2D" id="shape"]
+radius = 15.0
+
+[node name="Player" type="CharacterBody2D" node_paths=PackedStringArray("motion", "motor", "hearts", "receiver", "fire_cooldown")]
+collision_layer = 2
+motion_mode = 1
+script = ExtResource("1")
+motion = NodePath("MotionInput")
+motor = NodePath("Motor")
+hearts = NodePath("Hearts")
+receiver = NodePath("DamageReceiver")
+fire_cooldown = NodePath("FireCooldown")
+
+[node name="Shape" type="CollisionShape2D" parent="."]
+shape = SubResource("shape")
+
+[node name="MotionInput" type="Node" parent="."]
+script = ExtResource("3")
+
+[node name="Motor" type="Node" parent="." node_paths=PackedStringArray("body", "motion_input")]
+script = ExtResource("4")
+body = NodePath("..")
+motion_input = NodePath("../MotionInput")
+speed = 290.0
+acceleration = 2600.0
+deceleration = 3200.0
+
+[node name="Hearts" type="Node" parent="."]
+script = ExtResource("5")
+maximum_value = 5.0
+initial_value = 5.0
+
+[node name="DamageReceiver" type="Node" parent="." node_paths=PackedStringArray("target_pool")]
+script = ExtResource("6")
+target_pool = NodePath("../Hearts")
+invulnerability_after_hit = 1.0
+
+[node name="FireCooldown" type="Node" parent="."]
+script = ExtResource("7")
+duration = 0.24
+manual_clock = true
+
+[node name="View" type="Node2D" parent="." node_paths=PackedStringArray("player")]
+script = ExtResource("2")
+player = NodePath("..")

@@ -2,6 +2,7 @@ class_name NucleusUIOptionStepper
 extends Button
 ## One row that picks a value with left and right: "< Fullscreen >". Accept or a click moves on
 ## and a click on the left arrow goes back, so every device works without opening a popup.
+## Each push of a stick is one step.
 
 signal value_chosen(value: Variant)
 
@@ -19,10 +20,17 @@ var _values: Array = []
 var _labels := PackedStringArray()
 var _index: int = -1
 var _clicked_back: bool = false
+var _stepper_pushes := NucleusStickSteps.new()
 
 
 func _ready() -> void:
 	pressed.connect(_on_pressed)
+
+
+func _notification(what: int) -> void:
+	# The release of the stick may reach another control.
+	if what == NOTIFICATION_FOCUS_EXIT:
+		_stepper_pushes = NucleusStickSteps.new()
 
 
 ## `options`: value -> text (translation key or literal), in order. Shows the first one.
@@ -61,14 +69,35 @@ func step(direction: int) -> void:
 
 func _gui_input(event: InputEvent) -> void:
 	var click := event as InputEventMouseButton
+	var motion := event as InputEventJoypadMotion
 	if click != null:
 		_clicked_back = click.position.x < arrow_zone
+	elif motion != null and motion.axis <= JOY_AXIS_RIGHT_Y:
+		_push_stick(motion)
 	elif event.is_action_pressed(&"ui_left", true):
 		accept_event()
 		step(-1)
 	elif event.is_action_pressed(&"ui_right", true):
 		accept_event()
 		step(1)
+
+
+## A stick sends an event for each movement of the same push.
+func _push_stick(motion: InputEventJoypadMotion) -> void:
+	# The two sticks of a pad are pushed apart.
+	var stick: int = motion.device * 2 + motion.axis / 2
+	var direction: Vector2i = _stepper_pushes.feed(stick, motion.axis % 2, motion.axis_value)
+	if motion.is_action(&"ui_left") or motion.is_action(&"ui_right"):
+		accept_event()
+	if direction.x == 0:
+		return
+	# Rolling from down to right ends in a vertical event: ask for the push, not for the event.
+	var push := InputEventJoypadMotion.new()
+	push.device = motion.device
+	push.axis = (motion.axis - motion.axis % 2) as JoyAxis
+	push.axis_value = direction.x
+	if push.is_action(&"ui_left") or push.is_action(&"ui_right"):
+		step(direction.x)
 
 
 func _draw() -> void:

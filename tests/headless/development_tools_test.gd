@@ -66,6 +66,10 @@ func _test_registry_registration_and_search() -> void:
 	expect_equal(results[0].id, &"scene.reload", "Search returns the expected command.")
 	var multiword := registry.search("reload scene")
 	expect_equal(multiword.size(), 1, "Search supports multiword discovery queries.")
+	expect_equal(registry.search("relod").size(), 1, "A missing letter is forgiven.")
+	expect_equal(registry.search("reolad").size(), 1, "So are two swapped ones.")
+	expect_equal(registry.search("teleport").size(), 0, "Another word is not a typo.")
+	expect_equal(registry.search("xyz").size(), 0, "Nor is a short one.")
 	registry.free()
 
 

@@ -32,7 +32,7 @@ def build() -> dict:
         name = p.relative_to(ADDON).as_posix()
         text = texts.get(name, '')
         dimension = 'shared'
-        if not name.startswith(('core/', 'editor/')):
+        if not name.startswith(('core/', 'editor/', 'agent/')):
             header = re.search(r'(?m)^class_name\s+(\w+)', text)
             identity = name + ' ' + (header[1] if header else '')
             if re.search(r'(?:_3d\b|3D\b)', identity) or name.startswith(THREE_D_TREES):
@@ -43,6 +43,9 @@ def build() -> dict:
                 dimension = '3d'
             elif re.search(r'(?m)^extends\s+\w+2D\b', text):
                 dimension = '2d'
+        # The agent kit talks about classes; it does not use them.
+        if name.startswith('agent/'):
+            text = ''
         deps = {classes[s] for s in re.findall(r'\bNucleus\w+\b', text) if s in classes}
         deps |= set(re.findall(r'res://addons/nucleus/([^\s"\')]+)', text))
         deps.discard(name)
@@ -64,7 +67,7 @@ def build() -> dict:
             if not remove:
                 break
             selected -= remove
-        mandatory = {n for n in files if n.startswith(('core/', 'editor/')) or n.startswith('plugin.')}
+        mandatory = {n for n in files if n.startswith(('core/', 'editor/', 'agent/', 'plugin.'))}
         if not mandatory <= selected:
             raise ValueError(f'{profile} loses core/editor dependencies: {sorted(mandatory-selected)}')
         profiles[profile] = sorted(selected)

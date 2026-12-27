@@ -12,10 +12,12 @@ for the owners affected by the task.
 2. Find the owner before coding:
 
    ```bash
+   python3 addons/nucleus/agent/nucleus.py find "enemy waves"
    python3 tools/development/nucleus_dev.py context NucleusAdventureSession
    ```
 
-   Replace the query with the actual class, path or English capability keywords.
+   `find` answers in a few lines, in English or Spanish; `context` adds the full contract,
+   dependencies and tests of an owner. Replace the query with the actual class or need.
    This uses existing coverage/routes, source declarations and dependency inventory.
    References locate evidence; they do not prove behavior. Read the returned owner,
    signatures, relevant guide, callers and tests. Native Godot is authoritative.
@@ -34,6 +36,9 @@ for the owners affected by the task.
   Editor/dock/localization code lives in `addons/nucleus/editor` and `plugin.gd`.
   Root docs/examples/labs/tests/tools are development-only. The installed addon
   must work in an existing host project without a repository clone.
+- `addons/nucleus/agent` is the only development tooling shipped with the addon. It stays
+  behind `.gdignore`, is never referenced by runtime or editor code, uses only the Python
+  standard library and never reaches an exported game. The addon works without it.
 - Keep scene-owned Nodes, Resources, explicit references and signals. No new
   baseline Autoload: only NucleusApp, NucleusSettings, NucleusInput, NucleusAudio,
   NucleusSave and NucleusSceneFlow. No universal managers, parallel save/render/

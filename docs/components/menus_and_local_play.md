@@ -8,7 +8,8 @@ none brings a look: the game owns layout, art, text and rules.
 | --- | --- |
 | Full screens by depth, with back and focus | `NucleusUIScreenStack` + `NucleusUIScreen` |
 | Sibling tabs that replace each other | existing `NucleusUIPageController` |
-| One row that picks a value | `NucleusUIOptionStepper` |
+| One row that picks a value, one step per push of the stick | `NucleusUIOptionStepper` |
+| One row that shows, changes and follows a preference | `NucleusUISettingStepper` |
 | Help text with the keys of the device in use | `NucleusUIInputPromptLine` |
 | One glyph on one `TextureRect` or `Label` | existing `NucleusInputGlyphBinding` |
 | Whole pixel scales that fill the window | `NucleusPixelPerfectScaler` |

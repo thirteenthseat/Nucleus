@@ -48,6 +48,7 @@ var device_id: int = -1
 
 var _seat: NucleusLocalSeat
 ## Lines of words; a word is an array of String and NucleusUIInputGlyph parts.
+var _read_aloud: String = ""
 var _lines: Array[Array] = []
 
 
@@ -124,6 +125,10 @@ func refresh() -> void:
 			used += wide + (word_space if not line.is_empty() else 0.0)
 			line.append(word)
 		_lines.append(line)
+	# It is drawn, so a screen reader sees no text unless it is told. A name of the game stays.
+	if accessibility_name.is_empty() or accessibility_name == _read_aloud:
+		_read_aloud = text()
+		accessibility_name = _read_aloud
 	update_minimum_size()
 	queue_redraw()
 

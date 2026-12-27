@@ -1,0 +1,533 @@
+{
+ "schema": 1,
+ "note": "tuning: may guide the synonyms. reserved: needs that working agents wrote, only to measure.",
+ "tuning": [
+  {
+   "query": "inventory",
+   "accept": [
+    "NucleusInventory"
+   ]
+  },
+  {
+   "query": "health damage",
+   "accept": [
+    "NucleusDamageReceiver",
+    "NucleusValuePool"
+   ]
+  },
+  {
+   "query": "save game",
+   "accept": [
+    "NucleusSaveService",
+    "NucleusSaveRepository"
+   ]
+  },
+  {
+   "query": "main menu pause",
+   "accept": [
+    "NucleusUIScreenStack",
+    "NucleusUIScreen"
+   ]
+  },
+  {
+   "query": "wave spawner enemies",
+   "accept": [
+    "NucleusEncounterDirector",
+    "NucleusEncounterWave",
+    "NucleusSpawner",
+    "NucleusSpawner2D"
+   ]
+  },
+  {
+   "query": "screen shake",
+   "accept": [
+    "NucleusCameraFeedback2D",
+    "NucleusCameraFeedback3D"
+   ]
+  },
+  {
+   "query": "cooldown timer",
+   "accept": [
+    "NucleusCooldown"
+   ]
+  },
+  {
+   "query": "top down movement",
+   "accept": [
+    "NucleusTopDownMotor2D"
+   ]
+  },
+  {
+   "query": "object pool bullets",
+   "accept": [
+    "NucleusObjectPool",
+    "NucleusBulletField2D"
+   ]
+  },
+  {
+   "query": "state machine",
+   "accept": [
+    "NucleusStateMachine"
+   ]
+  },
+  {
+   "query": "loot drop table",
+   "accept": [
+    "NucleusLootTable"
+   ]
+  },
+  {
+   "query": "vibracion de camara",
+   "accept": [
+    "NucleusCameraFeedback2D",
+    "NucleusCameraFeedback3D"
+   ]
+  },
+  {
+   "query": "guardar partida",
+   "accept": [
+    "NucleusSaveService",
+    "NucleusSaveRepository"
+   ]
+  },
+  {
+   "query": "inventario",
+   "accept": [
+    "NucleusInventory"
+   ]
+  },
+  {
+   "query": "menu de pausa",
+   "accept": [
+    "NucleusUIScreenStack",
+    "NucleusUIScreen"
+   ]
+  },
+  {
+   "query": "vida y daño",
+   "accept": [
+    "NucleusDamageReceiver",
+    "NucleusValuePool"
+   ]
+  },
+  {
+   "query": "oleadas de enemigos",
+   "accept": [
+    "NucleusEncounterDirector",
+    "NucleusEncounterWave"
+   ]
+  },
+  {
+   "query": "interact with door",
+   "accept": [
+    "NucleusInteractable",
+    "NucleusInteractor"
+   ]
+  },
+  {
+   "query": "random without repeats",
+   "accept": [
+    "NucleusShuffleBag"
+   ]
+  },
+  {
+   "query": "show gamepad button prompt",
+   "accept": [
+    "NucleusUIInputPromptLine",
+    "NucleusUIInputGlyph"
+   ]
+  },
+  {
+   "query": "play sound effect",
+   "accept": [
+    "NucleusAudioCue",
+    "NucleusAudioService"
+   ]
+  },
+  {
+   "query": "platformer jump",
+   "accept": [
+    "NucleusPlatformerMotor2D"
+   ]
+  },
+  {
+   "query": "poison burn status",
+   "accept": [
+    "NucleusStatusEffectContainer",
+    "NucleusStatusEffectDefinition"
+   ]
+  },
+  {
+   "query": "first person camera look",
+   "accept": [
+    "NucleusLookRig3D"
+   ]
+  },
+  {
+   "query": "reduced motion accessibility",
+   "accept": [
+    "NucleusMotionPolicy"
+   ]
+  },
+  {
+   "query": "local multiplayer lobby",
+   "accept": [
+    "NucleusLocalLobby"
+   ]
+  },
+  {
+   "query": "floating damage numbers",
+   "accept": [
+    "NucleusFloatingTextPresenter2D"
+   ]
+  },
+  {
+   "query": "change scene with fade",
+   "accept": [
+    "NucleusSceneFlowService",
+    "NucleusSceneTransitionProfile"
+   ]
+  },
+  {
+   "query": "unlock skill tree",
+   "accept": [
+    "NucleusUnlockGraph"
+   ]
+  },
+  {
+   "query": "pixel art scaling",
+   "accept": [
+    "NucleusPixelPerfectScaler"
+   ]
+  },
+  {
+   "query": "music crossfade",
+   "accept": [
+    "NucleusMusicService"
+   ]
+  },
+  {
+   "query": "enemy vision target",
+   "accept": [
+    "NucleusTargetingAgent"
+   ]
+  },
+  {
+   "query": "experience level up",
+   "accept": [
+    "NucleusProgressionTrack"
+   ]
+  },
+  {
+   "query": "cambiar de escena",
+   "accept": [
+    "NucleusSceneFlowService",
+    "NucleusSceneTransitionProfile"
+   ]
+  },
+  {
+   "query": "musica",
+   "accept": [
+    "NucleusMusicService"
+   ]
+  },
+  {
+   "query": "enfriamiento de habilidad",
+   "accept": [
+    "NucleusCooldown"
+   ]
+  },
+  {
+   "query": "numeros de daño flotantes",
+   "accept": [
+    "NucleusFloatingTextPresenter2D"
+   ]
+  },
+  {
+   "query": "multijugador local",
+   "accept": [
+    "NucleusLocalLobby",
+    "NucleusLocalInputSession"
+   ]
+  },
+  {
+   "query": "maquina de estados",
+   "accept": [
+    "NucleusStateMachine"
+   ]
+  },
+  {
+   "query": "subir de nivel experiencia",
+   "accept": [
+    "NucleusProgressionTrack"
+   ]
+  },
+  {
+   "query": "salto plataformas",
+   "accept": [
+    "NucleusPlatformerMotor2D"
+   ]
+  },
+  {
+   "query": "top-down movement",
+   "accept": [
+    "NucleusTopDownMotor2D",
+    "NucleusCharacterMotor2D"
+   ]
+  },
+  {
+   "query": "enemy pursuit",
+   "accept": [
+    "NucleusMotionSource2D",
+    "NucleusCrowdMotionSource2D"
+   ]
+  },
+  {
+   "query": "waves of enemies",
+   "accept": [
+    "NucleusEncounterDirector",
+    "NucleusEncounterWave",
+    "NucleusEncounterDefinition"
+   ]
+  },
+  {
+   "query": "where enemies appear",
+   "accept": [
+    "NucleusSpawnPlacement2D"
+   ]
+  },
+  {
+   "query": "hitbox damage",
+   "accept": [
+    "NucleusDamageReceiver",
+    "NucleusHitbox2D",
+    "NucleusHitPayload"
+   ]
+  },
+  {
+   "query": "bullet projectile",
+   "accept": [
+    "NucleusBulletField2D"
+   ]
+  },
+  {
+   "query": "rate of fire",
+   "accept": [
+    "NucleusCooldown"
+   ]
+  },
+  {
+   "query": "pause menu",
+   "accept": [
+    "NucleusUIScreen",
+    "NucleusUIScreenStack"
+   ]
+  },
+  {
+   "query": "screen stack focus",
+   "accept": [
+    "NucleusUIScreen",
+    "NucleusUIScreenStack",
+    "NucleusUIFocusScope"
+   ]
+  },
+  {
+   "query": "save best score",
+   "accept": [
+    "NucleusSaveService",
+    "NucleusSaveResult"
+   ]
+  },
+  {
+   "query": "title to arena and back",
+   "accept": [
+    "NucleusSceneFlowService",
+    "NucleusSceneTransitionProfile"
+   ]
+  },
+  {
+   "query": "pad unplugged",
+   "accept": [
+    "NucleusInput",
+    "NucleusLocalSeatGuard",
+    "NucleusInputDeviceToastBinding"
+   ]
+  },
+  {
+   "query": "show the keys of the device",
+   "accept": [
+    "NucleusUIInputPromptLine",
+    "NucleusUIInputGlyph"
+   ]
+  },
+  {
+   "query": "points that float",
+   "accept": [
+    "NucleusFloatingTextPresenter2D"
+   ]
+  },
+  {
+   "query": "camera shake",
+   "accept": [
+    "NucleusCameraFeedback2D"
+   ]
+  },
+  {
+   "query": "quit",
+   "accept": [
+    "NucleusApp"
+   ]
+  }
+ ],
+ "reserved": [
+  {
+   "query": "camera shake setting",
+   "accept": [
+    "NucleusCameraFeedback2D"
+   ]
+  },
+  {
+   "query": "reduced motion",
+   "accept": [
+    "NucleusMotionPolicy"
+   ]
+  },
+  {
+   "query": "pause menu settings option",
+   "accept": [
+    "NucleusUIOptionStepper",
+    "NucleusSettingsCatalog"
+   ]
+  },
+  {
+   "query": "add a game preference with named options",
+   "accept": [
+    "NucleusIntOptionSettingDefinition"
+   ]
+  },
+  {
+   "query": "option row bound to a setting",
+   "accept": [
+    "NucleusIntOptionSettingBinding"
+   ]
+  },
+  {
+   "query": "explosion area damage radius",
+   "accept": [
+    "NucleusDamageReceiver",
+    "NucleusHitPayload"
+   ]
+  },
+  {
+   "query": "cooldown timer manual clock",
+   "accept": [
+    "NucleusCooldown"
+   ]
+  },
+  {
+   "query": "enemy attack telegraph warning",
+   "accept": []
+  },
+  {
+   "query": "danger zone circle indicator",
+   "accept": []
+  },
+  {
+   "query": "keep distance stop range steering",
+   "accept": []
+  },
+  {
+   "query": "title screen main menu",
+   "accept": [
+    "NucleusUIScreen",
+    "NucleusUIScreenStack"
+   ]
+  },
+  {
+   "query": "gamepad menu focus",
+   "accept": [
+    "NucleusUIScreen",
+    "NucleusUIFocusScope"
+   ]
+  },
+  {
+   "query": "health and damage",
+   "accept": [
+    "NucleusValuePool",
+    "NucleusDamageReceiver"
+   ]
+  },
+  {
+   "query": "melee attack hit",
+   "accept": [
+    "NucleusHitbox2D",
+    "NucleusHurtbox2D",
+    "NucleusHitPayload",
+    "NucleusDamageReceiver"
+   ]
+  },
+  {
+   "query": "projectile",
+   "accept": [
+    "NucleusBulletField2D"
+   ]
+  },
+  {
+   "query": "enemy chase steering",
+   "accept": [
+    "NucleusCrowdMotionSource2D",
+    "NucleusMotionSource2D"
+   ]
+  },
+  {
+   "query": "area damage explosion in a circle",
+   "accept": [
+    "NucleusDamageReceiver",
+    "NucleusHitPayload"
+   ]
+  },
+  {
+   "query": "option with values in a menu, change with left and right",
+   "accept": [
+    "NucleusUIOptionStepper",
+    "NucleusUISettingStepper"
+   ]
+  },
+  {
+   "query": "save a game preference",
+   "accept": [
+    "NucleusUISettingStepper",
+    "NucleusSettingsService",
+    "NucleusSettingsCatalog"
+   ]
+  },
+  {
+   "query": "hit flash feedback",
+   "accept": []
+  },
+  {
+   "query": "game session win lose",
+   "accept": []
+  },
+  {
+   "query": "telegraph warning before attack",
+   "accept": []
+  },
+  {
+   "query": "stop at a distance from target",
+   "accept": []
+  },
+  {
+   "query": "enemigo que explota",
+   "accept": []
+  },
+  {
+   "query": "arrive keep distance steering",
+   "accept": []
+  },
+  {
+   "query": "particles burst effect",
+   "accept": []
+  }
+ ]
+}
