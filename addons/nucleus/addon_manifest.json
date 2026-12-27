@@ -5,8 +5,8 @@
   "repository": "Dragonboon/Nucleus",
   "files": {
     "agents/core.md": {
-      "sha256": "25d5ca184f279527c7524b693da9c78171b5e7926099226e4d560a8d2e198189",
-      "size": 4132,
+      "sha256": "89de25ffa3d967847c408212255244d84d5587e1115a1858e6f15049826aa2d5",
+      "size": 4294,
       "dimension": "shared",
       "dependencies": []
     },
@@ -2062,8 +2062,8 @@
       ]
     },
     "components/gameplay/perception/awareness.gd": {
-      "sha256": "c956af61b4614acaa7b68010dc8ec49c3095f7b7e14d094190c5fee5bbeae8f9",
-      "size": 2744,
+      "sha256": "010b0003cd3bed1e601e16f7303441321ffbaecf573b985ea8e749195cd06364",
+      "size": 2854,
       "dimension": "shared",
       "dependencies": [
         "components/gameplay/perception/awareness.gd.uid",
@@ -2114,8 +2114,8 @@
       ]
     },
     "components/gameplay/perception/perception.gd": {
-      "sha256": "68b081fb99956be742974f33058e7a9c1c81a9d7184482251b1361d950171056",
-      "size": 6610,
+      "sha256": "e426574e3a3c0ff69adc2e2999b56b36759816e0af66b7e34dcadeeba936011d",
+      "size": 6956,
       "dimension": "shared",
       "dependencies": [
         "components/gameplay/perception/awareness.gd",
@@ -2138,8 +2138,8 @@
       ]
     },
     "components/gameplay/perception/perception_profile.gd": {
-      "sha256": "77b318e48a8b1a45da8f3f48ae614c8873f151dd442e6f511bd1f8015300508f",
-      "size": 1718,
+      "sha256": "cff2249b8e2574dc90179cf5efff7919f4e7a7f9f27f18376879533e4d96292d",
+      "size": 1829,
       "dimension": "shared",
       "dependencies": [
         "components/gameplay/perception/perception_profile.gd.uid"
@@ -3553,8 +3553,8 @@
       ]
     },
     "components/ui/controls/ui_option_stepper.gd": {
-      "sha256": "4c43f9f3e2d6cd7087973ecceacfcd373967e680a09292a88d27b8f4591dd8c1",
-      "size": 3841,
+      "sha256": "3ed7fbc3a27f540a2e5db189716eb4782ae7ad0f6a0ccabe02b23cf9d4e738a8",
+      "size": 4246,
       "dimension": "shared",
       "dependencies": [
         "components/ui/controls/ui_option_stepper.gd.uid",
@@ -3570,8 +3570,8 @@
       ]
     },
     "components/ui/controls/ui_setting_stepper.gd": {
-      "sha256": "a27ba884626df4cd57881d40b9e47dea9bd369b064552ab22b94da8c4f456feb",
-      "size": 2951,
+      "sha256": "12b532b1b562cbe2c2cd1b109c8930e3ea1927e89ea92d44ce23d412969eabf7",
+      "size": 3124,
       "dimension": "shared",
       "dependencies": [
         "components/ui/controls/ui_option_stepper.gd",
@@ -5824,8 +5824,8 @@
       ]
     },
     "core/audio/audio_service.gd": {
-      "sha256": "20608d64c1fe6b798897d279c3b5ea855194ea600a26f93cf9ad093dc322bf51",
-      "size": 4716,
+      "sha256": "daa75892bfcc0568fec73981e6f6faa1aad6340cc838b9a7abc1e968312e4fea",
+      "size": 4675,
       "dimension": "shared",
       "dependencies": [
         "core/audio/audio_buses.gd",
@@ -5833,7 +5833,8 @@
         "core/audio/audio_service.gd.uid",
         "core/audio/music_service.gd",
         "core/audio/one_shot_pool.gd",
-        "core/settings/settings_ids.gd"
+        "core/settings/settings_ids.gd",
+        "core/settings/settings_service.gd"
       ]
     },
     "core/audio/audio_service.gd.uid": {
@@ -7116,8 +7117,8 @@
       ]
     },
     "core/settings/appliers/display_settings_applier.gd": {
-      "sha256": "4cba26f3e7abcc6ff1ec97b314bb8d6e4c88846a334473dc5e696cffcb5a46fd",
-      "size": 9432,
+      "sha256": "178cc32919bea7c69131d4ee1bb883b64d19bd465626c1f2203de3c09bf0c742",
+      "size": 9393,
       "dimension": "shared",
       "dependencies": [
         "core/diagnostics/nucleus_log.gd",
@@ -7155,8 +7156,8 @@
       ]
     },
     "core/settings/appliers/localization_settings_applier.gd": {
-      "sha256": "dab64f222b60cf225b420c04b38e7400d1a2dd0a6b386f8f25d8d3c7dbb92822",
-      "size": 1305,
+      "sha256": "894a34fd2c6027755b4c5425b7af201637e2fb9daf9302fb1cb00f7e4b41d0bc",
+      "size": 1267,
       "dimension": "shared",
       "dependencies": [
         "core/diagnostics/nucleus_log.gd",
@@ -7826,8 +7827,8 @@
       ]
     },
     "core/settings/settings_service.gd": {
-      "sha256": "1df8de57b4ea7f3538e7592473d648afcde677d1eb627289a095926aff3df550",
-      "size": 9204,
+      "sha256": "c7e5fa31cd9beae20b9775cd13f15e93b63ec2918182da04afcfc7f3efc9ad67",
+      "size": 9650,
       "dimension": "shared",
       "dependencies": [
         "core/diagnostics/nucleus_log.gd",
@@ -11557,8 +11558,8 @@
       ]
     },
     "README.md": {
-      "sha256": "8827bb9b58be84e64b808e0d23dbed9ccfa2d2006dd97bcde1edb931335453cd",
-      "size": 1770,
+      "sha256": "60fbf438fc0360de038ee1af653a5a1a384c6e71ba17b6014c1bb6e487eca278",
+      "size": 1841,
       "dimension": "shared",
       "dependencies": []
     },

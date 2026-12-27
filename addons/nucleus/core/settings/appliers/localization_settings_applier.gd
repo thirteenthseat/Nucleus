@@ -8,7 +8,7 @@ var _settings: NucleusSettingsService
 
 
 func _ready() -> void:
-	if not ProjectSettings.get_setting("nucleus/integration/manage_project_preferences", false):
+	if not NucleusSettingsService.is_managing("language"):
 		return
 	_settings = get_parent() as NucleusSettingsService
 

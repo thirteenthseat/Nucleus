@@ -19,6 +19,7 @@ func _run() -> void:
 	_test_brain_context()
 	await _test_reentry_and_sharing()
 	await _test_creature_hears()
+	await _test_far_noise()
 	await _test_walls_muffle()
 	await _test_other_world()
 	print("Nucleus perception smoke: %s (%d checks)." % [
@@ -181,6 +182,36 @@ func _test_creature_hears() -> void:
 	_expect(feet.make_noise(50.0, [&"creature"]), 0, "Nor what it is told to ignore")
 	creature.profile.hearing = 0.0
 	_expect(feet.make_noise(50.0), 0, "Deaf is deaf")
+	stage.free()
+
+
+func _test_far_noise() -> void:
+	var stage: Node2D = _stage()
+	var guard := Node2D.new()
+	var perception := NucleusPerception.new()
+	perception.profile = NucleusPerceptionProfile.new()
+	perception.profile.forget_seconds = 0.2
+	perception.profile.suspicion_seconds = 0.5
+	guard.add_child(perception)
+	stage.add_child(guard)
+	var emitter: NucleusNoiseEmitter = _emitter(stage, Vector2(300.0, 0.0))
+	emitter.make_noise(400.0)
+	for step: int in 120:
+		guard.position.x += 2.0
+		await _steps(1)
+	_expect(perception.get_state(), State.SUSPICIOUS, "On its way it does not forget why")
+	await _steps(20)
+	_expect(perception.get_state(), State.SUSPICIOUS, "Once there it has time to look")
+	await _steps(30)
+	_expect(perception.get_state(), State.UNAWARE, "And then it gives up")
+	emitter.make_noise(400.0)
+	await _steps(70)
+	_expect(perception.get_state(), State.UNAWARE, "One that does not go forgets as always")
+	emitter.make_noise(400.0)
+	for step: int in 70:
+		guard.position.x -= 2.0
+		await _steps(1)
+	_expect(perception.get_state(), State.UNAWARE, "One that walks away too")
 	stage.free()
 
 

@@ -68,7 +68,9 @@ takes longer to notice what is far.
 ## Good to know
 
 - The alert belongs to the enemy, not to each player: once alert, it notices a second one at once.
-- The search counts from when it lost track. Call `give_up()` if it has already looked there.
+- The seconds of a suspicion or a search start again while the enemy gets closer to the place, so it
+  does not forget on the way. A detour that takes it away does count: give more seconds in a maze.
+- Call `give_up()` if it has already looked there.
 - It sees one point of the target, `target_point`. An arm around a corner is not seen.
 - `alert_to_2d()` and `alert_to_3d()` make it sure of a place: for a companion that shouts.
 - It forgets on leaving the tree and when `enabled` is off. Call `reset()` when a pool reuses it.

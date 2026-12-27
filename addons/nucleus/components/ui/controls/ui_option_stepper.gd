@@ -6,6 +6,8 @@ extends Button
 
 signal value_chosen(value: Variant)
 
+## Off, it stops at the first and at the last.
+@export var wraps: bool = true
 @export var arrow_color: Color = Color.WHITE:
 	set(value):
 		arrow_color = value
@@ -59,9 +61,9 @@ func choose(wanted: Variant) -> void:
 	value_chosen.emit(value())
 
 
-## Moves `direction` options, wrapping at both ends.
+## Moves `direction` options. At the ends it wraps or stays, as [member wraps] says.
 func step(direction: int) -> void:
-	if _values.is_empty() or disabled:
+	if disabled or not _can_step(direction):
 		return
 	_show(posmod(_index + direction, _values.size()))
 	value_chosen.emit(value())
@@ -101,8 +103,20 @@ func _push_stick(motion: InputEventJoypadMotion) -> void:
 
 
 func _draw() -> void:
-	_draw_arrow(-1)
-	_draw_arrow(1)
+	for side: int in [-1, 1]:
+		if _values.is_empty() or _can_step(side):
+			_draw_arrow(side)
+
+
+func _can_step(direction: int) -> bool:
+	if _values.is_empty():
+		return false
+	var next: int = _index + direction
+	return _wraps() or (next >= 0 and next < _values.size())
+
+
+func _wraps() -> bool:
+	return wraps
 
 
 ## Override for other art. `side` is -1 on the left and 1 on the right.
@@ -123,6 +137,7 @@ func _show(index: int) -> void:
 		return
 	_index = index
 	text = _labels[index]
+	queue_redraw()
 
 
 func _on_pressed() -> void:

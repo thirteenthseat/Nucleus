@@ -69,6 +69,11 @@ func add(amount: float) -> void:
 		_change(State.SUSPICIOUS)
 
 
+## Its patience starts again: it is still on its way to the place.
+func keep_going() -> void:
+	_quiet = 0.0
+
+
 func make_certain() -> void:
 	_quiet = 0.0
 	level = 1.0

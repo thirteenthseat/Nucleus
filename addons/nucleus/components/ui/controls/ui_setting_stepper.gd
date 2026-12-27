@@ -27,6 +27,11 @@ func _notification(what: int) -> void:
 		_name_for_readers()
 
 
+## One push more on the maximum volume must not silence it.
+func _wraps() -> bool:
+	return wraps and not (choices.is_empty() and setting is NucleusFloatSettingDefinition)
+
+
 func _choices_of_setting() -> Dictionary:
 	var found: Dictionary = {}
 	if setting is NucleusIntOptionSettingDefinition:

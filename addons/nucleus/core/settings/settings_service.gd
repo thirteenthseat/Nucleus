@@ -68,6 +68,15 @@ func _exit_tree() -> void:
 		save_now()
 
 
+## Whether Nucleus applies a part of the preferences by itself: `audio`, `display` or `language`.
+## Each one has its project setting, and `manage_project_preferences` decides the others.
+static func is_managing(part: String) -> bool:
+	var everything: Variant = ProjectSettings.get_setting(
+		"nucleus/integration/manage_project_preferences", false
+	)
+	return bool(ProjectSettings.get_setting("nucleus/integration/manage_" + part, everything))
+
+
 ## Returns whether the service completed its initial load.
 func is_initialized() -> bool:
 	return _initialized

@@ -1559,6 +1559,7 @@
         "signal:state_changed": "signal state_changed(current: State, previous: State)",
         "method:step": "func step(delta: float, strength: float) -> void",
         "method:add": "func add(amount: float) -> void",
+        "method:keep_going": "func keep_going() -> void",
         "method:make_certain": "func make_certain() -> void",
         "method:remember": "func remember(position: Vector3) -> void",
         "method:give_up": "func give_up() -> void",
@@ -2609,6 +2610,7 @@
       "path": "addons/nucleus/components/ui/controls/ui_option_stepper.gd",
       "members": {
         "signal:value_chosen": "signal value_chosen(value: Variant)",
+        "export:wraps": "@export var wraps: bool = true",
         "export:arrow_color": "@export var arrow_color: Color = Color.WHITE",
         "export:arrow_zone": "@export_range(4.0, 128.0, 1.0, \"or_greater\") var arrow_zone: float = 20.0",
         "method:set_options": "func set_options(options: Dictionary) -> void",
@@ -5501,6 +5503,7 @@
         "export:catalog": "@export var catalog: NucleusSettingsCatalog",
         "export:settings_file_path": "@export var settings_file_path: String = \"\"",
         "export:save_debounce_seconds": "@export_range(0.0, 10.0, 0.05, \"or_greater\") var save_debounce_seconds: float = 0.35",
+        "method:is_managing": "static func is_managing(part: String) -> bool",
         "method:is_initialized": "func is_initialized() -> bool",
         "method:is_dirty": "func is_dirty() -> bool",
         "method:has_setting": "func has_setting(setting_id: StringName) -> bool",

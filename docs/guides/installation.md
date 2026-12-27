@@ -51,6 +51,10 @@ add this project setting and restart the game:
 integration/manage_project_preferences=true
 ```
 
+To delegate only a part, use `integration/manage_audio`, `integration/manage_display` (window, V-Sync
+and graphics) or `integration/manage_language`. Each one wins over the general setting, so it also
+takes a part away with `false`.
+
 This applies the Nucleus catalog and persisted settings, including Master volume.
 Review defaults first. Explicit calls to Nucleus APIs still perform their documented
 operations. App lifecycle/logging, input rebinding persistence, save service and

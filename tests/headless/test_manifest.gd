@@ -16,6 +16,7 @@ const SUITES: Array[Script] = [
 	preload("res://tests/headless/agent_examples_test.gd"),
 	preload("res://tests/headless/agent_instructions_test.gd"),
 	preload("res://tests/headless/save_autosave_order_test.gd"),
+	preload("res://tests/headless/managed_preferences_test.gd"),
 	preload("res://tests/headless/floating_text_test.gd"),
 	preload("res://tests/headless/directional_sprite_test.gd"),
 	preload("res://tests/headless/crowd_bullet_batch_2d_test.gd"),

@@ -138,7 +138,7 @@ game-owned bundle.
 Godot 4.8 toggles fullscreen with the native `ui_toggle_fullscreen` action
 (Alt+Enter; Ctrl+Cmd+F on macOS) unless the host disables
 `display/window/size/enable_toggle_fullscreen_shortcut`. Nucleus does not change
-that host setting. When `manage_project_preferences` is enabled, the display
+that host setting. When `manage_project_preferences` or `manage_display` is enabled, the display
 applier adopts window-mode changes made outside Nucleus into the stored
 `display/window_mode` preference, so the next launch keeps the player's choice:
 

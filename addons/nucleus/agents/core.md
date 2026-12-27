@@ -77,8 +77,9 @@ func _on_setting_changed(setting_id: StringName, value: Variant, _previous: Vari
 ```
 
 The game's own preferences go in a `NucleusSettingsCatalog` resource, named in `project.godot` as
-`nucleus/settings/game_catalog`. Volume, window and language are applied by Nucleus only with
-`nucleus/integration/manage_project_preferences=true`.
+`nucleus/settings/game_catalog`. Nucleus applies the values only with permission, in `project.godot`:
+`nucleus/integration/manage_audio=true`, `manage_display` (window and graphics) and `manage_language`,
+or all of them with `manage_project_preferences`. The defaults are master 90 %, music 80 %, effects 90 %.
 
 ## Sound and music
 

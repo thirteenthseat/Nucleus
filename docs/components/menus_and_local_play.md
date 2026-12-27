@@ -18,6 +18,9 @@ none brings a look: the game owns layout, art, text and rules.
 
 Try them together in `examples/ui/local_menu_lab.tscn`.
 
+`NucleusUIOptionStepper` goes round at both ends unless `wraps` is off. A percentage of
+`NucleusUISettingStepper` always stops, so that the maximum volume is never next to silence.
+
 ## Screens
 
 `NucleusUIScreen` keeps a `NucleusUIFocusScope` (its own, or one authored as a direct

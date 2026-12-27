@@ -14,7 +14,7 @@ func _enter_tree() -> void:
 
 
 func _ready() -> void:
-	if not ProjectSettings.get_setting("nucleus/integration/manage_project_preferences", false):
+	if not NucleusSettingsService.is_managing("audio"):
 		return
 	NucleusSettings.setting_changed.connect(_on_setting_changed)
 

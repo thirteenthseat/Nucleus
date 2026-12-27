@@ -33,7 +33,7 @@ var _ignore_external_window_mode_until_msec: int = 0
 
 
 func _ready() -> void:
-	if not ProjectSettings.get_setting("nucleus/integration/manage_project_preferences", false):
+	if not NucleusSettingsService.is_managing("display"):
 		return
 	_settings = get_parent() as NucleusSettingsService
 

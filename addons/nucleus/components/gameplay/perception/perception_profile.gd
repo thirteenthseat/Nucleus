@@ -9,9 +9,10 @@ extends Resource
 @export_range(0.01, 60.0, 0.01, "or_greater") var forget_seconds: float = 2.2
 ## Certainty, from 0 to 1, at which it suspects.
 @export_range(0.01, 1.0, 0.01) var suspicion_at: float = 0.35
-## Seconds that a suspicion lasts after fading: time to go and look.
+## Seconds that a suspicion lasts after fading. They start again while it gets closer to the place,
+## so they are the time to look around there.
 @export_range(0.0, 600.0, 0.1, "or_greater") var suspicion_seconds: float = 4.0
-## Seconds of search after losing track.
+## Seconds of search after losing track. They also start again on the way.
 @export_range(0.0, 600.0, 0.1, "or_greater") var search_seconds: float = 15.0
 
 @export_group("Sight")

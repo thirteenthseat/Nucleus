@@ -151,6 +151,14 @@ func _test_stepper() -> void:
 	stepper.disabled = true
 	stepper.step(1)
 	expect_equal(stepper.value(), 0, "A disabled row does not change.")
+	stepper.disabled = false
+	stepper.wraps = false
+	stepper.show_value(7)
+	chosen.clear()
+	stepper.step(1)
+	expect_true(stepper.value() == 7 and chosen.is_empty(), "Told not to wrap, it stops.")
+	stepper.step(-1)
+	expect_equal(chosen, [0], "And can go back.")
 	stepper.set_options({})
 	expect_true(stepper.value() == null and stepper.text.is_empty(), "Options can be emptied.")
 	free_test_node(stepper)
@@ -221,6 +229,12 @@ func _test_setting_stepper() -> void:
 	NucleusSettings.set_value(volume.get_id(), 0.63, false)
 	expect_equal(number.text, "60 %", "A number between two choices shows the closest.")
 	expect_float(NucleusSettings.get_float(volume.get_id()), 0.63, "Showing it changes nothing.")
+	NucleusSettings.set_value(volume.get_id(), 0.0, false)
+	number.step(-1)
+	expect_float(NucleusSettings.get_float(volume.get_id()), 0.0, "Below silence there is nothing.")
+	NucleusSettings.set_value(volume.get_id(), 1.0, false)
+	number.pressed.emit()
+	expect_float(NucleusSettings.get_float(volume.get_id()), 1.0, "Nor above the maximum.")
 	free_test_node(number)
 
 	var options: NucleusUISettingStepper = _row(window)

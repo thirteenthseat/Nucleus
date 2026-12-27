@@ -29,6 +29,8 @@ const GROUP := &"nucleus_perception"
 var _awareness := NucleusAwareness.new()
 var _target: NucleusTargetable
 var _is_seeing: bool = false
+## How close it has been to the place it remembers.
+var _closest: float = INF
 
 
 func _init() -> void:
@@ -58,7 +60,12 @@ func _physics_process(delta: float) -> void:
 	_is_seeing = strength > 0.0
 	if _is_seeing:
 		_target = seen
-		_awareness.remember(_position_of(seen))
+		_remember(_position_of(seen))
+	elif _awareness.has_position:
+		var gap: float = _position_here().distance_to(_awareness.last_position)
+		if gap < _closest:
+			_closest = gap
+			_awareness.keep_going()
 	_awareness.step(delta, strength)
 
 
@@ -100,7 +107,7 @@ func alert_to_2d(position: Vector2) -> void:
 func alert_to_3d(position: Vector3) -> void:
 	if not enabled:
 		return
-	_awareness.remember(position)
+	_remember(position)
 	_awareness.make_certain()
 
 
@@ -133,10 +140,15 @@ func hear(noise: NucleusNoise) -> bool:
 	if gap >= reach:
 		return false
 	if not _is_seeing:
-		_awareness.remember(noise.position)
+		_remember(noise.position)
 	noise_heard.emit(noise)
 	_awareness.add(1.0 - gap / reach)
 	return true
+
+
+func _remember(position: Vector3) -> void:
+	_awareness.remember(position)
+	_closest = _position_here().distance_to(position)
 
 
 func _sight_strength(seen: NucleusTargetable) -> float:

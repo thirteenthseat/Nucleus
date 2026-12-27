@@ -13,7 +13,8 @@ an existing Godot 4.8 project. No new repository or replacement project is neede
 
 Host inputs, main scene, renderer, physics, theme, buses and translations remain
 project-owned. Automatic display/audio/locale preferences require the explicit
-`nucleus/integration/manage_project_preferences=true` project setting.
+`nucleus/integration/manage_project_preferences=true` project setting, or only one of
+`manage_audio`, `manage_display` and `manage_language`.
 
 Disable before deleting. Update the whole folder together, preserving UIDs.
 Full docs and migration: https://github.com/thirteenthseat/Nucleus/tree/main/docs
