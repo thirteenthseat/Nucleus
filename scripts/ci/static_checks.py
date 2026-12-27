@@ -60,12 +60,20 @@ NUCLEUS_OWNED_API_RULES = (
 	),
 	(
 		re.compile(r"\bDisplayServer\.window_set_vsync_mode\s*\("),
-		frozenset({"addons/nucleus/core/settings/appliers/display_settings_applier.gd"}),
+		frozenset({
+			"addons/nucleus/core/settings/appliers/display_settings_applier.gd",
+			# Measures without any limit, in its own process and never in a game.
+			"addons/nucleus/agent/godot/bench.gd",
+		}),
 		"use NucleusSettings; VSync is owned by its display applier",
 	),
 	(
 		re.compile(r"\bEngine\.max_fps\s*="),
-		frozenset({"addons/nucleus/core/settings/appliers/display_settings_applier.gd"}),
+		frozenset({
+			"addons/nucleus/core/settings/appliers/display_settings_applier.gd",
+			# Measures without any limit, in its own process and never in a game.
+			"addons/nucleus/agent/godot/bench.gd",
+		}),
 		"use NucleusSettings; the frame limit is owned by its display applier",
 	),
 	(

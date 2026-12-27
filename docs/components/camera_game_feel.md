@@ -333,3 +333,8 @@ screen flashes
 ```
 
 Those systems may trigger feedback, but do not belong inside the camera mixer.
+
+## 3D trails
+
+`NucleusTrailBinding3D` connects a native `Trail3D` to a pooled projectile or a swing, and
+respects reduced motion. See [Godot 4.8](../guides/godot_4_8.md#trails).

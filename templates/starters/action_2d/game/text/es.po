@@ -1,0 +1,89 @@
+msgid ""
+msgstr ""
+"Language: es\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgid "Play"
+msgstr "Jugar"
+
+msgid "Settings"
+msgstr "Ajustes"
+
+msgid "Quit"
+msgstr "Salir"
+
+msgid "No score yet"
+msgstr "Aún no hay marca"
+
+msgid "Best score %d"
+msgstr "Mejor marca: %d"
+
+msgid "Paused"
+msgstr "Pausa"
+
+msgid "Resume"
+msgstr "Continuar"
+
+msgid "Leave"
+msgstr "Abandonar"
+
+msgid "Window"
+msgstr "Ventana"
+
+msgid "Windowed"
+msgstr "En ventana"
+
+msgid "Fullscreen"
+msgstr "Pantalla completa"
+
+msgid "Window Mode"
+msgstr "Modo de ventana"
+
+msgid "Reduced motion"
+msgstr "Menos movimiento"
+
+msgid "Reduced Motion"
+msgstr "Menos movimiento"
+
+msgid "On"
+msgstr "Sí"
+
+msgid "Off"
+msgstr "No"
+
+msgid "Victory"
+msgstr "Victoria"
+
+msgid "Defeat"
+msgstr "Derrota"
+
+msgid "Score %d"
+msgstr "Puntos: %d"
+
+msgid "New best score!"
+msgstr "¡Nueva marca!"
+
+msgid "(could not be saved)"
+msgstr "(no se ha podido guardar)"
+
+msgid "Play again"
+msgstr "Otra vez"
+
+msgid "Title"
+msgstr "Inicio"
+
+msgid "Wave %d"
+msgstr "Oleada %d"
+
+msgid "Wave %d/%d    Enemies %d"
+msgstr "Oleada %d/%d    Enemigos %d"
+
+msgid "Left stick"
+msgstr "Stick izquierdo"
+
+msgid "Right stick"
+msgstr "Stick derecho"
+
+msgid "%s Move  ·  %s Aim and fire  ·  %s Fire ahead  ·  %s Pause"
+msgstr "%s Mover  ·  %s Apuntar y disparar  ·  %s Disparar al frente  ·  %s Pausa"

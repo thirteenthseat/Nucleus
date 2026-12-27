@@ -1,0 +1,38 @@
+{
+ "description": "Top-down arena: three waves, title, pause, settings, best score, English and Spanish.",
+ "summary": "A small top-down arena: survive three waves, aim with one hand and dodge with the\nother, and beat your best score.",
+ "rule_paths": [
+  "res://game/arena/",
+  "res://game/enemies/",
+  "res://game/player/",
+  "res://game/score/"
+ ],
+ "checks": [
+  [
+   "check"
+  ],
+  [
+   "test",
+   "--all"
+  ],
+  [
+   "sim",
+   "arena",
+   "--games",
+   "5"
+  ],
+  [
+   "shot"
+  ]
+ ],
+ "renamed": {
+  "gitignore": ".gitignore"
+ },
+ "view_files": [
+  "arena_view.gd",
+  "arena_feedback.gd",
+  "arena_menus.gd",
+  "enemy_view.gd",
+  "player_view.gd"
+ ]
+}

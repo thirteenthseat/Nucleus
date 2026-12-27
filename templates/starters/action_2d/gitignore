@@ -1,0 +1,4 @@
+.godot/
+.nucleus/
+build/
+*.translation

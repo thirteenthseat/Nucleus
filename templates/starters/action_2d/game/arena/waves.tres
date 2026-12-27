@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="NucleusEncounterDefinition" format=3]
+
+[ext_resource type="Script" path="res://addons/nucleus/components/gameplay/encounters/encounter_definition.gd" id="1"]
+[ext_resource type="Script" path="res://addons/nucleus/components/gameplay/encounters/encounter_wave.gd" id="2"]
+
+[sub_resource type="Resource" id="wave_1"]
+script = ExtResource("2")
+participant_ids = Array[StringName]([&"grunt"])
+counts = PackedInt32Array(6)
+
+[sub_resource type="Resource" id="wave_2"]
+script = ExtResource("2")
+participant_ids = Array[StringName]([&"grunt", &"runner"])
+counts = PackedInt32Array(8, 8)
+
+[sub_resource type="Resource" id="wave_3"]
+script = ExtResource("2")
+participant_ids = Array[StringName]([&"brute", &"grunt", &"runner"])
+counts = PackedInt32Array(4, 10, 10)
+
+[resource]
+script = ExtResource("1")
+encounter_id = &"arena"
+waves = Array[ExtResource("2")]([SubResource("wave_1"), SubResource("wave_2"), SubResource("wave_3")])

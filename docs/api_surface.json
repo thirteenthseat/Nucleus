@@ -1097,6 +1097,20 @@
         "export:full_strength_speed": "@export_range(0.01, 100000.0, 0.01, \"or_greater\") var full_strength_speed: float = 14.0"
       }
     },
+    "NucleusTrailBinding3D": {
+      "path": "addons/nucleus/components/gameplay/feedback/trail_binding_3d.gd",
+      "members": {
+        "export:trail": "@export var trail: Trail3D",
+        "export:poolable": "@export var poolable: NucleusPoolable",
+        "export:starts_emitting": "@export var starts_emitting: bool = true",
+        "export:respect_reduced_motion": "@export var respect_reduced_motion: bool = true",
+        "export:reduced_motion_scale": "@export_range(0.0, 1.0, 0.05) var reduced_motion_scale: float = 0.25",
+        "method:begin": "func begin() -> void",
+        "method:end": "func end() -> void",
+        "method:wipe": "func wipe() -> void",
+        "method:teleported": "func teleported() -> void"
+      }
+    },
     "NucleusInteractable": {
       "path": "addons/nucleus/components/gameplay/interaction/interactable.gd",
       "members": {
@@ -2534,6 +2548,14 @@
         "method:show_value": "func show_value(wanted: Variant) -> void",
         "method:choose": "func choose(wanted: Variant) -> void",
         "method:step": "func step(direction: int) -> void"
+      }
+    },
+    "NucleusUISettingStepper": {
+      "path": "addons/nucleus/components/ui/controls/ui_setting_stepper.gd",
+      "members": {
+        "export:setting": "@export var setting: NucleusSettingDefinition",
+        "export:choices": "@export var choices: Dictionary = {}",
+        "export:number_steps": "@export_range(2, 101, 1) var number_steps: int = 11"
       }
     },
     "NucleusUIAnimatedValue": {

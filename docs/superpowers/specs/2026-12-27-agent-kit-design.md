@@ -78,9 +78,9 @@ addons/nucleus/agent/
   kit/              project, engine, surface, index, affected, report
   godot/            ejecutores GDScript: test, warnings, shot, sim, bench
   data/             synonyms.json (a mano) y routes.json (generado)
+templates/game_kit/  pruebas, guarda y AGENTS.md de cualquier juego
 templates/starters/
-  _shared/          menú, pausa, ajustes, guardado, pruebas, AGENTS.md
-  action_2d/        solo lo propio del género
+  action_2d/        el juego de la plantilla
 ```
 
 - **Python 3.11 o posterior, solo biblioteca estándar.** Un comando define `register(parser)` y
@@ -253,3 +253,14 @@ Una comprobación estática lo hace cumplir.
 - `nucleus_dev.py` sigue para mantener Nucleus y toma de `agent/kit` el lector de clases.
 - El MCP queda como nota opcional en la guía, sin instalar ni recomendar uno concreto hasta probarlo.
 - La versión pasa a `0.42.0-dev.1` en la entrega 1.
+
+## 14. Cambios respecto a lo aprobado
+
+| Previsto | Hecho | Motivo |
+| --- | --- | --- |
+| Carpeta `_shared` entre plantillas | `new` combina `game_kit` y la plantilla | Con una sola plantilla no hay nada que compartir. Se extraerá con la segunda |
+| 700 líneas de GDScript | 795 en total, 560 sin blancos ni comentarios | Se añadieron ajustes y dos idiomas |
+| Reglas sin escenas | La puntuación, sí. La arena se simula con su escena real y semilla | Usa cuerpos físicos de Nucleus; `sim` comprueba que la semilla se repite |
+| Partida de unos dos minutos | Unos 30 segundos | Las oleadas son datos: `game/arena/waves.tres` |
+| Ajuste de streaming de texturas | Solo guía | No se puede medir sin una tarjeta gráfica real |
+| — | `NucleusUISettingStepper` | Dos agentes tuvieron que escribir la misma pieza en la medición inicial |

@@ -40,6 +40,12 @@
       "dimension": "shared",
       "dependencies": []
     },
+    "agent/commands/bench.py": {
+      "sha256": "dd6b55909af329dc55bb3e57e6211f478d5fbd90f704b7224675bb1ca8fdead3",
+      "size": 4061,
+      "dimension": "shared",
+      "dependencies": []
+    },
     "agent/commands/check.py": {
       "sha256": "f4cf034d86920bcee9a16c9ed6d05b526f5311920e7a8a9bea8e48dc0c9842d8",
       "size": 3361,
@@ -58,6 +64,24 @@
       "dimension": "shared",
       "dependencies": []
     },
+    "agent/commands/new.py": {
+      "sha256": "206306155c7a35657a8421949c98a8e45443126b4553ed91e789fb669cb5cdea",
+      "size": 6148,
+      "dimension": "shared",
+      "dependencies": []
+    },
+    "agent/commands/shot.py": {
+      "sha256": "cdfeac81110677d2e91072cfada81728ec19e56b75ff506255eb2e541cac69c1",
+      "size": 2819,
+      "dimension": "shared",
+      "dependencies": []
+    },
+    "agent/commands/sim.py": {
+      "sha256": "87473f34ed39eb329d669f26050e78966502f1ef8c94066cb1aa6da1db19af19",
+      "size": 3282,
+      "dimension": "shared",
+      "dependencies": []
+    },
     "agent/commands/test.py": {
       "sha256": "0d6d583757ed4db3954550efec85d48600f018b091ceb53c0b8f15eb1d226e1c",
       "size": 6867,
@@ -71,14 +95,32 @@
       "dependencies": []
     },
     "agent/data/synonyms.json": {
-      "sha256": "3ba95e9bbe438485919c2a8c39aa758c224fb3a054618137f4b16238a884d971",
-      "size": 7569,
+      "sha256": "e53067523eab0a82c9f1be15d9cde27b706a777e6b53690b8034b2c48a64c804",
+      "size": 7633,
+      "dimension": "shared",
+      "dependencies": []
+    },
+    "agent/godot/bench.gd": {
+      "sha256": "c1d88856f18fab88f965c3ed635be3d7cb95a1807cdb5d036bafc0727ba80965",
+      "size": 2758,
       "dimension": "shared",
       "dependencies": []
     },
     "agent/godot/compile.gd": {
       "sha256": "a202dad3c0de920b5bafe5180d754f5d76c0cff21613cc2503a80ec7911eef8d",
       "size": 755,
+      "dimension": "shared",
+      "dependencies": []
+    },
+    "agent/godot/sheet.gd": {
+      "sha256": "d9e55103ddf9a648df29aa4e5ed95b67cae1e60f9c65c6513f5d4882b9582e61",
+      "size": 2199,
+      "dimension": "shared",
+      "dependencies": []
+    },
+    "agent/godot/simulate.gd": {
+      "sha256": "94be0c1e5ce342a3c241c84f7c1b6181e9c776920301f0be91249d03a7ac451b",
+      "size": 2243,
       "dimension": "shared",
       "dependencies": []
     },
@@ -95,8 +137,8 @@
       "dependencies": []
     },
     "agent/kit/engine.py": {
-      "sha256": "4857f16f4845576399b3715988cfe92f303313786cdc6e2cc9b39f9e2f1f5427",
-      "size": 5001,
+      "sha256": "25ecf536e0cc36ca7b5da07839b2d3f43d2b819bbac63e1676ef50bb5c60cc57",
+      "size": 6740,
       "dimension": "shared",
       "dependencies": []
     },
@@ -1627,6 +1669,25 @@
       "dimension": "3d",
       "dependencies": [
         "components/gameplay/feedback/landing_feedback_3d.gd"
+      ]
+    },
+    "components/gameplay/feedback/trail_binding_3d.gd": {
+      "sha256": "122f9546c523d89f7fae561fe3643de097f44421b58422db13a9c8eb852ddad1",
+      "size": 2253,
+      "dimension": "3d",
+      "dependencies": [
+        "components/gameplay/feedback/trail_binding_3d.gd.uid",
+        "components/gameplay/pooling/poolable.gd",
+        "core/accessibility/motion_policy.gd",
+        "core/settings/settings_ids.gd"
+      ]
+    },
+    "components/gameplay/feedback/trail_binding_3d.gd.uid": {
+      "sha256": "311adea4e2077c87e2085b48965e99a83ad42a2a1dcf673a80038cfe1faeb855",
+      "size": 20,
+      "dimension": "3d",
+      "dependencies": [
+        "components/gameplay/feedback/trail_binding_3d.gd"
       ]
     },
     "components/gameplay/interaction/interactable.gd": {
@@ -3553,6 +3614,29 @@
         "components/ui/controls/ui_option_stepper.gd"
       ]
     },
+    "components/ui/controls/ui_setting_stepper.gd": {
+      "sha256": "a27ba884626df4cd57881d40b9e47dea9bd369b064552ab22b94da8c4f456feb",
+      "size": 2951,
+      "dimension": "shared",
+      "dependencies": [
+        "components/ui/controls/ui_option_stepper.gd",
+        "components/ui/controls/ui_setting_stepper.gd.uid",
+        "core/diagnostics/nucleus_log.gd",
+        "core/settings/definitions/bool_setting_definition.gd",
+        "core/settings/definitions/float_setting_definition.gd",
+        "core/settings/definitions/int_option_setting_definition.gd",
+        "core/settings/definitions/int_setting_option.gd",
+        "core/settings/definitions/setting_definition.gd"
+      ]
+    },
+    "components/ui/controls/ui_setting_stepper.gd.uid": {
+      "sha256": "ccae3273ac191033896761bb59b3e22bfbe99ddb0725c915725244adabbb5a6b",
+      "size": 19,
+      "dimension": "shared",
+      "dependencies": [
+        "components/ui/controls/ui_setting_stepper.gd"
+      ]
+    },
     "components/ui/data/ui_animated_value.gd": {
       "sha256": "112c1c30b536da9d91ccd2899d7b4df4f93a07f5c784ec4f314ac98a898c20a1",
       "size": 2752,
@@ -3889,8 +3973,8 @@
       ]
     },
     "components/ui/input/ui_input_prompt_line.gd": {
-      "sha256": "cb6109681658aee76aac80d309521e165a05ea54f262abd865e06bcffd1f180f",
-      "size": 7600,
+      "sha256": "2e55459b2bae7e495a4405576f30e127670e72c3613ba32a418a9a41b91290c3",
+      "size": 7852,
       "dimension": "shared",
       "dependencies": [
         "components/ui/input/ui_input_glyph.gd",
@@ -9092,8 +9176,8 @@
       ]
     },
     "modules/development_tools/development_command_registry.gd": {
-      "sha256": "16616e67a7c7eb4fdf6301f9d5c3129d5969faa9399931a2830fe7564831a620",
-      "size": 10949,
+      "sha256": "9fc33119c4d6f4eacd13d09950c73c3d67e0916feca3311a5f972578404e618c",
+      "size": 11713,
       "dimension": "shared",
       "dependencies": [
         "modules/development_tools/development_command.gd",
@@ -11301,13 +11385,20 @@
       "agent/.gdignore",
       "agent/commands/__init__.py",
       "agent/commands/api.py",
+      "agent/commands/bench.py",
       "agent/commands/check.py",
       "agent/commands/doctor.py",
       "agent/commands/find.py",
+      "agent/commands/new.py",
+      "agent/commands/shot.py",
+      "agent/commands/sim.py",
       "agent/commands/test.py",
       "agent/data/routes.json",
       "agent/data/synonyms.json",
+      "agent/godot/bench.gd",
       "agent/godot/compile.gd",
+      "agent/godot/sheet.gd",
+      "agent/godot/simulate.gd",
       "agent/kit/__init__.py",
       "agent/kit/affected.py",
       "agent/kit/engine.py",
@@ -11480,6 +11571,8 @@
       "components/gameplay/feedback/landing_feedback_2d.gd.uid",
       "components/gameplay/feedback/landing_feedback_3d.gd",
       "components/gameplay/feedback/landing_feedback_3d.gd.uid",
+      "components/gameplay/feedback/trail_binding_3d.gd",
+      "components/gameplay/feedback/trail_binding_3d.gd.uid",
       "components/gameplay/interaction/interactable.gd",
       "components/gameplay/interaction/interactable.gd.uid",
       "components/gameplay/interaction/interaction_area_2d.gd",
@@ -11686,6 +11779,8 @@
       "components/ui/accessibility/ui_accessibility_metadata.gd.uid",
       "components/ui/controls/ui_option_stepper.gd",
       "components/ui/controls/ui_option_stepper.gd.uid",
+      "components/ui/controls/ui_setting_stepper.gd",
+      "components/ui/controls/ui_setting_stepper.gd.uid",
       "components/ui/data/ui_animated_value.gd",
       "components/ui/data/ui_animated_value.gd.uid",
       "components/ui/data/ui_refresh_coalescer.gd",
@@ -12567,13 +12662,20 @@
       "agent/.gdignore",
       "agent/commands/__init__.py",
       "agent/commands/api.py",
+      "agent/commands/bench.py",
       "agent/commands/check.py",
       "agent/commands/doctor.py",
       "agent/commands/find.py",
+      "agent/commands/new.py",
+      "agent/commands/shot.py",
+      "agent/commands/sim.py",
       "agent/commands/test.py",
       "agent/data/routes.json",
       "agent/data/synonyms.json",
+      "agent/godot/bench.gd",
       "agent/godot/compile.gd",
+      "agent/godot/sheet.gd",
+      "agent/godot/simulate.gd",
       "agent/kit/__init__.py",
       "agent/kit/affected.py",
       "agent/kit/engine.py",
@@ -12853,6 +12955,8 @@
       "components/ui/accessibility/ui_accessibility_metadata.gd.uid",
       "components/ui/controls/ui_option_stepper.gd",
       "components/ui/controls/ui_option_stepper.gd.uid",
+      "components/ui/controls/ui_setting_stepper.gd",
+      "components/ui/controls/ui_setting_stepper.gd.uid",
       "components/ui/data/ui_animated_value.gd",
       "components/ui/data/ui_animated_value.gd.uid",
       "components/ui/data/ui_refresh_coalescer.gd",
@@ -13553,13 +13657,20 @@
       "agent/.gdignore",
       "agent/commands/__init__.py",
       "agent/commands/api.py",
+      "agent/commands/bench.py",
       "agent/commands/check.py",
       "agent/commands/doctor.py",
       "agent/commands/find.py",
+      "agent/commands/new.py",
+      "agent/commands/shot.py",
+      "agent/commands/sim.py",
       "agent/commands/test.py",
       "agent/data/routes.json",
       "agent/data/synonyms.json",
+      "agent/godot/bench.gd",
       "agent/godot/compile.gd",
+      "agent/godot/sheet.gd",
+      "agent/godot/simulate.gd",
       "agent/kit/__init__.py",
       "agent/kit/affected.py",
       "agent/kit/engine.py",
@@ -13704,6 +13815,8 @@
       "components/gameplay/feedback/camera_impulse_profile_3d.gd.uid",
       "components/gameplay/feedback/landing_feedback_3d.gd",
       "components/gameplay/feedback/landing_feedback_3d.gd.uid",
+      "components/gameplay/feedback/trail_binding_3d.gd",
+      "components/gameplay/feedback/trail_binding_3d.gd.uid",
       "components/gameplay/interaction/interactable.gd",
       "components/gameplay/interaction/interactable.gd.uid",
       "components/gameplay/interaction/interaction_area_3d.gd",
@@ -13868,6 +13981,8 @@
       "components/ui/accessibility/ui_accessibility_metadata.gd.uid",
       "components/ui/controls/ui_option_stepper.gd",
       "components/ui/controls/ui_option_stepper.gd.uid",
+      "components/ui/controls/ui_setting_stepper.gd",
+      "components/ui/controls/ui_setting_stepper.gd.uid",
       "components/ui/data/ui_animated_value.gd",
       "components/ui/data/ui_animated_value.gd.uid",
       "components/ui/data/ui_refresh_coalescer.gd",

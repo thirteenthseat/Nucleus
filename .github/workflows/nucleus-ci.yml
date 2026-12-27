@@ -125,6 +125,11 @@ jobs:
       - name: Validate the game kit in an independent project
         run: python3 scripts/ci/check_game_kit.py "${{ steps.godot.outputs.bin }}"
 
+      - name: Create a playable game and check it in a virtual display
+        run: |
+          sudo apt-get install -y xvfb libgl1-mesa-dri libglx-mesa0
+          python3 scripts/ci/check_new_game.py "${{ steps.godot.outputs.bin }}"
+
       - name: Run native headless test scene
         run: |
           python3 scripts/ci/run_godot_checked.py "${{ steps.godot.outputs.bin }}" \

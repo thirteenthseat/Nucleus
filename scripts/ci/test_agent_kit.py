@@ -204,6 +204,56 @@ class EngineOutput(unittest.TestCase):
                 self.assertEqual(child.read_text().rsplit(')', 1)[1].split()[0], 'Z')
 
 
+    def test_paths_never_leave_the_project(self):
+        with Game() as game:
+            (game.root / 'game').mkdir()
+            (game.root / 'game/main.tscn').write_text('')
+            (game.root.parent / 'nucleus_outside.tscn').write_text('')
+            self.addCleanup((game.root.parent / 'nucleus_outside.tscn').unlink)
+            project = Project(game.root, game.addon, {})
+            for wanted in ('main', 'game/main.tscn', 'res://game/main.tscn'):
+                self.assertEqual(engine.find_script(project, wanted, 'game', '.tscn'),
+                                 'game/main.tscn')
+            for wanted in ('../nucleus_outside.tscn', 'game/none.tscn', '/etc/passwd'):
+                with self.assertRaises(KitError):
+                    engine.find_script(project, wanted, 'game', '.tscn')
+
+
+class NewGame(unittest.TestCase):
+    def new(self, *args):
+        return subprocess.run([sys.executable, str(ADDON / 'agent/nucleus.py'), 'new', *args],
+                              capture_output=True, text=True, timeout=60)
+
+    def test_copies_a_whole_game_and_never_overwrites(self):
+        with tempfile.TemporaryDirectory(prefix='nucleus ñ ') as folder:
+            target = Path(folder) / 'moon_garden'
+            done = self.new(str(target), '--skip-checks')
+            self.assertEqual(done.returncode, 0, done.stdout + done.stderr)
+            self.assertIn('(not checked)', done.stdout)
+            self.assertIn('config/name="Moon Garden"',
+                          (target / 'project.godot').read_text(encoding='utf-8'))
+            guard = (target / 'tests/unit/architecture_test.gd').read_text(encoding='utf-8')
+            self.assertIn('"res://game/arena/"', guard)
+            self.assertTrue((target / '.gitignore').is_file())
+            self.assertFalse((target / 'starter.json').exists())
+            self.assertEqual(self.new(str(target), '--skip-checks').returncode, 2)
+
+    def test_refuses_what_would_break_a_file(self):
+        with tempfile.TemporaryDirectory() as folder:
+            for extra in (['--name', 'a"b'], ['--name', 'a\\nb'], ['--template', 'none']):
+                target = Path(folder) / 'x'
+                self.assertEqual(self.new(str(target), '--skip-checks', *extra).returncode, 2)
+                self.assertFalse(target.exists())
+        self.assertEqual(self.new(str(ROOT / 'inside'), '--skip-checks').returncode, 2)
+
+
+class Table(unittest.TestCase):
+    def test_sums_up_numbers_flags_and_words(self):
+        from commands.sim import table
+        self.assertEqual(table([{'n': 1, 'ok': True, 'end': 'a'}, {'n': 3, 'ok': False, 'end': 'a'}]),
+                         ['  n: 2.00  [1 to 3]', '  ok: 50 %', '  end: a x2'])
+
+
 class Affected(unittest.TestCase):
     FILES = {
         'project.godot': '', 'addons/x/x.gd': 'class_name X\n',

@@ -66,6 +66,38 @@ class Outcome:
         return self.timed_out or any(mark in self.output for mark in BROKEN)
 
 
+@dataclass
+class Screen:
+    """How to open a window here."""
+    wrapper: list[str]
+    flags: list[str]
+
+
+def screen(environ: Mapping[str, str], size: str) -> Screen:
+    flags = ['--resolution', size]
+    if sys.platform in ('win32', 'darwin') or environ.get('DISPLAY') \
+            or environ.get('WAYLAND_DISPLAY'):
+        return Screen([], flags)
+    if shutil.which('xvfb-run'):
+        # A virtual display has no graphics card: only the Compatibility renderer works on it.
+        return Screen(['xvfb-run', '-a', '-s', f'-screen 0 {size}x24'],
+                      flags + ['--rendering-method', 'gl_compatibility',
+                               '--rendering-driver', 'opengl3'])
+    raise KitError('there is no display. Install xvfb, or run it where windows can open.')
+
+
+def find_script(project: Project, wanted: str, folder: str, ending: str) -> str:
+    """A path of the project, or the name of a file in its usual folder."""
+    inside = wanted.removeprefix('res://')
+    for name in (inside, f'{folder}/{inside}', f'{folder}/{inside}{ending}'):
+        path = (project.root / name).resolve()
+        if path.is_file() and path.suffix == ending and path.is_relative_to(project.root.resolve()):
+            return path.relative_to(project.root.resolve()).as_posix()
+    there = sorted(p.stem for p in (project.root / folder).glob('*' + ending))
+    raise KitError(f'{wanted} is not a {ending} file of the project'
+                   + (f'. In {folder}: {", ".join(there)}' if there else ''))
+
+
 def _stop(process: subprocess.Popen) -> None:
     """Ends what this call started, children too: the Windows console build starts another."""
     if os.name == 'nt':
@@ -76,8 +108,9 @@ def _stop(process: subprocess.Popen) -> None:
 
 
 def run(project: Project, path: Path, flags: list[str], seconds: int,
-        user_data: Path | None = None) -> Outcome:
-    """Runs the project without a window. `user_data` keeps saves apart from the player's."""
+        user_data: Path | None = None, screen: Screen | None = None) -> Outcome:
+    """Runs the project. `user_data` keeps saves apart from the player's. Without a `screen` there
+    is no window."""
     environ = dict(os.environ)
     if user_data is not None:
         user_data.mkdir(parents=True, exist_ok=True)
@@ -86,6 +119,9 @@ def run(project: Project, path: Path, flags: list[str], seconds: int,
             environ[name] = str(user_data)
     started = time.monotonic()
     command = [str(path), '--headless', '--path', str(project.root), *flags]
+    if screen is not None:
+        command = [*screen.wrapper, str(path), '--path', str(project.root), '--audio-driver', 'Dummy',
+                   *screen.flags, *flags]
     try:
         # A file and not a pipe: a grandchild that keeps a pipe open would outlive the limit.
         with tempfile.TemporaryFile() as output:

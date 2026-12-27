@@ -1,0 +1,48 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://game/ui/hud.gd" id="1"]
+
+[node name="Hud" type="Control" node_paths=PackedStringArray("wave_label", "score_label", "banner")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1")
+wave_label = NodePath("Wave")
+score_label = NodePath("Score")
+banner = NodePath("Banner")
+
+[node name="Wave" type="Label" parent="."]
+layout_mode = 1
+anchor_right = 1.0
+offset_left = 40.0
+offset_top = 20.0
+offset_right = -40.0
+offset_bottom = 60.0
+theme_override_font_sizes/font_size = 24
+text = ""
+horizontal_alignment = 1
+
+[node name="Score" type="Label" parent="."]
+layout_mode = 1
+anchor_right = 1.0
+offset_left = 40.0
+offset_top = 20.0
+offset_right = -40.0
+offset_bottom = 60.0
+theme_override_font_sizes/font_size = 28
+text = ""
+horizontal_alignment = 2
+
+[node name="Banner" type="Label" parent="."]
+layout_mode = 1
+anchor_right = 1.0
+offset_top = 92.0
+offset_bottom = 172.0
+theme_override_font_sizes/font_size = 60
+text = ""
+horizontal_alignment = 1
+
