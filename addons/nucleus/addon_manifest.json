@@ -7004,8 +7004,8 @@
       ]
     },
     "core/save/storage/save_repository.gd": {
-      "sha256": "7e8a203fcc4b4b84e78666e76666576443b8fa4027483a807c20fbcf1874eb9d",
-      "size": 11503,
+      "sha256": "5f7eeb0eca1dc97406057036f499915ef017ec3cd7f1a878705780a4466c4209",
+      "size": 11927,
       "dimension": "shared",
       "dependencies": [
         "core/save/codecs/save_codec.gd",

@@ -58,6 +58,10 @@ func save_autosave(
 	var timestamp_ms: int = int(
 		Time.get_unix_time_from_system() * 1000.0
 	)
+	# Always after the previous one, even if the clock of the device went back.
+	var previous: PackedStringArray = list_autosave_paths(slot_id)
+	if not previous.is_empty():
+		timestamp_ms = maxi(timestamp_ms, _autosave_timestamp(previous[0]) + 1)
 	var path: String = NucleusSavePaths.autosave_path(
 		profile,
 		slot_id,
@@ -129,6 +133,7 @@ func list_slots() -> PackedStringArray:
 	return slots
 
 
+## Newest first.
 func list_autosave_paths(slot_id: String) -> PackedStringArray:
 	var directory_path: String = NucleusSavePaths.autosave_directory(
 		profile.base_directory,
@@ -156,12 +161,10 @@ func list_autosave_paths(slot_id: String) -> PackedStringArray:
 		if _codec_for_path(path):
 			paths.append(path)
 
+	# By the milliseconds in the name: the date of the file only has seconds.
 	paths.sort_custom(
 		func(left: String, right: String) -> bool:
-			return (
-				FileAccess.get_modified_time(left)
-				> FileAccess.get_modified_time(right)
-			)
+			return _autosave_timestamp(left) > _autosave_timestamp(right)
 	)
 
 	return PackedStringArray(paths)
@@ -532,6 +535,10 @@ func _prune_autosaves(slot_id: String, max_slots: int) -> void:
 		var oldest_path: String = paths[paths.size() - 1]
 		DirAccess.remove_absolute(oldest_path)
 		paths.resize(paths.size() - 1)
+
+
+func _autosave_timestamp(path: String) -> int:
+	return path.get_file().trim_prefix("auto_").get_slice(".", 0).to_int()
 
 
 func _is_auxiliary_file(file_name: String) -> bool:
