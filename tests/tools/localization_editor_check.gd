@@ -42,6 +42,9 @@ func _run() -> void:
 	var entries: Array[PackedStringArray] = parser._parse_file(
 		"res://addons/nucleus/core/localization/defaults/common_messages.tres")
 	_check(entries.size() == 12, "Native extraction plugin supplies twelve source entries.")
+	entries = parser._parse_file("res://tests/fixtures/dialogue/elevator.talk")
+	_check(entries.size() == 4 and entries[1][0] == "T_MATILDE" and "talk" in
+		parser._get_recognized_extensions(), "Dialogue scripts supply names and lines.")
 	sources.append("res://tests/smoke/localization_smoke.tscn")
 	ProjectSettings.set_setting(source_key, sources)
 	var custom: Array[PackedStringArray] = parser._customize_strings([])

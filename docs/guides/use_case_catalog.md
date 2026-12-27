@@ -1,6 +1,6 @@
 # Game Development Use Cases
 
-**84 game-development scenarios · five capability areas · one source of truth**
+**85 game-development scenarios · five capability areas · one source of truth**
 
 > [!TIP]
 > **Start with the feature you want.** Find its row, follow the existing
@@ -60,6 +60,7 @@
 | 2D platformer or top-down controls | [Use 2D movement and input foundation](../components/2d_foundation.md) | Platforming rules and camera feel |
 | Interaction prompt and usable objects | [Compose interactable discovery and explicit actions](../components/gameplay_foundation.md) | Interaction ranges, costs and effects |
 | Enemies detecting and selecting targets | [Use sensors and composable filters/scorers](../components/gameplay_pooling_targeting.md) | Aggro rules and combat behavior |
+| Conversations with answers, conditions and memory | [Write a .talk script and carry it with the dialogue player and view](../modules/dialogue.md) | Story, look, voices, portraits and what each notice does |
 | Stealth: enemies that notice, hear, search and give up | [Compose perception over targeting, a shared profile and noise emitters](../components/perception.md) | Movement, attacks, warnings between enemies and what each noise is worth |
 | Repeated projectiles, enemies or pickups | [Use spawner and object-pool contracts where warranted](../components/gameplay_pooling_targeting.md) | Spawn composition and capacity |
 | Respawn or vehicle exit without clipping | [Use real-shape placement queries in 2D or 3D](../components/safe_placement_queries.md) | Ordered candidate transforms and failure handling |

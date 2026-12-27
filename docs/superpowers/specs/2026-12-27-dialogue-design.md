@@ -1,6 +1,6 @@
 # Diálogos: diseño
 
-Fecha: 27 de diciembre de 2026. Estado: **pendiente de aprobación**.
+Fecha: 27 de diciembre de 2026. Estado: **aprobado y construido**.
 
 ## 1. Para qué
 
@@ -46,7 +46,7 @@ Matilde: Llevo aquí más que el ascensor.
 | `== nombre` | Empieza una parte |
 | `Nombre: frase` | Alguien habla. Sin nombre, narra |
 | `? respuesta -> parte` | Respuesta a elegir. Sin flecha, sigue debajo de las respuestas |
-| `[si algo]`, `[si no algo]`, `[si algo y no otra]` | Solo aparece si se cumple. Al final de frases y respuestas |
+| `[si algo]`, `[si no algo]`, `[si algo y no otra]` | Solo si se cumple. Al final de cualquier línea |
 | `! algo`, `! no algo` | Lo recuerda, o lo olvida |
 | `@ aviso datos` | Avisa al juego para que haga algo |
 | `-> parte`, `-> fin` | Salta o termina |

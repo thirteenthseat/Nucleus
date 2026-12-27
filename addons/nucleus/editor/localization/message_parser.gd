@@ -4,11 +4,14 @@ extends EditorTranslationParserPlugin
 
 
 func _get_recognized_extensions() -> PackedStringArray:
-	return PackedStringArray(["tres"])
+	return PackedStringArray(["tres", "talk"])
 
 
 func _parse_file(path: String) -> Array[PackedStringArray]:
 	var resource := ResourceLoader.load(path)
+	# Dialogue is an optional module: it is asked, not named.
+	if resource != null and resource.has_method(&"get_translation_entries"):
+		return resource.call(&"get_translation_entries")
 	return _entries(NucleusTranslationTemplates.collect_resource(resource))
 
 

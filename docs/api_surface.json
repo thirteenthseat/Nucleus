@@ -6315,6 +6315,95 @@
         "method:inspect": "static func inspect( scene: PackedScene, required_direct_markers: PackedStringArray = PackedStringArray(), require_root_3d: bool = false, reject_scripts: bool = false, reject_collision: bool = false, max_nodes: int = 4096, ) -> Dictionary"
       }
     },
+    "NucleusDialogue": {
+      "path": "addons/nucleus/modules/dialogue/dialogue.gd",
+      "members": {
+        "export:errors": "@export_custom(PROPERTY_HINT_NONE, \"\", PROPERTY_USAGE_EDITOR | PROPERTY_USAGE_READ_ONLY) var errors := PackedStringArray()",
+        "method:parse": "static func parse(source: String, path: String = \"dialogue\") -> NucleusDialogue",
+        "method:has_section": "func has_section(section: StringName) -> bool",
+        "method:get_translation_entries": "func get_translation_entries() -> Array[PackedStringArray]"
+      }
+    },
+    "NucleusDialogueFormatLoader": {
+      "path": "addons/nucleus/modules/dialogue/dialogue_format_loader.gd",
+      "members": {}
+    },
+    "NucleusDialogueLine": {
+      "path": "addons/nucleus/modules/dialogue/dialogue_line.gd",
+      "members": {
+        "method:get_speaker_name": "func get_speaker_name() -> String",
+        "method:get_text": "func get_text() -> String",
+        "method:get_bbcode": "func get_bbcode() -> String"
+      }
+    },
+    "NucleusDialogueMemory": {
+      "path": "addons/nucleus/modules/dialogue/dialogue_memory.gd",
+      "members": {
+        "signal:fact_changed": "signal fact_changed(fact: StringName, value: bool)",
+        "method:knows": "func knows(fact: StringName) -> bool",
+        "method:set_fact": "func set_fact(fact: StringName, value: bool = true) -> void",
+        "method:clear": "func clear() -> void",
+        "method:capture_state": "func capture_state() -> Dictionary",
+        "method:restore_state": "func restore_state(snapshot: Variant) -> Error"
+      }
+    },
+    "NucleusDialogueParser": {
+      "path": "addons/nucleus/modules/dialogue/dialogue_parser.gd",
+      "members": {
+        "method:parse": "static func parse(source: String, path: String) -> NucleusDialogue"
+      }
+    },
+    "NucleusDialoguePlayer": {
+      "path": "addons/nucleus/modules/dialogue/dialogue_player.gd",
+      "members": {
+        "signal:line_started": "signal line_started(line: NucleusDialogueLine)",
+        "signal:choices_offered": "signal choices_offered(choices: Array[NucleusDialogueLine])",
+        "signal:event_reached": "signal event_reached(event: StringName, arguments: String)",
+        "signal:finished": "signal finished(completed: bool)",
+        "export:memory": "@export var memory: NucleusDialogueMemory",
+        "export:values": "@export var values: Dictionary = {}",
+        "export:report_errors": "@export var report_errors: bool = true",
+        "method:start": "func start(dialogue: NucleusDialogue, section: StringName = &\"\") -> Error",
+        "method:advance": "func advance() -> Error",
+        "method:choose": "func choose(index: int) -> Error",
+        "method:stop": "func stop() -> void",
+        "method:is_active": "func is_active() -> bool",
+        "method:is_waiting_for_line": "func is_waiting_for_line() -> bool",
+        "method:get_line": "func get_line() -> NucleusDialogueLine",
+        "method:get_choices": "func get_choices() -> Array[NucleusDialogueLine]"
+      }
+    },
+    "NucleusDialogueSpeaker": {
+      "path": "addons/nucleus/modules/dialogue/dialogue_speaker.gd",
+      "members": {
+        "export:id": "@export var id: String = \"\"",
+        "export:display_name": "@export var display_name: String = \"\"",
+        "export:color": "@export var color: Color = Color.WHITE",
+        "export:characters_per_second": "@export_range(1.0, 1000.0, 1.0, \"or_greater\") var characters_per_second: float = 40.0"
+      }
+    },
+    "NucleusDialogueStep": {
+      "path": "addons/nucleus/modules/dialogue/dialogue_step.gd",
+      "members": {}
+    },
+    "NucleusDialogueView": {
+      "path": "addons/nucleus/modules/dialogue/dialogue_view.gd",
+      "members": {
+        "signal:word_started": "signal word_started(letters: int)",
+        "export:player": "@export var player: NucleusDialoguePlayer",
+        "export:panel": "@export var panel: Control",
+        "export:text_label": "@export var text_label: RichTextLabel",
+        "export:name_label": "@export var name_label: Label",
+        "export:choices_container": "@export var choices_container: Container",
+        "export:choice_scene": "@export var choice_scene: PackedScene",
+        "export:speakers": "@export var speakers: Array[NucleusDialogueSpeaker] = []",
+        "export:characters_per_second": "@export_range(1.0, 1000.0, 1.0, \"or_greater\") var characters_per_second: float = 40.0",
+        "export:auto_advance_seconds": "@export_range(0.0, 60.0, 0.1, \"or_greater\") var auto_advance_seconds: float = 0.0",
+        "export:advance_action": "@export var advance_action: StringName = &\"ui_accept\"",
+        "method:is_writing": "func is_writing() -> bool",
+        "method:advance": "func advance() -> void"
+      }
+    },
     "NucleusEventBus": {
       "path": "addons/nucleus/modules/event_bus/event_bus.gd",
       "members": {

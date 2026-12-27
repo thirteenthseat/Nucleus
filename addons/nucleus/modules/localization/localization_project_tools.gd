@@ -43,7 +43,7 @@ static func _scan(folder: String, paths: PackedStringArray) -> Error:
 	if directory == null:
 		return DirAccess.get_open_error()
 	for file: String in directory.get_files():
-		if file.get_extension() in ["gd", "tscn", "tres"]:
+		if file.get_extension() in ["gd", "tscn", "tres", "talk"]:
 			paths.append(folder.path_join(file))
 	for child: String in directory.get_directories():
 		var path := folder.path_join(child)

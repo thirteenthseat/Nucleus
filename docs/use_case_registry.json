@@ -158,6 +158,13 @@
     },
     {
       "domain": "Gameplay",
+      "need": "Conversations with answers, conditions and memory",
+      "nucleus_role": "Write a .talk script and carry it with the dialogue player and view",
+      "guide": "docs/modules/dialogue.md",
+      "game_owns": "Story, look, voices, portraits and what each notice does"
+    },
+    {
+      "domain": "Gameplay",
       "need": "Stealth: enemies that notice, hear, search and give up",
       "nucleus_role": "Compose perception over targeting, a shared profile and noise emitters",
       "guide": "docs/components/perception.md",

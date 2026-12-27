@@ -117,6 +117,8 @@ jobs:
             --headless --path . res://tests/smoke/contact_damage_smoke.tscn
           python3 scripts/ci/run_godot_checked.py "${{ steps.godot.outputs.bin }}" \
             --headless --path . res://tests/smoke/perception_smoke.tscn
+          python3 scripts/ci/run_godot_checked.py "${{ steps.godot.outputs.bin }}" \
+            --headless --path . res://tests/smoke/dialogue_smoke.tscn
 
       - name: Run sustained bullet hell composition
         run: |

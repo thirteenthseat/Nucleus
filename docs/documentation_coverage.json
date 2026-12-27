@@ -235,6 +235,9 @@
       "docs/modules/development_tools.md",
       "docs/modules/packed_scene_preflight.md"
     ],
+    "addons/nucleus/modules/dialogue": [
+      "docs/modules/dialogue.md"
+    ],
     "addons/nucleus/modules/event_bus": [
       "docs/modules/event_bus.md"
     ],

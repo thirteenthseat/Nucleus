@@ -8072,8 +8072,8 @@
       ]
     },
     "editor/localization/message_parser.gd": {
-      "sha256": "d0c6eb51b190ce7a248e31f1d9f23b1ad55c6f9777be46f86d0052444d572cb0",
-      "size": 1236,
+      "sha256": "75368ad236d63b8e6761af34374118e4c93000bf59f1c80385739cad10cc610b",
+      "size": 1428,
       "dimension": "shared",
       "dependencies": [
         "core/localization/localized_message.gd",
@@ -9262,6 +9262,172 @@
         "modules/development_tools/validation/packed_scene_preflight.gd"
       ]
     },
+    "modules/dialogue/dialogue.gd": {
+      "sha256": "096fe2a0163f314ed8ff22a2342653a465ee4a0015dc8bdc6f1261721d1ea261",
+      "size": 1510,
+      "dimension": "shared",
+      "dependencies": [
+        "modules/dialogue/dialogue.gd.uid",
+        "modules/dialogue/dialogue_parser.gd",
+        "modules/dialogue/dialogue_player.gd",
+        "modules/dialogue/dialogue_step.gd"
+      ]
+    },
+    "modules/dialogue/dialogue.gd.uid": {
+      "sha256": "9aa580c0a537b5d9f9b2e36d5f654f8baecfd747099f58f3c73c395a0310ec1f",
+      "size": 20,
+      "dimension": "shared",
+      "dependencies": [
+        "modules/dialogue/dialogue.gd"
+      ]
+    },
+    "modules/dialogue/dialogue_format_loader.gd": {
+      "sha256": "384f29ca333ba223faa7d2a7330f956403ee3b1db543a0c67a784fc6e370744a",
+      "size": 1001,
+      "dimension": "shared",
+      "dependencies": [
+        "core/diagnostics/nucleus_log.gd",
+        "modules/dialogue/dialogue.gd",
+        "modules/dialogue/dialogue_format_loader.gd.uid"
+      ]
+    },
+    "modules/dialogue/dialogue_format_loader.gd.uid": {
+      "sha256": "f4ef16594f82c7946cff4fee8bc634adb188588276200bf99a21b82afc3dbc83",
+      "size": 20,
+      "dimension": "shared",
+      "dependencies": [
+        "modules/dialogue/dialogue_format_loader.gd"
+      ]
+    },
+    "modules/dialogue/dialogue_line.gd": {
+      "sha256": "34314003f2a081bd750c11d25fd821bb8c8c1901d3a6ec74df12629a08f68648",
+      "size": 1052,
+      "dimension": "shared",
+      "dependencies": [
+        "modules/dialogue/dialogue_line.gd.uid",
+        "modules/dialogue/dialogue_step.gd"
+      ]
+    },
+    "modules/dialogue/dialogue_line.gd.uid": {
+      "sha256": "51ce013d40471323562721d695d80c78b131f968b5721da299ebac7e1eb6ae3a",
+      "size": 20,
+      "dimension": "shared",
+      "dependencies": [
+        "modules/dialogue/dialogue_line.gd"
+      ]
+    },
+    "modules/dialogue/dialogue_memory.gd": {
+      "sha256": "e44aa07476efa24fb526a549880e156979d19183259950e4d37f07d9b86fa7c6",
+      "size": 1521,
+      "dimension": "shared",
+      "dependencies": [
+        "core/save/save_session.gd",
+        "modules/dialogue/dialogue_memory.gd.uid"
+      ]
+    },
+    "modules/dialogue/dialogue_memory.gd.uid": {
+      "sha256": "386d6586b846281a790094cb0a1592a94c2319cd417beaa01943420266027b07",
+      "size": 19,
+      "dimension": "shared",
+      "dependencies": [
+        "modules/dialogue/dialogue_memory.gd"
+      ]
+    },
+    "modules/dialogue/dialogue_parser.gd": {
+      "sha256": "b098b4c9c114e37b51f1cf0699e6dafb51dff47c2db0cbf48feb33e8488a8b51",
+      "size": 6518,
+      "dimension": "shared",
+      "dependencies": [
+        "modules/dialogue/dialogue.gd",
+        "modules/dialogue/dialogue_parser.gd.uid",
+        "modules/dialogue/dialogue_step.gd"
+      ]
+    },
+    "modules/dialogue/dialogue_parser.gd.uid": {
+      "sha256": "502f81ab2b56a98ef694fdc1861220a4a7b915289859549041025678a0e83814",
+      "size": 20,
+      "dimension": "shared",
+      "dependencies": [
+        "modules/dialogue/dialogue_parser.gd"
+      ]
+    },
+    "modules/dialogue/dialogue_player.gd": {
+      "sha256": "6f503fec2d7197ef19e3eefc7d0b8a4d0a915b5accdf45f7bf55167931e5632c",
+      "size": 4963,
+      "dimension": "shared",
+      "dependencies": [
+        "core/diagnostics/nucleus_log.gd",
+        "modules/dialogue/dialogue.gd",
+        "modules/dialogue/dialogue_line.gd",
+        "modules/dialogue/dialogue_memory.gd",
+        "modules/dialogue/dialogue_player.gd.uid",
+        "modules/dialogue/dialogue_step.gd",
+        "modules/dialogue/dialogue_view.gd"
+      ]
+    },
+    "modules/dialogue/dialogue_player.gd.uid": {
+      "sha256": "330254b20186e216f021bb8932cd80c66999a899b452370c75700ff976dd253f",
+      "size": 20,
+      "dimension": "shared",
+      "dependencies": [
+        "modules/dialogue/dialogue_player.gd"
+      ]
+    },
+    "modules/dialogue/dialogue_speaker.gd": {
+      "sha256": "2cf30efde7414493457251fdab5120fcb054b1251cef99348a176400b968e882",
+      "size": 403,
+      "dimension": "shared",
+      "dependencies": [
+        "modules/dialogue/dialogue_speaker.gd.uid",
+        "modules/dialogue/dialogue_view.gd"
+      ]
+    },
+    "modules/dialogue/dialogue_speaker.gd.uid": {
+      "sha256": "26c08f05fe8b14500da74b1b86be1e5ffeab7c05e3fcc1c03b9957d6327a5680",
+      "size": 20,
+      "dimension": "shared",
+      "dependencies": [
+        "modules/dialogue/dialogue_speaker.gd"
+      ]
+    },
+    "modules/dialogue/dialogue_step.gd": {
+      "sha256": "c2b633b875dbb7cc733a757b437da27c579ee17727aad15cf2159a71b15a89b8",
+      "size": 901,
+      "dimension": "shared",
+      "dependencies": [
+        "modules/dialogue/dialogue.gd",
+        "modules/dialogue/dialogue_step.gd.uid"
+      ]
+    },
+    "modules/dialogue/dialogue_step.gd.uid": {
+      "sha256": "99f92d247d0542cb618c37ebbdafabe4996f3f11ad8ad50eb0b0c4076bbdaa2a",
+      "size": 20,
+      "dimension": "shared",
+      "dependencies": [
+        "modules/dialogue/dialogue_step.gd"
+      ]
+    },
+    "modules/dialogue/dialogue_view.gd": {
+      "sha256": "70a30743a4fd28b4dc359d5044252e975300bb0ce7e5e6992db5f204eb9e195a",
+      "size": 7068,
+      "dimension": "shared",
+      "dependencies": [
+        "components/ui/text/ui_typewriter.gd",
+        "core/diagnostics/nucleus_log.gd",
+        "modules/dialogue/dialogue_line.gd",
+        "modules/dialogue/dialogue_player.gd",
+        "modules/dialogue/dialogue_speaker.gd",
+        "modules/dialogue/dialogue_view.gd.uid"
+      ]
+    },
+    "modules/dialogue/dialogue_view.gd.uid": {
+      "sha256": "c7eb36d43c0423a431d47ae064db2cca49d283efe7f909235e71ecff0d34736d",
+      "size": 20,
+      "dimension": "shared",
+      "dependencies": [
+        "modules/dialogue/dialogue_view.gd"
+      ]
+    },
     "modules/event_bus/event_bus.gd": {
       "sha256": "fdc77f88d2c9aeaeb54497b81bebdc746d683faa67ae0d8e1b30936f3831d542",
       "size": 5628,
@@ -9458,8 +9624,8 @@
       ]
     },
     "modules/localization/localization_project_tools.gd": {
-      "sha256": "9b723ef2099d5d13e734576c72f40c2bb0303c8eeb92648914a45dacd0b68a76",
-      "size": 4338,
+      "sha256": "b9244c4e1aabbef838c4f24d699e88c3180e64a2c30ce72bb2f9e7a95f5e180e",
+      "size": 4346,
       "dimension": "shared",
       "dependencies": [
         "modules/localization/localization_project_tools.gd.uid",
@@ -12364,6 +12530,24 @@
       "modules/development_tools/validation/development_validation.gd.uid",
       "modules/development_tools/validation/packed_scene_preflight.gd",
       "modules/development_tools/validation/packed_scene_preflight.gd.uid",
+      "modules/dialogue/dialogue.gd",
+      "modules/dialogue/dialogue.gd.uid",
+      "modules/dialogue/dialogue_format_loader.gd",
+      "modules/dialogue/dialogue_format_loader.gd.uid",
+      "modules/dialogue/dialogue_line.gd",
+      "modules/dialogue/dialogue_line.gd.uid",
+      "modules/dialogue/dialogue_memory.gd",
+      "modules/dialogue/dialogue_memory.gd.uid",
+      "modules/dialogue/dialogue_parser.gd",
+      "modules/dialogue/dialogue_parser.gd.uid",
+      "modules/dialogue/dialogue_player.gd",
+      "modules/dialogue/dialogue_player.gd.uid",
+      "modules/dialogue/dialogue_speaker.gd",
+      "modules/dialogue/dialogue_speaker.gd.uid",
+      "modules/dialogue/dialogue_step.gd",
+      "modules/dialogue/dialogue_step.gd.uid",
+      "modules/dialogue/dialogue_view.gd",
+      "modules/dialogue/dialogue_view.gd.uid",
       "modules/event_bus/event_bus.gd",
       "modules/event_bus/event_bus.gd.uid",
       "modules/event_bus/event_bus.tscn",
@@ -13408,6 +13592,24 @@
       "modules/development_tools/validation/development_validation.gd.uid",
       "modules/development_tools/validation/packed_scene_preflight.gd",
       "modules/development_tools/validation/packed_scene_preflight.gd.uid",
+      "modules/dialogue/dialogue.gd",
+      "modules/dialogue/dialogue.gd.uid",
+      "modules/dialogue/dialogue_format_loader.gd",
+      "modules/dialogue/dialogue_format_loader.gd.uid",
+      "modules/dialogue/dialogue_line.gd",
+      "modules/dialogue/dialogue_line.gd.uid",
+      "modules/dialogue/dialogue_memory.gd",
+      "modules/dialogue/dialogue_memory.gd.uid",
+      "modules/dialogue/dialogue_parser.gd",
+      "modules/dialogue/dialogue_parser.gd.uid",
+      "modules/dialogue/dialogue_player.gd",
+      "modules/dialogue/dialogue_player.gd.uid",
+      "modules/dialogue/dialogue_speaker.gd",
+      "modules/dialogue/dialogue_speaker.gd.uid",
+      "modules/dialogue/dialogue_step.gd",
+      "modules/dialogue/dialogue_step.gd.uid",
+      "modules/dialogue/dialogue_view.gd",
+      "modules/dialogue/dialogue_view.gd.uid",
       "modules/event_bus/event_bus.gd",
       "modules/event_bus/event_bus.gd.uid",
       "modules/event_bus/event_bus.tscn",
@@ -14512,6 +14714,24 @@
       "modules/development_tools/validation/development_validation.gd.uid",
       "modules/development_tools/validation/packed_scene_preflight.gd",
       "modules/development_tools/validation/packed_scene_preflight.gd.uid",
+      "modules/dialogue/dialogue.gd",
+      "modules/dialogue/dialogue.gd.uid",
+      "modules/dialogue/dialogue_format_loader.gd",
+      "modules/dialogue/dialogue_format_loader.gd.uid",
+      "modules/dialogue/dialogue_line.gd",
+      "modules/dialogue/dialogue_line.gd.uid",
+      "modules/dialogue/dialogue_memory.gd",
+      "modules/dialogue/dialogue_memory.gd.uid",
+      "modules/dialogue/dialogue_parser.gd",
+      "modules/dialogue/dialogue_parser.gd.uid",
+      "modules/dialogue/dialogue_player.gd",
+      "modules/dialogue/dialogue_player.gd.uid",
+      "modules/dialogue/dialogue_speaker.gd",
+      "modules/dialogue/dialogue_speaker.gd.uid",
+      "modules/dialogue/dialogue_step.gd",
+      "modules/dialogue/dialogue_step.gd.uid",
+      "modules/dialogue/dialogue_view.gd",
+      "modules/dialogue/dialogue_view.gd.uid",
       "modules/event_bus/event_bus.gd",
       "modules/event_bus/event_bus.gd.uid",
       "modules/event_bus/event_bus.tscn",
