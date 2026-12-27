@@ -42,7 +42,8 @@ Primero, las reglas en pocas líneas:
 1. Si Godot ya lo hace solo, usa Godot.
 2. Si está en el índice, abre el script, lee sus comentarios y compón con él.
 3. Si no encaja, prográmalo en el juego y di en una línea por qué.
-4. No edites `addons/nucleus/`. No pongas dos dueños al mismo dato.
+4. En un juego, no edites `addons/nucleus/`. En el repositorio de Nucleus manda el `AGENTS.md` de la raíz. No pongas dos
+   dueños al mismo dato.
 5. Si falta un archivo del índice, este proyecto lo quitó con el perfil 2D o 3D.
 
 Después, una fila por necesidad, agrupadas por área:
