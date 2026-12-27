@@ -82,8 +82,11 @@ def main() -> None:
 
         for preset in ("Linux", "Web"):
             package = Path(folder) / f"{preset}.zip"
-            subprocess.run([engine, "--headless", "--path", str(game), "--export-pack", preset,
-                            str(package)], check=True, capture_output=True, timeout=300)
+            done = subprocess.run([engine, "--headless", "--path", str(game), "--export-pack",
+                                   preset, str(package)], stdout=subprocess.PIPE,
+                                  stderr=subprocess.STDOUT, text=True, errors="replace", timeout=300)
+            wrong = [line for line in done.stdout.splitlines() if "Storing File" not in line]
+            assert done.returncode == 0, f"{preset}, code {done.returncode}:\n" + "\n".join(wrong[-40:])
             with zipfile.ZipFile(package) as exported:
                 names = exported.namelist()
             assert any(n.startswith("game/") for n in names), "Empty export"
