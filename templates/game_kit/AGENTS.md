@@ -24,10 +24,12 @@ your own: implement the smallest version that keeps it open and ask.
 3. Before building a mechanism, look for it in Nucleus and in Godot:
 
    ```bash
-   python -X utf8 {{NUCLEUS}}/tools/development/nucleus_dev.py context "<capability or class>"
+   python addons/nucleus/agent/nucleus.py find "<what the game needs>"
+   python addons/nucleus/agent/nucleus.py api <Class>
    ```
 
-   Read the guide and the class in `addons/nucleus/`; check its real signatures.
+   Read the guide it names and the class in `addons/nucleus/`; check its real signatures.
+   If the engine or the addon misbehave, start with `nucleus.py doctor`.
 4. Say in a few lines: goal, who owns the state, what is reused, what is new, how it is checked.
 
 ## Architecture

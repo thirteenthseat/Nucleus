@@ -14,6 +14,23 @@ env:
   GODOT_VERSION: 4.8-stable
 
 jobs:
+  agent-kit-windows:
+    name: Agent kit on Windows
+    runs-on: windows-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v5
+
+      - name: Set up Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: "3.11"
+
+      - name: Test the kit
+        run: python -m unittest discover -s scripts/ci -p test_agent_kit.py
+
   validate:
     name: Static, headless, and export validation
     runs-on: ubuntu-24.04
@@ -27,6 +44,11 @@ jobs:
         run: |
           python3 tools/development/nucleus_dev.py api --check
           python3 -m unittest discover -s scripts/ci -p test_nucleus_dev.py
+
+      - name: Agent kit
+        run: |
+          python3 scripts/ci/build_agent_routes.py --check
+          python3 -m unittest discover -s scripts/ci -p test_agent_kit.py
 
       - name: Static repository checks
         run: |

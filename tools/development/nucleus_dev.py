@@ -10,30 +10,16 @@ import subprocess
 import sys
 
 ROOT = Path(__file__).resolve().parents[2]
+# The addon must stay free of bytecode: its manager rejects files it does not know.
+sys.dont_write_bytecode = True
+sys.path.insert(0, str(ROOT / 'addons/nucleus/agent'))
+from kit.surface import parse  # noqa: E402
+
 SNAPSHOT = 'docs/api_surface.json'
 
 
 def read_json(root, path):
     return json.loads((root / path).read_text())
-
-
-def declaration(lines, start):
-    """Bounded lexical declaration, not a GDScript type checker or inherited API."""
-    parts = []
-    depth = 0
-    for line in lines[start:]:
-        # Tokenize quoted strings before comments/delimiters; do not count their punctuation.
-        tokens = re.findall(r'"(?:\\.|[^"\\])*"|\'(?:\\.|[^\'\\])*\'|#[^\n]*|[^"\'#]+', line)
-        clean = ''.join(t for t in tokens if not t.startswith('#'))
-        structural = ''.join(t for t in tokens if not t.startswith(('"', "'", '#')))
-        parts.append(clean.strip())
-        depth += sum(structural.count(c) for c in '([') - sum(structural.count(c) for c in ')]')
-        if depth <= 0:
-            break
-    combined = ' '.join(parts)
-    tokens = re.findall(r'"(?:\\.|[^"\\])*"|\'(?:\\.|[^\'\\])*\'|[^"\']+', combined)
-    return ''.join(t if t.startswith(('"', "'")) else re.sub(r'\s+', ' ', t)
-                   for t in tokens).rstrip(':').strip()
 
 
 def surface(root, revision=None):
@@ -49,45 +35,12 @@ def surface(root, revision=None):
     for path in paths:
         text = subprocess.check_output(['git', 'show', f'{revision}:{path.relative_to(root).as_posix()}'],
             cwd=root, text=True) if revision else path.read_text()
-        name = re.search(r'(?m)^class_name\s+(Nucleus\w+)', text)
-        if not name:
+        found = parse(text)
+        if not found:
             continue
-        if name[1] in result:
-            raise ValueError('Duplicate public class: ' + name[1])
-        members = {}
-        lines = text.splitlines()
-        export_start = None
-        for i, line in enumerate(lines):
-            if re.match(r'@export(?:\b|_)', line) and not line.startswith(
-                    ('@export_group', '@export_subgroup', '@export_category')):
-                export_start = i
-            if line.startswith((' ', '\t')):
-                continue  # Inner classes and method bodies do not declare the outer API.
-            match = re.match(r'(?:static\s+)?func\s+(\w+)', line)
-            kind = 'method'
-            if not match:
-                match = re.match(r'signal\s+(\w+)', line)
-                kind = 'signal'
-            if not match:
-                # @export decorators may be on this line or immediately above it.
-                match = re.search(r'\bvar\s+(\w+)', line) if (
-                    line.startswith('@export') or (line.startswith('var ') and export_start is not None)) else None
-                kind = 'export'
-            if match and not match[1].startswith('_'):
-                signature = declaration(lines, i)
-                if kind == 'export' and export_start is not None and export_start != i:
-                    signature = declaration(lines, export_start) + ' ' + signature
-                export_start = None
-                # An inline decorator may contain a quoted var name: use the actual var token.
-                if kind == 'export':
-                    actual = re.search(r'\bvar\s+(\w+)', signature)
-                    if not actual:
-                        continue
-                    member = actual[1]
-                else:
-                    member = match[1]
-                members[f'{kind}:{member}'] = signature
-        result[name[1]] = {'path': path.relative_to(root).as_posix(), 'members': members}
+        if found.name in result:
+            raise ValueError('Duplicate public class: ' + found.name)
+        result[found.name] = {'path': path.relative_to(root).as_posix(), 'members': found.members}
     return {'schema': 1, 'scope': 'Declared public methods, signals and exports; lexical, not inherited API',
             'classes': result}
 
@@ -141,6 +94,9 @@ def plan(root, paths):
     api = surface(root)['classes']
     refs = references(root, set(api))
     files = read_json(root, 'addons/nucleus/addon_manifest.json')['files']
+    # The agent kit never runs in a game: its own tests cover it.
+    kit = [p for p in paths if p.startswith('addons/nucleus/agent/')]
+    paths = [p for p in paths if p not in kit]
     affected = {p.removeprefix('addons/nucleus/') for p in paths if p.startswith('addons/nucleus/')}
     full = any(p in {'project.godot', 'VERSION'} or p.startswith(('tools/development/', 'scripts/',
                '.github/', 'tests/headless/test_', 'addons/nucleus/core/', 'addons/nucleus/editor/'))
@@ -174,7 +130,11 @@ def plan(root, paths):
     commands += [[sys.executable, 'scripts/ci/build_addon_manifest.py', '--check'],
                  [sys.executable, 'scripts/ci/build_use_case_catalog.py', '--check'],
                  [sys.executable, 'tools/development/nucleus_dev.py', 'api', '--check']]
-    return {'changed': paths, 'full_fallback': full, 'runtime': runtime, 'suites': suites,
+    if kit:
+        commands += [[sys.executable, 'scripts/ci/build_agent_routes.py', '--check'],
+                     [sys.executable, '-m', 'unittest', 'discover', '-s', 'scripts/ci',
+                      '-p', 'test_agent_kit.py']]
+    return {'changed': kit + paths, 'full_fallback': full, 'runtime': runtime, 'suites': suites,
             'smokes': smokes, 'commands': commands,
             'limits': 'Selection accelerates local feedback. Full CI, packaging and device gates remain required.'}
 

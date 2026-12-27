@@ -87,6 +87,7 @@ owns its entry point and opts into only the systems it needs.
 > to find the existing owner before creating new classes.
 > **Using an AI agent?** Start with the [copy-ready agent prompt playbook](docs/guides/agent_prompt_playbook.md)
 > and [worked 2D, turn-based and 3D prompts](docs/guides/agent_prompt_examples.md).
+> From any game with the addon, the [agent kit](docs/guides/agent_kit.md) finds the class that owns a need.
 > Follow the [AI and human composition workflow](docs/guides/ai_composition_workflow.md).
 
 | Goal | Best entry point |
