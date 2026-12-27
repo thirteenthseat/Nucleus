@@ -20,8 +20,12 @@ func _run() -> void:
 		EditorInterface.set_plugin_enabled("nucleus", true)
 		_check_services()
 		var dock: Node = EditorInterface.get_base_control().find_child("Nucleus", true, false)
-		_check(dock != null and dock._tabs.get_tab_count() == 2,
-			"Single Nucleus dock contains management and localization.")
+		_check(dock != null and dock._tabs.get_tab_count() == 3,
+			"Single Nucleus dock contains management, localization and AI agents.")
+		_check(FileAccess.file_exists("res://addons/nucleus/AGENTS.md")
+			and not FileAccess.file_exists("res://AGENTS.md")
+			and not FileAccess.file_exists("res://CLAUDE.md"),
+			"The index is installed, and nothing is written in the project without asking.")
 		_check(dock != null and not dock._updater.busy,
 			"Opening the dock performs no background update requests.")
 		_check(dock != null and dock.get_parent() is EditorDock,
