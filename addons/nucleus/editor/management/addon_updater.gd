@@ -10,8 +10,8 @@ signal finished
 const Inventory = preload("res://addons/nucleus/editor/management/addon_inventory.gd")
 const Archive = preload("res://addons/nucleus/editor/management/addon_archive.gd")
 const Manager = preload("res://addons/nucleus/editor/management/addon_manager.gd")
-const API: String = "https://api.github.com/repos/Dragonboon/Nucleus"
-const RAW: String = "https://raw.githubusercontent.com/Dragonboon/Nucleus/"
+const API: String = "https://api.github.com/repos/thirteenthseat/Nucleus"
+const RAW: String = "https://raw.githubusercontent.com/thirteenthseat/Nucleus/"
 
 var target_commit: String = ""
 var target_manifest: Dictionary = {}
@@ -42,7 +42,7 @@ func download() -> void:
 	if DirAccess.make_dir_recursive_absolute(Manager.global(_archive_path.get_base_dir())) != OK:
 		_fail("Cannot create download cache.")
 		return
-	_fetch("https://codeload.github.com/Dragonboon/Nucleus/zip/" + target_commit, "archive")
+	_fetch("https://codeload.github.com/thirteenthseat/Nucleus/zip/" + target_commit, "archive")
 
 
 func cancel() -> void:

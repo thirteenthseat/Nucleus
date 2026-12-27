@@ -4,7 +4,7 @@
 
 **Status: proposed, opt-in; not an implemented end-to-end DRM system.**
 
-Reference inspection: `sempitern0/Nucleus`, `main` at commit `0f0295895bd3d452ccd1c39c2ab00fb7087d4da4`, version `0.32.0-dev.1`, `project.godot` targeting Godot `4.7`, CI pin `4.7.2-stable` (2026-10-10). This snapshot contains:
+Reference inspection: `thirteenthseat/Nucleus`, `main` at commit `0f0295895bd3d452ccd1c39c2ab00fb7087d4da4`, version `0.32.0-dev.1`, `project.godot` targeting Godot `4.7`, CI pin `4.7.2-stable` (2026-10-10). This snapshot contains:
 
 - Six Core Autoloads with intentionally bounded responsibilities.
 - `NucleusSaveSecurity` / `NucleusSaveIntegrity` for save encryption and integrity.

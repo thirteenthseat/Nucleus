@@ -6,8 +6,8 @@ The repository is the development source; the installable product is only
 ## Submission information
 
 - Name: Nucleus.
-- Repository: https://github.com/Dragonboon/Nucleus
-- Issues: https://github.com/Dragonboon/Nucleus/issues
+- Repository: https://github.com/thirteenthseat/Nucleus
+- Issues: https://github.com/thirteenthseat/Nucleus/issues
 - License: MIT; retain the complete LICENSE inside the addon.
 - Supported engine: the pinned Godot 4.8 line; reference 4.8-stable.
 - Version: the exact root VERSION, addon VERSION and plugin.cfg version.

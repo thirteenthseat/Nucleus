@@ -68,6 +68,7 @@ def build() -> dict:
         if not mandatory <= selected:
             raise ValueError(f'{profile} loses core/editor dependencies: {sorted(mandatory-selected)}')
         profiles[profile] = sorted(selected)
+    # Fixed identifier, not a link: installed copies reject any other value.
     return dict(schema=1, version=(ADDON/'VERSION').read_text().strip(), godot=GODOT_LINE,
                 repository='Dragonboon/Nucleus', files=files, profiles=profiles)
 

@@ -1,7 +1,7 @@
 # Generic turn sessions (Turnity migration)
 
 Nucleus ports the **mechanisms**, not the editor plugin or singleton, from the
-user-owned Turnity repository (`sempitern0/Turnity`, legacy Godot 4.3).
+user-owned Turnity repository (`thirteenthseat/Turnity`, legacy Godot 4.3).
 The replacement is scene-owned and compatible with Godot 4.8.
 
 ## Files

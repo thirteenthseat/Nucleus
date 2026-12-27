@@ -15,7 +15,7 @@ project-owned. Automatic display/audio/locale preferences require the explicit
 `nucleus/integration/manage_project_preferences=true` project setting.
 
 Disable before deleting. Update the whole folder together, preserving UIDs.
-Full docs and migration: https://github.com/Dragonboon/Nucleus/tree/main/docs
+Full docs and migration: https://github.com/thirteenthseat/Nucleus/tree/main/docs
 License: MIT; see LICENSE. Version: see VERSION.
 
 The dock previews physical removal of unrelated 2D/3D code and refuses changes

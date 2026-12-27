@@ -6397,14 +6397,14 @@
       ]
     },
     "core/localization/translations/en.po": {
-      "sha256": "7d8351586ed9f3b978460836c1ed5727987d95973e5dbd79312a48bfe2dfce93",
-      "size": 977,
+      "sha256": "2788fc1e43500fae6c09a17852b44927af4330c31ea10d369ba377bd7251af07",
+      "size": 981,
       "dimension": "shared",
       "dependencies": []
     },
     "core/localization/translations/es.po": {
-      "sha256": "3cc10e556f54438b2fc4d7ab490bd97f991c1ee4a4297fb64dd8c11a0fa26aea",
-      "size": 978,
+      "sha256": "3fa12bd1ec03f33101171cfa42a55d83c783e39e70d0ed26f4692a8e0f56f8ec",
+      "size": 982,
       "dimension": "shared",
       "dependencies": []
     },
@@ -8018,8 +8018,8 @@
       ]
     },
     "editor/management/addon_updater.gd": {
-      "sha256": "ff65cd48b32c83fb7ff71f86f7baa9bab4cb4718aafebfb8ae32472f6a9835fa",
-      "size": 5345,
+      "sha256": "4f229de747ffd7ebd3c972374c5c144ece976ae19ab830869dbeb9484457d73a",
+      "size": 5357,
       "dimension": "shared",
       "dependencies": [
         "editor/management/addon_archive.gd",
@@ -8056,8 +8056,8 @@
       ]
     },
     "LICENSE": {
-      "sha256": "c682690891eb660b631025951fcb3e2e59b65255b3486fbdef57aca4bd6b9683",
-      "size": 1067,
+      "sha256": "5405fc8d6e80b2d9d6a953565b5147a2b3745e4324faf9bfba020b1b76a4fff0",
+      "size": 1072,
       "dimension": "shared",
       "dependencies": []
     },
@@ -11166,8 +11166,8 @@
       ]
     },
     "README.md": {
-      "sha256": "3ce9493711f6733e616ea31da15d0dea708ac8c53af885ee78c67fd06b47a83c",
-      "size": 1665,
+      "sha256": "e23cd1b692db123e7c25b03e1d7266fac01ed53a398f6bcbe99a35a931103a4f",
+      "size": 1669,
       "dimension": "shared",
       "dependencies": []
     },

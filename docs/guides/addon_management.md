@@ -41,7 +41,7 @@ You can move between 2D, 3D and Full using the retained source cache.
 3. It verifies the successful commit is still an ancestor of the resolved main
    head. If main has a failing/newer build, the last successful ancestor is used.
 4. It fetches `addon_manifest.json` and the source ZIP from that immutable SHA,
-   using fixed HTTPS URLs in `Dragonboon/Nucleus`. It requires the supported Godot
+   using fixed HTTPS URLs in `thirteenthseat/Nucleus`. It requires the supported Godot
    minor line and compatible inventory schema. Current identical inventories
    show **already up to date**. A main revision predating this manager cannot be
    installed automatically.

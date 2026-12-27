@@ -10,8 +10,8 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/Dragonboon/Nucleus/actions/workflows/nucleus-ci.yml">
-    <img alt="Nucleus CI" src="https://github.com/Dragonboon/Nucleus/actions/workflows/nucleus-ci.yml/badge.svg?branch=main">
+  <a href="https://github.com/thirteenthseat/Nucleus/actions/workflows/nucleus-ci.yml">
+    <img alt="Nucleus CI" src="https://github.com/thirteenthseat/Nucleus/actions/workflows/nucleus-ci.yml/badge.svg?branch=main">
   </a>
   <img alt="Godot 4.8" src="https://img.shields.io/badge/Godot-4.8-478CBF?logo=godot-engine&logoColor=white">
   <img alt="Godot addon" src="https://img.shields.io/badge/type-Godot%20addon-6D5DFB">
@@ -41,14 +41,14 @@ public Nucleus Asset Store/Asset Library listing is linked yet; do not confuse
 similarly named assets with this repository.
 
 Download a versioned ZIP and its checksum from
-[GitHub Releases](https://github.com/Dragonboon/Nucleus/releases), when published.
+[GitHub Releases](https://github.com/thirteenthseat/Nucleus/releases), when published.
 Until a release is published, use the **Nucleus Release Package** workflow's
 versioned artifact, or copy `addons/nucleus/` from a pinned source checkout.
 Extract the addon ZIP into your existing project and enable **Nucleus** under
 **Project > Project Settings > Plugins**. Keep your existing `project.godot`.
 
 Once the official listing is approved, search **Nucleus** in the editor's
-**Asset Store / AssetLib** tab, verify the repository is **Dragonboon/Nucleus**,
+**Asset Store / AssetLib** tab, verify the repository is **thirteenthseat/Nucleus**,
 then download/install `addons/nucleus/` and enable the plugin. This is an addon
 for the open project, not a Project Manager template.
 
