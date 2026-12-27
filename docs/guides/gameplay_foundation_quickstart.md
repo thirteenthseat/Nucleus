@@ -31,7 +31,8 @@ Editor warnings identify missing required wiring.
 Add `NucleusDamageReceiver` and wire its target pool when auto-discovery would be
 ambiguous.
 
-Use Hitbox/Hurtbox components matching the scene dimension.
+Use Hitbox/Hurtbox components matching the scene dimension. For something that hurts
+for as long as it touches, set `repeat_seconds` on its hitbox.
 
 Keep the roles separate:
 

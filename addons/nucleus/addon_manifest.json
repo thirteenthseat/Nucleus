@@ -1059,8 +1059,8 @@
       ]
     },
     "components/gameplay/combat/hitbox_2d.gd": {
-      "sha256": "34bb54b7eac792ea1af052a5a5fee7e60e159a099afd710d4b758532886354e6",
-      "size": 848,
+      "sha256": "88d4a1bf753c3888624880701c24b4dfdc0d96ca2780e7c8f2b70bc7c99a49fb",
+      "size": 1092,
       "dimension": "2d",
       "dependencies": [
         "components/gameplay/combat/hit_payload.gd",
@@ -1076,8 +1076,8 @@
       ]
     },
     "components/gameplay/combat/hitbox_3d.gd": {
-      "sha256": "57718598e9e9220668c29eeaffb2cbf47274eebf55daa12c700b74f554158643",
-      "size": 848,
+      "sha256": "d4471ea6acacc3457278d89e83e82d45b525bb15e60e56c243de0e5aa4323739",
+      "size": 1092,
       "dimension": "3d",
       "dependencies": [
         "components/gameplay/combat/hit_payload.gd",
@@ -1093,8 +1093,8 @@
       ]
     },
     "components/gameplay/combat/hurtbox_2d.gd": {
-      "sha256": "e57b674a207f49dfb35a55a4b1d09a734f73b80155b6e07ef0ab2cd82b8924a9",
-      "size": 1156,
+      "sha256": "0263be2c8b7176b6ef537077f7c3aa7f371806b0982532d0d19917819610e5cd",
+      "size": 2680,
       "dimension": "2d",
       "dependencies": [
         "components/gameplay/combat/damage_receiver.gd",
@@ -1113,8 +1113,8 @@
       ]
     },
     "components/gameplay/combat/hurtbox_3d.gd": {
-      "sha256": "d58ea3c47f98d606e55969cb27b81ceb12e2b375ed89d55aaadbc5d125c1b88c",
-      "size": 1156,
+      "sha256": "44153f29af6a2295ef61543a9e039a53bf08ad822d000f36029ee11e144ac222",
+      "size": 2680,
       "dimension": "3d",
       "dependencies": [
         "components/gameplay/combat/damage_receiver.gd",

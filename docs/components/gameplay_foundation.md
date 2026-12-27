@@ -53,6 +53,18 @@ this pipeline does not roll chance-based block/parry.
 2D/3D hitboxes and hurtboxes use Godot collision/area facilities. Keep hit
 detection separate from damage storage.
 
+A hurtbox takes one hit when a hitbox enters. For spikes, fire or a body that
+hurts to touch, set `repeat_seconds` on the **hitbox**: it hits again at that
+interval for as long as they stay in contact. `0`, the default, hits only on
+entering, like a blow.
+
+- Each contact keeps its own time, so two hazards hurt apart. A hitbox enters
+  again when it leaves and returns, or when either side is turned off and on.
+- Every repetition emits `hit_detected` and goes through the receiver, which
+  still decides: with `invulnerability_after_hit` longer than the interval, the
+  hits in between are rejected.
+- It counts physics steps: pausing or slowing the game pauses or slows it too.
+
 ## Interaction
 
 Interaction components discover/represent interactable targets and invoke their

@@ -779,6 +779,7 @@
         "export:tags": "@export var tags: Array[StringName] = []",
         "export:metadata": "@export var metadata: Dictionary = {}",
         "export:source": "@export var source: Node",
+        "export:repeat_seconds": "@export_range(0.0, 60.0, 0.01, \"or_greater\") var repeat_seconds: float = 0.0",
         "export:enabled": "@export var enabled: bool = true",
         "method:set_enabled": "func set_enabled(active: bool) -> void",
         "method:create_payload": "func create_payload() -> NucleusHitPayload"
@@ -791,6 +792,7 @@
         "export:tags": "@export var tags: Array[StringName] = []",
         "export:metadata": "@export var metadata: Dictionary = {}",
         "export:source": "@export var source: Node",
+        "export:repeat_seconds": "@export_range(0.0, 60.0, 0.01, \"or_greater\") var repeat_seconds: float = 0.0",
         "export:enabled": "@export var enabled: bool = true",
         "method:set_enabled": "func set_enabled(active: bool) -> void",
         "method:create_payload": "func create_payload() -> NucleusHitPayload"
