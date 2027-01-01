@@ -24,9 +24,7 @@ REQUIRED_FILES = (
 	"LICENSE",
 	"VERSION",
 	"docs/README.md",
-	"docs/policies/versioning.md",
 	"docs/policies/godot_compatibility.md",
-	"docs/policies/deprecation.md",
 	"docs/policies/api_stability.md",
 	"docs/guides/installation.md",
 	"docs/guides/releasing.md",
@@ -37,10 +35,7 @@ REQUIRED_FILES = (
 README_TOKENS = (
 	"docs/README.md",
 	"docs/guides/installation.md",
-	"docs/guides/tutorials/README.md",
-	"docs/policies/versioning.md",
 	"docs/policies/godot_compatibility.md",
-	"docs/policies/deprecation.md",
 	"docs/policies/api_stability.md",
 	"LICENSE",
 )

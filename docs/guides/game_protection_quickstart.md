@@ -13,7 +13,6 @@ A stolen game may be copied, renamed, resold, or repackaged with malware. The pr
 | Make exported content harder to extract | [Encrypted PCK](#optional-encrypted-pck) | Raises the effort needed to copy resources; not unbreakable DRM |
 | Ship on Steam | [Store checks](#store-and-online-features) | Store identity; optional validated online entitlements |
 | Distribute DLC | [Signed content packs](#existing-nucleus-systems) | Verify an official extra pack before mounting it |
-| Handle a stolen reupload | [Reupload response playbook](reupload_response_playbook.md) | Collect evidence and submit a platform complaint |
 
 ## Basic release path
 
@@ -23,7 +22,7 @@ A stolen game may be copied, renamed, resold, or repackaged with malware. The pr
 4. **Sign executables where appropriate.** On Windows, use Godot's native export code signing and a certificate that identifies the legitimate publisher; verify the **final** `.exe`. On macOS, plan Developer ID signing and notarization.
 5. **Keep hashes and provenance privately.** Record the source commit, game version, platform, build timestamp, SHA-256 of final distributed files, and official store URLs. A hash alone is not proof of authorship; preserve an independently verifiable release trail.
 6. **Test on a clean device.** Verify installation, launch, updates, gamepad controls if applicable, offline play, anti-virus warnings, and multiplayer as designed.
-7. **Set up a takedown folder.** Use the [reupload response playbook](reupload_response_playbook.md) before you need it.
+7. **Set up a takedown folder.** Know beforehand how each store takes a complaint, and who will send it.
 
 ### Optional local preflight
 
@@ -111,13 +110,9 @@ Steam's own documentation explains that its basic DRM wrapper prevents only casu
 
 ## Further reading
 
-- [Technical boundary and integration roadmap](../architecture/game_distribution_security.md)
-- [Reupload response playbook](reupload_response_playbook.md)
 - [Godot 4.8: PCK encryption and custom templates](https://docs.godotengine.org/en/4.8/engine_details/development/compiling/compiling_with_script_encryption_key.html)
 - [Godot 4.8: Windows signing](https://docs.godotengine.org/en/4.8/tutorials/export/exporting_for_windows.html)
 - [Godot 4.8: export credentials and presets](https://docs.godotengine.org/en/4.8/tutorials/export/exporting_projects.html)
 - [Godot 4.8: macOS signing/notarization](https://docs.godotengine.org/en/4.8/tutorials/export/exporting_for_macos.html)
 - [Steam: DRM wrapper limitations](https://partner.steamgames.com/doc/features/drm)
 - [Steam: authentication and ownership](https://partner.steamgames.com/doc/features/auth)
-
-**Source inspiration:** Yasen, *The Clone Wars: Defending Godot Games From Reupload Scams*, GodotCon slide deck supplied by the project owner (technology pp. 6-10; authorship and watermarking pp. 11-15; store/community presence pp. 16-21). The exact implementation and Nucleus ownership decisions above are additional engineering analysis, not claims made by the talk.

@@ -26,22 +26,6 @@ For executable, assertion-driven verification, prefer the
 [composed acceptance scenes](composition_acceptance.md) and
 `tests/headless/test_runner.tscn` rather than creating another interactive lab.
 
-## Recent lab consolidations
-
-- The former standalone theme demonstration now lives in the
-  **Theme & Controls** page of `ui_polish_lab.tscn`. It previews both
-  variants locally, with no mutation of project-wide Resources.
-- Handheld device classification and settings proposal now share
-  `handheld_tuning_lab.tscn`. Simulated detection does not authorize
-  graphics setting changes.
-- Synthetic adaptation observation now shares
-  `adaptive_quality_lab.tscn`, where applying render-scale changes
-  still requires explicit opt-in. Live measured work stays separate.
-
-Obsolete scripts, scenes and matching script UIDs are removed together.
-Preserve any copies used by a **derived game** until it updates its scene
-references; these deletions affect example routes only, not game APIs.
-
 ## Review checklist
 
 1. Confirm the current project Theme is active and the requested scene opens.

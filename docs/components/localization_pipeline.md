@@ -1,6 +1,6 @@
 # Localization authoring and runtime pipeline
 
-Introduced in `0.35.0-dev.1`. Godot's TranslationServer, gettext loader, plural
+Godot's TranslationServer, gettext loader, plural
 rules and editor extraction remain authoritative. No new Autoload or translated
 string database is introduced. Runtime adapters work without the editor addon
 or GNU gettext installed.

@@ -1,6 +1,6 @@
 # Menus, key prompts, pixel scale and local play
 
-Added in `0.41.0-dev.1`. Small pieces for games with several full screens, one or
+Small pieces for games with several full screens, one or
 more devices and optional pixel art. Each one works alone; none is an Autoload and
 none brings a look: the game owns layout, art, text and rules.
 

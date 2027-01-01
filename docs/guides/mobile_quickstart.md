@@ -179,9 +179,3 @@ Input Devices / Pointing
 
 Then verify real device behavior for multitouch, lifecycle, safe area,
 orientation, permissions, and haptics.
-
-Continue with:
-
-```text
-docs/guides/tutorials/mobile.md
-```

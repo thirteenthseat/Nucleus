@@ -171,4 +171,4 @@ Always inspect `result.error`; on success also inspect
 Save Profile's password/key credentials must be configured at runtime before
 loading encrypted saves; they are never stored in the profile.
 
-Hands-on: [Save Tutorial](tutorials/save_system.md).
+Contract: [save system](../components/save_system.md).

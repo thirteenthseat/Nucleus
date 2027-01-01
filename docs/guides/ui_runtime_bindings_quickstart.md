@@ -5,7 +5,7 @@ you only need to project it into authored UI.
 
 Technical contract:
 
-[`../components/ui_runtime_bindings.md`](../components/ui_runtime_bindings.md)
+[`ui_runtime_bindings.md`](../components/ui_runtime_bindings.md)
 
 ## ValuePool to a polished bar
 
@@ -100,10 +100,8 @@ func _ready() -> void:
     scene_binding.loading_started.connect(_on_loading_started)
     scene_binding.loading_finished.connect(_on_loading_finished)
 
-
 func _on_loading_started(_scene_path: String) -> void:
     presenter.show_animated()
-
 
 func _on_loading_finished(
     _scene_path: String,

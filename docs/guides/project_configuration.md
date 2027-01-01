@@ -111,4 +111,4 @@ explicitly opts into user-controlled environment settings.
 - test pause/resume, orientation and memory pressure paths;
 - verify haptics and permissions only on platforms that support them.
 
-See `docs/guides/tutorials/mobile.md` for the composition flow.
+See `docs/guides/mobile_quickstart.md` for the composition flow.

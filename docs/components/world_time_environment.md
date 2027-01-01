@@ -477,7 +477,7 @@ The volume exposes the active value through:
 volume.get_event_rate_scale()
 ```
 
-No automatic quality downgrade is tied to `NucleusPerformance`. Performance
+No automatic quality downgrade is tied to the performance module. Performance
 measurement and product quality policy remain separate. A game may connect its
 graphics settings to `set_quality()` explicitly.
 

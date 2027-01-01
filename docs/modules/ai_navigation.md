@@ -43,7 +43,6 @@ The 2D helper resolves or creates CharacterMotor2D, NavigationFollower2D
 and NavigationMotionSource2D, can wire the state bridge, and checks
 physics-process priority and effective movement speed. Optional
 `NucleusMovementFacing2D` rotates only the visual pivot.
-See the [complete 2D walkthrough](../guides/tutorials/ai_character_2d.md).
 
 Top-down movement generally uses FLOATING; platformers use GROUNDED
 and need game-authored jump/link semantics. Both rely on native

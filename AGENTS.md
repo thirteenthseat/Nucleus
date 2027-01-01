@@ -63,10 +63,10 @@ Use generated context instead of reading unrelated subsystems in bulk.
 | --- | --- |
 | Owner/reuse, lifecycle, native-operation rules | [Detailed contract](docs/guides/agent_development_contract.md) |
 | Feature tooling, API review, test selection, measurements | [Agent workflow](docs/guides/agent_workflow.md) |
-| Composition and actual wiring | [Composition verification](docs/guides/composition_verification.md) |
+| Commands, suites and wiring tests | [Validation](docs/guides/validation_ci_quickstart.md) |
 | Image interaction, input, navigation, modals, devices | [Image-screen contracts](docs/components/image_screen_interaction.md) |
 | Editor, dimensional profiles, updates, rollback | [Addon management](docs/guides/addon_management.md) |
-| Public compatibility and version decisions | [API stability](docs/policies/api_stability.md), [versioning](docs/policies/versioning.md), [deprecation](docs/policies/deprecation.md) |
+| Public compatibility and version decisions | [API, versions and deprecation](docs/policies/api_stability.md) |
 
 The detailed contract's applicable constraints remain binding; the context tool
 is an aid to discovery, not permission to ignore them or invent an API.
@@ -101,7 +101,7 @@ index, not proof of semantic compatibility: also review defaults, signal order,
 Resource/save formats and actual consumers. Compatibility decisions for changed/
 removed declarations must cover version, migration and consumer evidence. New
 subsystems/routes update the existing coverage/use-case registries and builders.
-Docs-only changes need links/audits, not runtime retests. Release/editor changes
+Docs-only changes need links/audits, not runtime retests. Plans, designs and history stay out of `docs`. Release/editor changes
 need the applicable full CI, packaged-addon/editor/host and export checks.
 `--allow-dirty` packages are local tests, not reviewed releases.
 

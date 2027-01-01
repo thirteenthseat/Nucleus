@@ -263,6 +263,5 @@ corrupt data and absent migrations in the consuming game's UI.
   result and validated document.
 
 See [Save Quickstart](../guides/save_quickstart.md),
-[Save Tutorial](../guides/tutorials/save_system.md),
 [Resume Selection](save_resume.md) and
 [Persistent World State](../modules/persistent_world_state.md).

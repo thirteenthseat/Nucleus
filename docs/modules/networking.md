@@ -324,7 +324,7 @@ lifetime, and concurrent users.
 See the deployment guide for a dated pricing snapshot and a bandwidth formula:
 
 ```text
-docs/guides/multiplayer_deployment_quickstart.md
+docs/modules/online_replication.md
 ```
 
 ## Godot-native APIs
@@ -366,16 +366,7 @@ GameSession
 Promote networking to an Autoload only when the connection intentionally
 survives complete session/scene replacement.
 
-## Production learning path
+## Next
 
-Use the networking documentation in this order:
-
-```text
-networking_quickstart
-    -> tutorials/networking
-    -> online_replication_quickstart
-    -> multiplayer_deployment_quickstart
-```
-
-The tutorial walks the same project from localhost to a public authoritative
-server rather than presenting those topics as unrelated recipes.
+[Quickstart](../guides/networking_quickstart.md), then
+[replication](../guides/online_replication_quickstart.md).

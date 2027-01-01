@@ -1,6 +1,6 @@
 # Sustained 2D bullet patterns
 
-Added in `0.36.0-dev.1`, extending the existing field, pattern, MultiMesh and
+It extends the existing field, pattern, MultiMesh and
 indexed hit-query contracts. No per-bullet Node, global manager, replacement
 physics engine or game-owned damage rule is introduced.
 
@@ -130,7 +130,7 @@ count. CI export success does not certify GPU throughput or gameplay readability
 
 ## Slowing, bending and moving bullets
 
-Added in `0.41.0-dev.1`. Bullets still fly straight between changes; the game decides
+Bullets still fly straight between changes; the game decides
 when to change them.
 
 | Need | Use |

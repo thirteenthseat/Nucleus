@@ -5,16 +5,9 @@ terrain without adopting a manual terrain-painting workflow.
 
 Technical contracts:
 
-- [`../modules/terrain_generation.md`](../modules/terrain_generation.md)
-- [`../modules/terrain_heightmap_materials.md`](../modules/terrain_heightmap_materials.md)
-
-Focused tutorials:
-
-- [`tutorials/terrain_preview_and_presets.md`](tutorials/terrain_preview_and_presets.md)
-- [`tutorials/procedural_terrain_3d.md`](tutorials/procedural_terrain_3d.md)
-- [`tutorials/terrain_heightmap_materials_3d.md`](tutorials/terrain_heightmap_materials_3d.md)
-- [`tutorials/terrain_streaming_runtime.md`](tutorials/terrain_streaming_runtime.md)
-- [`tutorials/terrain_debugging.md`](tutorials/terrain_debugging.md)
+- [`terrain_generation.md`](../modules/terrain_generation.md)
+- [`terrain_heightmap_materials.md`](../modules/terrain_heightmap_materials.md)
+- [`terrain_materialization.md`](../modules/terrain_materialization.md)
 
 ## 1. Add a generator
 
@@ -104,7 +97,7 @@ res://examples/terrain/terrain_debug_lab.tscn
 
 Detailed guide:
 
-[`tutorials/terrain_debugging.md`](tutorials/terrain_debugging.md)
+[`terrain_generation.md`](../modules/terrain_generation.md)
 
 ## 5. Generate final terrain
 
@@ -174,7 +167,7 @@ Do not infer mesh density from source image dimensions.
 
 Detailed guide:
 
-[`terrain_heightmap_materials_quickstart.md`](terrain_heightmap_materials_quickstart.md)
+[`terrain_heightmap_materials.md`](../modules/terrain_heightmap_materials.md)
 
 ## 8. Add multiple terrain textures
 
@@ -230,7 +223,7 @@ the editor generator.
 
 Detailed guide:
 
-[`tutorials/terrain_streaming_runtime.md`](tutorials/terrain_streaming_runtime.md)
+[`terrain_materialization.md`](../modules/terrain_materialization.md)
 
 ## 11. Query terrain without a raycast
 
@@ -270,7 +263,7 @@ The static adapter supports translated/yawed/scaled heightfields whose local +Y
 remains world-up. Runtime streamer sampling is intentionally a separate future
 contract.
 
-See [`../components/world_surfaces.md`](../components/world_surfaces.md) for the
+See [`world_surfaces.md`](../components/world_surfaces.md) for the
 generic analytical-surface API and ownership boundary.
 
 ## Performance checklist

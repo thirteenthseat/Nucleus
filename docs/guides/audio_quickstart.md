@@ -3,10 +3,6 @@
 Use Nucleus audio for shared non-positional playback and settings-driven bus
 policy while keeping Godot's AudioServer/bus layout authoritative.
 
-For a build-along example, see:
-
-[`tutorials/audio.md`](tutorials/audio.md)
-
 ## 1. Use the existing Autoload
 
 `NucleusAudio` is already part of the default baseline.
@@ -17,7 +13,6 @@ Do not create a second global audio manager in each game scene.
 
 ```gdscript
 @export var confirm_sound: AudioStream
-
 
 func play_confirm() -> void:
     NucleusAudio.play_one_shot(
@@ -91,7 +86,7 @@ directly.
 
 See:
 
-[`tutorials/bindings.md`](tutorials/bindings.md)
+[`settings_and_input.md`](../components/settings_and_input.md)
 
 ## 7. Choose scene ownership for long-lived audio
 
@@ -117,7 +112,5 @@ a world ambience emitter
 
 ## Related documentation
 
-- [`tutorials/audio.md`](tutorials/audio.md)
-- [`runtime_services_quickstart.md`](runtime_services_quickstart.md)
-- [`tutorials/bindings.md`](tutorials/bindings.md)
-- [`../components/audio_save_scene_localization.md`](../components/audio_save_scene_localization.md)
+- [`audio_save_scene_localization.md`](../components/audio_save_scene_localization.md)
+- [`settings_and_input.md`](../components/settings_and_input.md)

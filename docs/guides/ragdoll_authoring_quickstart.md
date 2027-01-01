@@ -1,85 +1,86 @@
-# Humanoid Ragdoll Authoring Quickstart
+# Build a humanoid ragdoll
 
-Use this path when a humanoid has a correct `Skeleton3D` but still needs a usable
-native physical skeleton.
+It turns an imported humanoid into an editable native Godot ragdoll
+without hand-authoring every PhysicalBone3D from zero.
 
-Canonical contract:
+## 1. Start from a valid humanoid
 
-```text
-docs/components/ragdoll_authoring_3d.md
-```
+Use a wrapper/inherited character scene.
 
-## 1. Retarget first
-
-Prefer the normal Godot import path:
+Expected visual branch:
 
 ```text
-Skeleton3D
-→ BoneMap
-→ SkeletonProfileHumanoid
-→ verify mapping/rest pose
+VisualRoot
+└── ImportedCharacter
+    └── Skeleton3D
 ```
 
-Ragdoll authoring should not compensate for a broken retarget setup.
+Complete Godot retargeting first when the character uses a humanoid BoneMap.
 
-## 2. Add the setup helper
+## 2. Add NucleusRagdollSetup3D
 
-Near the character visual setup add:
+Add:
 
 ```text
-NucleusRagdollSetup3D
+RagdollSetup : NucleusRagdollSetup3D
 ```
 
-Assign:
+Assign the visual root.
 
-```text
-visual_root
-optional BoneMap
-```
+If the project keeps the import `BoneMap` as a reusable resource, assign it too.
 
-Then press:
-
-```text
-Auto Resolve Ragdoll Rig
-```
-
-The helper creates a default `NucleusHumanoidRagdollProfile3D` when needed.
-
-## 3. Inspect before generating
+## 3. Resolve and inspect
 
 Press:
 
 ```text
+Auto Resolve Ragdoll Rig
 Print Ragdoll Report
 ```
 
-Confirm that required mappings exist.
-
-Mapping priority is:
-
-```text
-manual override
-→ BoneMap
-→ conservative name heuristic
-```
-
-Use `manual_bone_overrides` only for exceptions.
-
-Keys are humanoid profile names such as:
+A healthy report should map the major chain:
 
 ```text
 Hips
 Spine
 Head
-LeftUpperArm
-LeftLowerArm
-LeftUpperLeg
-...
+
+Left/Right UpperArm
+Left/Right LowerArm
+
+Left/Right UpperLeg
+Left/Right LowerLeg
 ```
 
-Values are actual Skeleton3D bone names.
+Hands, feet, chest segments and shoulders are optional depending on the profile.
 
-## 4. Build
+## 4. Configure the starter recipe
+
+The default profile targets a 70 kg humanoid.
+
+Adjust before generation when useful:
+
+```text
+total_mass
+linear_damp
+angular_damp
+friction
+
+include_shoulders
+include_hands
+include_feet
+
+limb_thickness_scale
+torso_width_scale
+joint_limit_scale
+
+flip_forward
+```
+
+Leave mirrored shape sharing disabled unless symmetric shared resources are
+specifically wanted.
+
+## 5. Generate
 
 Press:
 
@@ -87,89 +88,106 @@ Press:
 Build Starter Ragdoll
 ```
 
-The builder creates:
+Nucleus measures the rest pose and creates ordinary native nodes.
+
+It does not replace an existing simulator.
+
+## 6. Tune the result
+
+Select each generated `PhysicalBone3D`.
+
+The most important visual checks are:
 
 ```text
-Skeleton3D
-└── PhysicalBoneSimulator3D
-    ├── PhysicalBone3D
-    │   └── CollisionShape3D
-    └── ...
+pelvis/torso boxes do not protrude badly
+limb capsules follow the limb axis
+head collider covers the skull
+hands/feet are not excessively large
 ```
 
-If a simulator already exists, the operation stops with
-`ERR_ALREADY_EXISTS`.
-
-## 5. Tune native content
-
-Inspect the generated PhysicalBone3D nodes.
-
-Review at least:
+Then inspect knees and elbows:
 
 ```text
-collision shape size/orientation
-joint axes
-joint angular limits
-mass distribution
-damping
-friction
-collision layers/masks
+hinge axis
+lower/upper angle
 ```
 
-The generator is a high-quality starting point, not final art/physics approval.
-
-## 6. Wire runtime
-
-Press:
+and 6DOF joints:
 
 ```text
-Wire Runtime Controller
+shoulder range
+hip range
+spine range
+head/neck range
 ```
 
-The helper can create:
+The profile limits are starter constraints. Character proportions and rig axes
+still require visual validation.
+
+## 7. Wire NucleusRagdollController3D
+
+Use the setup button or configure manually:
 
 ```text
-NucleusRagdollController3D
+simulator
+animation_tree
 ```
 
-and assign the simulator.
+Full death:
 
-If an AnimationTree is found it is also wired.
+```gdscript
+ragdoll.start_full_ragdoll()
+```
 
-## 7. Avoid self-collision with the gameplay body
+Partial reaction:
 
-For a character shell:
+```gdscript
+ragdoll.start_partial_ragdoll([
+	&"LeftUpperArm",
+	&"LeftLowerArm",
+])
+ragdoll.set_ragdoll_influence(0.5)
+```
+
+## 8. Add a gameplay-body collision exception
+
+If the authoritative `CharacterBody3D` remains present while the ragdoll
+simulates:
+
+```gdscript
+ragdoll.add_collision_exception(character_body)
+```
+
+This prevents the generated bodies from fighting the gameplay body.
+
+Whether the motor/capsule remains enabled is still game policy.
+
+## 9. Stress-test
+
+Try:
 
 ```text
-CharacterBody3D
-├── gameplay CollisionShape3D
-└── VisualRoot / Skeleton3D / ragdoll
+fall from height
+impact against walls
+stairs
+sloped terrain
+impulse from front/back/side
+ragdoll while airborne
+partial → full ragdoll
 ```
 
-add the CharacterBody3D to:
+Tune native shapes/joints until the character remains stable and believable.
+
+## 10. Keep the boundary simple
+
+Once generated, the runtime path is still:
 
 ```text
-RagdollController3D.collision_exceptions
+gameplay state
+→ NucleusRagdollController3D
+→ PhysicalBoneSimulator3D
+→ PhysicalBone3D
+→ Godot/Jolt physics
 ```
 
-This uses the native simulator collision-exception API.
-
-The game still decides when its gameplay collider/motor should be disabled.
-
-## 8. Validate
-
-Test:
-
-```text
-standing pose
-death from several orientations
-stairs/slopes
-wall contact
-high impulse
-full ragdoll
-partial ragdoll
-start/stop recovery
-```
-
-A production ragdoll should be validated with the same physics backend and tick
-rate that the game ships.
+Nucleus does not stay between the engine and the generated rigid bodies.

@@ -6,10 +6,6 @@ ownership.
 This covers both couch multiplayer and a one-player session that seamlessly
 hot-swaps between keyboard/mouse and gamepad.
 
-For the build-along version, see:
-
-[`tutorials/local_multiplayer.md`](tutorials/local_multiplayer.md)
-
 For a ready lobby model and automatic pause while a pad is missing, see
 [menus and local play](../components/menus_and_local_play.md).
 
@@ -119,7 +115,4 @@ global presentation state, not multiplayer seat ownership.
 
 ## Related documentation
 
-- [`tutorials/local_multiplayer.md`](tutorials/local_multiplayer.md)
-- [`settings_input_quickstart.md`](settings_input_quickstart.md)
-- [`tutorials/bindings.md`](tutorials/bindings.md)
-- [`../components/settings_and_input.md`](../components/settings_and_input.md)
+- [`settings_and_input.md`](../components/settings_and_input.md)

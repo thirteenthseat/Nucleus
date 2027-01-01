@@ -5,10 +5,6 @@ Nucleus keeps localization deliberately close to Godot.
 Use this guide when you need to ship more than one language, expose a language
 selector, remember the player's choice, or resolve an automatic system locale.
 
-For the complete build-along tutorial, continue with:
-
-[`tutorials/localization.md`](tutorials/localization.md)
-
 ## Ownership model
 
 Keep these responsibilities separate:
@@ -213,7 +209,5 @@ A minimal verification pass is:
 
 ## Related documentation
 
-- [`tutorials/localization.md`](tutorials/localization.md)
-- [`runtime_services_quickstart.md`](runtime_services_quickstart.md)
-- [`../components/audio_save_scene_localization.md`](../components/audio_save_scene_localization.md)
-- [`../components/ui_and_accessibility.md`](../components/ui_and_accessibility.md)
+- [`audio_save_scene_localization.md`](../components/audio_save_scene_localization.md)
+- [`ui_and_accessibility.md`](../components/ui_and_accessibility.md)

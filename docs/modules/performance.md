@@ -347,7 +347,7 @@ Nucleus/Criticals
 ```
 
 Games can also register cheap numeric custom probes. Published game probes use
-the `NucleusGame` monitor category while snapshot/report IDs retain the original
+the "NucleusGame" monitor category while snapshot/report IDs retain the original
 game-owned identifier.
 
 ## Relationship with Godot profilers
@@ -414,8 +414,6 @@ a promise that one budget fits every game
 
 ## Related documentation
 
-- `docs/guides/performance_quickstart.md`
-- `docs/guides/tutorials/performance_profiling.md`
 - `docs/guides/project_configuration.md`
 - `docs/guides/validation_ci_quickstart.md`
 

@@ -121,3 +121,10 @@ is ready for a stable release.
 A game built on Nucleus owns its own versioning, export presets, store metadata,
 signing, and release process. Do not use the Nucleus addon `VERSION` as the
 game's version.
+
+## Asset Store
+
+Nothing is published there yet: never invent an asset ID. Submit `addons/nucleus/` from the ZIP of a
+commit with green CI, as an addon and not as a template, with the version, MIT license, Godot 4.8,
+the repository and its issues page, a square raster icon and pictures of the dock. After the approval
+write the official address in `README.md` and in [installation](installation.md).

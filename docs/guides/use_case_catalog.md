@@ -1,44 +1,21 @@
 # Game Development Use Cases
 
-**108 game-development scenarios · five capability areas · one source of truth**
+Generated from [`use_case_registry.json`](../use_case_registry.json). Find the need, read its
+contract and write only what the last column leaves to the game.
 
-> [!TIP]
-> **Start with the feature you want.** Find its row, follow the existing
-> Nucleus contract, and implement only the game-specific rules that remain.
-
-**Browse:** [Core](#core) · [Gameplay](#gameplay) · [UI](#ui) ·
-[World](#world) · [Optional modules](#optional-modules)
-
-## How to use this catalog
-
-1. Find the closest player or developer problem below.
-2. Open the linked technical contract and verify its current script API.
-3. Read a quickstart or tutorial to wire a minimal scene.
-4. Keep gameplay logic and content in the consuming game.
-5. Run the relevant tests and verify the behavior in a real scene.
-
-> [!IMPORTANT]
-> **Ownership boundary:** Godot owns engine primitives; Nucleus provides
-> reusable contracts; the game owns rules, content, balance, and visuals.
-
-**More help:** [AI/human workflow](ai_composition_workflow.md) ·
-[Composition recipes](composition_recipes.md) ·
-[Ownership decisions](../architecture/component_selection.md) ·
-[Machine-readable registry](../use_case_registry.json)
-
-## 🟦 Core
+## Core
 
 | What you want to build | Reuse this contract | The game still decides |
 | --- | --- | --- |
 | Start a game, handle app pause/quit | [Use lifecycle hooks without making a global GameManager](../components/core_runtime.md) | Game boot scene and state transitions |
 | Player changes resolution or fullscreen | [Persist user intent and apply via settings owners](../components/settings_and_input.md) | Graphics presets and art-quality tradeoffs |
-| Rebind keyboard, mouse, gamepad controls | [Use semantic input and device ownership](../guides/settings_input_quickstart.md) | Names and meaning of game actions |
+| Rebind keyboard, mouse, gamepad controls | [Use semantic input and device ownership](../components/settings_and_input.md) | Names and meaning of game actions |
 | Local co-op with multiple gamepads | [Assign devices to seats, avoid global last-device assumptions](../guides/local_multiplayer_quickstart.md) | Players, splitscreen and game modes |
 | Play an impact sound or music | [Use audio routing and one-shot policies](../guides/audio_quickstart.md) | Sound assets, mixing and when to play |
 | Switch menus, levels or restart | [Use SceneFlow transitions instead of manual global switching](../guides/scene_flow_quickstart.md) | Target scenes and player progress |
 | Save and resume an adventure | [Use Save contracts, codecs, sessions and latest-slot loading](../components/save_system.md) | Serializable schema and migrations |
 | Keep persistent object IDs stable | [Separate persistent identity from instance and peer IDs](../modules/persistent_world_state.md) | What must survive between sessions |
-| Show a loading overlay or preload scenes | [Use resource batch loading and progress presentation](../guides/resource_loading_quickstart.md) | Assets to load and UX thresholds |
+| Show a loading overlay or preload scenes | [Use resource batch loading and progress presentation](../components/resource_loading.md) | Assets to load and UX thresholds |
 | Translate UI and gameplay text | [Use localization adapters and keys](../guides/localization_quickstart.md) | Translation content and typography |
 | Respect reduced motion and accessibility options | [Read neutral preferences and connect visuals to adapters](../components/accessibility_preferences.md) | Accessibility presentation and gameplay assistance |
 | Diagnose errors and log important operations | [Use diagnostic scopes, reports and logging](../components/diagnostics.md) | Relevant failure messages and privacy |
@@ -50,7 +27,7 @@
 | Shuffle without repeats, ids, files and other small helpers | [Compose NucleusShuffleBag, NucleusUuid](../components/core_runtime.md) | What to draw and when |
 | Window, platform and handheld detection | [Compose NucleusWindow, NucleusPlatform](../components/core_runtime.md) | What changes on each platform |
 
-## 🟩 Gameplay
+## Gameplay
 
 | What you want to build | Reuse this contract | The game still decides |
 | --- | --- | --- |
@@ -81,7 +58,7 @@
 | Experience, levels and unlockable abilities | [Compose NucleusProgressionTrack, NucleusUnlockGraph](../components/rpg_composition.md) | Curves, costs and content |
 | Turn-based play | [Compose NucleusTurnSession, NucleusTurnParticipant](../components/turn_sessions.md) | Turn order, actions and win rules |
 
-## 🟪 UI
+## UI
 
 | What you want to build | Reuse this contract | The game still decides |
 | --- | --- | --- |
@@ -95,7 +72,7 @@
 | Large scrolling equipment or item lists | [Use UI virtualization and refresh coalescing](../components/runtime_optimization.md) | List content and item selection rules |
 | Touch screen controls | [Use mobile touch input and semantic actions](../guides/mobile_quickstart.md) | Touch layout, gestures and ergonomics |
 | Select thousands of objects in a 2D editor | [Use SpatialRectIndex2D as broad phase before exact hit testing](../components/spatial_rect_index_2d.md) | Object IDs, draw order and precision selection |
-| Show active input glyphs and prompts | [Use input-source-aware UI adapters](../guides/settings_input_quickstart.md) | Localized action labels and glyph art |
+| Show active input glyphs and prompts | [Use input-source-aware UI adapters](../components/settings_and_input.md) | Localized action labels and glyph art |
 | Show floating damage, healing or collection numbers in a 2D world | [Bound scene-owned Labels and Tweens with configurable presentation](../components/presentation_2d.md) | Confirmed events, text, numeric precision and styles |
 | Menus with several screens, back and remembered focus | [Stack screens that keep focus and ask to go back](../components/menus_and_local_play.md) | Layout, art, text and navigation order |
 | Show the right keys for each device and player | [Draw bindings inside localized help lines, global or per seat](../components/menus_and_local_play.md) | Glyph art, wording and actions |
@@ -107,7 +84,7 @@
 | Mouse and gamepad together in one menu | [Hide the pointer with a pad, give the focus to what the mouse passes over and pause when the pad is lost](../components/menus_and_local_play.md) | The notice shown when the pad is lost |
 | Main menu, options and pause without a layout of their own | [Stack screens of one column and stop the game with an action](../components/menus_and_local_play.md) | Texts, theme and what each choice does |
 
-## 🟨 World
+## World
 
 | What you want to build | Reuse this contract | The game still decides |
 | --- | --- | --- |
@@ -134,7 +111,7 @@
 | Biomes and points of interest | [Compose NucleusBiomeComposer3D, NucleusBiomeProfile3D](../components/biome_poi.md) | Biome look, rarity and landmarks |
 | Endless or cached 2D procedural maps | [Compose NucleusProceduralGrid2D, NucleusProceduralRegionCache2D](../modules/flow_procedural_bullet_2d.md) | Tiles, seeds and generation rules |
 
-## 🟧 Optional modules
+## Optional modules
 
 | What you want to build | Reuse this contract | The game still decides |
 | --- | --- | --- |
@@ -158,15 +135,3 @@
 | Break meshes into pieces | [Compose NucleusDestructibleMesh3D, NucleusFractureProfile3D](../modules/destructible_meshes.md) | When it breaks, debris budget and sound |
 | Phone permissions and orientation | [Compose NucleusMobileOrientationPolicy, NucleusMobilePermissions](../modules/mobile.md) | Which permissions and why |
 | Test a game and take its pictures | [Run test cases with the real Autoloads and capture the same shots each time](../modules/testing.md) | What is tested and how each shot is prepared |
-
-## Limits and guardrails
-
-> [!WARNING]
-> **Use the listed owner; do not assume a finished game mechanic.**
-> Add your own rules, test real gameplay, and keep trust decisions server-side.
-
-- A component is not a finished RPG/MMO/survival/puzzle mechanic; the game wires inputs, state and feedback.
-- A valid API call is not a trust decision; authoritative worlds validate requests and visibility.
-- A smoke/headless test is not proof of feel, visuals, latency or frame budget on real hardware.
-- Generic tools should not replace Godot physics, animation, navigation or UndoRedo.
-- Do not add a global manager merely to make a generated mechanic easier to access.

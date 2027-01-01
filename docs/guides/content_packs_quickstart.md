@@ -3,11 +3,7 @@
 Use this guide when a game needs downloadable DLC, official patch PCKs, or a safe
 community mod folder.
 
-For the full trust contract, read:
-
-```text
-docs/modules/content_packs.md
-```
+Trust contract: [content packs](../modules/content_packs.md).
 
 ## Choose the correct path first
 
@@ -220,11 +216,3 @@ Entries must be stored without compression.
 If authors need ordinary compressed ZIP distribution, unpack it in a separate
 installer/tooling step into the directory format instead of weakening the
 runtime trust boundary.
-
-## Next
-
-Build both paths step by step in:
-
-```text
-docs/guides/tutorials/content_packs.md
-```

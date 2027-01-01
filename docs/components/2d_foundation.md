@@ -71,16 +71,7 @@ or animation authoring workflow. The game maps semantic gameplay state to clips.
 
 `NucleusPlatformerMotor2D` and `NucleusTopDownMotor2D` existed in the Nucleus
 baseline before this feature. They remain available for previously authored
-scenes; **new integrations should prefer `NucleusCharacterMotor2D`**. This
-change does not silently remove public scripts or change their serialized scene
-properties. The experimental sprite/setup and genre-specific demo files from
-the previous 2D Foundation overlay are no longer part of the recommended API.
-
-## Tutorials
-
-- [`../guides/tutorials/2d_foundation.md`](../guides/tutorials/2d_foundation.md)
-- [`../guides/tutorials/platformer_2d.md`](../guides/tutorials/platformer_2d.md)
-- [`../guides/tutorials/top_down_2d.md`](../guides/tutorials/top_down_2d.md)
+scenes; **new integrations should prefer `NucleusCharacterMotor2D`**.
 
 ## Verification
 

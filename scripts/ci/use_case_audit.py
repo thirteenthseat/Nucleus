@@ -17,7 +17,6 @@ REQUIRED_DOMAINS = frozenset({
 })
 REQUIRED_GUIDES = (
     "docs/guides/use_case_catalog.md",
-    "docs/guides/ai_composition_workflow.md",
     "docs/guides/composition_recipes.md",
     "docs/architecture/component_selection.md",
 )

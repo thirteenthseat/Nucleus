@@ -82,5 +82,5 @@ guaranteed.
 Always repeat the **same** workload and compare the same target context after a
 change. Architecture is not performance evidence.
 
-Hands-on: [`tutorials/runtime_optimization.md`](tutorials/runtime_optimization.md).
-Canonical contract: [`../components/runtime_optimization.md`](../components/runtime_optimization.md).
+Hands-on: [`runtime_optimization.md`](../components/runtime_optimization.md).
+Canonical contract: [`runtime_optimization.md`](../components/runtime_optimization.md).

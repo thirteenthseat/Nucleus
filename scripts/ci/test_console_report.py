@@ -110,7 +110,7 @@ class ConsoleReportTests(unittest.TestCase):
             )
             code, message = self.run_cli(productization_audit, "--root", str(root))
             self.assertEqual(code, 0, message)
-            self.assertIn("12/12 (100%)", message)
+            self.assertIn("10/10 (100%)", message)
             (root / "README.md").write_text("# Missing routes\n", encoding="utf-8")
             code, message = self.run_cli(productization_audit, "--root", str(root))
             self.assertEqual(code, 1)

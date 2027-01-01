@@ -44,7 +44,7 @@ func shot_menu() -> void:
 ```
 
 ```bash
-godot --path . --resolution 1280x720 res://tests/captures.tscn -- shot_menu --lang=es
+godot --path . --resolution 1280x720 res://my_captures.tscn -- menu --lang=es
 ```
 
 It writes a PNG for each shot and `sheet.png` with all of them. It needs a window: headless draws

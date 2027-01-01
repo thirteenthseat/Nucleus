@@ -18,33 +18,12 @@ def render(registry: dict) -> str:
     total = len(registry["cases"])
     lines = [
         "# Game Development Use Cases", "",
-        f"**{total} game-development scenarios · five capability areas · one source of truth**", "",
-        "> [!TIP]",
-        "> **Start with the feature you want.** Find its row, follow the existing",
-        "> Nucleus contract, and implement only the game-specific rules that remain.", "",
-        "**Browse:** [Core](#core) · [Gameplay](#gameplay) · [UI](#ui) ·",
-        "[World](#world) · [Optional modules](#optional-modules)", "",
-        "## How to use this catalog", "",
-        "1. Find the closest player or developer problem below.",
-        "2. Open the linked technical contract and verify its current script API.",
-        "3. Read a quickstart or tutorial to wire a minimal scene.",
-        "4. Keep gameplay logic and content in the consuming game.",
-        "5. Run the relevant tests and verify the behavior in a real scene.", "",
-        "> [!IMPORTANT]",
-        "> **Ownership boundary:** Godot owns engine primitives; Nucleus provides",
-        "> reusable contracts; the game owns rules, content, balance, and visuals.", "",
-        "**More help:** [AI/human workflow](ai_composition_workflow.md) ·",
-        "[Composition recipes](composition_recipes.md) ·",
-        "[Ownership decisions](../architecture/component_selection.md) ·",
-        "[Machine-readable registry](../use_case_registry.json)", "",
+        "Generated from [`use_case_registry.json`](../use_case_registry.json). Find the need, read its",
+        "contract and write only what the last column leaves to the game.", "",
     ]
-    icons = {
-        "Core": "🟦", "Gameplay": "🟩", "UI": "🟪",
-        "World": "🟨", "Optional modules": "🟧",
-    }
     for domain, cases in grouped.items():
         lines.extend([
-            f"## {icons.get(domain, '▪')} {domain}", "",
+            f"## {domain}", "",
             "| What you want to build | Reuse this contract | The game still decides |",
             "| --- | --- | --- |",
         ])
@@ -55,17 +34,6 @@ def render(registry: dict) -> str:
                 f"| {item['need']} | [{mechanism}]({route}) | {item['game_owns']} |"
             )
         lines.append("")
-    lines.extend([
-        "## Limits and guardrails", "",
-        "> [!WARNING]",
-        "> **Use the listed owner; do not assume a finished game mechanic.**",
-        "> Add your own rules, test real gameplay, and keep trust decisions server-side.", "",
-        "- A component is not a finished RPG/MMO/survival/puzzle mechanic; the game wires inputs, state and feedback.",
-        "- A valid API call is not a trust decision; authoritative worlds validate requests and visibility.",
-        "- A smoke/headless test is not proof of feel, visuals, latency or frame budget on real hardware.",
-        "- Generic tools should not replace Godot physics, animation, navigation or UndoRedo.",
-        "- Do not add a global manager merely to make a generated mechanic easier to access.", "",
-    ])
     return "\n".join(lines)
 
 

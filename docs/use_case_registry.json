@@ -40,7 +40,7 @@
       "domain": "Core",
       "need": "Rebind keyboard, mouse, gamepad controls",
       "nucleus_role": "Use semantic input and device ownership",
-      "guide": "docs/guides/settings_input_quickstart.md",
+      "guide": "docs/components/settings_and_input.md",
       "game_owns": "Names and meaning of game actions",
       "classes": [
         "NucleusInputRebindCapture",
@@ -130,7 +130,7 @@
       "domain": "Core",
       "need": "Show a loading overlay or preload scenes",
       "nucleus_role": "Use resource batch loading and progress presentation",
-      "guide": "docs/guides/resource_loading_quickstart.md",
+      "guide": "docs/components/resource_loading.md",
       "game_owns": "Assets to load and UX thresholds",
       "classes": [
         "NucleusResourceLoadQueue",
@@ -621,7 +621,7 @@
       "domain": "UI",
       "need": "Show active input glyphs and prompts",
       "nucleus_role": "Use input-source-aware UI adapters",
-      "guide": "docs/guides/settings_input_quickstart.md",
+      "guide": "docs/components/settings_and_input.md",
       "game_owns": "Localized action labels and glyph art",
       "classes": [
         "NucleusUIInputGlyph",

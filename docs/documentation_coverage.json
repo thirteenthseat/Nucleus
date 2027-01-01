@@ -148,7 +148,8 @@
       "docs/components/world_buoyancy.md"
     ],
     "addons/nucleus/components/world/environment": [
-      "docs/components/world_time_environment.md"
+      "docs/components/world_time_environment.md",
+      "docs/components/celestial_environment.md"
     ],
     "addons/nucleus/components/world/feedback": [
       "docs/components/world_feedback.md"
@@ -168,7 +169,8 @@
       "docs/components/rendering_quality.md"
     ],
     "addons/nucleus/components/world/streaming": [
-      "docs/components/world_streaming.md"
+      "docs/components/world_streaming.md",
+      "docs/components/world_stream_materialization.md"
     ],
     "addons/nucleus/components/world/surfaces": [
       "docs/components/world_surfaces.md"
@@ -228,14 +230,17 @@
     ],
     "addons/nucleus/modules/ai": [
       "docs/modules/ai_navigation.md",
-      "docs/components/runtime_optimization.md"
+      "docs/components/runtime_optimization.md",
+      "docs/modules/crowd_bullet_batch_2d.md"
     ],
     "addons/nucleus/modules/content_packs": [
-      "docs/modules/content_packs.md"
+      "docs/modules/content_packs.md",
+      "docs/modules/content_pack_compatibility.md"
     ],
     "addons/nucleus/modules/development_tools": [
       "docs/modules/development_tools.md",
-      "docs/modules/packed_scene_preflight.md"
+      "docs/modules/packed_scene_preflight.md",
+      "docs/modules/development_tools_scene_objects.md"
     ],
     "addons/nucleus/modules/dialogue": [
       "docs/modules/dialogue.md"
@@ -261,7 +266,8 @@
       "docs/modules/performance.md",
       "docs/components/runtime_optimization.md",
       "docs/components/rendering_quality.md",
-      "docs/modules/performance_sections.md"
+      "docs/modules/performance_sections.md",
+      "docs/components/texture_set_audit.md"
     ],
     "addons/nucleus/modules/platform_services": [
       "docs/modules/platform_services.md"

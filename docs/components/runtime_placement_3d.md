@@ -1,48 +1,3 @@
-## Optional related asset variants
-
-Use `NucleusPlacementVariantSet3D` to group alternatives such as different
-windows, walls or roofs. Each `NucleusPlacementVariant3D` entry contains a
-unique `variant_id` and a `PackedScene` rooted at a valid 3D placeable.
-
-Assign the catalog to the placement session (or pass it to
-`begin_variants(catalog, optional_variant_id)`). The first entry is used
-by default unless `default_variant_id` selects another.
-
-```gdscript
-@onready var placement: NucleusPlacementSession3D = $PlacementSession
-
-func select_roof(catalog: NucleusPlacementVariantSet3D) -> void:
-    var error := placement.begin_variants(catalog)
-    if error != OK:
-        push_warning(error_string(error))
-
-func next_roof() -> void:
-    placement.cycle_variant(1)
-
-func previous_roof() -> void:
-    placement.cycle_variant(-1)
-
-func choose_roof(variant_id: StringName) -> void:
-    placement.select_variant(variant_id)
-```
-
-The game owns input bindings, selection UI, costs, permissions and save schema.
-`variant_changed(variant_id, index)` can refresh a HUD. The confirmed
-`NucleusPlaceable3D.variant_id` records the chosen stable identifier.
-A consuming game should persist this identifier together with its own asset
-catalog identifier, stable instance ID and transform, not a transient index.
-
-**Safety and compatibility:** This is opt-in and currently limited to SINGLE
-(new-placement) previews; edit groups, duplication and chains retain existing
-behavior. Each replacement instantiates a different scene while preserving
-the preview pose and rotation, disables its collision during preview, and
-revalidates the new scene's clearance/support constraints. Switching during
-an outstanding confirmation is refused. Invalid replacement scenes leave the
-existing preview untouched. A variant might be selected while its position is
-invalid; `confirm()` still performs the existing final physical validation.
-Keep the catalog on the session/UI rather than embedding a self-referencing
-catalog inside the PackedScenes it contains.
-
 # Runtime Placement 3D Contract
 
 ## Purpose and ownership
@@ -411,32 +366,65 @@ func remove_existing(placed_scene_root: Node3D) -> Error:
 Connect `placement_confirmed` to an authoritative game-owned commit operation.
 Record all chain instances in one save/undo transaction when applicable.
 
-## Consumidor: creación de mundos en runtime
+## Tools to build worlds while playing
 
-El laboratorio opcional `examples/placement` muestra cómo construir herramientas
-de autoría alrededor de esta API **sin añadir un servicio global**:
+`examples/placement` builds them around this API without a global service:
 
-- **Autoridad de transformaciones:** `NucleusPlacementSession3D` acepta/rechaza
-  colocaciones y ediciones; el juego confirma los cambios en el árbol.
-- **Historial:** reutilizar `NucleusValidatedActionHistory` para documentos
-  de estado sin referencias a Node. Una confirmación de cadena/grupo equivale
-  a una única acción. Validar y preparar todo antes de confirmar un undo/redo.
-- **Documento persistente:** versionar `{stable_id, catalog_kind, transform}`,
-  escoger escenas solo desde un catálogo explícito y aplicar límites de
-  archivos, entidades y geometría. El ejemplo mantiene su codec en
-  `examples/placement/placement_world_document.gd`; **no es un formato de save
-  universal de Nucleus**.
-- **Multijugador:** los permisos de colocación, economía, propiedad, prevención
-  de abuso y validación de servidor siguen siendo del producto. Ni el JSON
-  local ni la previsualización del cliente conceden autoridad.
-- **Límites editoriales:** la edición de conjuntos apilados con soporte directo
-  identificado puede mantener la estructura relativa; no supone un solver de
-  uniones, bisagras o sistemas físicos articulados. Las copias complejas
-  requieren que el juego compruebe también la validez interna del conjunto.
+- The session accepts or rejects; the game changes the tree.
+- `NucleusValidatedActionHistory` keeps documents without Nodes. A chain or a group is one action;
+  prepare and check everything before confirming an undo.
+- Save `{stable_id, catalog_kind, transform}` with a version, take scenes only from an explicit
+  catalog and limit files, entities and size. `placement_world_document.gd` is the format of the
+  example, not of Nucleus.
+- Permission, cost, ownership and the checks of the server belong to the game. Neither the preview of
+  a client nor its file give authority.
+- Editing a stack keeps its relative structure; it does not solve joints. With complex copies the game
+  also checks that the group is valid inside.
 
-La nueva herramienta de mundo se construye enteramente con Godot,
-`NucleusPlacementSession3D` y `NucleusValidatedActionHistory`. No introduce
-Autoload, un controlador de cámara genérico ni gestión paralela de escenas.
+## Optional related asset variants
+
+Use `NucleusPlacementVariantSet3D` to group alternatives such as different
+windows, walls or roofs. Each `NucleusPlacementVariant3D` entry contains a
+unique `variant_id` and a `PackedScene` rooted at a valid 3D placeable.
+
+Assign the catalog to the placement session (or pass it to
+`begin_variants(catalog, optional_variant_id)`). The first entry is used
+by default unless `default_variant_id` selects another.
+
+```gdscript
+@onready var placement: NucleusPlacementSession3D = $PlacementSession
+
+func select_roof(catalog: NucleusPlacementVariantSet3D) -> void:
+    var error := placement.begin_variants(catalog)
+    if error != OK:
+        push_warning(error_string(error))
+
+func next_roof() -> void:
+    placement.cycle_variant(1)
+
+func previous_roof() -> void:
+    placement.cycle_variant(-1)
+
+func choose_roof(variant_id: StringName) -> void:
+    placement.select_variant(variant_id)
+```
+
+The game owns input bindings, selection UI, costs, permissions and save schema.
+`variant_changed(variant_id, index)` can refresh a HUD. The confirmed
+`NucleusPlaceable3D.variant_id` records the chosen stable identifier.
+A consuming game should persist this identifier together with its own asset
+catalog identifier, stable instance ID and transform, not a transient index.
+
+**Safety and compatibility:** This is opt-in and currently limited to SINGLE
+(new-placement) previews; edit groups, duplication and chains retain existing
+behavior. Each replacement instantiates a different scene while preserving
+the preview pose and rotation, disables its collision during preview, and
+revalidates the new scene's clearance/support constraints. Switching during
+an outstanding confirmation is refused. Invalid replacement scenes leave the
+existing preview untouched. A variant might be selected while its position is
+invalid; `confirm()` still performs the existing final physical validation.
+Keep the catalog on the session/UI rather than embedding a self-referencing
+catalog inside the PackedScenes it contains.
 
 ## Authoring workflow improvements
 

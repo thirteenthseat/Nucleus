@@ -6,7 +6,7 @@ architecture decision.
 For the complete practical exercise from localhost through a public dedicated
 server, use:
 
-[`tutorials/networking.md`](tutorials/networking.md)
+[`networking.md`](../modules/networking.md)
 
 ## 1. Pick the topology before writing RPCs
 
@@ -166,7 +166,7 @@ Bandwidth, database, relay and operational costs may matter more later.
 
 Use the dated table and bandwidth formula in:
 
-[`multiplayer_deployment_quickstart.md`](multiplayer_deployment_quickstart.md)
+[`online_replication.md`](../modules/online_replication.md)
 
 ## Common mistakes
 
@@ -182,8 +182,6 @@ Avoid:
 
 ## Related documentation
 
-- [`tutorials/networking.md`](tutorials/networking.md)
+- [`networking.md`](../modules/networking.md)
 - [`online_replication_quickstart.md`](online_replication_quickstart.md)
-- [`multiplayer_deployment_quickstart.md`](multiplayer_deployment_quickstart.md)
-- [`../modules/networking.md`](../modules/networking.md)
-- [`../modules/online_replication.md`](../modules/online_replication.md)
+- [`online_replication.md`](../modules/online_replication.md)

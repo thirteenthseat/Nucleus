@@ -3,15 +3,10 @@
 Use `NucleusSceneFlow` when scene replacement needs one shared contract for
 loading, transitions, progress, failure handling, and recovery.
 
-Hands-on tutorial:
-
-[`tutorials/scene_flow.md`](tutorials/scene_flow.md)
-
 ## Basic change
 
 ```gdscript
 const WORLD_SCENE := "res://game/world.tscn"
-
 
 func start_game() -> void:
     if NucleusSceneFlow.is_busy():
@@ -234,4 +229,4 @@ Avoid:
 
 ## Technical contract
 
-[`../components/audio_save_scene_localization.md`](../components/audio_save_scene_localization.md)
+[`audio_save_scene_localization.md`](../components/audio_save_scene_localization.md)

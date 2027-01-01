@@ -1,6 +1,6 @@
-# Tutorial: build a third-person 3D controller and camera
+# Third-person 3D controller and camera
 
-This tutorial builds the generic 3D gameplay shell Nucleus provides before a
+It builds the generic 3D gameplay shell Nucleus provides before a
 game adds genre-specific movement or production character art.
 
 The final composition uses:
@@ -161,9 +161,9 @@ stack and Nucleus animation adapters.
 
 Continue with:
 
-[`character_animation_3d.md`](character_animation_3d.md)
+[`animation_integration_quickstart.md`](animation_integration_quickstart.md)
 
-That tutorial covers Mixamo/KayKit/Mesh2Motion-style assets, Godot retargeting,
+It covers Mixamo/KayKit/Mesh2Motion-style assets, Godot retargeting,
 AnimationTree locomotion, SkeletonModifier3D/IK, attachments, and ragdoll.
 
 ## 11. What stays game-specific
@@ -194,7 +194,7 @@ special camera composition
 
 ## Related docs
 
-- [`character_animation_3d.md`](character_animation_3d.md)
-- [`platformer_2d.md`](platformer_2d.md)
-- [`local_multiplayer.md`](local_multiplayer.md)
-- [`../../components/gameplay_movement_camera.md`](../../components/gameplay_movement_camera.md)
+- [`animation_integration_quickstart.md`](animation_integration_quickstart.md)
+- [`2d_foundation.md`](../components/2d_foundation.md)
+- [`local_multiplayer_quickstart.md`](local_multiplayer_quickstart.md)
+- [`gameplay_movement_camera.md`](../components/gameplay_movement_camera.md)

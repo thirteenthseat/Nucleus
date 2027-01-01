@@ -44,7 +44,9 @@ jobs:
             --decision docs/policies/api_change_decision.md
 
       - name: Documentation coverage audit
-        run: python3 scripts/ci/documentation_audit.py
+        run: |
+          python3 scripts/ci/documentation_audit.py
+          python3 -m unittest discover -s scripts/ci -p test_documentation_audit.py
 
       - name: Use-case registry and links audit
         run: |
