@@ -1,6 +1,6 @@
 # Game Development Use Cases
 
-**105 game-development scenarios · five capability areas · one source of truth**
+**107 game-development scenarios · five capability areas · one source of truth**
 
 > [!TIP]
 > **Start with the feature you want.** Find its row, follow the existing
@@ -104,6 +104,7 @@
 | Animate controls: appear, slide, pulse | [Compose NucleusUIMotion, NucleusUIMotionProfile](../components/ui_and_accessibility.md) | Which controls move and the art direction |
 | Hold a button to confirm | [Compose NucleusUIHoldToConfirm](../components/ui_and_accessibility.md) | What is confirmed and its art |
 | Ability buttons that show cost and cooldown | [Bind a button to a gameplay action](../components/gameplay_actions_attributes_status.md) | Button art, order and which abilities |
+| Mouse and gamepad together in one menu | [Hide the pointer with a pad, give the focus to what the mouse passes over and pause when the pad is lost](../components/menus_and_local_play.md) | The notice shown when the pad is lost |
 
 ## 🟨 World
 
@@ -155,6 +156,7 @@
 | Capture stable world flags and state | [Use persistent world state with stable IDs](../modules/persistent_world_state.md) | What the world must remember |
 | Break meshes into pieces | [Compose NucleusDestructibleMesh3D, NucleusFractureProfile3D](../modules/destructible_meshes.md) | When it breaks, debris budget and sound |
 | Phone permissions and orientation | [Compose NucleusMobileOrientationPolicy, NucleusMobilePermissions](../modules/mobile.md) | Which permissions and why |
+| Test a game and take its pictures | [Run test cases with the real Autoloads and capture the same shots each time](../modules/testing.md) | What is tested and how each shot is prepared |
 
 ## Limits and guardrails
 

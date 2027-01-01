@@ -34,7 +34,7 @@ func run() -> Dictionary:
 				var script := GDScript.new()
 				script.source_code = blocks[index].trim_prefix("gdscript\n")
 				expect_equal(script.reload(), OK, "%s.md, %s: it compiles." % [file, title])
-	expect_equal(examples, 20, "The twenty systems have an example.")
+	expect_equal(examples, 21, "The twenty-one systems have an example.")
 	return finish()
 
 

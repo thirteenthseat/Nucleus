@@ -11,6 +11,17 @@ extends NucleusSettingDefinition
 @export_range(0.0001, 100000.0, 0.0001, "or_greater")
 var step: float = 0.01
 
+@export_group("Presentation")
+## What a menu shows: 0.8 is "80 %". For degrees use 1 and "°".
+@export var display_scale: float = 100.0
+@export var display_suffix: String = " %"
+@export_range(0, 4, 1) var display_decimals: int = 0
+
+
+func get_text(value: float) -> String:
+	return String.num(snappedf(value * display_scale, pow(10.0, -display_decimals)),
+		display_decimals) + display_suffix
+
 
 func get_default_value() -> Variant:
 	return normalize_value(default_value)

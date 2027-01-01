@@ -10,6 +10,14 @@ extends NucleusSettingDefinition
 @export var maximum_value: int = 100
 @export_range(1, 100000, 1, "or_greater") var step: int = 1
 
+@export_group("Presentation")
+## What a menu writes after the number.
+@export var display_suffix: String = ""
+
+
+func get_text(value: int) -> String:
+	return str(value) + display_suffix
+
 
 func get_default_value() -> Variant:
 	return normalize_value(default_value)

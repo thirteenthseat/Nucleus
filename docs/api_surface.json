@@ -2620,11 +2620,27 @@
         "method:step": "func step(direction: int) -> void"
       }
     },
+    "NucleusUISettingRow": {
+      "path": "addons/nucleus/components/ui/controls/ui_setting_row.gd",
+      "members": {
+        "export:setting": "@export var setting: NucleusSettingDefinition",
+        "export:setting_id": "@export var setting_id: StringName",
+        "export:title": "@export var title: String = \"\"",
+        "export:choices": "@export var choices: Dictionary = {}",
+        "export:words": "@export var words: Dictionary = {}",
+        "export:slider_for_numbers": "@export var slider_for_numbers: bool = true",
+        "export:control_width": "@export_range(16.0, 2000.0, 1.0, \"or_greater\") var control_width: float = 200.0",
+        "export:value_width": "@export_range(0.0, 500.0, 1.0) var value_width: float = 56.0",
+        "method:focus": "func focus() -> void"
+      }
+    },
     "NucleusUISettingStepper": {
       "path": "addons/nucleus/components/ui/controls/ui_setting_stepper.gd",
       "members": {
         "export:setting": "@export var setting: NucleusSettingDefinition",
         "export:choices": "@export var choices: Dictionary = {}",
+        "export:words": "@export var words: Dictionary = {}",
+        "export:reader_name": "@export var reader_name: String = \"\"",
         "export:number_steps": "@export_range(2, 101, 1) var number_steps: int = 11"
       }
     },
@@ -2832,6 +2848,12 @@
         "method:release_focus": "func release_focus() -> void"
       }
     },
+    "NucleusUIHoverFocus": {
+      "path": "addons/nucleus/components/ui/focus/ui_hover_focus.gd",
+      "members": {
+        "export:target": "@export var target: Control"
+      }
+    },
     "NucleusActionButtonBinding": {
       "path": "addons/nucleus/components/ui/gameplay/action_button_binding.gd",
       "members": {
@@ -2842,6 +2864,24 @@
         "export:context_root": "@export var context_root: Node",
         "export:disable_when_unavailable": "@export var disable_when_unavailable: bool = true",
         "method:refresh": "func refresh() -> void"
+      }
+    },
+    "NucleusGamepadPause": {
+      "path": "addons/nucleus/components/ui/input/gamepad_pause.gd",
+      "members": {
+        "signal:lost": "signal lost(device_id: int, device_name: String)",
+        "signal:recovered": "signal recovered",
+        "export:pause_tree": "@export var pause_tree: bool = true",
+        "export:resume_on_any_press": "@export var resume_on_any_press: bool = true",
+        "method:is_waiting": "func is_waiting() -> bool",
+        "method:release": "func release() -> void"
+      }
+    },
+    "NucleusPointerVisibility": {
+      "path": "addons/nucleus/components/ui/input/pointer_visibility.gd",
+      "members": {
+        "export:hide_with_keyboard": "@export var hide_with_keyboard: bool = false",
+        "method:is_hiding": "func is_hiding() -> bool"
       }
     },
     "NucleusUIInputGlyph": {
@@ -3410,6 +3450,15 @@
     "NucleusUIToastRequest": {
       "path": "addons/nucleus/components/ui/toast/ui_toast_request.gd",
       "members": {}
+    },
+    "NucleusUIFocusTip": {
+      "path": "addons/nucleus/components/ui/tooltip/ui_focus_tip.gd",
+      "members": {
+        "export:delay": "@export_range(0.0, 10.0, 0.05) var delay: float = 0.5",
+        "export:max_width": "@export_range(32.0, 2000.0, 1.0, \"or_greater\") var max_width: float = 320.0",
+        "export:gap": "@export_range(0.0, 128.0, 1.0) var gap: float = 8.0",
+        "method:place_beside": "static func place_beside(spot: Rect2, box: Vector2, bounds: Rect2, space: float) -> Vector2"
+      }
     },
     "NucleusUITooltipBinding": {
       "path": "addons/nucleus/components/ui/tooltip/ui_tooltip_binding.gd",
@@ -5147,6 +5196,7 @@
         "signal:load_completed": "signal load_completed(result: NucleusSaveResult)",
         "signal:load_failed": "signal load_failed(result: NucleusSaveResult)",
         "signal:slot_deleted": "signal slot_deleted(slot_id: String)",
+        "signal:slot_set_aside": "signal slot_set_aside(slot_id: String, path: String)",
         "export:profile": "@export var profile: NucleusSaveProfile",
         "method:is_initialized": "func is_initialized() -> bool",
         "method:configure_password": "func configure_password(password: String) -> Error",
@@ -5159,6 +5209,11 @@
         "method:load_quick": "func load_quick(slot_id: String) -> NucleusSaveResult",
         "method:load_latest_autosave": "func load_latest_autosave(slot_id: String) -> NucleusSaveResult",
         "method:load_latest": "func load_latest( slot_id: String, kinds: PackedInt32Array = PackedInt32Array(), ) -> NucleusSaveResult",
+        "method:has_slot": "func has_slot(slot_id: String) -> bool",
+        "method:load_data": "func load_data(slot_id: String, fallback: Dictionary = {}) -> Dictionary",
+        "method:begin_rehearsal": "func begin_rehearsal() -> Error",
+        "method:end_rehearsal": "func end_rehearsal() -> void",
+        "method:is_rehearsing": "func is_rehearsing() -> bool",
         "method:list_slots": "func list_slots() -> PackedStringArray",
         "method:list_autosave_paths": "func list_autosave_paths(slot_id: String) -> PackedStringArray",
         "method:delete_slot": "func delete_slot(slot_id: String) -> Error"
@@ -5406,6 +5461,10 @@
         "export:minimum_value": "@export var minimum_value: float = 0.0",
         "export:maximum_value": "@export var maximum_value: float = 1.0",
         "export:step": "@export_range(0.0001, 100000.0, 0.0001, \"or_greater\") var step: float = 0.01",
+        "export:display_scale": "@export var display_scale: float = 100.0",
+        "export:display_suffix": "@export var display_suffix: String = \" %\"",
+        "export:display_decimals": "@export_range(0, 4, 1) var display_decimals: int = 0",
+        "method:get_text": "func get_text(value: float) -> String",
         "method:get_default_value": "func get_default_value() -> Variant",
         "method:accepts_value": "func accepts_value(value: Variant) -> bool",
         "method:normalize_value": "func normalize_value(value: Variant) -> Variant",
@@ -5432,6 +5491,8 @@
         "export:minimum_value": "@export var minimum_value: int = 0",
         "export:maximum_value": "@export var maximum_value: int = 100",
         "export:step": "@export_range(1, 100000, 1, \"or_greater\") var step: int = 1",
+        "export:display_suffix": "@export var display_suffix: String = \"\"",
+        "method:get_text": "func get_text(value: int) -> String",
         "method:get_default_value": "func get_default_value() -> Variant",
         "method:accepts_value": "func accepts_value(value: Variant) -> bool",
         "method:normalize_value": "func normalize_value(value: Variant) -> Variant",
@@ -5518,6 +5579,9 @@
         "method:reset_setting": "func reset_setting( setting_id: StringName, persist: bool = true, ) -> Error",
         "method:reset_section": "func reset_section(section: StringName) -> void",
         "method:reset_all": "func reset_all() -> void",
+        "method:begin_rehearsal": "func begin_rehearsal() -> void",
+        "method:end_rehearsal": "func end_rehearsal() -> void",
+        "method:is_rehearsing": "func is_rehearsing() -> bool",
         "method:save_now": "func save_now() -> Error"
       }
     },
@@ -7609,6 +7673,48 @@
         "export:slope_range": "@export var slope_range: Vector2 = Vector2(0.0, 1.0)",
         "export:blend_softness": "@export_range(0.001, 0.5, 0.001) var blend_softness: float = 0.08",
         "method:get_validation_errors": "func get_validation_errors() -> PackedStringArray"
+      }
+    },
+    "NucleusCaptureRunner": {
+      "path": "addons/nucleus/modules/testing/capture_runner.gd",
+      "members": {
+        "export:folder": "@export_dir var folder: String = \"res://captures\"",
+        "export:settle_frames": "@export_range(0, 600, 1, \"or_greater\") var settle_frames: int = 12",
+        "export:sheet_cell_width": "@export_range(64, 1920, 1) var sheet_cell_width: int = 480",
+        "method:before": "func before() -> void",
+        "method:after": "func after() -> void",
+        "method:option": "func option(wanted: String, fallback: String = \"\") -> String",
+        "method:save": "func save(picture: String, settle: int = settle_frames) -> void",
+        "method:frames": "func frames(count: int = 1) -> void",
+        "method:wait": "func wait(seconds: float) -> void",
+        "method:until": "func until(condition: Callable, seconds: float = 20.0) -> bool",
+        "method:build_sheet": "static func build_sheet(pictures: Array[Image], cell_width: int) -> Image"
+      }
+    },
+    "NucleusTestCase": {
+      "path": "addons/nucleus/modules/testing/test_case.gd",
+      "members": {
+        "method:before": "func before() -> void",
+        "method:after": "func after() -> void",
+        "method:check": "func check(passed: bool, what: String) -> void",
+        "method:equal": "func equal(found: Variant, wanted: Variant, what: String) -> void",
+        "method:near": "func near(found: float, wanted: float, what: String, margin: float = 0.001) -> void",
+        "method:add": "func add(node: Node) -> Node",
+        "method:open": "func open(path: String) -> Node",
+        "method:frames": "func frames(count: int = 1) -> void",
+        "method:wait": "func wait(seconds: float) -> void",
+        "method:until": "func until(condition: Callable, seconds: float = 5.0) -> bool",
+        "method:press": "func press(action: StringName) -> void",
+        "method:free_nodes": "func free_nodes() -> void"
+      }
+    },
+    "NucleusTestRunner": {
+      "path": "addons/nucleus/modules/testing/test_runner.gd",
+      "members": {
+        "export:folder": "@export_dir var folder: String = \"res://tests\"",
+        "export:run_on_start": "@export var run_on_start: bool = true",
+        "export:seconds_per_test": "@export_range(1.0, 600.0, 1.0, \"or_greater\") var seconds_per_test: float = 30.0",
+        "method:run": "func run(wanted := PackedStringArray(), only: String = \"\") -> Dictionary"
       }
     },
     "NucleusNodeStateAdapter": {

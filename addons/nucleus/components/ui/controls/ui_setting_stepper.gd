@@ -7,6 +7,10 @@ extends NucleusUIOptionStepper
 ## Values and their text, in order. Empty takes them from the setting: the options of an integer,
 ## Off and On, or percentages between the limits of a number.
 @export var choices: Dictionary = {}
+## Other text for some of the values that come from the setting, such as {true: "MENU_YES"}.
+@export var words: Dictionary = {}
+## What a screen reader calls it. Empty uses the name of the setting.
+@export var reader_name: String = ""
 ## How many percentages a number offers.
 @export_range(2, 101, 1) var number_steps: int = 11
 
@@ -46,11 +50,14 @@ func _choices_of_setting() -> Dictionary:
 			var amount: float = number.normalize_value(
 				lerpf(number.minimum_value, number.maximum_value, weight)
 			)
-			found[amount] = "%d %%" % roundi(amount * 100.0)
+			found[amount] = number.get_text(amount)
 	else:
 		NucleusLog.error(
 			"%s needs choices for %s." % [get_path(), setting.get_id()], &"SettingsBinding"
 		)
+	for value: Variant in words:
+		if found.has(value):
+			found[value] = words[value]
 	return found
 
 
@@ -70,7 +77,8 @@ func _follow(current: Variant) -> void:
 ## A screen reader says what the row is, not only its value.
 func _name_for_readers() -> void:
 	if setting != null:
-		accessibility_name = "%s: %s" % [tr(setting.display_name), tr(text)]
+		var said: String = reader_name if not reader_name.is_empty() else setting.display_name
+		accessibility_name = "%s: %s" % [tr(said), tr(text)]
 
 
 func _on_value_chosen(chosen: Variant) -> void:

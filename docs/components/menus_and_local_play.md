@@ -48,6 +48,21 @@ row.value_chosen.connect(func(on: bool) -> void: NucleusSettings.set_value(id, o
 Left, right, accept and a click on either side all work. Override `_draw_arrow()` for
 other art.
 
+`NucleusUISettingRow` is the whole line, already connected to `NucleusSettings`: the name, and a
+slider with its number or a stepper.
+
+```gdscript
+var row := NucleusUISettingRow.new()
+row.setting_id = &"game/shake"                     # or row.setting = definition
+row.words = {true: "MENU_YES", false: "MENU_NO"}   # other text for some values
+menu.add_child(row)
+```
+
+A number with limits gets a slider; `choices` or `slider_for_numbers = false` give a stepper. How
+a number reads belongs to its definition: `display_scale`, `display_decimals` and
+`display_suffix` ("80 %" by default, "90°" with 1, 0 and "°"). `control` is the slider or the
+stepper, with the description of the setting as its tooltip.
+
 ## Key prompts
 
 ```gdscript
@@ -121,6 +136,23 @@ guard.bind(seats)
 - Call `refresh()` when a player no longer needs a device, `release()` before leaving
   the game. Cancel held actions when it freezes: buttons may change meanwhile.
 - `freeze_tree = false` only reports, for games that cannot stop.
+
+## Mouse, pad and focus
+
+Four nodes, each on its own. Add the ones the game needs:
+
+| Node | What it does |
+| --- | --- |
+| `NucleusPointerVisibility` | Hides the pointer with a pad and shows it when the mouse moves |
+| `NucleusGamepadPause` | One player: stops when the pad in use is lost, tells it with `lost` |
+| `NucleusUIHoverFocus` | The mouse gives the focus to what it passes over, under its parent |
+| `NucleusUIFocusTip` | Shows the `tooltip_text` of what holds the focus, for pad and keyboard |
+
+`NucleusGamepadPause` goes on with any pad that connects or with the first press of another device,
+which the game does not hear. It shows nothing: the notice is the game's. For several players use
+`NucleusLocalSeatGuard`, never both. A captured mouse is not touched by
+`NucleusPointerVisibility`. `NucleusInput.is_pointing` and `pointing_changed` tell whether the
+mouse was the last thing used; `active_source` does not separate it from the keyboard.
 
 ## Limits
 

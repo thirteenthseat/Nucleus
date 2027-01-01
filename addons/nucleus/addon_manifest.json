@@ -17,8 +17,8 @@
       "dependencies": []
     },
     "agents/modules.md": {
-      "sha256": "3e06622669a3f200606529b0e2cce2d2540041dc15670758b5fd2876b2d73323",
-      "size": 2455,
+      "sha256": "8b2aa2b77d00180827d0f5cb563215c54d910c3fc8acac7cafb6786406d1f90a",
+      "size": 3283,
       "dimension": "shared",
       "dependencies": []
     },
@@ -35,8 +35,8 @@
       "dependencies": []
     },
     "AGENTS.md": {
-      "sha256": "c067efd3d9aeb179c0e1134d3aa46eb3d35c26206f3d3698a9bdacfeb4fa951d",
-      "size": 25859,
+      "sha256": "2c5a482464a934964fa987656bf84642ca898e940de3ba9c1c941699fa7633bf",
+      "size": 26332,
       "dimension": "shared",
       "dependencies": []
     },
@@ -3569,9 +3569,32 @@
         "components/ui/controls/ui_option_stepper.gd"
       ]
     },
+    "components/ui/controls/ui_setting_row.gd": {
+      "sha256": "58a7bcf9aaa1d254c39f001ea25da9e443def0f896b29257a07b9b5e04d4397a",
+      "size": 3883,
+      "dimension": "shared",
+      "dependencies": [
+        "components/ui/controls/ui_setting_row.gd.uid",
+        "components/ui/controls/ui_setting_stepper.gd",
+        "core/diagnostics/nucleus_log.gd",
+        "core/settings/bindings/range_setting_binding.gd",
+        "core/settings/definitions/float_setting_definition.gd",
+        "core/settings/definitions/int_option_setting_definition.gd",
+        "core/settings/definitions/int_setting_definition.gd",
+        "core/settings/definitions/setting_definition.gd"
+      ]
+    },
+    "components/ui/controls/ui_setting_row.gd.uid": {
+      "sha256": "2c16f96484b7dcd50c82e4ba0006b878b3a1f0dbeb9b44d6ab5e17c93a14b25d",
+      "size": 20,
+      "dimension": "shared",
+      "dependencies": [
+        "components/ui/controls/ui_setting_row.gd"
+      ]
+    },
     "components/ui/controls/ui_setting_stepper.gd": {
-      "sha256": "12b532b1b562cbe2c2cd1b109c8930e3ea1927e89ea92d44ce23d412969eabf7",
-      "size": 3124,
+      "sha256": "e74a7f014a63284badd5203feda9522afd53c12cde7b92705720468a3673d0e7",
+      "size": 3507,
       "dimension": "shared",
       "dependencies": [
         "components/ui/controls/ui_option_stepper.gd",
@@ -3836,6 +3859,23 @@
         "components/ui/focus/ui_focus_scope.gd"
       ]
     },
+    "components/ui/focus/ui_hover_focus.gd": {
+      "sha256": "6a396a4dbd67e630fae09ac0642eb668da02f8b9dfc4eebac993e438834486f4",
+      "size": 1513,
+      "dimension": "shared",
+      "dependencies": [
+        "components/ui/focus/ui_hover_focus.gd.uid",
+        "core/diagnostics/nucleus_log.gd"
+      ]
+    },
+    "components/ui/focus/ui_hover_focus.gd.uid": {
+      "sha256": "e58f0d3d1aebe57d426bc0ba44e3f2445466e67c78b95e2a273e096d05a7d8be",
+      "size": 20,
+      "dimension": "shared",
+      "dependencies": [
+        "components/ui/focus/ui_hover_focus.gd"
+      ]
+    },
     "components/ui/gameplay/action_button_binding.gd": {
       "sha256": "ecd198d3ad729aaf1c4ecfccbbacfcfab21663a2b5ffb8fcc72bea52ead86f1e",
       "size": 2212,
@@ -3853,6 +3893,43 @@
       "dimension": "shared",
       "dependencies": [
         "components/ui/gameplay/action_button_binding.gd"
+      ]
+    },
+    "components/ui/input/gamepad_pause.gd": {
+      "sha256": "7ab40a7c3ab31f68ec40f2dec11e63ee37106f3edd2c4fca66e257fa3c456f4f",
+      "size": 2388,
+      "dimension": "shared",
+      "dependencies": [
+        "components/ui/input/gamepad_pause.gd.uid",
+        "core/input/input_types.gd",
+        "core/input/local/local_seat_guard.gd"
+      ]
+    },
+    "components/ui/input/gamepad_pause.gd.uid": {
+      "sha256": "afb8595c5e7a896a49bb211da2359cd61b68581953d1a9211f26d62f6aa10b0d",
+      "size": 20,
+      "dimension": "shared",
+      "dependencies": [
+        "components/ui/input/gamepad_pause.gd"
+      ]
+    },
+    "components/ui/input/pointer_visibility.gd": {
+      "sha256": "d761de9073b84c51455c79d5a03400498236059660db50fa4281c804f28ca853",
+      "size": 1686,
+      "dimension": "shared",
+      "dependencies": [
+        "components/gameplay/camera/mouse_capture.gd",
+        "components/ui/input/pointer_visibility.gd.uid",
+        "core/input/cursor.gd",
+        "core/input/input_types.gd"
+      ]
+    },
+    "components/ui/input/pointer_visibility.gd.uid": {
+      "sha256": "7e56297bca16acfeedfd4dd4381cd58925cab29c24698b252a40b36facf83051",
+      "size": 19,
+      "dimension": "shared",
+      "dependencies": [
+        "components/ui/input/pointer_visibility.gd"
       ]
     },
     "components/ui/input/ui_input_glyph.gd": {
@@ -4564,6 +4641,22 @@
       "dimension": "shared",
       "dependencies": [
         "components/ui/toast/ui_toast_request.gd"
+      ]
+    },
+    "components/ui/tooltip/ui_focus_tip.gd": {
+      "sha256": "73bcd8ca002a4b61ecfb5b68f69d22682c89493af2c4c520075f0847ea77ff9a",
+      "size": 3028,
+      "dimension": "shared",
+      "dependencies": [
+        "components/ui/tooltip/ui_focus_tip.gd.uid"
+      ]
+    },
+    "components/ui/tooltip/ui_focus_tip.gd.uid": {
+      "sha256": "dd9e09fadd839cdf8a7ec4dbfc7f3ea4e119326e8c17f2ea8b8ba645d097fafd",
+      "size": 19,
+      "dimension": "shared",
+      "dependencies": [
+        "components/ui/tooltip/ui_focus_tip.gd"
       ]
     },
     "components/ui/tooltip/ui_tooltip_binding.gd": {
@@ -6148,8 +6241,8 @@
       ]
     },
     "core/input/input_service.gd": {
-      "sha256": "7f92d6dde377b5ec47f90e1c8efb6d398e8a70cc41f4c59ef4c25859ce3b46dd",
-      "size": 17821,
+      "sha256": "dafdf96ff18ef19b78ac041578330952e0225a3192bf6bc3a35c12b73e2fc74a",
+      "size": 18275,
       "dimension": "shared",
       "dependencies": [
         "core/diagnostics/nucleus_log.gd",
@@ -6887,8 +6980,8 @@
       ]
     },
     "core/save/save_service.gd": {
-      "sha256": "b3128403059ec85b4eda1bcf3920c49049354d0f7c2e70a400c622300f1906f3",
-      "size": 10214,
+      "sha256": "2a44797c0f3580bc500cd39e50239b1b465c387726d79d6f104b059231628a9f",
+      "size": 12837,
       "dimension": "shared",
       "dependencies": [
         "core/diagnostics/nucleus_log.gd",
@@ -7005,8 +7098,8 @@
       ]
     },
     "core/save/storage/save_repository.gd": {
-      "sha256": "5f7eeb0eca1dc97406057036f499915ef017ec3cd7f1a878705780a4466c4209",
-      "size": 11927,
+      "sha256": "fe0aa6989ff70527505c9cf9f3af51f95e1ebc010aced3a48c69624b7e3cf63c",
+      "size": 12036,
       "dimension": "shared",
       "dependencies": [
         "core/save/codecs/save_codec.gd",
@@ -7586,8 +7679,8 @@
       ]
     },
     "core/settings/definitions/float_setting_definition.gd": {
-      "sha256": "dd380b8401eb126d9681626b36199955a6fc868dd0a87fec188a6e9bbcbb5950",
-      "size": 1178,
+      "sha256": "92991e0fc23e47f9e2f441afa31b6ccfbee3edacc6576368a527ae621fe70b90",
+      "size": 1570,
       "dimension": "shared",
       "dependencies": [
         "core/settings/definitions/float_setting_definition.gd.uid",
@@ -7621,8 +7714,8 @@
       ]
     },
     "core/settings/definitions/int_setting_definition.gd": {
-      "sha256": "660aba9df557e22b0dda1612e25828a40d36c48ff4e694d0eb7e8cfd70a7759e",
-      "size": 1117,
+      "sha256": "3b447782e8befd167f3f9fe6aa2326fa6810ddbfbacf4e75f7decec8f3f56f17",
+      "size": 1303,
       "dimension": "shared",
       "dependencies": [
         "core/settings/definitions/int_setting_definition.gd.uid",
@@ -7827,8 +7920,8 @@
       ]
     },
     "core/settings/settings_service.gd": {
-      "sha256": "c7e5fa31cd9beae20b9775cd13f15e93b63ec2918182da04afcfc7f3efc9ad67",
-      "size": 9650,
+      "sha256": "2190c23a96c8a52850c27bc5556fd7a42e3437f2140d7b15e037dfe6c91b47be",
+      "size": 10395,
       "dimension": "shared",
       "dependencies": [
         "core/diagnostics/nucleus_log.gd",
@@ -11353,6 +11446,66 @@
         "modules/terrain/terrain_texture_layer.gd"
       ]
     },
+    "modules/testing/capture_runner.gd": {
+      "sha256": "fb90a93880abc8ea8d5bbb78aba89fe3796352f95444195815ff048bca61a8fe",
+      "size": 5512,
+      "dimension": "shared",
+      "dependencies": [
+        "core/window/nucleus_window.gd",
+        "modules/testing/capture_runner.gd.uid"
+      ]
+    },
+    "modules/testing/capture_runner.gd.uid": {
+      "sha256": "c3368aedc23b7b5a2a199ba7482183eff2f0d99576c8e10a55c2c35636bf5034",
+      "size": 20,
+      "dimension": "shared",
+      "dependencies": [
+        "modules/testing/capture_runner.gd"
+      ]
+    },
+    "modules/testing/test_case.gd": {
+      "sha256": "3c92d45f73340842d90736a8b3a5cdaeae7f063276e47b450e9608742c84bce8",
+      "size": 2966,
+      "dimension": "shared",
+      "dependencies": [
+        "modules/testing/test_case.gd.uid",
+        "modules/testing/test_runner.gd"
+      ]
+    },
+    "modules/testing/test_case.gd.uid": {
+      "sha256": "e7f7ad9b28775c421fc6d64996bb46dab9d996171fc6873133a69ce2a8ad8527",
+      "size": 19,
+      "dimension": "shared",
+      "dependencies": [
+        "modules/testing/test_case.gd"
+      ]
+    },
+    "modules/testing/test_runner.gd": {
+      "sha256": "abac767d03ad68e9420b29c076d177975e319214bdd4411ef7fc964a65e53a26",
+      "size": 7222,
+      "dimension": "shared",
+      "dependencies": [
+        "modules/testing/test_case.gd",
+        "modules/testing/test_runner.gd.uid",
+        "modules/testing/test_runner.tscn"
+      ]
+    },
+    "modules/testing/test_runner.gd.uid": {
+      "sha256": "5d08380171706bded168e400683d85098e7ab925e3203777ce3248b108a10ddb",
+      "size": 20,
+      "dimension": "shared",
+      "dependencies": [
+        "modules/testing/test_runner.gd"
+      ]
+    },
+    "modules/testing/test_runner.tscn": {
+      "sha256": "1ebe68b86f4db6a6c028613355a1481ce5b55a740c7d789d3849baa0762b00b3",
+      "size": 180,
+      "dimension": "shared",
+      "dependencies": [
+        "modules/testing/test_runner.gd"
+      ]
+    },
     "modules/world_state/node_state_adapter.gd": {
       "sha256": "6d904290c39b284139949dd7d8b6ec20f8bca710089eb0a465f64068b138d79c",
       "size": 1825,
@@ -11962,6 +12115,8 @@
       "components/ui/accessibility/ui_accessibility_metadata.gd.uid",
       "components/ui/controls/ui_option_stepper.gd",
       "components/ui/controls/ui_option_stepper.gd.uid",
+      "components/ui/controls/ui_setting_row.gd",
+      "components/ui/controls/ui_setting_row.gd.uid",
       "components/ui/controls/ui_setting_stepper.gd",
       "components/ui/controls/ui_setting_stepper.gd.uid",
       "components/ui/data/ui_animated_value.gd",
@@ -11991,8 +12146,14 @@
       "components/ui/feedback/ui_visual_state_profile.gd.uid",
       "components/ui/focus/ui_focus_scope.gd",
       "components/ui/focus/ui_focus_scope.gd.uid",
+      "components/ui/focus/ui_hover_focus.gd",
+      "components/ui/focus/ui_hover_focus.gd.uid",
       "components/ui/gameplay/action_button_binding.gd",
       "components/ui/gameplay/action_button_binding.gd.uid",
+      "components/ui/input/gamepad_pause.gd",
+      "components/ui/input/gamepad_pause.gd.uid",
+      "components/ui/input/pointer_visibility.gd",
+      "components/ui/input/pointer_visibility.gd.uid",
       "components/ui/input/ui_input_glyph.gd",
       "components/ui/input/ui_input_glyph.gd.uid",
       "components/ui/input/ui_input_glyph_binding.gd",
@@ -12072,6 +12233,8 @@
       "components/ui/toast/ui_toast_host.tscn",
       "components/ui/toast/ui_toast_request.gd",
       "components/ui/toast/ui_toast_request.gd.uid",
+      "components/ui/tooltip/ui_focus_tip.gd",
+      "components/ui/tooltip/ui_focus_tip.gd.uid",
       "components/ui/tooltip/ui_tooltip_binding.gd",
       "components/ui/tooltip/ui_tooltip_binding.gd.uid",
       "components/ui/touch/touch_action_button.gd",
@@ -12839,6 +13002,13 @@
       "modules/terrain/terrain_streamer_3d.gd.uid",
       "modules/terrain/terrain_texture_layer.gd",
       "modules/terrain/terrain_texture_layer.gd.uid",
+      "modules/testing/capture_runner.gd",
+      "modules/testing/capture_runner.gd.uid",
+      "modules/testing/test_case.gd",
+      "modules/testing/test_case.gd.uid",
+      "modules/testing/test_runner.gd",
+      "modules/testing/test_runner.gd.uid",
+      "modules/testing/test_runner.tscn",
       "modules/world_state/node_state_adapter.gd",
       "modules/world_state/node_state_adapter.gd.uid",
       "modules/world_state/property_state_adapter.gd",
@@ -13152,6 +13322,8 @@
       "components/ui/accessibility/ui_accessibility_metadata.gd.uid",
       "components/ui/controls/ui_option_stepper.gd",
       "components/ui/controls/ui_option_stepper.gd.uid",
+      "components/ui/controls/ui_setting_row.gd",
+      "components/ui/controls/ui_setting_row.gd.uid",
       "components/ui/controls/ui_setting_stepper.gd",
       "components/ui/controls/ui_setting_stepper.gd.uid",
       "components/ui/data/ui_animated_value.gd",
@@ -13181,8 +13353,14 @@
       "components/ui/feedback/ui_visual_state_profile.gd.uid",
       "components/ui/focus/ui_focus_scope.gd",
       "components/ui/focus/ui_focus_scope.gd.uid",
+      "components/ui/focus/ui_hover_focus.gd",
+      "components/ui/focus/ui_hover_focus.gd.uid",
       "components/ui/gameplay/action_button_binding.gd",
       "components/ui/gameplay/action_button_binding.gd.uid",
+      "components/ui/input/gamepad_pause.gd",
+      "components/ui/input/gamepad_pause.gd.uid",
+      "components/ui/input/pointer_visibility.gd",
+      "components/ui/input/pointer_visibility.gd.uid",
       "components/ui/input/ui_input_glyph.gd",
       "components/ui/input/ui_input_glyph.gd.uid",
       "components/ui/input/ui_input_glyph_binding.gd",
@@ -13258,6 +13436,8 @@
       "components/ui/toast/ui_toast_host.tscn",
       "components/ui/toast/ui_toast_request.gd",
       "components/ui/toast/ui_toast_request.gd.uid",
+      "components/ui/tooltip/ui_focus_tip.gd",
+      "components/ui/tooltip/ui_focus_tip.gd.uid",
       "components/ui/tooltip/ui_tooltip_binding.gd",
       "components/ui/tooltip/ui_tooltip_binding.gd.uid",
       "components/ui/touch/touch_action_button.gd",
@@ -13848,6 +14028,13 @@
       "modules/platform_services/platform_service.tscn",
       "modules/platform_services/platform_user.gd",
       "modules/platform_services/platform_user.gd.uid",
+      "modules/testing/capture_runner.gd",
+      "modules/testing/capture_runner.gd.uid",
+      "modules/testing/test_case.gd",
+      "modules/testing/test_case.gd.uid",
+      "modules/testing/test_runner.gd",
+      "modules/testing/test_runner.gd.uid",
+      "modules/testing/test_runner.tscn",
       "modules/world_state/node_state_adapter.gd",
       "modules/world_state/node_state_adapter.gd.uid",
       "modules/world_state/property_state_adapter.gd",
@@ -14192,6 +14379,8 @@
       "components/ui/accessibility/ui_accessibility_metadata.gd.uid",
       "components/ui/controls/ui_option_stepper.gd",
       "components/ui/controls/ui_option_stepper.gd.uid",
+      "components/ui/controls/ui_setting_row.gd",
+      "components/ui/controls/ui_setting_row.gd.uid",
       "components/ui/controls/ui_setting_stepper.gd",
       "components/ui/controls/ui_setting_stepper.gd.uid",
       "components/ui/data/ui_animated_value.gd",
@@ -14221,8 +14410,14 @@
       "components/ui/feedback/ui_visual_state_profile.gd.uid",
       "components/ui/focus/ui_focus_scope.gd",
       "components/ui/focus/ui_focus_scope.gd.uid",
+      "components/ui/focus/ui_hover_focus.gd",
+      "components/ui/focus/ui_hover_focus.gd.uid",
       "components/ui/gameplay/action_button_binding.gd",
       "components/ui/gameplay/action_button_binding.gd.uid",
+      "components/ui/input/gamepad_pause.gd",
+      "components/ui/input/gamepad_pause.gd.uid",
+      "components/ui/input/pointer_visibility.gd",
+      "components/ui/input/pointer_visibility.gd.uid",
       "components/ui/input/ui_input_glyph.gd",
       "components/ui/input/ui_input_glyph.gd.uid",
       "components/ui/input/ui_input_glyph_binding.gd",
@@ -14302,6 +14497,8 @@
       "components/ui/toast/ui_toast_host.tscn",
       "components/ui/toast/ui_toast_request.gd",
       "components/ui/toast/ui_toast_request.gd.uid",
+      "components/ui/tooltip/ui_focus_tip.gd",
+      "components/ui/tooltip/ui_focus_tip.gd.uid",
       "components/ui/tooltip/ui_tooltip_binding.gd",
       "components/ui/tooltip/ui_tooltip_binding.gd.uid",
       "components/ui/touch/touch_action_button.gd",
@@ -15037,6 +15234,13 @@
       "modules/terrain/terrain_streamer_3d.gd.uid",
       "modules/terrain/terrain_texture_layer.gd",
       "modules/terrain/terrain_texture_layer.gd.uid",
+      "modules/testing/capture_runner.gd",
+      "modules/testing/capture_runner.gd.uid",
+      "modules/testing/test_case.gd",
+      "modules/testing/test_case.gd.uid",
+      "modules/testing/test_runner.gd",
+      "modules/testing/test_runner.gd.uid",
+      "modules/testing/test_runner.tscn",
       "modules/world_state/node_state_adapter.gd",
       "modules/world_state/node_state_adapter.gd.uid",
       "modules/world_state/property_state_adapter.gd",

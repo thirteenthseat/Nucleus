@@ -90,7 +90,8 @@
       "docs/components/ui_and_accessibility.md"
     ],
     "addons/nucleus/components/ui/focus": [
-      "docs/components/ui_and_accessibility.md"
+      "docs/components/ui_and_accessibility.md",
+      "docs/components/menus_and_local_play.md"
     ],
     "addons/nucleus/components/ui/gameplay": [
       "docs/components/ui_and_accessibility.md"
@@ -134,7 +135,8 @@
       "docs/components/ui_and_accessibility.md"
     ],
     "addons/nucleus/components/ui/tooltip": [
-      "docs/components/ui_and_accessibility.md"
+      "docs/components/ui_and_accessibility.md",
+      "docs/components/menus_and_local_play.md"
     ],
     "addons/nucleus/components/ui/touch": [
       "docs/modules/mobile.md"
@@ -311,6 +313,9 @@
     ],
     "addons/nucleus/components/ui/display": [
       "docs/components/menus_and_local_play.md"
+    ],
+    "addons/nucleus/modules/testing": [
+      "docs/modules/testing.md"
     ]
   }
 }

@@ -42,7 +42,7 @@ Examples: [agents/core.md](agents/core.md)
 | Respect reduced motion and accessibility options · Movimiento reducido y accesibilidad | `NucleusMotionPolicy`, `NucleusUIAccessibilityPolicy`, `NucleusUIAccessibilityMetadata` | `core/accessibility` | Accessibility presentation and gameplay assistance |
 | Diagnose errors and log important operations · Registrar errores y operaciones importantes | `NucleusLog`, `NucleusFileLogger` | `core/diagnostics` | Relevant failure messages and privacy |
 | Format large numbers or bound integer arithmetic · Formatear números grandes y aritmética con límites | `NucleusNumberFormatter`, `NucleusBoundedIntMath` | `core/utils/format` | Displayed units, numeric limits and economy policy |
-| Add the game's own preferences to the settings · Menú de opciones y preferencias propias | `NucleusSettingsCatalog`, `NucleusBoolSettingDefinition`, `NucleusFloatSettingDefinition`, `NucleusUISettingStepper`, `NucleusRangeSettingBinding` | `core/settings/catalog` | Which preferences exist, their defaults and their screen |
+| Add the game's own preferences to the settings · Menú de opciones y preferencias propias | `NucleusSettingsCatalog`, `NucleusBoolSettingDefinition`, `NucleusFloatSettingDefinition`, `NucleusUISettingRow`, `NucleusUISettingStepper`, `NucleusRangeSettingBinding` | `core/settings/catalog` | Which preferences exist, their defaults and their screen |
 | Press-to-join lobby and pause when a gamepad disconnects · Sala para unirse pulsando y aviso de mando desconectado | `NucleusLocalLobby`, `NucleusLocalSeatGuard` | `core/input/local` | Characters, teams, rules and the message shown |
 | Import gettext translations and extract source templates from scenes and message Resources · Extraer textos e importar traducciones gettext | `NucleusTranslationTemplates`, `NucleusLocalizationProjectTools` | `modules/localization` | Translation content, source scope, fonts, language review and runtime arguments |
 | Vibration, cursor and gamepad detection · Vibración, cursor y detección de mandos | `NucleusHaptics`, `NucleusCursor`, `NucleusGamepad` | `core/input` | When it vibrates and cursor art |
@@ -93,7 +93,7 @@ Examples: [agents/ui.md](agents/ui.md)
 | Responsive HUD and safe area · Interfaz que se adapta a la pantalla y zona segura | `NucleusUISafeArea`, `NucleusUIBreakpoints`, `NucleusUIResponsiveVisibility` | `components/ui/layout` | Breakpoints, art and hierarchy |
 | Inventory slots, health bars and data-bound widgets · Barra de vida y controles unidos a datos | `NucleusUIValuePoolProgressBinding`, `NucleusUIAnimatedValue` | `components/ui/data` | Inventory or combat semantics |
 | World-space NPC nameplates and health bars · Nombres y barras de vida sobre personajes 3D | `NucleusUIWorldAnchor3D` | `components/ui/presentation` | Label design, visibility authorization |
-| Toasts, prompts and tooltips · Avisos, notificaciones y ayudas emergentes | `NucleusUIToastHost`, `NucleusUIToastRequest`, `NucleusUITooltipBinding` | `components/ui/toast` | Wording, timing and priority |
+| Toasts, prompts and tooltips · Avisos, notificaciones y ayudas emergentes | `NucleusUIToastHost`, `NucleusUIToastRequest`, `NucleusUITooltipBinding`, `NucleusUIFocusTip` | `components/ui/toast` | Wording, timing and priority |
 | Screen flashes, fades and reduced-motion variants · Destellos, fundidos y efectos de pantalla | `NucleusUIScreenEffects`, `NucleusScreenShaderStack` | `components/ui/effects` | Effects art and intensity |
 | Large scrolling equipment or item lists · Listas muy largas sin ir lento | `NucleusUIVirtualList` | `components/ui/virtualization` | List content and item selection rules |
 | Touch screen controls · Controles táctiles en pantalla | `NucleusVirtualStick`, `NucleusTouchActionButton`, `NucleusTouchLookArea` | `components/ui/touch` | Touch layout, gestures and ergonomics |
@@ -107,6 +107,7 @@ Examples: [agents/ui.md](agents/ui.md)
 | Animate controls: appear, slide, pulse · Animar controles de la interfaz | `NucleusUIMotion`, `NucleusUIMotionProfile`, `NucleusUITransitionProfile` | `components/ui/motion` | Which controls move and the art direction |
 | Hold a button to confirm · Mantener pulsado para confirmar | `NucleusUIHoldToConfirm` | `components/ui/interaction` | What is confirmed and its art |
 | Ability buttons that show cost and cooldown · Botones de habilidad con coste y enfriamiento | `NucleusActionButtonBinding` | `components/ui/gameplay` | Button art, order and which abilities |
+| Mouse and gamepad together in one menu · Ratón y mando a la vez en los menús | `NucleusPointerVisibility`, `NucleusUIHoverFocus`, `NucleusGamepadPause` | `components/ui/input` | The notice shown when the pad is lost |
 
 ## World
 
@@ -162,3 +163,4 @@ Examples: [agents/modules.md](agents/modules.md)
 | Capture stable world flags and state · Recordar cómo quedó el mundo | `NucleusWorldStateService`, `NucleusPropertyStateAdapter`, `NucleusWorldEntity` | `modules/world_state` | What the world must remember |
 | Break meshes into pieces · Romper objetos en pedazos | `NucleusDestructibleMesh3D`, `NucleusFractureProfile3D` | `modules/destruction` | When it breaks, debris budget and sound |
 | Phone permissions and orientation · Permisos y orientación en el móvil | `NucleusMobileOrientationPolicy`, `NucleusMobilePermissions` | `modules/mobile` | Which permissions and why |
+| Test a game and take its pictures · Probar el juego y hacer capturas | `NucleusTestCase`, `NucleusTestRunner`, `NucleusCaptureRunner` | `modules/testing` | What is tested and how each shot is prepared |

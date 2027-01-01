@@ -124,6 +124,9 @@ jobs:
           python3 scripts/ci/run_godot_checked.py "${{ steps.godot.outputs.bin }}" \
             --headless --path . res://tests/smoke/agent_examples_smoke.tscn
 
+      - name: Run the test runner and the tools that games use
+        run: python3 scripts/ci/check_game_test_runner.py "${{ steps.godot.outputs.bin }}"
+
       - name: Run sustained bullet hell composition
         run: |
           python3 scripts/ci/run_godot_checked.py "${{ steps.godot.outputs.bin }}" \

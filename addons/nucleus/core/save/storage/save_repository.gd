@@ -125,7 +125,8 @@ func list_slots() -> PackedStringArray:
 		return slots
 
 	for directory_name: String in directory.get_directories():
-		if not directory_name.is_empty():
+		# A slot id has no dots: those folders are saves that were set aside.
+		if not directory_name.is_empty() and not directory_name.contains("."):
 			slots.append(directory_name)
 
 	slots.sort()

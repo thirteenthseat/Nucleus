@@ -1,0 +1,74 @@
+extends NucleusTestCase
+## Saves without ceremony, and never over the progress of the player.
+
+
+func test_a_slot_that_does_not_exist_gives_the_fallback() -> void:
+	check(not NucleusSave.has_slot("line"), "Nothing yet")
+	equal(NucleusSave.load_data("line", {"nights": 0}), {"nights": 0}, "The fallback")
+	equal(NucleusSave.load_data("line"), {}, "Empty without one")
+
+
+func test_it_gives_back_what_was_saved() -> void:
+	var fallback: Dictionary = {"finds": []}
+	NucleusSave.load_data("line", fallback)["finds"].append(1)
+	equal(fallback, {"finds": []}, "The fallback is not shared")
+	NucleusSave.save_manual("line", {"nights": 3, "met": [&"ann"]})
+	check(NucleusSave.has_slot("Line"), "The id is normalised")
+	equal(NucleusSave.load_data("line"), {"nights": 3, "met": [&"ann"]}, "The same data")
+
+
+func test_an_unreadable_save_is_kept_aside() -> void:
+	var saved: NucleusSaveResult = NucleusSave.save_manual("line", {"nights": 3})
+	FileAccess.open(saved.path, FileAccess.WRITE).store_string("broken")
+	var told: Array = []
+	var listen := func(slot: String, path: String) -> void: told.append_array([slot, path])
+	NucleusSave.slot_set_aside.connect(listen)
+	equal(NucleusSave.load_data("line", {"nights": 0}), {"nights": 0}, "It begins again")
+	NucleusSave.slot_set_aside.disconnect(listen)
+	equal(told.size(), 2, "The game can tell the player")
+	check(not NucleusSave.has_slot("line"), "The slot is free")
+	check(NucleusSave.list_slots().is_empty(), "And what was kept is not a slot")
+	var kept: String = String(told[1]).path_join(saved.path.get_file())
+	equal(FileAccess.get_file_as_string(kept), "broken", "Not a byte is lost")
+	NucleusSave.save_manual("line", {"nights": 1})
+	check(FileAccess.file_exists(kept), "Saving again does not touch it")
+
+
+func test_a_backup_is_used_before_giving_up() -> void:
+	NucleusSave.save_manual("line", {"nights": 1})
+	var saved: NucleusSaveResult = NucleusSave.save_manual("line", {"nights": 2})
+	FileAccess.open(saved.path, FileAccess.WRITE).store_string("broken")
+	equal(NucleusSave.load_data("line"), {"nights": 1}, "The one before")
+
+
+func test_a_rehearsal_does_not_touch_the_player() -> void:
+	NucleusSave.end_rehearsal()
+	var real: String = NucleusSave.profile.base_directory
+	var before_it: PackedStringArray = NucleusSave.list_slots()
+	equal(NucleusSave.begin_rehearsal(), OK, "It begins")
+	equal(NucleusSave.begin_rehearsal(), ERR_ALREADY_IN_USE, "Only once")
+	check(NucleusSave.profile.base_directory != real, "Somewhere else")
+	var saved: NucleusSaveResult = NucleusSave.save_manual("rehearsed", {"nights": 1})
+	check(saved.succeeded() and FileAccess.file_exists(saved.path), "It saves")
+	NucleusSave.end_rehearsal()
+	equal(NucleusSave.profile.base_directory, real, "And goes back")
+	equal(NucleusSave.list_slots(), before_it, "The slots of the player are the same")
+	check(not FileAccess.file_exists(saved.path), "What was rehearsed is gone")
+	NucleusSave.begin_rehearsal()
+
+
+func test_a_rehearsal_gives_back_the_preferences() -> void:
+	NucleusSettings.end_rehearsal()
+	var id: StringName = NucleusSettingIds.AUDIO_MUSIC_VOLUME
+	var real: float = NucleusSettings.get_float(id)
+	var written: String = FileAccess.get_file_as_string(NucleusSettings.settings_file_path)
+	NucleusSettings.begin_rehearsal()
+	NucleusSettings.set_value(id, 0.15)
+	equal(NucleusSettings.save_now(), OK, "Saving does nothing")
+	equal(
+		FileAccess.get_file_as_string(NucleusSettings.settings_file_path), written, "The same file"
+	)
+	NucleusSettings.end_rehearsal()
+	near(NucleusSettings.get_float(id), real, "The volume of the player")
+	check(not NucleusSettings.is_dirty(), "With nothing left to write")
+	NucleusSettings.begin_rehearsal()

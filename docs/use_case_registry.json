@@ -103,7 +103,7 @@
         "NucleusAutosavePolicy"
       ],
       "need_es": "Guardar y cargar la partida",
-      "words": "save load game progress autosave slot persistence guardar cargar progreso autoguardado ranura"
+      "words": "save load game progress autosave slot persistence guardar cargar progreso autoguardado ranura load_data corrupt damaged danada"
     },
     {
       "domain": "Core",
@@ -519,7 +519,8 @@
       "classes": [
         "NucleusUIToastHost",
         "NucleusUIToastRequest",
-        "NucleusUITooltipBinding"
+        "NucleusUITooltipBinding",
+        "NucleusUIFocusTip"
       ],
       "need_es": "Avisos, notificaciones y ayudas emergentes",
       "words": "toast notification popup message tooltip aviso mensaje notificación"
@@ -1088,6 +1089,7 @@
         "NucleusSettingsCatalog",
         "NucleusBoolSettingDefinition",
         "NucleusFloatSettingDefinition",
+        "NucleusUISettingRow",
         "NucleusUISettingStepper",
         "NucleusRangeSettingBinding"
       ],
@@ -1430,6 +1432,34 @@
       ],
       "need_es": "Botones de habilidad con coste y enfriamiento",
       "words": "hotbar skill button ability bar icon barra habilidades"
+    },
+    {
+      "domain": "UI",
+      "need": "Mouse and gamepad together in one menu",
+      "nucleus_role": "Hide the pointer with a pad, give the focus to what the mouse passes over and pause when the pad is lost",
+      "guide": "docs/components/menus_and_local_play.md",
+      "game_owns": "The notice shown when the pad is lost",
+      "classes": [
+        "NucleusPointerVisibility",
+        "NucleusUIHoverFocus",
+        "NucleusGamepadPause"
+      ],
+      "need_es": "Ratón y mando a la vez en los menús",
+      "words": "pointer cursor hide hover focus disconnect battery pause puntero ocultar desconectar pausa mando raton"
+    },
+    {
+      "domain": "Optional modules",
+      "need": "Test a game and take its pictures",
+      "nucleus_role": "Run test cases with the real Autoloads and capture the same shots each time",
+      "guide": "docs/modules/testing.md",
+      "game_owns": "What is tested and how each shot is prepared",
+      "classes": [
+        "NucleusTestCase",
+        "NucleusTestRunner",
+        "NucleusCaptureRunner"
+      ],
+      "need_es": "Probar el juego y hacer capturas",
+      "words": "test unit integration suite runner screenshot capture contact sheet pruebas capturas"
     }
   ]
 }

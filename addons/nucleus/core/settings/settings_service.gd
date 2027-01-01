@@ -31,6 +31,9 @@ var _repository: NucleusConfigSettingsRepository
 var _save_timer: Timer
 var _initialized: bool = false
 var _dirty: bool = false
+## The values of the player during a rehearsal.
+var _kept_values: Dictionary[StringName, Variant] = {}
+var _rehearsing: bool = false
 
 
 func _enter_tree() -> void:
@@ -220,9 +223,36 @@ func reset_all() -> void:
 	settings_reset.emit(&"")
 
 
+## From here nothing is written: tests, captures and demos do not change the preferences of the
+## player. [method end_rehearsal] gives back the values that there were.
+func begin_rehearsal() -> void:
+	if _rehearsing or not _initialized:
+		return
+
+	save_now()
+	_rehearsing = true
+	_kept_values = _values.duplicate(true)
+
+
+func end_rehearsal() -> void:
+	if not _rehearsing:
+		return
+
+	for setting_id: StringName in _kept_values:
+		set_value(setting_id, _kept_values[setting_id], false)
+
+	_rehearsing = false
+	_dirty = false
+	_save_timer.stop()
+
+
+func is_rehearsing() -> bool:
+	return _rehearsing
+
+
 ## Writes dirty settings immediately.
 func save_now() -> Error:
-	if not _initialized or not _dirty:
+	if not _initialized or not _dirty or _rehearsing:
 		return OK
 
 	var error: Error = _repository.save_settings(

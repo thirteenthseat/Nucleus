@@ -21,7 +21,8 @@ marketing stills
 trailer title-card/source frames
 ```
 
-This is a still-image utility, not a video recorder.
+This is a still-image utility, not a video recorder. To take the same pictures of a game after each
+change, use the [capture runner](../modules/testing.md#pictures).
 
 ## Default screenshot directory
 

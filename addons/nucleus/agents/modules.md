@@ -103,3 +103,32 @@ func open_chest() -> void:
 ```
 
 To draw without repeats, `NucleusShuffleBag` is enough.
+
+## Tests of the game
+
+A file called `*_test.gd`. The saves and the preferences of the player are not touched.
+
+```gdscript
+extends NucleusTestCase
+
+
+func test_the_progress_comes_back() -> void:
+	NucleusSave.save_manual("slot_1", {"level": 2})
+	equal(NucleusSave.load_data("slot_1"), {"level": 2}, "The same level")
+
+
+func test_a_button_answers() -> void:
+	var button := Button.new()
+	add(button)
+	button.grab_focus()
+	var presses: Array = []
+	button.pressed.connect(func() -> void: presses.append(1))
+	press(&"ui_accept")
+	check(await until(func() -> bool: return presses.size() == 1), "It hears the action")
+```
+
+```bash
+godot --headless --path . res://addons/nucleus/modules/testing/test_runner.tscn -- --folder=res://tests
+```
+
+For pictures, `NucleusCaptureRunner`: a `shot_*` method for each one, in a scene with a window.

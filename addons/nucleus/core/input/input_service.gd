@@ -10,6 +10,8 @@ signal gamepad_connected(device_id: int, device_name: String)
 signal gamepad_disconnected(device_id: int, device_name: String)
 signal action_binding_changed(action: StringName)
 signal bindings_reset(action: StringName)
+## The player went from pointing with the mouse to keys, a pad or touch, or back.
+signal pointing_changed(is_pointing: bool)
 
 const LOG_CONTEXT: StringName = &"Input"
 const MOUSE_MOTION_ACTIVITY_THRESHOLD: float = 2.0
@@ -29,6 +31,8 @@ const SYSTEM_KEYS: Array[Key] = [
 var allow_ui_action_rebinding: bool = false
 
 var active_source: int = NucleusInputTypes.Source.KEYBOARD_MOUSE
+## Whether the mouse was the last thing used. The keyboard shares its source, not its pointer.
+var is_pointing: bool = false
 var active_gamepad_id: int = -1
 var active_gamepad_family: int = NucleusInputTypes.GamepadFamily.GENERIC
 
@@ -82,6 +86,14 @@ func observe(event: InputEvent) -> void:
 		_set_active_gamepad(event.device)
 
 	_set_active_source(detected_source)
+
+	var points: bool = (
+		event is InputEventMouse and detected_source == NucleusInputTypes.Source.KEYBOARD_MOUSE
+	)
+
+	if points != is_pointing:
+		is_pointing = points
+		pointing_changed.emit(is_pointing)
 
 
 ## Returns whether persisted bindings have been applied.

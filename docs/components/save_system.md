@@ -13,6 +13,23 @@ Use `NucleusSave.save_manual(slot_id, payload, metadata)` when a game already ow
 a plain `Dictionary` payload. Use a `NucleusSaveSession` when the player, inventory,
 world or other independent systems need capture/restore callbacks.
 
+### The short way
+
+```gdscript
+var data: Dictionary = NucleusSave.load_data("slot_1", {"level": 1})
+NucleusSave.save_manual("slot_1", data)
+```
+
+`load_data()` gives the newest save or a copy of the fallback. If everything in the slot is damaged,
+comes from a newer version of the game or cannot be migrated, its folder is renamed to
+`<slot>.aside_<time>`, `slot_set_aside` is emitted and the game begins again: nothing is deleted and
+the next save does not write over it. Problems that may pass, such as a missing key or a file that
+cannot be opened, leave the slot where it is and emit `load_failed`: do not save over that slot
+until it loads. `has_slot()` tells whether to offer Continue.
+
+`begin_rehearsal()` sends every save to a temporary folder until `end_rehearsal()`, for tests and
+captures. `NucleusSettings` has the same pair for the preferences.
+
 ## Default directory and configuration
 
 The effective root is `NucleusSave.profile.base_directory` **after** the

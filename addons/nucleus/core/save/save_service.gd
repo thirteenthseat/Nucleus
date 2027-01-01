@@ -10,14 +10,24 @@ signal save_failed(result: NucleusSaveResult)
 signal load_completed(result: NucleusSaveResult)
 signal load_failed(result: NucleusSaveResult)
 signal slot_deleted(slot_id: String)
+## [method load_data] could not read a slot and kept its files in `path`, out of the way.
+signal slot_set_aside(slot_id: String, path: String)
 
 const LOG_CONTEXT: StringName = &"Save"
+## Reading failed but the save may be fine: another program has it, or there is no password.
+const TRANSIENT_ERRORS: Array[Error] = [
+	ERR_UNCONFIGURED, ERR_FILE_NOT_FOUND, ERR_FILE_CANT_OPEN, ERR_FILE_CANT_READ,
+	ERR_FILE_NO_PERMISSION, ERR_FILE_ALREADY_IN_USE, ERR_CANT_OPEN,
+]
 
 @export var profile: NucleusSaveProfile
 
 var _security := NucleusSaveSecurity.new()
 var _repository: NucleusSaveRepository
 var _initialized: bool = false
+## The temporary folder of a rehearsal. It deletes itself when it is released.
+var _rehearsal: DirAccess
+var _real_directory: String = ""
 
 
 func _ready() -> void:
@@ -188,6 +198,59 @@ func load_latest(
 	return _finish_load(selected, rewrite_if_migrated)
 
 
+func has_slot(slot_id: String) -> bool:
+	return NucleusSavePaths.sanitize_slot_id(slot_id) in list_slots()
+
+
+## What the newest save of a slot kept, or `fallback` if there is none. When nothing in the slot can
+## be read, its files are set aside, never deleted, so that the next save does not overwrite them.
+func load_data(slot_id: String, fallback: Dictionary = {}) -> Dictionary:
+	if not has_slot(slot_id):
+		return fallback.duplicate(true)
+
+	var result: NucleusSaveResult = load_latest(slot_id)
+
+	if result.succeeded():
+		return result.document.payload
+
+	if result.error not in TRANSIENT_ERRORS:
+		_set_aside(slot_id)
+
+	return fallback.duplicate(true)
+
+
+## From here saves go to an empty temporary folder: tests, captures and demos do not touch the
+## progress of the player. [method end_rehearsal] goes back and deletes what was saved meanwhile.
+func begin_rehearsal() -> Error:
+	if not _initialized:
+		return ERR_UNCONFIGURED
+
+	if is_rehearsing():
+		return ERR_ALREADY_IN_USE
+
+	_rehearsal = DirAccess.create_temp("nucleus_rehearsal")
+
+	if _rehearsal == null:
+		return DirAccess.get_open_error()
+
+	_real_directory = profile.base_directory
+	profile.base_directory = _rehearsal.get_current_dir()
+
+	return OK
+
+
+func end_rehearsal() -> void:
+	if not is_rehearsing():
+		return
+
+	profile.base_directory = _real_directory
+	_rehearsal = null
+
+
+func is_rehearsing() -> bool:
+	return _rehearsal != null
+
+
 func list_slots() -> PackedStringArray:
 	if not _initialized:
 		return PackedStringArray()
@@ -219,6 +282,23 @@ func delete_slot(slot_id: String) -> Error:
 		slot_deleted.emit(normalized_slot)
 
 	return error
+
+
+func _set_aside(slot_id: String) -> void:
+	var normalized_slot: String = NucleusSavePaths.sanitize_slot_id(slot_id)
+	var path: String = NucleusSavePaths.slot_directory(profile.base_directory, normalized_slot)
+	# The dot keeps it out of the slots.
+	var kept: String = "%s.aside_%d" % [path, int(Time.get_unix_time_from_system() * 1000.0)]
+	var error: Error = DirAccess.rename_absolute(path, kept)
+
+	if error != OK:
+		NucleusLog.error(
+			"Could not set aside an unreadable save: %s" % error_string(error), LOG_CONTEXT
+		)
+		return
+
+	NucleusLog.warning("A save that cannot be read was kept in %s" % kept, LOG_CONTEXT)
+	slot_set_aside.emit(normalized_slot, kept)
 
 
 func _save(
