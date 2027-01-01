@@ -6,6 +6,8 @@ extends Control
 ## Use [NucleusUIPageController] for sibling tabs that replace each other instead.
 
 signal screen_changed(screen: NucleusUIScreen)
+## The first screen asked to go back: there is nothing below, so the owner decides.
+signal exit_requested
 
 var _screens: Array[NucleusUIScreen] = []
 
@@ -54,6 +56,11 @@ func current() -> NucleusUIScreen:
 	return null if _screens.is_empty() else _screens.back()
 
 
+func focus_default() -> void:
+	if not _screens.is_empty():
+		current().focus_default()
+
+
 func depth() -> int:
 	return _screens.size()
 
@@ -73,5 +80,5 @@ func _pop_to(wanted: int) -> bool:
 
 
 func _on_back_requested(screen: NucleusUIScreen) -> void:
-	if screen == current():
-		pop()
+	if screen == current() and not pop():
+		exit_requested.emit()

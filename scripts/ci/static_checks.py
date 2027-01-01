@@ -9,6 +9,7 @@ from collections import Counter
 from pathlib import Path
 
 from console_report import ConsoleReport, add_console_arguments
+from layer_checks import check_layers
 
 TEXT_SUFFIXES = {
 	".cfg",
@@ -280,6 +281,7 @@ def main() -> int:
 
 	errors.extend(check_uid_contract(repository_root))
 	errors.extend(check_test_contract(repository_root))
+	errors.extend(check_layers(repository_root))
 
 	gd_count = sum(path.suffix == ".gd" for path in files)
 	owned_count = sum(

@@ -1,6 +1,6 @@
 # Game Development Use Cases
 
-**107 game-development scenarios · five capability areas · one source of truth**
+**108 game-development scenarios · five capability areas · one source of truth**
 
 > [!TIP]
 > **Start with the feature you want.** Find its row, follow the existing
@@ -105,6 +105,7 @@
 | Hold a button to confirm | [Compose NucleusUIHoldToConfirm](../components/ui_and_accessibility.md) | What is confirmed and its art |
 | Ability buttons that show cost and cooldown | [Bind a button to a gameplay action](../components/gameplay_actions_attributes_status.md) | Button art, order and which abilities |
 | Mouse and gamepad together in one menu | [Hide the pointer with a pad, give the focus to what the mouse passes over and pause when the pad is lost](../components/menus_and_local_play.md) | The notice shown when the pad is lost |
+| Main menu, options and pause without a layout of their own | [Stack screens of one column and stop the game with an action](../components/menus_and_local_play.md) | Texts, theme and what each choice does |
 
 ## 🟨 World
 

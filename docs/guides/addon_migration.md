@@ -44,3 +44,44 @@ Python/POT preferences retain their editor metadata keys.
 
 Copy only the main addon folder for fresh installations. Dimensional profiles
 and main updates are described in [addon management](addon_management.md).
+
+## Genres out of the common part (0.43.0-dev.1)
+
+What belongs to a genre is now a module, and what joins several modules has its own place. Classes,
+methods, signals, properties and UIDs are the same; only folders change:
+
+| Previous path under `addons/nucleus/` | New path |
+| --- | --- |
+| `components/gameplay/combat/` | `modules/combat/` |
+| `components/gameplay/progression/` | `modules/progression/` |
+| `components/gameplay/turns/` | `modules/turns/` |
+| `components/gameplay/encounters/` | `modules/encounters/` |
+| `components/gameplay/encounters/encounter_reward.gd` | `modules/integrations/encounter_reward.gd` |
+| `components/gameplay/status/status_damage_ticker.gd` | `modules/combat/status_damage_ticker.gd` |
+| `components/gameplay/status/turn_status_binding.gd` | `modules/turns/turn_status_binding.gd` |
+| `components/world/biomes/` | `modules/integrations/biomes/` |
+| `components/world/poi/` | `modules/integrations/poi/` |
+| `modules/terrain/integration/biome_material_map_3d.gd` | `modules/integrations/biomes/` |
+| `modules/performance/adaptive_world_workload_binding.gd` | `modules/integrations/` |
+| `modules/development_tools/adapters/performance_commands.gd` | `modules/integrations/` |
+
+Code that uses class names needs nothing. A scene that keeps the `uid` of the script opens with a
+warning and is right after saving it. A scene or a `preload` with only the old path fails. Look for
+them before the update, from the folder of the game:
+
+```bash
+grep -rnE "gameplay/(combat|progression|turns|encounters)|world/(biomes|poi)" \
+  --include=*.tscn --include=*.tres --include=*.gd --exclude-dir=addons .
+```
+
+Classes that are only a contract are now `@abstract`: `NucleusActionEffect`,
+`NucleusActionRequirement`, `NucleusActionCost`, `NucleusActionContextProvider`,
+`NucleusMotionSource2D`, `NucleusPlanarMotionSource3D`, `NucleusSpawner`, `NucleusTargetFilter`,
+`NucleusTargetScorer`, `NucleusSurfaceSampler3D`, `NucleusSurfaceSource3D`,
+`NucleusCelestialSource3D`, `NucleusAIConsideration`, `NucleusAIContextProvider`,
+`NucleusPlatformProvider`, `NucleusWorldStateAdapter` and `NucleusMaterializationJob`. Extending
+them is the same, but the method that gives them sense has to be written, and `new()` or a node with
+the bare script no longer work.
+
+JSON saves that held a whole number could not be read back: they were reported as damaged. They load
+now, also those written before, unless they have decimals with more than fifteen digits.

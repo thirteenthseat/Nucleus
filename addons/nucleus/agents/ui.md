@@ -56,3 +56,33 @@ func open_options() -> void:
 
 The cancel action goes back and the focus returns where it was. For a panel that is not a full screen,
 `NucleusUIFocusScope`; for a question on top, `NucleusUIModalHost` and `NucleusUIDialog`.
+
+## Menu, options and pause from code
+
+```gdscript
+extends Node
+
+@export var layer: CanvasLayer
+
+var _pauses := NucleusUIScreenStack.new()
+var _pause := NucleusUIPause.new()
+
+
+func _ready() -> void:
+	layer.add_child(_pauses)
+	var first := NucleusUIListScreen.new("PAUSE")
+	first.add_choice("RESUME", _pause.resume)
+	first.add_choice("OPTIONS", _open_options)
+	_pauses.push(first)
+	_pause.screen = _pauses
+	add_child(_pause)
+
+
+func _open_options() -> void:
+	var options := NucleusUIListScreen.new("OPTIONS")
+	options.add_setting(&"audio/music_volume")
+	options.add_back("BACK")
+	_pauses.push(options)
+```
+
+It needs a `pause` action in the InputMap. `shade` darkens the game behind. Turn `enabled` off where there is nothing to stop.

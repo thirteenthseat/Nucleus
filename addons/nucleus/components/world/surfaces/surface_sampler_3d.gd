@@ -1,4 +1,5 @@
 @tool
+@abstract
 class_name NucleusSurfaceSampler3D
 extends Node3D
 ## Scene-owned extension point for analytical 3D surface queries.
@@ -53,9 +54,8 @@ func sample_into(
 	return true
 
 
-func _sample_surface_into(
+@abstract func _sample_surface_into(
 	_world_position: Vector3,
 	_out_sample: NucleusSurfaceSample3D,
 	_at_time: float,
-) -> bool:
-	return false
+) -> bool

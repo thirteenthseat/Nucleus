@@ -14,3 +14,8 @@ extends RefCounted
 
 
 @abstract func decode(data: PackedByteArray) -> Dictionary
+
+
+## Whether every value comes back exactly as it was. If not, what is signed is what will be read.
+func is_exact() -> bool:
+	return true

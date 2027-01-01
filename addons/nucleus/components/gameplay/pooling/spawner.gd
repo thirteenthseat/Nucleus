@@ -1,3 +1,4 @@
+@abstract
 class_name NucleusSpawner
 extends Node
 ## Base scene-owned spawner backed by NucleusObjectPool.
@@ -18,5 +19,4 @@ func can_spawn(count: int = 1) -> bool:
 	)
 
 
-func spawn(_context: Dictionary = {}) -> Node:
-	return null
+@abstract func spawn(_context: Dictionary = {}) -> Node

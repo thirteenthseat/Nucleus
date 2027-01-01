@@ -19,7 +19,8 @@
         "NucleusApp"
       ],
       "need_es": "Arrancar el juego, pausa y cierre de la aplicación",
-      "words": "quit exit focus lifecycle salir cerrar inicio"
+      "words": "quit exit focus lifecycle salir cerrar inicio",
+      "proven": true
     },
     {
       "domain": "Core",
@@ -32,7 +33,8 @@
         "NucleusSettingIds"
       ],
       "need_es": "Resolución, pantalla completa y opciones gráficas",
-      "words": "vsync window options fullscreen opciones ventana"
+      "words": "vsync window options fullscreen opciones ventana",
+      "proven": true
     },
     {
       "domain": "Core",
@@ -46,7 +48,8 @@
         "NucleusResetInputBindingsBinding"
       ],
       "need_es": "Cambiar los controles de teclado, ratón y mando",
-      "words": "remap keys reasignar teclas"
+      "words": "remap keys reasignar teclas",
+      "proven": true
     },
     {
       "domain": "Core",
@@ -60,7 +63,8 @@
         "NucleusLocalPlayerInput"
       ],
       "need_es": "Cooperativo local con varios mandos",
-      "words": "split screen couch multiplayer jugadores pantalla dividida"
+      "words": "split screen couch multiplayer jugadores pantalla dividida",
+      "proven": true
     },
     {
       "domain": "Core",
@@ -75,7 +79,8 @@
         "NucleusAudioOneShotPool"
       ],
       "need_es": "Reproducir sonidos y música",
-      "words": "sfx sound volume bus effect sonido efecto volumen canción"
+      "words": "sfx sound volume bus effect sonido efecto volumen canción",
+      "proven": true
     },
     {
       "domain": "Core",
@@ -88,7 +93,8 @@
         "NucleusSceneTransitionProfile"
       ],
       "need_es": "Cambiar de escena, nivel o menú, o reiniciar",
-      "words": "change scene level transition fade restart transición"
+      "words": "change scene level transition fade restart transición",
+      "proven": true
     },
     {
       "domain": "Core",
@@ -103,7 +109,8 @@
         "NucleusAutosavePolicy"
       ],
       "need_es": "Guardar y cargar la partida",
-      "words": "save load game progress autosave slot persistence guardar cargar progreso autoguardado ranura load_data corrupt damaged danada"
+      "words": "save load game progress autosave slot persistence guardar cargar progreso autoguardado ranura load_data corrupt damaged danada",
+      "proven": true
     },
     {
       "domain": "Core",
@@ -116,7 +123,8 @@
         "NucleusWorldRegion"
       ],
       "need_es": "Identificadores estables para objetos que se guardan",
-      "words": "persistent id uuid collected opened recogido abierto"
+      "words": "persistent id uuid collected opened recogido abierto",
+      "proven": false
     },
     {
       "domain": "Core",
@@ -131,7 +139,8 @@
         "NucleusWarmupSequence"
       ],
       "need_es": "Pantalla de carga y precarga de recursos",
-      "words": "loading screen preload async threaded precargar"
+      "words": "loading screen preload async threaded precargar",
+      "proven": true
     },
     {
       "domain": "Core",
@@ -146,7 +155,8 @@
         "NucleusLocaleOptionBinding"
       ],
       "need_es": "Traducir la interfaz y los textos",
-      "words": "language translate locale idioma traducción selector"
+      "words": "language translate locale idioma traducción selector",
+      "proven": true
     },
     {
       "domain": "Core",
@@ -160,7 +170,8 @@
         "NucleusUIAccessibilityMetadata"
       ],
       "need_es": "Movimiento reducido y accesibilidad",
-      "words": "reduced motion contrast scale accesible contraste screen reader lector pantalla"
+      "words": "reduced motion contrast scale accesible contraste screen reader lector pantalla",
+      "proven": true
     },
     {
       "domain": "Core",
@@ -173,7 +184,8 @@
         "NucleusFileLogger"
       ],
       "need_es": "Registrar errores y operaciones importantes",
-      "words": "debug print logging log depurar"
+      "words": "debug print logging log depurar",
+      "proven": true
     },
     {
       "domain": "Core",
@@ -186,7 +198,8 @@
         "NucleusBoundedIntMath"
       ],
       "need_es": "Formatear números grandes y aritmética con límites",
-      "words": "thousands abbreviate currency miles moneda"
+      "words": "thousands abbreviate currency miles moneda",
+      "proven": false
     },
     {
       "domain": "Gameplay",
@@ -199,7 +212,8 @@
         "NucleusRegenerator"
       ],
       "need_es": "Vida, resistencia, escudo o maná",
-      "words": "hp health bar stamina regeneration salud regenerar"
+      "words": "hp health bar stamina regeneration salud regenerar",
+      "proven": true
     },
     {
       "domain": "Gameplay",
@@ -215,7 +229,8 @@
         "NucleusDamageReceiver"
       ],
       "need_es": "Golpes, daño e invulnerabilidad",
-      "words": "damage hit collision enemy attack contact spikes golpear pinchos contacto trampa perder lose hurts"
+      "words": "damage hit collision enemy attack contact spikes golpear pinchos contacto trampa perder lose hurts",
+      "proven": true
     },
     {
       "domain": "Gameplay",
@@ -229,7 +244,8 @@
         "NucleusActionSet"
       ],
       "need_es": "Atacar, esquivar o usar una habilidad",
-      "words": "ability skill cast dodge windup recovery combo esquiva hechizo ataque"
+      "words": "ability skill cast dodge windup recovery combo esquiva hechizo ataque",
+      "proven": true
     },
     {
       "domain": "Gameplay",
@@ -244,7 +260,8 @@
         "NucleusAttributeModifier"
       ],
       "need_es": "Mejoras, penalizaciones, veneno y atributos",
-      "words": "buff debuff poison stats modifier estado estadísticas aturdir"
+      "words": "buff debuff poison stats modifier estado estadísticas aturdir",
+      "proven": true
     },
     {
       "domain": "Gameplay",
@@ -257,7 +274,8 @@
         "NucleusState"
       ],
       "need_es": "Máquina de estados de jugador o enemigo",
-      "words": "fsm states machine idle run estados"
+      "words": "fsm states machine idle run estados",
+      "proven": false
     },
     {
       "domain": "Gameplay",
@@ -272,7 +290,8 @@
         "NucleusMovementFacing3D"
       ],
       "need_es": "Mover un personaje en 3D, tercera persona",
-      "words": "third person movement character walk jump camera orbit andar saltar moverse"
+      "words": "third person movement character walk jump camera orbit andar saltar moverse",
+      "proven": true
     },
     {
       "domain": "Gameplay",
@@ -286,7 +305,8 @@
         "NucleusMotionInput"
       ],
       "need_es": "Mover un personaje en 2D: plataformas o vista cenital",
-      "words": "platformer jump top-down coyote movement walk saltar andar moverse"
+      "words": "platformer jump top-down coyote movement walk saltar andar moverse",
+      "proven": true
     },
     {
       "domain": "Gameplay",
@@ -302,7 +322,8 @@
         "NucleusInteractionInput"
       ],
       "need_es": "Interactuar con objetos, puertas o personajes",
-      "words": "use press button pick up door interact usar pulsar recoger puerta interacción recoge llave key pickup"
+      "words": "use press button pick up door interact usar pulsar recoger puerta interacción recoge llave key pickup",
+      "proven": true
     },
     {
       "domain": "Gameplay",
@@ -317,7 +338,8 @@
         "NucleusTargetAreaSensor3D"
       ],
       "need_es": "Elegir un objetivo, fijarlo o detectarlo",
-      "words": "lock-on target nearest select vision cone turret torreta fijar apuntar cercano"
+      "words": "lock-on target nearest select vision cone turret torreta fijar apuntar cercano",
+      "proven": false
     },
     {
       "domain": "Gameplay",
@@ -331,7 +353,8 @@
         "NucleusDialogueMemory"
       ],
       "need_es": "Conversaciones con respuestas, condiciones y memoria",
-      "words": "dialogue dialog npc talk choices conversation script diálogo hablar personaje"
+      "words": "dialogue dialog npc talk choices conversation script diálogo hablar personaje",
+      "proven": false
     },
     {
       "domain": "Gameplay",
@@ -345,7 +368,8 @@
         "NucleusPerceptionProfile"
       ],
       "need_es": "Enemigos que te notan, oyen, buscan y se rinden",
-      "words": "stealth hear noise sight alert search awareness sigilo ruido ver oír alerta esconderse oigan oye escuchar oído escuchan"
+      "words": "stealth hear noise sight alert search awareness sigilo ruido ver oír alerta esconderse oigan oye escuchar oído escuchan",
+      "proven": false
     },
     {
       "domain": "Gameplay",
@@ -360,7 +384,8 @@
         "NucleusPooledLifetimeBinding"
       ],
       "need_es": "Crear y reutilizar proyectiles, enemigos u objetos",
-      "words": "pool pooling spawn bullets reuse instantiate reutilizar generar aparecer"
+      "words": "pool pooling spawn bullets reuse instantiate reutilizar generar aparecer",
+      "proven": false
     },
     {
       "domain": "Gameplay",
@@ -373,7 +398,8 @@
         "NucleusPlacementQueries3D"
       ],
       "need_es": "Reaparecer o salir de un vehículo sin quedarse dentro de una pared",
-      "words": "respawn spawn safe stuck clip reaparición atascado"
+      "words": "respawn spawn safe stuck clip reaparición atascado",
+      "proven": false
     },
     {
       "domain": "Gameplay",
@@ -385,7 +411,8 @@
         "NucleusValidatedActionHistory"
       ],
       "need_es": "Deshacer y rehacer una acción del juego",
-      "words": "undo redo history command historial"
+      "words": "undo redo history command historial",
+      "proven": false
     },
     {
       "domain": "Gameplay",
@@ -401,7 +428,8 @@
         "NucleusCameraImpulseProfile3D"
       ],
       "need_es": "Cámara que sigue y tiembla",
-      "words": "camera shake follow screen shake trauma smooth temblor sacudida seguir"
+      "words": "camera shake follow screen shake trauma smooth temblor sacudida seguir",
+      "proven": true
     },
     {
       "domain": "Gameplay",
@@ -415,7 +443,8 @@
         "NucleusAnimationOneShotController"
       ],
       "need_es": "Unir animaciones al estado del personaje",
-      "words": "animation blend tree one shot event animación mezcla"
+      "words": "animation blend tree one shot event animación mezcla",
+      "proven": false
     },
     {
       "domain": "Gameplay",
@@ -428,7 +457,8 @@
         "NucleusRagdollController3D"
       ],
       "need_es": "Muñeco de trapo al morir o recibir un impacto",
-      "words": "ragdoll death physics bones huesos muerte"
+      "words": "ragdoll death physics bones huesos muerte",
+      "proven": false
     },
     {
       "domain": "Gameplay",
@@ -442,7 +472,8 @@
         "NucleusMovementFacing2D"
       ],
       "need_es": "Componer un personaje 2D en suelo o flotando",
-      "words": "character body velocity knockback empuje personaje"
+      "words": "character body velocity knockback empuje personaje",
+      "proven": true
     },
     {
       "domain": "UI",
@@ -456,7 +487,8 @@
         "NucleusScreenHotspot"
       ],
       "need_es": "Aventura de apuntar y pulsar con imágenes",
-      "words": "point and click hotspot puzzle aventura gráfica"
+      "words": "point and click hotspot puzzle aventura gráfica",
+      "proven": false
     },
     {
       "domain": "UI",
@@ -469,7 +501,8 @@
         "NucleusUIFeedbackProfile"
       ],
       "need_es": "Foco de menús con teclado y mando",
-      "words": "menu focus gamepad navigation grab navegar botones"
+      "words": "menu focus gamepad navigation grab navegar botones",
+      "proven": true
     },
     {
       "domain": "UI",
@@ -483,7 +516,8 @@
         "NucleusUIResponsiveVisibility"
       ],
       "need_es": "Interfaz que se adapta a la pantalla y zona segura",
-      "words": "responsive hud notch layout aspect móvil adaptar"
+      "words": "responsive hud notch layout aspect móvil adaptar",
+      "proven": false
     },
     {
       "domain": "UI",
@@ -496,7 +530,8 @@
         "NucleusUIAnimatedValue"
       ],
       "need_es": "Barra de vida y controles unidos a datos",
-      "words": "health bar progress hud bind update barra progreso contador"
+      "words": "health bar progress hud bind update barra progreso contador",
+      "proven": true
     },
     {
       "domain": "UI",
@@ -508,7 +543,8 @@
         "NucleusUIWorldAnchor3D"
       ],
       "need_es": "Nombres y barras de vida sobre personajes 3D",
-      "words": "nameplate label above head world space etiqueta encima cabeza"
+      "words": "nameplate label above head world space etiqueta encima cabeza",
+      "proven": false
     },
     {
       "domain": "UI",
@@ -523,7 +559,8 @@
         "NucleusUIFocusTip"
       ],
       "need_es": "Avisos, notificaciones y ayudas emergentes",
-      "words": "toast notification popup message tooltip aviso mensaje notificación"
+      "words": "toast notification popup message tooltip aviso mensaje notificación",
+      "proven": true
     },
     {
       "domain": "UI",
@@ -536,7 +573,8 @@
         "NucleusScreenShaderStack"
       ],
       "need_es": "Destellos, fundidos y efectos de pantalla",
-      "words": "flash fade vignette damage overlay post process destello fundido viñeta"
+      "words": "flash fade vignette damage overlay post process destello fundido viñeta",
+      "proven": true
     },
     {
       "domain": "UI",
@@ -548,7 +586,8 @@
         "NucleusUIVirtualList"
       ],
       "need_es": "Listas muy largas sin ir lento",
-      "words": "virtual list scroll thousands inventory lista desplazar"
+      "words": "virtual list scroll thousands inventory lista desplazar",
+      "proven": false
     },
     {
       "domain": "UI",
@@ -562,7 +601,8 @@
         "NucleusTouchLookArea"
       ],
       "need_es": "Controles táctiles en pantalla",
-      "words": "touch joystick mobile virtual palanca móvil táctil"
+      "words": "touch joystick mobile virtual palanca móvil táctil",
+      "proven": false
     },
     {
       "domain": "UI",
@@ -574,7 +614,8 @@
         "NucleusSpatialRectIndex2D"
       ],
       "need_es": "Buscar entre miles de rectángulos 2D",
-      "words": "spatial index quadtree selection rectángulo selección"
+      "words": "spatial index quadtree selection rectángulo selección",
+      "proven": false
     },
     {
       "domain": "UI",
@@ -587,7 +628,8 @@
         "NucleusInputGlyphProfile"
       ],
       "need_es": "Iconos del botón del dispositivo activo",
-      "words": "button icon glyph prompt keyboard xbox icono tecla"
+      "words": "button icon glyph prompt keyboard xbox icono tecla",
+      "proven": true
     },
     {
       "domain": "World",
@@ -601,7 +643,8 @@
         "NucleusTerrainStreamer3D"
       ],
       "need_es": "Terreno procedural: colinas, islas y mapas de altura",
-      "words": "terrain heightmap procedural noise landscape terreno montaña isla"
+      "words": "terrain heightmap procedural noise landscape terreno montaña isla",
+      "proven": false
     },
     {
       "domain": "World",
@@ -613,7 +656,8 @@
         "NucleusTerrainHeightmapProcessor"
       ],
       "need_es": "Quitar picos de un mapa de altura",
-      "words": "heightmap spikes smooth slope suavizar pendiente"
+      "words": "heightmap spikes smooth slope suavizar pendiente",
+      "proven": false
     },
     {
       "domain": "World",
@@ -625,7 +669,8 @@
         "NucleusWorldMask3D"
       ],
       "need_es": "Marcar zonas de vegetación, peligro o construcción",
-      "words": "mask zone painting máscara zona"
+      "words": "mask zone painting máscara zona",
+      "proven": false
     },
     {
       "domain": "World",
@@ -639,7 +684,8 @@
         "NucleusScatterVariant3D"
       ],
       "need_es": "Repartir rocas, hierba y objetos",
-      "words": "scatter grass trees multimesh foliage hierba árboles esparcir vegetación"
+      "words": "scatter grass trees multimesh foliage hierba árboles esparcir vegetación",
+      "proven": false
     },
     {
       "domain": "World",
@@ -652,7 +698,8 @@
         "NucleusWorldStreamMaterializationBinding"
       ],
       "need_es": "Cargar y soltar zonas del mundo cerca del jugador",
-      "words": "streaming chunks open world región mundo abierto trozos"
+      "words": "streaming chunks open world región mundo abierto trozos",
+      "proven": false
     },
     {
       "domain": "World",
@@ -665,7 +712,8 @@
         "NucleusMaterializationJob"
       ],
       "need_es": "Construir la escena poco a poco para evitar tirones",
-      "words": "incremental instantiate hitch spread frames tirón repartir"
+      "words": "incremental instantiate hitch spread frames tirón repartir",
+      "proven": false
     },
     {
       "domain": "World",
@@ -680,7 +728,8 @@
         "NucleusCelestialDriver3D"
       ],
       "need_es": "Hora del día, reloj del mundo y luz del cielo",
-      "words": "day night cycle weather sun time día noche ciclo clima sol"
+      "words": "day night cycle weather sun time día noche ciclo clima sol",
+      "proven": false
     },
     {
       "domain": "World",
@@ -693,7 +742,8 @@
         "NucleusViewportShadowQualityController3D"
       ],
       "need_es": "Calidad de luces y sombras según el equipo",
-      "words": "shadow light quality budget sombras luces calidad"
+      "words": "shadow light quality budget sombras luces calidad",
+      "proven": false
     },
     {
       "domain": "World",
@@ -707,7 +757,8 @@
         "NucleusSurfaceProvider3D"
       ],
       "need_es": "Pasos e impactos según el suelo",
-      "words": "footstep surface ground material wet pisadas pasos superficie suelo mojado"
+      "words": "footstep surface ground material wet pisadas pasos superficie suelo mojado",
+      "proven": false
     },
     {
       "domain": "World",
@@ -719,7 +770,8 @@
         "NucleusBuoyancy3D"
       ],
       "need_es": "Barcos y objetos que flotan",
-      "words": "boat water float ship barco agua flotar"
+      "words": "boat water float ship barco agua flotar",
+      "proven": false
     },
     {
       "domain": "World",
@@ -732,7 +784,8 @@
         "NucleusWorldStamp3D"
       ],
       "need_es": "Huellas, estelas y marcas temporales",
-      "words": "footprints trail wake snow huella rastro nieve"
+      "words": "footprints trail wake snow huella rastro nieve",
+      "proven": false
     },
     {
       "domain": "World",
@@ -746,7 +799,8 @@
         "NucleusLocalFxVolume3D"
       ],
       "need_es": "Muchos efectos ligeros repetidos",
-      "words": "particles fx batch budget partículas efectos"
+      "words": "particles fx batch budget partículas efectos",
+      "proven": false
     },
     {
       "domain": "World",
@@ -758,7 +812,8 @@
         "NucleusSmartDecal3D"
       ],
       "need_es": "Marcas y calcomanías sobre suelo irregular",
-      "words": "decal bullet hole blood shadow calcomanía sangre"
+      "words": "decal bullet hole blood shadow calcomanía sangre",
+      "proven": false
     },
     {
       "domain": "World",
@@ -771,7 +826,8 @@
         "NucleusMaterialQualityController3D"
       ],
       "need_es": "Niveles de detalle de modelos y materiales",
-      "words": "lod distance mesh quality detalle distancia"
+      "words": "lod distance mesh quality detalle distancia",
+      "proven": false
     },
     {
       "domain": "World",
@@ -785,7 +841,8 @@
         "NucleusPlacementBrush3D"
       ],
       "need_es": "Colocar y girar objetos 3D jugando",
-      "words": "build mode construct place furniture snap construir muebles colocar"
+      "words": "build mode construct place furniture snap construir muebles colocar",
+      "proven": false
     },
     {
       "domain": "World",
@@ -798,7 +855,8 @@
         "NucleusHexLayout"
       ],
       "need_es": "Tablero hexagonal 2D",
-      "words": "hex grid tile neighbors hexágono casilla"
+      "words": "hex grid tile neighbors hexágono casilla",
+      "proven": false
     },
     {
       "domain": "World",
@@ -811,7 +869,8 @@
         "NucleusHexLayout3D"
       ],
       "need_es": "Tablero hexagonal 3D por capas",
-      "words": "hex grid layers hexágono capas"
+      "words": "hex grid layers hexágono capas",
+      "proven": false
     },
     {
       "domain": "Optional modules",
@@ -826,7 +885,8 @@
         "NucleusNavigationFollower3D"
       ],
       "need_es": "Enemigos que deciden y siguen caminos",
-      "words": "enemy ai pathfinding chase patrol navigation utility perseguir patrullar camino inteligencia"
+      "words": "enemy ai pathfinding chase patrol navigation utility perseguir patrullar camino inteligencia",
+      "proven": false
     },
     {
       "domain": "Optional modules",
@@ -840,7 +900,8 @@
         "NucleusEquipment"
       ],
       "need_es": "Llevar, apilar y equipar objetos",
-      "words": "inventory items slots stack equipment backpack inventario mochila objetos equipo"
+      "words": "inventory items slots stack equipment backpack inventario mochila objetos equipo",
+      "proven": true
     },
     {
       "domain": "Optional modules",
@@ -854,7 +915,8 @@
         "NucleusLootEntry"
       ],
       "need_es": "Botín y recompensas al azar",
-      "words": "loot drop random rarity weighted chest azar cofre rareza"
+      "words": "loot drop random rarity weighted chest azar cofre rareza",
+      "proven": true
     },
     {
       "domain": "Optional modules",
@@ -867,7 +929,8 @@
         "NucleusLanDiscovery"
       ],
       "need_es": "Partida en red local o por internet",
-      "words": "multiplayer lan online host join server multijugador servidor unirse"
+      "words": "multiplayer lan online host join server multijugador servidor unirse",
+      "proven": true
     },
     {
       "domain": "Optional modules",
@@ -880,7 +943,8 @@
         "NucleusNetworkReconnectPolicy"
       ],
       "need_es": "Reconectar tras perder la conexión",
-      "words": "reconnect disconnect timeout reconexión"
+      "words": "reconnect disconnect timeout reconexión",
+      "proven": false
     },
     {
       "domain": "Optional modules",
@@ -892,7 +956,8 @@
         "NucleusNetworkClockSync"
       ],
       "need_es": "Estimar el tiempo del servidor",
-      "words": "clock latency ping sync reloj latencia"
+      "words": "clock latency ping sync reloj latencia",
+      "proven": false
     },
     {
       "domain": "Optional modules",
@@ -906,7 +971,8 @@
         "NucleusNetworkIntentChannel"
       ],
       "need_es": "Sincronizar movimiento y acciones en red",
-      "words": "replicate sync interpolation prediction replicar interpolación predicción"
+      "words": "replicate sync interpolation prediction replicar interpolación predicción",
+      "proven": true
     },
     {
       "domain": "Optional modules",
@@ -919,7 +985,8 @@
         "NucleusNetworkInterestGrid3D"
       ],
       "need_es": "Enviar a cada jugador solo lo cercano",
-      "words": "interest relevance bandwidth visibility ancho banda"
+      "words": "interest relevance bandwidth visibility ancho banda",
+      "proven": false
     },
     {
       "domain": "Optional modules",
@@ -932,7 +999,8 @@
         "NucleusPlatformProvider"
       ],
       "need_es": "Logros y servicios de cada plataforma",
-      "words": "achievements steam leaderboard logros"
+      "words": "achievements steam leaderboard logros",
+      "proven": true
     },
     {
       "domain": "Optional modules",
@@ -945,7 +1013,8 @@
         "NucleusDataModPack"
       ],
       "need_es": "Contenido descargable y mods de datos",
-      "words": "dlc mod pck expansion descargable"
+      "words": "dlc mod pck expansion descargable",
+      "proven": false
     },
     {
       "domain": "Optional modules",
@@ -959,7 +1028,8 @@
         "NucleusPerformancePanel"
       ],
       "need_es": "Medir fotogramas, tirones y memoria",
-      "words": "fps stutter memory benchmark rendimiento fotogramas"
+      "words": "fps stutter memory benchmark rendimiento fotogramas",
+      "proven": false
     },
     {
       "domain": "Optional modules",
@@ -971,7 +1041,8 @@
         "NucleusPerformanceSectionProfiler"
       ],
       "need_es": "Encontrar qué parte del código es lenta",
-      "words": "profile slow hitch section lento perfilar"
+      "words": "profile slow hitch section lento perfilar",
+      "proven": false
     },
     {
       "domain": "Optional modules",
@@ -984,7 +1055,8 @@
         "NucleusUIRefreshCoalescer"
       ],
       "need_es": "Repartir actualizaciones para evitar picos",
-      "words": "update throttle tick rate many entities frecuencia repartir"
+      "words": "update throttle tick rate many entities frecuencia repartir",
+      "proven": false
     },
     {
       "domain": "Optional modules",
@@ -998,7 +1070,8 @@
         "NucleusDevelopmentCommandPalette"
       ],
       "need_es": "Consola y órdenes de desarrollo",
-      "words": "console cheat debug command consola trucos órdenes"
+      "words": "console cheat debug command consola trucos órdenes",
+      "proven": false
     },
     {
       "domain": "Optional modules",
@@ -1010,7 +1083,8 @@
         "NucleusPackedScenePreflight"
       ],
       "need_es": "Revisar una escena antes de colocarla",
-      "words": "validate scene preflight check validar"
+      "words": "validate scene preflight check validar",
+      "proven": false
     },
     {
       "domain": "Optional modules",
@@ -1022,7 +1096,8 @@
         "NucleusEventBus"
       ],
       "need_es": "Comunicar sistemas lejanos e independientes",
-      "words": "event bus global signal message eventos señal"
+      "words": "event bus global signal message eventos señal",
+      "proven": false
     },
     {
       "domain": "Optional modules",
@@ -1036,7 +1111,8 @@
         "NucleusWorldEntity"
       ],
       "need_es": "Recordar cómo quedó el mundo",
-      "words": "flags world state doors chests persist puertas cofres recordar"
+      "words": "flags world state doors chests persist puertas cofres recordar",
+      "proven": false
     },
     {
       "domain": "Gameplay",
@@ -1049,7 +1125,8 @@
         "NucleusDirectionalSpriteProfile2D"
       ],
       "need_es": "Animar sprites 2D en cuatro u ocho direcciones",
-      "words": "sprite direction walk animation animatedsprite dirección animar"
+      "words": "sprite direction walk animation animatedsprite dirección animar",
+      "proven": false
     },
     {
       "domain": "UI",
@@ -1062,7 +1139,8 @@
         "NucleusFloatingTextProfile2D"
       ],
       "need_es": "Números flotantes de daño o premio en 2D",
-      "words": "damage numbers popup floating text números daño flotante"
+      "words": "damage numbers popup floating text números daño flotante",
+      "proven": true
     },
     {
       "domain": "UI",
@@ -1077,7 +1155,8 @@
         "NucleusUIDialog"
       ],
       "need_es": "Menús con varias pantallas, volver y ventanas",
-      "words": "menu pause back modal dialog confirm screens pausa atrás menú ventana confirmar"
+      "words": "menu pause back modal dialog confirm screens pausa atrás menú ventana confirmar",
+      "proven": true
     },
     {
       "domain": "Core",
@@ -1094,7 +1173,8 @@
         "NucleusRangeSettingBinding"
       ],
       "need_es": "Menú de opciones y preferencias propias",
-      "words": "options menu volume slider preferences settings opciones volumen deslizador ajustes"
+      "words": "options menu volume slider preferences settings opciones volumen deslizador ajustes",
+      "proven": true
     },
     {
       "domain": "Core",
@@ -1107,7 +1187,8 @@
         "NucleusLocalSeatGuard"
       ],
       "need_es": "Sala para unirse pulsando y aviso de mando desconectado",
-      "words": "press to join lobby controller disconnected sala mando"
+      "words": "press to join lobby controller disconnected sala mando",
+      "proven": true
     },
     {
       "domain": "UI",
@@ -1120,7 +1201,8 @@
         "NucleusInputLabels"
       ],
       "need_es": "Mostrar las teclas correctas a cada jugador",
-      "words": "prompt press key hint tecla botón pista"
+      "words": "prompt press key hint tecla botón pista",
+      "proven": true
     },
     {
       "domain": "UI",
@@ -1132,7 +1214,8 @@
         "NucleusPixelPerfectScaler"
       ],
       "need_es": "Pixel art a escala entera",
-      "words": "pixel perfect integer scale viewport píxel escala"
+      "words": "pixel perfect integer scale viewport píxel escala",
+      "proven": true
     },
     {
       "domain": "Core",
@@ -1145,7 +1228,8 @@
         "NucleusLocalizationProjectTools"
       ],
       "need_es": "Extraer textos e importar traducciones gettext",
-      "words": "po pot csv extract extraer plantilla"
+      "words": "po pot csv extract extraer plantilla",
+      "proven": false
     },
     {
       "domain": "Gameplay",
@@ -1159,7 +1243,8 @@
         "NucleusBulletPattern2D"
       ],
       "need_es": "Patrones de balas en 2D",
-      "words": "bullet hell danmaku pattern shotgun spiral balas ráfaga espiral"
+      "words": "bullet hell danmaku pattern shotgun spiral balas ráfaga espiral",
+      "proven": true
     },
     {
       "domain": "UI",
@@ -1171,7 +1256,8 @@
         "NucleusUITypewriter"
       ],
       "need_es": "Texto letra a letra",
-      "words": "typewriter text reveal characters máquina escribir texto"
+      "words": "typewriter text reveal characters máquina escribir texto",
+      "proven": false
     },
     {
       "domain": "UI",
@@ -1185,7 +1271,8 @@
         "NucleusUITransitionProfile"
       ],
       "need_es": "Animar controles de la interfaz",
-      "words": "tween button hover animation transition animar botón transición"
+      "words": "tween button hover animation transition animar botón transición",
+      "proven": true
     },
     {
       "domain": "UI",
@@ -1197,7 +1284,8 @@
         "NucleusUIHoldToConfirm"
       ],
       "need_es": "Mantener pulsado para confirmar",
-      "words": "hold confirm press mantener confirmar"
+      "words": "hold confirm press mantener confirmar",
+      "proven": false
     },
     {
       "domain": "Gameplay",
@@ -1212,7 +1300,8 @@
         "NucleusCameraBob3D"
       ],
       "need_es": "Mirar en primera persona, ratón capturado y balanceo",
-      "words": "first person fps mouse look sensitivity view primera persona mirar ratón sensibilidad"
+      "words": "first person fps mouse look sensitivity view primera persona mirar ratón sensibilidad",
+      "proven": true
     },
     {
       "domain": "Gameplay",
@@ -1225,7 +1314,8 @@
         "NucleusScheduledUpdate"
       ],
       "need_es": "Enfriamientos y tareas periódicas",
-      "words": "cooldown timer delay reload interval enfriamiento espera recarga temporizador"
+      "words": "cooldown timer delay reload interval enfriamiento espera recarga temporizador",
+      "proven": true
     },
     {
       "domain": "Gameplay",
@@ -1238,7 +1328,8 @@
         "NucleusActivityGate"
       ],
       "need_es": "Objetos con tiempo de vida o activos solo cerca",
-      "words": "lifetime expire despawn destroy disable distance caducar destruir desaparecer"
+      "words": "lifetime expire despawn destroy disable distance caducar destruir desaparecer",
+      "proven": false
     },
     {
       "domain": "Gameplay",
@@ -1252,7 +1343,8 @@
         "NucleusEncounterWave"
       ],
       "need_es": "Oleadas de enemigos y encuentros",
-      "words": "wave horde arena spawner round oleada horda ronda"
+      "words": "wave horde arena spawner round oleada horda ronda",
+      "proven": false
     },
     {
       "domain": "Gameplay",
@@ -1266,7 +1358,8 @@
         "NucleusAbilityLoadout"
       ],
       "need_es": "Experiencia, niveles y habilidades desbloqueables",
-      "words": "xp level up skill tree unlock experiencia nivel árbol desbloquear"
+      "words": "xp level up skill tree unlock experiencia nivel árbol desbloquear",
+      "proven": true
     },
     {
       "domain": "Gameplay",
@@ -1280,7 +1373,8 @@
         "NucleusTurnCounter"
       ],
       "need_es": "Juego por turnos",
-      "words": "turn based tactics initiative turnos táctica iniciativa"
+      "words": "turn based tactics initiative turnos táctica iniciativa",
+      "proven": false
     },
     {
       "domain": "World",
@@ -1294,7 +1388,8 @@
         "NucleusSquareLayout"
       ],
       "need_es": "Tablero cuadrado en 2D o 3D",
-      "words": "grid tile chess board cuadrícula casilla ajedrez"
+      "words": "grid tile chess board cuadrícula casilla ajedrez",
+      "proven": false
     },
     {
       "domain": "World",
@@ -1308,7 +1403,8 @@
         "NucleusSplinePathMeshBuilder3D"
       ],
       "need_es": "Caminos, muros y tubos que siguen un trazado",
-      "words": "road path curve spline mesh carretera camino curva"
+      "words": "road path curve spline mesh carretera camino curva",
+      "proven": false
     },
     {
       "domain": "World",
@@ -1322,7 +1418,8 @@
         "NucleusModularVariantBinding3D"
       ],
       "need_es": "Piezas modulares que se adaptan a las vecinas",
-      "words": "autotile walls modular building kit paredes piezas edificio"
+      "words": "autotile walls modular building kit paredes piezas edificio",
+      "proven": false
     },
     {
       "domain": "World",
@@ -1336,7 +1433,8 @@
         "NucleusPOIPlanner3D"
       ],
       "need_es": "Biomas y lugares de interés",
-      "words": "biome poi landmark village bioma poblado lugar"
+      "words": "biome poi landmark village bioma poblado lugar",
+      "proven": false
     },
     {
       "domain": "World",
@@ -1349,7 +1447,8 @@
         "NucleusProceduralRegionCache2D"
       ],
       "need_es": "Mapas 2D procedurales, infinitos o por zonas",
-      "words": "procedural 2d map seed infinite dungeon mapa semilla infinito mazmorra"
+      "words": "procedural 2d map seed infinite dungeon mapa semilla infinito mazmorra",
+      "proven": false
     },
     {
       "domain": "Optional modules",
@@ -1362,7 +1461,8 @@
         "NucleusFractureProfile3D"
       ],
       "need_es": "Romper objetos en pedazos",
-      "words": "destroy fracture break shatter debris romper destruir fragmentos"
+      "words": "destroy fracture break shatter debris romper destruir fragmentos",
+      "proven": false
     },
     {
       "domain": "Optional modules",
@@ -1375,7 +1475,8 @@
         "NucleusMobilePermissions"
       ],
       "need_es": "Permisos y orientación en el móvil",
-      "words": "android ios permission landscape permiso orientación móvil"
+      "words": "android ios permission landscape permiso orientación móvil",
+      "proven": false
     },
     {
       "domain": "Core",
@@ -1389,7 +1490,8 @@
         "NucleusGamepad"
       ],
       "need_es": "Vibración, cursor y detección de mandos",
-      "words": "rumble vibrate haptic controller vibrar cursor mando"
+      "words": "rumble vibrate haptic controller vibrar cursor mando",
+      "proven": true
     },
     {
       "domain": "Core",
@@ -1405,7 +1507,8 @@
         "NucleusFileUtils"
       ],
       "need_es": "Barajar sin repetir, identificadores, archivos y otras utilidades",
-      "words": "random shuffle bag uuid array helper azar barajar aleatorio utilidades"
+      "words": "random shuffle bag uuid array helper azar barajar aleatorio utilidades",
+      "proven": true
     },
     {
       "domain": "Core",
@@ -1419,7 +1522,8 @@
         "NucleusHandheldDetector"
       ],
       "need_es": "Ventana, plataforma y consolas portátiles",
-      "words": "steam deck web mobile os detect plataforma portátil detectar"
+      "words": "steam deck web mobile os detect plataforma portátil detectar",
+      "proven": false
     },
     {
       "domain": "UI",
@@ -1431,7 +1535,8 @@
         "NucleusActionButtonBinding"
       ],
       "need_es": "Botones de habilidad con coste y enfriamiento",
-      "words": "hotbar skill button ability bar icon barra habilidades"
+      "words": "hotbar skill button ability bar icon barra habilidades",
+      "proven": false
     },
     {
       "domain": "UI",
@@ -1445,7 +1550,8 @@
         "NucleusGamepadPause"
       ],
       "need_es": "Ratón y mando a la vez en los menús",
-      "words": "pointer cursor hide hover focus disconnect battery pause puntero ocultar desconectar pausa mando raton"
+      "words": "pointer cursor hide hover focus disconnect battery pause puntero ocultar desconectar pausa mando raton",
+      "proven": false
     },
     {
       "domain": "Optional modules",
@@ -1459,7 +1565,23 @@
         "NucleusCaptureRunner"
       ],
       "need_es": "Probar el juego y hacer capturas",
-      "words": "test unit integration suite runner screenshot capture contact sheet pruebas capturas"
+      "words": "test unit integration suite runner screenshot capture contact sheet pruebas capturas",
+      "proven": false
+    },
+    {
+      "domain": "UI",
+      "need": "Main menu, options and pause without a layout of their own",
+      "nucleus_role": "Stack screens of one column and stop the game with an action",
+      "guide": "docs/components/menus_and_local_play.md",
+      "game_owns": "Texts, theme and what each choice does",
+      "classes": [
+        "NucleusUIPause",
+        "NucleusUIListScreen",
+        "NucleusUIScreenStack"
+      ],
+      "need_es": "Menú principal, opciones y pausa",
+      "words": "pause menu resume main menu options screen button list pausa reanudar menu opciones",
+      "proven": true
     }
   ]
 }

@@ -117,8 +117,8 @@ func _run() -> void:
 	for argument: String in OS.get_cmdline_user_args():
 		if argument.begins_with("--"):
 			_options[argument.trim_prefix("--").get_slice("=", 0)] = argument.get_slice("=", 1)
-		elif "shot_" + argument in all:
-			wanted.append("shot_" + argument)
+		elif "shot_" + argument.trim_prefix("shot_") in all:
+			wanted.append("shot_" + argument.trim_prefix("shot_"))
 		else:
 			_stop("There is no shot called %s." % argument)
 			return

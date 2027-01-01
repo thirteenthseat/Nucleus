@@ -429,8 +429,9 @@ func _test_commands() -> void:
 	var registry := _add(NucleusDevelopmentCommandRegistry.new()) as NucleusDevelopmentCommandRegistry
 	var sampler := _add(NucleusPerformanceSampler.new())
 	for file: String in ["default", "performance", "scene_flow", "scene_object", "validation"]:
+		var folder: String = "development_tools/adapters" if file != "performance" else "integrations"
 		var script := load(
-			"res://addons/nucleus/modules/development_tools/adapters/%s_commands.gd" % file) as Script
+			"res://addons/nucleus/modules/%s/%s_commands.gd" % [folder, file]) as Script
 		var commands := script.new() as Node
 		commands.set("registry_path", registry.get_path())
 		if file == "performance":

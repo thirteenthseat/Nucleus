@@ -4,7 +4,7 @@
 
 ```text
 addons/nucleus/components/gameplay/resources
-addons/nucleus/components/gameplay/combat
+addons/nucleus/modules/combat
 addons/nucleus/components/gameplay/interaction
 addons/nucleus/components/gameplay/timing
 addons/nucleus/components/gameplay/lifecycle

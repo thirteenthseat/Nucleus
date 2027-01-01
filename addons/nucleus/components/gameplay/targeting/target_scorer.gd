@@ -1,3 +1,4 @@
+@abstract
 class_name NucleusTargetScorer
 extends Node
 ## Base ranking rule discovered by NucleusTargetingAgent.
@@ -27,12 +28,11 @@ signal rule_changed
 			rule_changed.emit()
 
 
-func score(
+@abstract func score(
 	_agent: NucleusTargetingAgent,
 	_target: NucleusTargetable,
 	_context: Dictionary,
-) -> float:
-	return 0.0
+) -> float
 
 
 func get_weighted_score(

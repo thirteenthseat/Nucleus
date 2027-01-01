@@ -7,6 +7,8 @@ none brings a look: the game owns layout, art, text and rules.
 | Need | Owner |
 | --- | --- |
 | Full screens by depth, with back and focus | `NucleusUIScreenStack` + `NucleusUIScreen` |
+| A screen that is one column: title, choices, settings | `NucleusUIListScreen` |
+| Stop the game and show a screen | `NucleusUIPause` |
 | Sibling tabs that replace each other | existing `NucleusUIPageController` |
 | One row that picks a value, one step per push of the stick | `NucleusUIOptionStepper` |
 | One row that shows, changes and follows a preference | `NucleusUISettingStepper` |
@@ -27,7 +29,7 @@ Try them together in `examples/ui/local_menu_lab.tscn`.
 child) and emits `back_requested` for `back_action` or `back_button`. It never
 navigates. `NucleusUIScreenStack` shows the top screen, goes back when that one asks,
 recovers the focus of the screen below and frees what it pops. The first screen stays:
-connect its `back_requested` yourself to ask about leaving.
+when it asks to go back the stack emits `exit_requested`, to ask about leaving.
 
 ```gdscript
 var settings := stack.push_scene(SETTINGS_SCREEN) as SettingsScreen
@@ -36,6 +38,34 @@ settings.back_action = &""   # optional: this screen decides on its own
 
 `push()` accepts a screen without a parent. Listen to `screen_changed` for sounds or
 transitions; do not delay the stack for them.
+
+### A screen without a layout of its own
+
+```gdscript
+var options := NucleusUIListScreen.new("OPTIONS")
+options.add_setting(&"audio/music_volume")
+options.add_setting(&"game/difficulty")
+options.add_back("BACK")
+stack.push(options)
+```
+
+`add_choice("PLAY", play)` adds a button and returns it; `column` takes anything else. It centres,
+scrolls with the focus when it does not fit, and the theme gives the look. `shade` darkens what is
+behind, for a pause over the game.
+
+### Pause
+
+`NucleusUIPause` is a node with a `screen`, usually a stack whose first screen has Resume, Options
+and Leave. Its `action` (`pause`) stops and goes on; going back from the first screen goes on too.
+
+```gdscript
+pause.screen = pause_stack
+pause.enabled = false          # until the game begins
+```
+
+It writes `get_tree().paused` and puts back what there was. It does not open while something else
+has the game stopped, and it always lets go when it leaves the tree. What must move during the pause
+needs `process_mode = PROCESS_MODE_ALWAYS`; the screen already has it.
 
 ## Option rows
 

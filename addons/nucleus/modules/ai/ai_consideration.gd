@@ -1,3 +1,4 @@
+@abstract
 class_name NucleusAIConsideration
 extends Resource
 ## One normalized utility factor.
@@ -9,8 +10,7 @@ extends Resource
 @export var invert: bool = false
 
 
-func score(_context: Dictionary) -> float:
-	return 1.0
+@abstract func score(_context: Dictionary) -> float
 
 
 func evaluate(context: Dictionary) -> float:

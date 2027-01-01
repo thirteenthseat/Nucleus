@@ -22,7 +22,7 @@
       "docs/components/gameplay_movement_camera.md",
       "docs/components/camera_game_feel.md"
     ],
-    "addons/nucleus/components/gameplay/combat": [
+    "addons/nucleus/modules/combat": [
       "docs/components/gameplay_foundation.md",
       "docs/components/rpg_composition.md"
     ],
@@ -289,20 +289,13 @@
     "addons/nucleus/components/world/spline_paths": [
       "docs/components/spline_paths.md"
     ],
-    "addons/nucleus/components/world/biomes": [
-      "docs/components/biome_poi.md",
-      "docs/components/world_composition.md"
-    ],
-    "addons/nucleus/components/world/poi": [
-      "docs/components/biome_poi.md"
-    ],
-    "addons/nucleus/components/gameplay/encounters": [
+    "addons/nucleus/modules/encounters": [
       "docs/components/rpg_composition.md"
     ],
-    "addons/nucleus/components/gameplay/progression": [
+    "addons/nucleus/modules/progression": [
       "docs/components/rpg_composition.md"
     ],
-    "addons/nucleus/components/gameplay/turns": [
+    "addons/nucleus/modules/turns": [
       "docs/components/turn_sessions.md"
     ],
     "addons/nucleus/modules/localization": [
@@ -316,6 +309,11 @@
     ],
     "addons/nucleus/modules/testing": [
       "docs/modules/testing.md"
+    ],
+    "addons/nucleus/modules/integrations": [
+      "docs/architecture/layers.md",
+      "docs/components/biome_poi.md",
+      "docs/components/world_composition.md"
     ]
   }
 }

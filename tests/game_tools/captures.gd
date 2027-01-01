@@ -21,6 +21,20 @@ func shot_rows() -> void:
 	_menu()
 
 
+func shot_pause() -> void:
+	_menu()
+	var stack := NucleusUIScreenStack.new()
+	_stage.add_child(stack)
+	var list := NucleusUIListScreen.new("Pause")
+	list.shade = Color(0.0, 0.0, 0.0, 0.8)
+	for text: String in ["Resume", "Options", "Leave"]:
+		list.add_choice(text, func() -> void: pass)
+	list.add_setting(&"audio/music_volume")
+	list.add_setting(&"display/window_mode")
+	list.add_back("Back")
+	stack.push(list)
+
+
 func shot_focus_tip() -> void:
 	var tip := NucleusUIFocusTip.new()
 	tip.delay = 0.0

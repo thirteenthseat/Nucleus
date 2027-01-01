@@ -30,6 +30,8 @@ for the owners affected by the task.
 
 - One writable owner per state/transform/animation/input/inventory authority.
   Godot primitive first, existing Nucleus adapter next, game-specific policy last.
+- `core` knows only `core`; `components` never know a module; modules never know each other, and only
+  `modules/integrations` joins them. `static_checks.py` enforces it: [layers](docs/architecture/layers.md).
 - Runtime lives in `addons/nucleus/core`, `components` and optional `modules`.
   Editor/dock/localization code lives in `addons/nucleus/editor` and `plugin.gd`.
   Root docs/examples/labs/tests/tools are development-only. The installed addon

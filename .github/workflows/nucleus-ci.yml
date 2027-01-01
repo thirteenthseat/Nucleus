@@ -52,6 +52,7 @@ jobs:
           python3 scripts/ci/use_case_audit.py
           python3 scripts/ci/build_use_case_catalog.py --check
           python3 -m unittest discover -s scripts/ci -p test_agent_index.py
+          python3 -m unittest discover -s scripts/ci -p test_layer_checks.py
           python3 scripts/ci/build_agent_index.py --check
 
       - name: Productization contract audit
@@ -95,6 +96,11 @@ jobs:
         run: |
           python3 scripts/package_release.py --skip-validation
           python3 scripts/ci/check_addon_installation.py "${{ steps.godot.outputs.bin }}" \
+            "dist/releases/Nucleus-$(cat VERSION).zip"
+
+      - name: Play two small games that only add code and Resources
+        run: |
+          python3 scripts/ci/check_consumers.py "${{ steps.godot.outputs.bin }}" \
             "dist/releases/Nucleus-$(cat VERSION).zip"
 
       - name: Validate dimensional profiles and verified update transactions

@@ -1,3 +1,4 @@
+@abstract
 class_name NucleusActionEffect
 extends Node
 ## Base effect committed by NucleusGameplayAction.
@@ -10,5 +11,4 @@ func can_apply(_context: Dictionary) -> Error:
 	return OK
 
 
-func apply(_context: Dictionary) -> Error:
-	return OK
+@abstract func apply(_context: Dictionary) -> Error

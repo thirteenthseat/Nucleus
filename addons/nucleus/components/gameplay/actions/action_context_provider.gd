@@ -1,3 +1,4 @@
+@abstract
 class_name NucleusActionContextProvider
 extends Node
 ## Optional context contributor used by Action execution adapters.
@@ -5,8 +6,7 @@ extends Node
 ## Providers are side-effect free. They enrich a Dictionary before
 ## NucleusGameplayAction validation/execution.
 
-func contribute(_context: Dictionary) -> void:
-	pass
+@abstract func contribute(_context: Dictionary) -> void
 
 
 static func contribute_from(

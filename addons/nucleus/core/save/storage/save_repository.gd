@@ -243,10 +243,22 @@ func _write_document(
 		result.error = ERR_UNCONFIGURED
 		return result
 
+	var signed: NucleusSaveDocument = document
+
+	if not codec.is_exact():
+		signed = NucleusSaveDocument.from_dictionary(
+			codec.decode(codec.encode(document.to_dictionary(false)))
+		)
+
+		if signed == null:
+			result.error = ERR_INVALID_DATA
+			return result
+
 	NucleusSaveIntegrity.sign_document(
-		document,
+		signed,
 		security.get_authentication_key(encryption_mode),
 	)
+	document.integrity = signed.integrity
 
 	var encoded: PackedByteArray = codec.encode(
 		document.to_dictionary()

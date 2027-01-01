@@ -1,3 +1,4 @@
+@abstract
 class_name NucleusMaterializationJob
 extends RefCounted
 ## One bounded, incremental main-thread materialization job.
@@ -157,6 +158,4 @@ func is_terminal() -> bool:
 	]
 
 
-func _step_job() -> Error:
-	complete()
-	return OK
+@abstract func _step_job() -> Error

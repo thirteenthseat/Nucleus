@@ -1,3 +1,4 @@
+@abstract
 class_name NucleusTargetFilter
 extends Node
 ## Base validation rule discovered by NucleusTargetingAgent.
@@ -15,12 +16,11 @@ signal rule_changed
 			rule_changed.emit()
 
 
-func accepts(
+@abstract func accepts(
 	_agent: NucleusTargetingAgent,
 	_target: NucleusTargetable,
 	_context: Dictionary,
-) -> bool:
-	return true
+) -> bool
 
 
 func notify_rule_changed() -> void:

@@ -20,6 +20,9 @@ const TRANSIENT_ERRORS: Array[Error] = [
 	ERR_FILE_NO_PERMISSION, ERR_FILE_ALREADY_IN_USE, ERR_CANT_OPEN,
 ]
 
+## Where a game names its own [NucleusSaveProfile], so that it never edits the one of the addon.
+const GAME_PROFILE_SETTING: String = "nucleus/save/profile"
+
 @export var profile: NucleusSaveProfile
 
 var _security := NucleusSaveSecurity.new()
@@ -31,6 +34,8 @@ var _real_directory: String = ""
 
 
 func _ready() -> void:
+	_use_game_profile()
+
 	if profile:
 		profile = profile.duplicate(true)
 		profile.base_directory = profile.get_base_directory()
@@ -282,6 +287,19 @@ func delete_slot(slot_id: String) -> Error:
 		slot_deleted.emit(normalized_slot)
 
 	return error
+
+
+## A wrong profile stops the service: saving with another format or folder would hide the progress.
+func _use_game_profile() -> void:
+	var path: String = str(ProjectSettings.get_setting(GAME_PROFILE_SETTING, ""))
+
+	if path.is_empty():
+		return
+
+	profile = load(path) as NucleusSaveProfile if ResourceLoader.exists(path) else null
+
+	if profile == null:
+		NucleusLog.error("'%s' is not a save profile." % path, LOG_CONTEXT)
 
 
 func _set_aside(slot_id: String) -> void:

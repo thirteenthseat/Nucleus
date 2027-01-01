@@ -30,7 +30,8 @@ Before you write a system, find it here.
 3. If it does not fit, write your own in the game and say why in one line. Do not force it.
 4. In a game, never edit `addons/nucleus/`. Never give one value two owners: do not write a property that
    a Nucleus node already writes. (In the Nucleus repository, its root `AGENTS.md` rules instead.)
-5. If a file is missing, this project removed it with the 2D or 3D profile.
+5. `*` means that no real game has used it yet: it is tested, but try it early.
+6. If a file is missing, this project removed it with the 2D or 3D profile.
 
 `NucleusApp`, `NucleusSettings`, `NucleusInput`, `NucleusAudio`, `NucleusSave` and `NucleusSceneFlow` are
 Autoloads, ready while the plugin is enabled. Everything else is a Node or a Resource that you add where it is needed.
@@ -91,7 +92,8 @@ def render(cases: list[dict], paths: dict[str, str], missing: list[str]) -> str:
         for case in cases:
             if case["domain"] == area:
                 names = ", ".join(f"`{name}`" for name in case["classes"])
-                lines.append(f"| {case['need']} · {case['need_es']} | {names} | "
+                mark = "" if case.get("proven") else " *"
+                lines.append(f"| {case['need']} · {case['need_es']}{mark} | {names} | "
                              f"`{folder(paths[case['classes'][0]])}` | {case['game_owns']} |")
         lines.append("")
     return "\n".join(lines).rstrip() + "\n"

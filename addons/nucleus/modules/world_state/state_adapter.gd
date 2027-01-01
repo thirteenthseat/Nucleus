@@ -1,4 +1,5 @@
 @tool
+@abstract
 class_name NucleusWorldStateAdapter
 extends Node
 ## Base adapter that contributes one explicit state slice to a world entity.
@@ -18,9 +19,7 @@ func _get_configuration_warnings() -> PackedStringArray:
 	return warnings
 
 
-func capture_state() -> Variant:
-	return {}
+@abstract func capture_state() -> Variant
 
 
-func restore_state(_state: Variant) -> void:
-	pass
+@abstract func restore_state(_state: Variant) -> void

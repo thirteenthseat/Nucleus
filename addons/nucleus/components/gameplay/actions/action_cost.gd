@@ -1,3 +1,4 @@
+@abstract
 class_name NucleusActionCost
 extends Node
 ## Base transactional cost for NucleusGameplayAction.
@@ -12,8 +13,7 @@ func can_pay(_context: Dictionary) -> Error:
 	return OK
 
 
-func pay(_context: Dictionary) -> Error:
-	return OK
+@abstract func pay(_context: Dictionary) -> Error
 
 
 func refund(_context: Dictionary) -> void:

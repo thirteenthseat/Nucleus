@@ -1,0 +1,55 @@
+config_version=5
+
+[application]
+
+config/name="Nucleus consumer: arena"
+run/main_scene="res://game/main.tscn"
+config/features=PackedStringArray("4.8")
+
+[autoload]
+
+NucleusApp="*res://addons/nucleus/core/application/application.gd"
+NucleusSettings="*res://addons/nucleus/core/settings/settings.tscn"
+NucleusInput="*res://addons/nucleus/core/input/input_service.gd"
+NucleusAudio="*res://addons/nucleus/core/audio/audio.tscn"
+NucleusSave="*res://addons/nucleus/core/save/save.tscn"
+NucleusSceneFlow="*res://addons/nucleus/core/scene_flow/scene_flow_service.gd"
+
+[editor_plugins]
+
+enabled=PackedStringArray("res://addons/nucleus/plugin.cfg")
+
+[input]
+
+move_left={
+"deadzone": 0.2,
+"events": [Object(InputEventKey,"device":-1,"physical_keycode":65), Object(InputEventKey,"device":-1,"physical_keycode":4194319), Object(InputEventJoypadMotion,"device":-1,"axis":0,"axis_value":-1.0)]
+}
+move_right={
+"deadzone": 0.2,
+"events": [Object(InputEventKey,"device":-1,"physical_keycode":68), Object(InputEventKey,"device":-1,"physical_keycode":4194321), Object(InputEventJoypadMotion,"device":-1,"axis":0,"axis_value":1.0)]
+}
+move_forward={
+"deadzone": 0.2,
+"events": [Object(InputEventKey,"device":-1,"physical_keycode":87), Object(InputEventKey,"device":-1,"physical_keycode":4194320), Object(InputEventJoypadMotion,"device":-1,"axis":1,"axis_value":-1.0)]
+}
+move_back={
+"deadzone": 0.2,
+"events": [Object(InputEventKey,"device":-1,"physical_keycode":83), Object(InputEventKey,"device":-1,"physical_keycode":4194322), Object(InputEventJoypadMotion,"device":-1,"axis":1,"axis_value":1.0)]
+}
+dash={
+"deadzone": 0.2,
+"events": [Object(InputEventKey,"device":-1,"physical_keycode":32), Object(InputEventJoypadButton,"device":-1,"button_index":0)]
+}
+pause={
+"deadzone": 0.2,
+"events": [Object(InputEventKey,"device":-1,"physical_keycode":80), Object(InputEventKey,"device":-1,"physical_keycode":4194305), Object(InputEventJoypadButton,"device":-1,"button_index":6)]
+}
+
+[nucleus]
+
+settings/game_catalog="res://game/settings.tres"
+
+[rendering]
+
+renderer/rendering_method="gl_compatibility"

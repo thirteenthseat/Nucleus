@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="NucleusSaveProfile" format=3]
+
+[ext_resource type="Script" path="res://addons/nucleus/core/save/save_profile.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+default_format = 2
+backup_count = 1

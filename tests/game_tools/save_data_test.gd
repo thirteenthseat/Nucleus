@@ -72,3 +72,25 @@ func test_a_rehearsal_gives_back_the_preferences() -> void:
 	near(NucleusSettings.get_float(id), real, "The volume of the player")
 	check(not NucleusSettings.is_dirty(), "With nothing left to write")
 	NucleusSettings.begin_rehearsal()
+
+
+## JSON has one kind of number; the signature of the save needs the one that was written.
+func test_json_gives_back_the_same_numbers() -> void:
+	var data: Dictionary = {
+		"whole": 3, "big": 9007199254740993, "less": -4, "real": 2.0, "third": 1.0 / 3.0,
+		"tiny": 1.5e-9, "text": "12 and \"13\" \\ 1.0",
+		"list": [1, 1.0, [2]], "none": null,
+	}
+	var odd: Dictionary = {"huge": 1.0e30, "minus": -0.0, "name": &"ann"}
+	NucleusSave.save_manual("odd", odd, {}, NucleusSaveTypes.Format.JSON)
+	near(NucleusSave.load_data("odd").get("huge", 0.0) / 1.0e30, 1.0, "Even what JSON rounds")
+	var saved: NucleusSaveResult = NucleusSave.save_manual(
+		"line", data, {}, NucleusSaveTypes.Format.JSON
+	)
+	check(saved.succeeded() and saved.path.get_extension() == "json", "It is a JSON file")
+	var read: Dictionary = NucleusSave.load_data("line")
+	for key: String in data:
+		equal(typeof(read.get(key)), typeof(data[key]), "The kind of %s" % key)
+		equal(read.get(key), data[key], key)
+	equal(typeof(read["list"][0]), TYPE_INT, "Inside a list")
+	equal(typeof(read["list"][1]), TYPE_FLOAT, "Also the real one")

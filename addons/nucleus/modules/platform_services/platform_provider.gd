@@ -1,3 +1,4 @@
+@abstract
 class_name NucleusPlatformProvider
 extends Node
 ## Base adapter contract for an external platform SDK/provider.

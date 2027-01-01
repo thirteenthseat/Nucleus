@@ -1,4 +1,5 @@
 @tool
+@abstract
 class_name NucleusSurfaceSource3D
 extends Node
 ## Extension point that resolves one semantic surface from collision context.
@@ -20,7 +21,6 @@ func resolve_surface(
 	return _resolve_surface(query)
 
 
-func _resolve_surface(
+@abstract func _resolve_surface(
 	_query: NucleusSurfaceQuery3D,
-) -> NucleusSurfaceProfile:
-	return null
+) -> NucleusSurfaceProfile

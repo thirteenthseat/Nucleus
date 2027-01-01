@@ -21,8 +21,9 @@ Use the runtime value when the project or profile changes:
 print(NucleusSave.profile.base_directory)
 ~~~
 
-To override it, edit `addons/nucleus/core/save/defaults/default_save_profile.tres` and set
-`base_directory` to an absolute writable directory. Do so before shipping
+To override it, create a `NucleusSaveProfile` resource in the game and name it in `project.godot`,
+under `[nucleus]`: `save/profile="res://game/save.tres"`. Never edit the one of the addon: an update
+replaces it. Set `base_directory` there to an absolute writable directory. Do so before shipping
 saves; changing locations later requires a game-owned migration.
 
 By default, a `slot_1` manual save is `slot_1/manual.nsav` under that root;

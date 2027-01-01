@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "version": "0.42.0-dev.1",
+  "version": "0.43.0-dev.1",
   "godot": "4.8",
   "repository": "Dragonboon/Nucleus",
   "files": {
@@ -23,8 +23,8 @@
       "dependencies": []
     },
     "agents/ui.md": {
-      "sha256": "fc57532d471abf09d8a3d09b5e967dba5f687a5bcba82fed6bac451f3a7e3ce3",
-      "size": 1487,
+      "sha256": "f5c0890f31de41eb7c8b426ad5061bd6f4ee796cf11b097bc25e0e1024081fa1",
+      "size": 2219,
       "dimension": "shared",
       "dependencies": []
     },
@@ -35,8 +35,8 @@
       "dependencies": []
     },
     "AGENTS.md": {
-      "sha256": "2c5a482464a934964fa987656bf84642ca898e940de3ba9c1c941699fa7633bf",
-      "size": 26332,
+      "sha256": "19721e734560384e760f3474a117dd1fa9ff0eb2a4cfb7c90997e80be6ec05cf",
+      "size": 26732,
       "dimension": "shared",
       "dependencies": []
     },
@@ -58,8 +58,8 @@
       ]
     },
     "components/gameplay/actions/action_context_provider.gd": {
-      "sha256": "c4dc5c978ac7c421f4d71013a4fd9a1b936bd7433d66f8deb099c09333d39cb9",
-      "size": 690,
+      "sha256": "c77a1568e5f21f33571c0d6271600214311412d1382141786d46837d02705dd5",
+      "size": 703,
       "dimension": "shared",
       "dependencies": [
         "components/gameplay/actions/action_context_provider.gd.uid",
@@ -76,8 +76,8 @@
       ]
     },
     "components/gameplay/actions/action_cost.gd": {
-      "sha256": "da4af79135bc4890f5895001a531321e8169dfab605793f1a0d796f753120a20",
-      "size": 507,
+      "sha256": "a0865da03a961ba46aec5410fb8ad7d6d58bc0e1e03bbb71dd1211516674978f",
+      "size": 515,
       "dimension": "shared",
       "dependencies": [
         "components/gameplay/actions/action_cost.gd.uid",
@@ -93,8 +93,8 @@
       ]
     },
     "components/gameplay/actions/action_effect.gd": {
-      "sha256": "5de58ef8e91e41306a1eab400f62ed84d1eb1179a0965baf24e5e5ab5d44fb02",
-      "size": 365,
+      "sha256": "3de8ef1ce7470d160d7f63a0370219ec2fbda7afe1d184d7694aeb5ec344062c",
+      "size": 373,
       "dimension": "shared",
       "dependencies": [
         "components/gameplay/actions/action_effect.gd.uid",
@@ -131,8 +131,8 @@
       ]
     },
     "components/gameplay/actions/action_requirement.gd": {
-      "sha256": "59c05445c773db76be73e070e93a60b21d45f64aaa4fb00fe30b6cef97b7e3de",
-      "size": 419,
+      "sha256": "d85e7c97eaccda7d561b6de45c4d42869e0dd337738c556eafaaf9ef614ddfa4",
+      "size": 427,
       "dimension": "shared",
       "dependencies": [
         "components/gameplay/actions/action_requirement.gd.uid"
@@ -981,193 +981,6 @@
         "components/gameplay/camera/third_person_camera_rig_3d.gd"
       ]
     },
-    "components/gameplay/combat/apply_damage_effect.gd": {
-      "sha256": "b890efc69c319917e9cc595f5f6909e81755282f59014d89869d8a0429e54eeb",
-      "size": 2042,
-      "dimension": "shared",
-      "dependencies": [
-        "components/gameplay/actions/action_effect.gd",
-        "components/gameplay/combat/apply_damage_effect.gd.uid",
-        "components/gameplay/combat/damage_resolver.gd",
-        "components/gameplay/combat/hit_payload.gd",
-        "core/utils/nodes/node_utils.gd"
-      ]
-    },
-    "components/gameplay/combat/apply_damage_effect.gd.uid": {
-      "sha256": "607cd7edd855af7ebb4935c4644d8e0d9d7f52a1467d6ae8c6d4c1564699c108",
-      "size": 20,
-      "dimension": "shared",
-      "dependencies": [
-        "components/gameplay/combat/apply_damage_effect.gd"
-      ]
-    },
-    "components/gameplay/combat/damage_interrupt_binding.gd": {
-      "sha256": "448de5e3c7770a41db19cfb1e63550b520bc67fc60680b500537d64135b934af",
-      "size": 1485,
-      "dimension": "shared",
-      "dependencies": [
-        "components/gameplay/actions/action_channel.gd",
-        "components/gameplay/combat/damage_interrupt_binding.gd.uid",
-        "components/gameplay/combat/damage_resolver.gd",
-        "components/gameplay/combat/hit_payload.gd",
-        "core/diagnostics/nucleus_log.gd"
-      ]
-    },
-    "components/gameplay/combat/damage_interrupt_binding.gd.uid": {
-      "sha256": "ce6d283f02563aa6371e92a96f47bae8bfb31dc54da0990f54fab4a2725300fe",
-      "size": 19,
-      "dimension": "shared",
-      "dependencies": [
-        "components/gameplay/combat/damage_interrupt_binding.gd"
-      ]
-    },
-    "components/gameplay/combat/damage_receiver.gd": {
-      "sha256": "098866772525008c1a8fd52ca183001ee28afe284f8af28c3737f64dacf16b0c",
-      "size": 3452,
-      "dimension": "shared",
-      "dependencies": [
-        "components/gameplay/combat/damage_receiver.gd.uid",
-        "components/gameplay/combat/hit_payload.gd",
-        "components/gameplay/resources/value_pool.gd",
-        "core/utils/collections/array_utils.gd",
-        "core/utils/nodes/node_utils.gd"
-      ]
-    },
-    "components/gameplay/combat/damage_receiver.gd.uid": {
-      "sha256": "a76daea0dbdfec3d3ea8e243a1941692f25c68f1e31b6e8db0fc53c87cf44faa",
-      "size": 20,
-      "dimension": "shared",
-      "dependencies": [
-        "components/gameplay/combat/damage_receiver.gd"
-      ]
-    },
-    "components/gameplay/combat/damage_resolver.gd": {
-      "sha256": "f2a3f0c4fa2bea76bd580aceb36297170b1d4754c1676fe0506612af6f45f4ff",
-      "size": 2877,
-      "dimension": "shared",
-      "dependencies": [
-        "components/gameplay/combat/damage_receiver.gd",
-        "components/gameplay/combat/damage_resolver.gd.uid",
-        "components/gameplay/combat/damage_rule.gd",
-        "components/gameplay/combat/hit_payload.gd",
-        "components/gameplay/resources/value_pool.gd"
-      ]
-    },
-    "components/gameplay/combat/damage_resolver.gd.uid": {
-      "sha256": "2031cb4f20571a9589e9860e3136f9d854bef41c2970ca79f0af908922e96b75",
-      "size": 20,
-      "dimension": "shared",
-      "dependencies": [
-        "components/gameplay/combat/damage_resolver.gd"
-      ]
-    },
-    "components/gameplay/combat/damage_rule.gd": {
-      "sha256": "ae1a29f5ba9539ce7e2b33a3a5960490d6c2ee675659fc395369dacc63bab9eb",
-      "size": 319,
-      "dimension": "shared",
-      "dependencies": [
-        "components/gameplay/combat/damage_rule.gd.uid",
-        "components/gameplay/combat/hit_payload.gd"
-      ]
-    },
-    "components/gameplay/combat/damage_rule.gd.uid": {
-      "sha256": "8da78ba9dd55f0833cb8e3dbec00aa04927d599e3f745f07c0830853557224a5",
-      "size": 20,
-      "dimension": "shared",
-      "dependencies": [
-        "components/gameplay/combat/damage_rule.gd"
-      ]
-    },
-    "components/gameplay/combat/hit_payload.gd": {
-      "sha256": "ee58c495b4ce296df0bbefcac2434f50212d6abde13b0f8991ee3e675dd6d655",
-      "size": 741,
-      "dimension": "shared",
-      "dependencies": [
-        "components/gameplay/combat/hit_payload.gd.uid"
-      ]
-    },
-    "components/gameplay/combat/hit_payload.gd.uid": {
-      "sha256": "17cec24662068c8aa48396b6390c9b8cb1cf04aba7196461cf0ef3b03e51a9e8",
-      "size": 19,
-      "dimension": "shared",
-      "dependencies": [
-        "components/gameplay/combat/hit_payload.gd"
-      ]
-    },
-    "components/gameplay/combat/hitbox_2d.gd": {
-      "sha256": "88d4a1bf753c3888624880701c24b4dfdc0d96ca2780e7c8f2b70bc7c99a49fb",
-      "size": 1092,
-      "dimension": "2d",
-      "dependencies": [
-        "components/gameplay/combat/hit_payload.gd",
-        "components/gameplay/combat/hitbox_2d.gd.uid"
-      ]
-    },
-    "components/gameplay/combat/hitbox_2d.gd.uid": {
-      "sha256": "2e76cb915519f341be5c92acd28c11f60d93a0fd9d8c831222877d9b8502c6d1",
-      "size": 20,
-      "dimension": "2d",
-      "dependencies": [
-        "components/gameplay/combat/hitbox_2d.gd"
-      ]
-    },
-    "components/gameplay/combat/hitbox_3d.gd": {
-      "sha256": "d4471ea6acacc3457278d89e83e82d45b525bb15e60e56c243de0e5aa4323739",
-      "size": 1092,
-      "dimension": "3d",
-      "dependencies": [
-        "components/gameplay/combat/hit_payload.gd",
-        "components/gameplay/combat/hitbox_3d.gd.uid"
-      ]
-    },
-    "components/gameplay/combat/hitbox_3d.gd.uid": {
-      "sha256": "53dcd90935c4516289c4775f0d87c7e730a55a2686ac5e875c248dfeddd906da",
-      "size": 19,
-      "dimension": "3d",
-      "dependencies": [
-        "components/gameplay/combat/hitbox_3d.gd"
-      ]
-    },
-    "components/gameplay/combat/hurtbox_2d.gd": {
-      "sha256": "0263be2c8b7176b6ef537077f7c3aa7f371806b0982532d0d19917819610e5cd",
-      "size": 2680,
-      "dimension": "2d",
-      "dependencies": [
-        "components/gameplay/combat/damage_receiver.gd",
-        "components/gameplay/combat/hit_payload.gd",
-        "components/gameplay/combat/hitbox_2d.gd",
-        "components/gameplay/combat/hurtbox_2d.gd.uid",
-        "core/utils/nodes/node_utils.gd"
-      ]
-    },
-    "components/gameplay/combat/hurtbox_2d.gd.uid": {
-      "sha256": "12903f8a2892d788f508cd7eb8f47295cd5eb65122b1a581a9d7ed6348169194",
-      "size": 19,
-      "dimension": "2d",
-      "dependencies": [
-        "components/gameplay/combat/hurtbox_2d.gd"
-      ]
-    },
-    "components/gameplay/combat/hurtbox_3d.gd": {
-      "sha256": "44153f29af6a2295ef61543a9e039a53bf08ad822d000f36029ee11e144ac222",
-      "size": 2680,
-      "dimension": "3d",
-      "dependencies": [
-        "components/gameplay/combat/damage_receiver.gd",
-        "components/gameplay/combat/hit_payload.gd",
-        "components/gameplay/combat/hitbox_3d.gd",
-        "components/gameplay/combat/hurtbox_3d.gd.uid",
-        "core/utils/nodes/node_utils.gd"
-      ]
-    },
-    "components/gameplay/combat/hurtbox_3d.gd.uid": {
-      "sha256": "f77336e5ad4d02eca0284e606b7d96847e9bb3f46f77576be61828b3aae3eecf",
-      "size": 20,
-      "dimension": "3d",
-      "dependencies": [
-        "components/gameplay/combat/hurtbox_3d.gd"
-      ]
-    },
     "components/gameplay/control/motion_input.gd": {
       "sha256": "b33a47c3f00839d44483da16de773ffdd7bccada0d3b92c665f378ea5c0878f5",
       "size": 5265,
@@ -1204,111 +1017,6 @@
       "dimension": "3d",
       "dependencies": [
         "components/gameplay/decals/smart_decal_3d.gd"
-      ]
-    },
-    "components/gameplay/encounters/encounter_combatant.gd": {
-      "sha256": "da8bef644f1a2bde26009ee506e2cfa1c01263db38e7216ae7d423308cb92c35",
-      "size": 944,
-      "dimension": "shared",
-      "dependencies": [
-        "components/gameplay/encounters/encounter_combatant.gd.uid",
-        "components/gameplay/resources/value_pool.gd"
-      ]
-    },
-    "components/gameplay/encounters/encounter_combatant.gd.uid": {
-      "sha256": "5f12680823777d911fa3070341f48ddd374d307127761412f5d3407fbb999dcd",
-      "size": 20,
-      "dimension": "shared",
-      "dependencies": [
-        "components/gameplay/encounters/encounter_combatant.gd"
-      ]
-    },
-    "components/gameplay/encounters/encounter_definition.gd": {
-      "sha256": "72dab4e0050d9de894d34b1acfb0f36539d52b13c6d547483e069389d53466b5",
-      "size": 210,
-      "dimension": "shared",
-      "dependencies": [
-        "components/gameplay/encounters/encounter_definition.gd.uid",
-        "components/gameplay/encounters/encounter_wave.gd"
-      ]
-    },
-    "components/gameplay/encounters/encounter_definition.gd.uid": {
-      "sha256": "ef24c56a583fc0a612ab02727dc5affb1b6719a7bfefaf780601ba3116babdc9",
-      "size": 20,
-      "dimension": "shared",
-      "dependencies": [
-        "components/gameplay/encounters/encounter_definition.gd"
-      ]
-    },
-    "components/gameplay/encounters/encounter_director.gd": {
-      "sha256": "e425a01427273baca95fd7e86bfe0f5ab4cc478175291253912a672fcdf101c3",
-      "size": 6606,
-      "dimension": "shared",
-      "dependencies": [
-        "components/gameplay/encounters/encounter_definition.gd",
-        "components/gameplay/encounters/encounter_director.gd.uid",
-        "components/gameplay/encounters/encounter_wave.gd"
-      ]
-    },
-    "components/gameplay/encounters/encounter_director.gd.uid": {
-      "sha256": "20aad2e05fee22da9afcf153eb5ab7ef7b983404f6680c090aaf07740d80eec9",
-      "size": 20,
-      "dimension": "shared",
-      "dependencies": [
-        "components/gameplay/encounters/encounter_director.gd"
-      ]
-    },
-    "components/gameplay/encounters/encounter_reward.gd": {
-      "sha256": "0d98eacc9f617e23743707fc8b6616f1af91b6d25e7ca400e2759de31e08eca3",
-      "size": 1701,
-      "dimension": "shared",
-      "dependencies": [
-        "components/gameplay/encounters/encounter_director.gd",
-        "components/gameplay/encounters/encounter_reward.gd.uid",
-        "components/gameplay/progression/progression_track.gd",
-        "modules/loot/loot_roller.gd"
-      ]
-    },
-    "components/gameplay/encounters/encounter_reward.gd.uid": {
-      "sha256": "71f5c63ae571b9986a91f697125e60339633b47dea667cb7378882c6a35043b3",
-      "size": 20,
-      "dimension": "shared",
-      "dependencies": [
-        "components/gameplay/encounters/encounter_reward.gd"
-      ]
-    },
-    "components/gameplay/encounters/encounter_wave.gd": {
-      "sha256": "fcea500b5164dbf4764b73b1d6f31191137b389eef8d5f1052df08c52a6c34b3",
-      "size": 160,
-      "dimension": "shared",
-      "dependencies": [
-        "components/gameplay/encounters/encounter_wave.gd.uid"
-      ]
-    },
-    "components/gameplay/encounters/encounter_wave.gd.uid": {
-      "sha256": "7afc9d1898377c92e02ed412ede077ce985030bf6d4046ce74b4eee9d054237c",
-      "size": 20,
-      "dimension": "shared",
-      "dependencies": [
-        "components/gameplay/encounters/encounter_wave.gd"
-      ]
-    },
-    "components/gameplay/encounters/spawn_placement_2d.gd": {
-      "sha256": "da6bb4923f4fedb549a14f427c27e064fedfdce2d135d80b4a87df39fa740c7b",
-      "size": 1609,
-      "dimension": "2d",
-      "dependencies": [
-        "components/gameplay/encounters/spawn_placement_2d.gd.uid",
-        "core/utils/geometry/random_geometry.gd",
-        "core/utils/geometry/spatial_point_index_2d.gd"
-      ]
-    },
-    "components/gameplay/encounters/spawn_placement_2d.gd.uid": {
-      "sha256": "ea1278482aa85067fc91bf495f0bcc4c2b100ca4f4a8db02912a87da6f8809ec",
-      "size": 19,
-      "dimension": "2d",
-      "dependencies": [
-        "components/gameplay/encounters/spawn_placement_2d.gd"
       ]
     },
     "components/gameplay/feedback/camera_bob_2d.gd": {
@@ -1759,8 +1467,8 @@
       ]
     },
     "components/gameplay/movement/motion_source_2d.gd": {
-      "sha256": "f8b41c31f608d2f4c69cfa2c9a97d410e8a60bcce99156471726948051c68b18",
-      "size": 399,
+      "sha256": "b82b47a7bc0ce756a370999c6c117ad90d0ebe00725d167e966e325dad14d979",
+      "size": 397,
       "dimension": "2d",
       "dependencies": [
         "components/gameplay/movement/motion_source_2d.gd.uid"
@@ -2006,8 +1714,8 @@
       ]
     },
     "components/gameplay/movement/planar_motion_source_3d.gd": {
-      "sha256": "28d41f7e678328e1f637f14819b1eec97e390cb78c30c1ae8ff6cef9374feac2",
-      "size": 449,
+      "sha256": "f8f0a7e00d8e0fc613df084e6b646126ed0a5ad17fc03b1015ea96b822e86022",
+      "size": 447,
       "dimension": "3d",
       "dependencies": [
         "components/gameplay/control/motion_input.gd",
@@ -2336,8 +2044,8 @@
       ]
     },
     "components/gameplay/pooling/spawner.gd": {
-      "sha256": "6292d6f87a9619566c44f5d54a7bb3ed41db99cdc648be1dbfec5611f3dda838",
-      "size": 384,
+      "sha256": "56932bd21e76713f8a3adb49e0ff772d6dd4b36f45fb12063a80814ccd415478",
+      "size": 390,
       "dimension": "shared",
       "dependencies": [
         "components/gameplay/pooling/object_pool.gd",
@@ -2390,110 +2098,6 @@
       "dimension": "3d",
       "dependencies": [
         "components/gameplay/pooling/spawner_3d.gd"
-      ]
-    },
-    "components/gameplay/progression/ability_loadout.gd": {
-      "sha256": "8afd8bbec9da177de244916609ed9b8da724b30293f235d10fb6c3f99434dc5b",
-      "size": 2771,
-      "dimension": "shared",
-      "dependencies": [
-        "components/gameplay/actions/action_set.gd",
-        "components/gameplay/progression/ability_loadout.gd.uid",
-        "components/gameplay/progression/unlock_graph.gd"
-      ]
-    },
-    "components/gameplay/progression/ability_loadout.gd.uid": {
-      "sha256": "51a3a78d397528617c7acac6966643d6bdd152dea190079de6773a30903b437c",
-      "size": 20,
-      "dimension": "shared",
-      "dependencies": [
-        "components/gameplay/progression/ability_loadout.gd"
-      ]
-    },
-    "components/gameplay/progression/progression_definition.gd": {
-      "sha256": "80b67957cb268fba4ea1f912ba1eed6ff412103bf20c8ccb687c21a1416bbbe7",
-      "size": 602,
-      "dimension": "shared",
-      "dependencies": [
-        "components/gameplay/progression/progression_definition.gd.uid"
-      ]
-    },
-    "components/gameplay/progression/progression_definition.gd.uid": {
-      "sha256": "647a8e0e290197d25d791d9506b97dc191d72424ea34e38bb573837783a3e473",
-      "size": 19,
-      "dimension": "shared",
-      "dependencies": [
-        "components/gameplay/progression/progression_definition.gd"
-      ]
-    },
-    "components/gameplay/progression/progression_track.gd": {
-      "sha256": "ffa59476de5d16f51b08e50a07d34caaac1b96d68b65483a4a5bff6b9ad15192",
-      "size": 1450,
-      "dimension": "shared",
-      "dependencies": [
-        "components/gameplay/progression/progression_definition.gd",
-        "components/gameplay/progression/progression_track.gd.uid"
-      ]
-    },
-    "components/gameplay/progression/progression_track.gd.uid": {
-      "sha256": "06321e9aa8623b8a3117ec77bd01ccf18cb53ff84f6200459c7aa2e21362f4df",
-      "size": 19,
-      "dimension": "shared",
-      "dependencies": [
-        "components/gameplay/progression/progression_track.gd"
-      ]
-    },
-    "components/gameplay/progression/unlock_definition.gd": {
-      "sha256": "fd3d8a97a461443083e497fb2b9c7f650386e2df0469bdd38184c9fdacc1e7da",
-      "size": 411,
-      "dimension": "shared",
-      "dependencies": [
-        "components/gameplay/progression/unlock_definition.gd.uid"
-      ]
-    },
-    "components/gameplay/progression/unlock_definition.gd.uid": {
-      "sha256": "aee503566aa39c6568d868578ccce8ba3660266049cff8bd08d43b1e262a8ddc",
-      "size": 20,
-      "dimension": "shared",
-      "dependencies": [
-        "components/gameplay/progression/unlock_definition.gd"
-      ]
-    },
-    "components/gameplay/progression/unlock_graph.gd": {
-      "sha256": "3c6aa17b92dac29ae3db41013e6e0749ffa6883bb1993cc147676688236563b1",
-      "size": 5193,
-      "dimension": "shared",
-      "dependencies": [
-        "components/gameplay/progression/progression_track.gd",
-        "components/gameplay/progression/unlock_definition.gd",
-        "components/gameplay/progression/unlock_graph.gd.uid"
-      ]
-    },
-    "components/gameplay/progression/unlock_graph.gd.uid": {
-      "sha256": "415d721ebbb41b683b9652083dcfcaec255c75cea4e37b1ecf2afaf0f6e4ab03",
-      "size": 19,
-      "dimension": "shared",
-      "dependencies": [
-        "components/gameplay/progression/unlock_graph.gd"
-      ]
-    },
-    "components/gameplay/progression/unlock_requirement.gd": {
-      "sha256": "518d8a93091dd4b5df2470feeecbcf9264afbbce10dde434ac77a8c9b974e94c",
-      "size": 1204,
-      "dimension": "shared",
-      "dependencies": [
-        "components/gameplay/actions/action_requirement.gd",
-        "components/gameplay/progression/unlock_graph.gd",
-        "components/gameplay/progression/unlock_requirement.gd.uid",
-        "core/diagnostics/nucleus_log.gd"
-      ]
-    },
-    "components/gameplay/progression/unlock_requirement.gd.uid": {
-      "sha256": "ed189a600a91ad50e165d64d201dfa7d962f73fa343c37fb975104da426fad9e",
-      "size": 20,
-      "dimension": "shared",
-      "dependencies": [
-        "components/gameplay/progression/unlock_requirement.gd"
       ]
     },
     "components/gameplay/resources/regenerator.gd": {
@@ -2679,29 +2283,6 @@
         "components/gameplay/status/status_action_gate.gd"
       ]
     },
-    "components/gameplay/status/status_damage_ticker.gd": {
-      "sha256": "17c0b07626481f2dc2a941830d933a2344ee5fe3c2ea74635f95fd20667fea8c",
-      "size": 2884,
-      "dimension": "shared",
-      "dependencies": [
-        "components/gameplay/combat/damage_receiver.gd",
-        "components/gameplay/combat/hit_payload.gd",
-        "components/gameplay/status/active_status_effect.gd",
-        "components/gameplay/status/status_damage_ticker.gd.uid",
-        "components/gameplay/status/status_effect_container.gd",
-        "core/diagnostics/nucleus_log.gd",
-        "core/utils/collections/array_utils.gd",
-        "core/utils/nodes/node_utils.gd"
-      ]
-    },
-    "components/gameplay/status/status_damage_ticker.gd.uid": {
-      "sha256": "9a467e4b903f4022405310345574f1a9bf4326cc3d8179c41d4726d8fcf88cff",
-      "size": 19,
-      "dimension": "shared",
-      "dependencies": [
-        "components/gameplay/status/status_damage_ticker.gd"
-      ]
-    },
     "components/gameplay/status/status_effect_container.gd": {
       "sha256": "dc1995df26810080e8a5d483f9f098229d3a061e5f84c2304c70e0f80cfe345e",
       "size": 13943,
@@ -2780,25 +2361,6 @@
       "dimension": "shared",
       "dependencies": [
         "components/gameplay/status/status_value_pool_ticker.gd"
-      ]
-    },
-    "components/gameplay/status/turn_status_binding.gd": {
-      "sha256": "eeb7520c1f2df8abad853126675a57387be8ac71c54bf9cd1fb138c0d8cd6c07",
-      "size": 1912,
-      "dimension": "shared",
-      "dependencies": [
-        "components/gameplay/status/status_effect_container.gd",
-        "components/gameplay/status/turn_status_binding.gd.uid",
-        "components/gameplay/turns/turn_participant.gd",
-        "components/gameplay/turns/turn_session.gd"
-      ]
-    },
-    "components/gameplay/status/turn_status_binding.gd.uid": {
-      "sha256": "850d85dafa266b22fc08edd8ea9727feab2d1986023970ba6ec83905813685a6",
-      "size": 20,
-      "dimension": "shared",
-      "dependencies": [
-        "components/gameplay/status/turn_status_binding.gd"
       ]
     },
     "components/gameplay/targeting/filters/target_angle_filter_2d.gd": {
@@ -3229,8 +2791,8 @@
       ]
     },
     "components/gameplay/targeting/target_filter.gd": {
-      "sha256": "04c27403198f0362c9e334d774c2073d48890107c20bada6d2aaafc57be46c22",
-      "size": 455,
+      "sha256": "92741b56fb0737c3a41e198f837b75abbcc5559adf9967f81d36140b82fe8ba5",
+      "size": 461,
       "dimension": "shared",
       "dependencies": [
         "components/gameplay/targeting/target_filter.gd.uid",
@@ -3266,8 +2828,8 @@
       ]
     },
     "components/gameplay/targeting/target_scorer.gd": {
-      "sha256": "65097bbaade6e12487102ba3d835046d713a2c909bae7bcaef33a0837f858213",
-      "size": 847,
+      "sha256": "fa0caadb0bb3842da2161907f9db6255e68cf8da8c87c5b727b5d72e151b771a",
+      "size": 854,
       "dimension": "shared",
       "dependencies": [
         "components/gameplay/targeting/target_scorer.gd.uid",
@@ -3427,94 +2989,6 @@
       "dimension": "shared",
       "dependencies": [
         "components/gameplay/timing/update_scheduler_task.gd"
-      ]
-    },
-    "components/gameplay/turns/finish_turn_effect.gd": {
-      "sha256": "807510e5f7b44b255ef78dac3040403cefdffd7002263e6bd9ef7ae93969be58",
-      "size": 847,
-      "dimension": "shared",
-      "dependencies": [
-        "components/gameplay/actions/action_effect.gd",
-        "components/gameplay/turns/finish_turn_effect.gd.uid",
-        "components/gameplay/turns/turn_participant.gd",
-        "components/gameplay/turns/turn_session.gd"
-      ]
-    },
-    "components/gameplay/turns/finish_turn_effect.gd.uid": {
-      "sha256": "818c4b627512353da8c16e711b5dadc20e280b374d721211bc4aef5e1a81a5c1",
-      "size": 20,
-      "dimension": "shared",
-      "dependencies": [
-        "components/gameplay/turns/finish_turn_effect.gd"
-      ]
-    },
-    "components/gameplay/turns/turn_counter.gd": {
-      "sha256": "d8991925a9abac291bfcbaeaf5254ae18906091d2ac7d0552877d55c8665bf0b",
-      "size": 1059,
-      "dimension": "shared",
-      "dependencies": [
-        "components/gameplay/turns/turn_counter.gd.uid"
-      ]
-    },
-    "components/gameplay/turns/turn_counter.gd.uid": {
-      "sha256": "2cebcf807b28937799d40b6e1d94c41c6477d91a2ce53c7fd16ce9e00cc013a5",
-      "size": 20,
-      "dimension": "shared",
-      "dependencies": [
-        "components/gameplay/turns/turn_counter.gd"
-      ]
-    },
-    "components/gameplay/turns/turn_participant.gd": {
-      "sha256": "ad18efc30681e206b7e85885641f587ad0a483d112cb7c005676477c47ac92d8",
-      "size": 1600,
-      "dimension": "shared",
-      "dependencies": [
-        "components/gameplay/turns/turn_participant.gd.uid",
-        "components/gameplay/turns/turn_session.gd"
-      ]
-    },
-    "components/gameplay/turns/turn_participant.gd.uid": {
-      "sha256": "08942e82c744731d2d3df5579422fc08332b2211300efa6b65dc727e0d8130a2",
-      "size": 19,
-      "dimension": "shared",
-      "dependencies": [
-        "components/gameplay/turns/turn_participant.gd"
-      ]
-    },
-    "components/gameplay/turns/turn_requirement.gd": {
-      "sha256": "30d38b4e15fef9e082c6debc28385b295e18d2bc4aa1f7c9d14c93e563350d90",
-      "size": 1631,
-      "dimension": "shared",
-      "dependencies": [
-        "components/gameplay/actions/action_requirement.gd",
-        "components/gameplay/turns/turn_participant.gd",
-        "components/gameplay/turns/turn_requirement.gd.uid",
-        "components/gameplay/turns/turn_session.gd"
-      ]
-    },
-    "components/gameplay/turns/turn_requirement.gd.uid": {
-      "sha256": "0a5f4a5b463ec532260e9b3e6f3052c11265dfb934180cb8962f42e0f482cbb3",
-      "size": 20,
-      "dimension": "shared",
-      "dependencies": [
-        "components/gameplay/turns/turn_requirement.gd"
-      ]
-    },
-    "components/gameplay/turns/turn_session.gd": {
-      "sha256": "136a35c502077cfe9462424e3800cda6c94bf1f3f33f1dd8c800750be7684ca4",
-      "size": 8181,
-      "dimension": "shared",
-      "dependencies": [
-        "components/gameplay/turns/turn_participant.gd",
-        "components/gameplay/turns/turn_session.gd.uid"
-      ]
-    },
-    "components/gameplay/turns/turn_session.gd.uid": {
-      "sha256": "a50633ae2a55efef078d058010187d47620ba4ce77d0b443ed7b9d523173c7df",
-      "size": 20,
-      "dimension": "shared",
-      "dependencies": [
-        "components/gameplay/turns/turn_session.gd"
       ]
     },
     "components/ui/accessibility/ui_accessibility_binding.gd": {
@@ -4376,6 +3850,24 @@
         "components/ui/motion/ui_transition_profile.gd"
       ]
     },
+    "components/ui/navigation/ui_list_screen.gd": {
+      "sha256": "d31db4d77df821adaec006ba6ec1495bee5349dcd5a9343ec068287e755ae6e2",
+      "size": 2187,
+      "dimension": "shared",
+      "dependencies": [
+        "components/ui/controls/ui_setting_row.gd",
+        "components/ui/navigation/ui_list_screen.gd.uid",
+        "components/ui/navigation/ui_screen.gd"
+      ]
+    },
+    "components/ui/navigation/ui_list_screen.gd.uid": {
+      "sha256": "88f39990f3a64481572a1c4a253657ad0d2fee2eb5f8b181a872b6d3e46078ed",
+      "size": 19,
+      "dimension": "shared",
+      "dependencies": [
+        "components/ui/navigation/ui_list_screen.gd"
+      ]
+    },
     "components/ui/navigation/ui_page_controller.gd": {
       "sha256": "0b1f6237739cf3c7d6da31277ee96e6d9f019c0a3828c23db31c2f50969f2769",
       "size": 4737,
@@ -4394,6 +3886,25 @@
       "dimension": "shared",
       "dependencies": [
         "components/ui/navigation/ui_page_controller.gd"
+      ]
+    },
+    "components/ui/navigation/ui_pause.gd": {
+      "sha256": "2e5ef19c813f232c68daa018b9cad46d79cf8747fc186ae783a08c008b855e92",
+      "size": 2253,
+      "dimension": "shared",
+      "dependencies": [
+        "components/ui/input/gamepad_pause.gd",
+        "components/ui/navigation/ui_pause.gd.uid",
+        "components/ui/navigation/ui_screen.gd",
+        "components/ui/navigation/ui_screen_stack.gd"
+      ]
+    },
+    "components/ui/navigation/ui_pause.gd.uid": {
+      "sha256": "693aab7421cf85ed6177c97bd79930ea06be5940d9008bbb69ab234424111dc1",
+      "size": 20,
+      "dimension": "shared",
+      "dependencies": [
+        "components/ui/navigation/ui_pause.gd"
       ]
     },
     "components/ui/navigation/ui_screen.gd": {
@@ -4415,8 +3926,8 @@
       ]
     },
     "components/ui/navigation/ui_screen_stack.gd": {
-      "sha256": "307873c40bafffadb448910d630fac824cca0a098409b3c96a138a3e71354f82",
-      "size": 2033,
+      "sha256": "dc4773ba99fba601fa2f2c4cc46e4556c2194f567330d26488d1637224fce278",
+      "size": 2258,
       "dimension": "shared",
       "dependencies": [
         "components/ui/navigation/ui_page_controller.gd",
@@ -4748,60 +4259,6 @@
         "components/ui/virtualization/ui_virtual_list.gd"
       ]
     },
-    "components/world/biomes/biome_composer_3d.gd": {
-      "sha256": "b739cd7eb29a0b9fc596eaaabab97c4aed38ee641aeb9d6af395b11602e63144",
-      "size": 3262,
-      "dimension": "3d",
-      "dependencies": [
-        "components/world/biomes/biome_composer_3d.gd.uid",
-        "components/world/biomes/biome_profile_3d.gd"
-      ]
-    },
-    "components/world/biomes/biome_composer_3d.gd.uid": {
-      "sha256": "7b571677cdd54ed93d01987e94441545f550974f60eabd1b10239d163eca136e",
-      "size": 19,
-      "dimension": "3d",
-      "dependencies": [
-        "components/world/biomes/biome_composer_3d.gd"
-      ]
-    },
-    "components/world/biomes/biome_profile_3d.gd": {
-      "sha256": "6386fb9962c79f786544427ff301c366b1ed166e53c9e5f0aa32384a5c678c23",
-      "size": 1924,
-      "dimension": "3d",
-      "dependencies": [
-        "components/world/biomes/biome_profile_3d.gd.uid",
-        "modules/scatter/scatter_profile_3d.gd",
-        "modules/terrain/terrain_material_profile.gd"
-      ]
-    },
-    "components/world/biomes/biome_profile_3d.gd.uid": {
-      "sha256": "dbe3460389cb7db8c26d64b6e100424901416e960433c2007af60ce2c338a2dd",
-      "size": 20,
-      "dimension": "3d",
-      "dependencies": [
-        "components/world/biomes/biome_profile_3d.gd"
-      ]
-    },
-    "components/world/biomes/biome_surface_query_3d.gd": {
-      "sha256": "1806a643f82f658f1adef1b743f4dec5733a6a2f1ef48ece11c7614e14b16e2d",
-      "size": 1504,
-      "dimension": "3d",
-      "dependencies": [
-        "components/world/biomes/biome_composer_3d.gd",
-        "components/world/biomes/biome_surface_query_3d.gd.uid",
-        "components/world/surfaces/surface_sample_3d.gd",
-        "components/world/surfaces/surface_sampler_3d.gd"
-      ]
-    },
-    "components/world/biomes/biome_surface_query_3d.gd.uid": {
-      "sha256": "b7980013f332517125dd99cbcba5293afb3920338d405a3a3a9dac7b23ecc5d4",
-      "size": 19,
-      "dimension": "3d",
-      "dependencies": [
-        "components/world/biomes/biome_surface_query_3d.gd"
-      ]
-    },
     "components/world/buoyancy/buoyancy_3d.gd": {
       "sha256": "56949a675b0e4a1702b6f4d09a5ba74fe66f73fda0569183d239e28977e46a76",
       "size": 6244,
@@ -4860,8 +4317,8 @@
       ]
     },
     "components/world/environment/celestial_source_3d.gd": {
-      "sha256": "8fb611f0de30cd2fb7a30231b1e916986c8f4a641fff58c71b5833e0cad92819",
-      "size": 514,
+      "sha256": "5c95a731441aadafba8d8dafbf089affe3b94a008f695835bc41917abf2d238c",
+      "size": 509,
       "dimension": "3d",
       "dependencies": [
         "components/world/environment/celestial_source_3d.gd.uid",
@@ -5256,58 +4713,6 @@
       "dimension": "3d",
       "dependencies": [
         "components/world/modular_building/modular_variant_binding_3d.gd"
-      ]
-    },
-    "components/world/poi/poi_distribution_profile_3d.gd": {
-      "sha256": "fe97a191d123de57fda7ad9915012b43a004611efba1d66c007dbe823ccfa1e0",
-      "size": 1978,
-      "dimension": "3d",
-      "dependencies": [
-        "components/world/poi/poi_distribution_profile_3d.gd.uid",
-        "components/world/poi/poi_type_3d.gd"
-      ]
-    },
-    "components/world/poi/poi_distribution_profile_3d.gd.uid": {
-      "sha256": "f2f09e809207f8508c1ca493a195f20e754cf3f4e25b61f4dcceefb2093f6192",
-      "size": 20,
-      "dimension": "3d",
-      "dependencies": [
-        "components/world/poi/poi_distribution_profile_3d.gd"
-      ]
-    },
-    "components/world/poi/poi_planner_3d.gd": {
-      "sha256": "02c4231dc11288a4df4f19f40903261006c420c04d83ebccb2571866557bf6bc",
-      "size": 6081,
-      "dimension": "3d",
-      "dependencies": [
-        "components/world/biomes/biome_composer_3d.gd",
-        "components/world/poi/poi_distribution_profile_3d.gd",
-        "components/world/poi/poi_planner_3d.gd.uid",
-        "components/world/poi/poi_type_3d.gd"
-      ]
-    },
-    "components/world/poi/poi_planner_3d.gd.uid": {
-      "sha256": "1d405978ccdd5ae7aae17aa4dd233f19e8fc35d7b88714c23d5e116c150adf73",
-      "size": 20,
-      "dimension": "3d",
-      "dependencies": [
-        "components/world/poi/poi_planner_3d.gd"
-      ]
-    },
-    "components/world/poi/poi_type_3d.gd": {
-      "sha256": "976d9f4bcdb8ee5e5dce0be0fcb9323d6eb401e3f121559c40be134714227eb5",
-      "size": 1523,
-      "dimension": "3d",
-      "dependencies": [
-        "components/world/poi/poi_type_3d.gd.uid"
-      ]
-    },
-    "components/world/poi/poi_type_3d.gd.uid": {
-      "sha256": "5c658f791038405684b4593983c45669a2c4c64509f1b6f413d16dba3a4784b6",
-      "size": 20,
-      "dimension": "3d",
-      "dependencies": [
-        "components/world/poi/poi_type_3d.gd"
       ]
     },
     "components/world/procedural/procedural_grid_2d.gd": {
@@ -5737,8 +5142,8 @@
       ]
     },
     "components/world/surfaces/surface_sampler_3d.gd": {
-      "sha256": "d7abd9224187b630e44075a16a1dd0698a13c7e5167fe14e43c14ae94ab36919",
-      "size": 1096,
+      "sha256": "e392db60fbeabb4fa6d8ff660b4cc321a5dc5340358e337e09923119469839bb",
+      "size": 1101,
       "dimension": "3d",
       "dependencies": [
         "components/world/surfaces/surface_sample_3d.gd",
@@ -5754,8 +5159,8 @@
       ]
     },
     "components/world/surfaces/surface_source_3d.gd": {
-      "sha256": "8704dd8de78c467bb88bfd97307b12c451fb133f2e3150ec68c33f3f7afa3f45",
-      "size": 664,
+      "sha256": "4600e44b2f78b32867a21caea015d804ff5a0f43866d6f943fa47c6cfb8997dd",
+      "size": 670,
       "dimension": "3d",
       "dependencies": [
         "components/world/surfaces/surface_profile.gd",
@@ -6457,8 +5862,8 @@
       ]
     },
     "core/loading/materialization_job.gd": {
-      "sha256": "2f4fc73e6179d3b454e5174c752f7dddbffb659341b24c294d17dd76fb6f7c8c",
-      "size": 2798,
+      "sha256": "d86ab6d8d047e8a76521e9a7e6660115959fe04a3dcbd8e97ac69f6f648be9d8",
+      "size": 2794,
       "dimension": "shared",
       "dependencies": [
         "core/loading/materialization_job.gd.uid",
@@ -6759,8 +6164,8 @@
       ]
     },
     "core/save/codecs/json_save_codec.gd": {
-      "sha256": "2afca80e71c7de5be06b10eea3d78b8ba6a5d24082ce82318f1434e32316ec50",
-      "size": 786,
+      "sha256": "ead718f11701e0a13f04e4aa0f07e05b8dfc3a62a76fd8a30289e8ec78bcad03",
+      "size": 2232,
       "dimension": "shared",
       "dependencies": [
         "core/save/codecs/json_save_codec.gd.uid",
@@ -6778,8 +6183,8 @@
       ]
     },
     "core/save/codecs/save_codec.gd": {
-      "sha256": "80b2756ffb4c63f1bda3ff9e1e946b686d154117f72478659b9608671258db1d",
-      "size": 319,
+      "sha256": "d9398d28b47c4763d2cc358173c40f1fc6fe4047273d794d5d83dbb81d0f99c1",
+      "size": 457,
       "dimension": "shared",
       "dependencies": [
         "core/save/codecs/save_codec.gd.uid"
@@ -6980,8 +6385,8 @@
       ]
     },
     "core/save/save_service.gd": {
-      "sha256": "2a44797c0f3580bc500cd39e50239b1b465c387726d79d6f104b059231628a9f",
-      "size": 12837,
+      "sha256": "fce671a23da8b7f09784584073536620c1d957722be3dd7da48d3d7cb5f023a1",
+      "size": 13441,
       "dimension": "shared",
       "dependencies": [
         "core/diagnostics/nucleus_log.gd",
@@ -7098,8 +6503,8 @@
       ]
     },
     "core/save/storage/save_repository.gd": {
-      "sha256": "fe0aa6989ff70527505c9cf9f3af51f95e1ebc010aced3a48c69624b7e3cf63c",
-      "size": 12036,
+      "sha256": "747ad2d415e08def6a81fb075cfaa52ffba1bc301d721186daa0b144d6ceda1f",
+      "size": 12332,
       "dimension": "shared",
       "dependencies": [
         "core/save/codecs/save_codec.gd",
@@ -8414,8 +7819,8 @@
       ]
     },
     "modules/ai/ai_consideration.gd": {
-      "sha256": "1030ea323981a077523fb34c141511db336a13f92c457d0a869dc1474c199ff2",
-      "size": 533,
+      "sha256": "14c2aa7144f4d09e5898240c4cb158372e442600a53e753bb30c46b3ce540150",
+      "size": 540,
       "dimension": "shared",
       "dependencies": [
         "modules/ai/ai_consideration.gd.uid"
@@ -8430,8 +7835,8 @@
       ]
     },
     "modules/ai/ai_context_provider.gd": {
-      "sha256": "e3e84961ebd3a39b00507742d960238cf0496ebcf9922695465761cde609d448",
-      "size": 641,
+      "sha256": "19e7fb4148b79959c66334b90a827889bef143e653031724d455524c315609b1",
+      "size": 654,
       "dimension": "shared",
       "dependencies": [
         "core/utils/nodes/node_utils.gd",
@@ -8820,6 +8225,216 @@
         "modules/ai/utility_option.gd"
       ]
     },
+    "modules/combat/apply_damage_effect.gd": {
+      "sha256": "b890efc69c319917e9cc595f5f6909e81755282f59014d89869d8a0429e54eeb",
+      "size": 2042,
+      "dimension": "shared",
+      "dependencies": [
+        "components/gameplay/actions/action_effect.gd",
+        "core/utils/nodes/node_utils.gd",
+        "modules/combat/apply_damage_effect.gd.uid",
+        "modules/combat/damage_resolver.gd",
+        "modules/combat/hit_payload.gd"
+      ]
+    },
+    "modules/combat/apply_damage_effect.gd.uid": {
+      "sha256": "607cd7edd855af7ebb4935c4644d8e0d9d7f52a1467d6ae8c6d4c1564699c108",
+      "size": 20,
+      "dimension": "shared",
+      "dependencies": [
+        "modules/combat/apply_damage_effect.gd"
+      ]
+    },
+    "modules/combat/damage_interrupt_binding.gd": {
+      "sha256": "448de5e3c7770a41db19cfb1e63550b520bc67fc60680b500537d64135b934af",
+      "size": 1485,
+      "dimension": "shared",
+      "dependencies": [
+        "components/gameplay/actions/action_channel.gd",
+        "core/diagnostics/nucleus_log.gd",
+        "modules/combat/damage_interrupt_binding.gd.uid",
+        "modules/combat/damage_resolver.gd",
+        "modules/combat/hit_payload.gd"
+      ]
+    },
+    "modules/combat/damage_interrupt_binding.gd.uid": {
+      "sha256": "ce6d283f02563aa6371e92a96f47bae8bfb31dc54da0990f54fab4a2725300fe",
+      "size": 19,
+      "dimension": "shared",
+      "dependencies": [
+        "modules/combat/damage_interrupt_binding.gd"
+      ]
+    },
+    "modules/combat/damage_receiver.gd": {
+      "sha256": "098866772525008c1a8fd52ca183001ee28afe284f8af28c3737f64dacf16b0c",
+      "size": 3452,
+      "dimension": "shared",
+      "dependencies": [
+        "components/gameplay/resources/value_pool.gd",
+        "core/utils/collections/array_utils.gd",
+        "core/utils/nodes/node_utils.gd",
+        "modules/combat/damage_receiver.gd.uid",
+        "modules/combat/hit_payload.gd"
+      ]
+    },
+    "modules/combat/damage_receiver.gd.uid": {
+      "sha256": "a76daea0dbdfec3d3ea8e243a1941692f25c68f1e31b6e8db0fc53c87cf44faa",
+      "size": 20,
+      "dimension": "shared",
+      "dependencies": [
+        "modules/combat/damage_receiver.gd"
+      ]
+    },
+    "modules/combat/damage_resolver.gd": {
+      "sha256": "f2a3f0c4fa2bea76bd580aceb36297170b1d4754c1676fe0506612af6f45f4ff",
+      "size": 2877,
+      "dimension": "shared",
+      "dependencies": [
+        "components/gameplay/resources/value_pool.gd",
+        "modules/combat/damage_receiver.gd",
+        "modules/combat/damage_resolver.gd.uid",
+        "modules/combat/damage_rule.gd",
+        "modules/combat/hit_payload.gd"
+      ]
+    },
+    "modules/combat/damage_resolver.gd.uid": {
+      "sha256": "2031cb4f20571a9589e9860e3136f9d854bef41c2970ca79f0af908922e96b75",
+      "size": 20,
+      "dimension": "shared",
+      "dependencies": [
+        "modules/combat/damage_resolver.gd"
+      ]
+    },
+    "modules/combat/damage_rule.gd": {
+      "sha256": "ae1a29f5ba9539ce7e2b33a3a5960490d6c2ee675659fc395369dacc63bab9eb",
+      "size": 319,
+      "dimension": "shared",
+      "dependencies": [
+        "modules/combat/damage_rule.gd.uid",
+        "modules/combat/hit_payload.gd"
+      ]
+    },
+    "modules/combat/damage_rule.gd.uid": {
+      "sha256": "8da78ba9dd55f0833cb8e3dbec00aa04927d599e3f745f07c0830853557224a5",
+      "size": 20,
+      "dimension": "shared",
+      "dependencies": [
+        "modules/combat/damage_rule.gd"
+      ]
+    },
+    "modules/combat/hit_payload.gd": {
+      "sha256": "ee58c495b4ce296df0bbefcac2434f50212d6abde13b0f8991ee3e675dd6d655",
+      "size": 741,
+      "dimension": "shared",
+      "dependencies": [
+        "modules/combat/hit_payload.gd.uid"
+      ]
+    },
+    "modules/combat/hit_payload.gd.uid": {
+      "sha256": "17cec24662068c8aa48396b6390c9b8cb1cf04aba7196461cf0ef3b03e51a9e8",
+      "size": 19,
+      "dimension": "shared",
+      "dependencies": [
+        "modules/combat/hit_payload.gd"
+      ]
+    },
+    "modules/combat/hitbox_2d.gd": {
+      "sha256": "88d4a1bf753c3888624880701c24b4dfdc0d96ca2780e7c8f2b70bc7c99a49fb",
+      "size": 1092,
+      "dimension": "2d",
+      "dependencies": [
+        "modules/combat/hit_payload.gd",
+        "modules/combat/hitbox_2d.gd.uid"
+      ]
+    },
+    "modules/combat/hitbox_2d.gd.uid": {
+      "sha256": "2e76cb915519f341be5c92acd28c11f60d93a0fd9d8c831222877d9b8502c6d1",
+      "size": 20,
+      "dimension": "2d",
+      "dependencies": [
+        "modules/combat/hitbox_2d.gd"
+      ]
+    },
+    "modules/combat/hitbox_3d.gd": {
+      "sha256": "d4471ea6acacc3457278d89e83e82d45b525bb15e60e56c243de0e5aa4323739",
+      "size": 1092,
+      "dimension": "3d",
+      "dependencies": [
+        "modules/combat/hit_payload.gd",
+        "modules/combat/hitbox_3d.gd.uid"
+      ]
+    },
+    "modules/combat/hitbox_3d.gd.uid": {
+      "sha256": "53dcd90935c4516289c4775f0d87c7e730a55a2686ac5e875c248dfeddd906da",
+      "size": 19,
+      "dimension": "3d",
+      "dependencies": [
+        "modules/combat/hitbox_3d.gd"
+      ]
+    },
+    "modules/combat/hurtbox_2d.gd": {
+      "sha256": "0263be2c8b7176b6ef537077f7c3aa7f371806b0982532d0d19917819610e5cd",
+      "size": 2680,
+      "dimension": "2d",
+      "dependencies": [
+        "core/utils/nodes/node_utils.gd",
+        "modules/combat/damage_receiver.gd",
+        "modules/combat/hit_payload.gd",
+        "modules/combat/hitbox_2d.gd",
+        "modules/combat/hurtbox_2d.gd.uid"
+      ]
+    },
+    "modules/combat/hurtbox_2d.gd.uid": {
+      "sha256": "12903f8a2892d788f508cd7eb8f47295cd5eb65122b1a581a9d7ed6348169194",
+      "size": 19,
+      "dimension": "2d",
+      "dependencies": [
+        "modules/combat/hurtbox_2d.gd"
+      ]
+    },
+    "modules/combat/hurtbox_3d.gd": {
+      "sha256": "44153f29af6a2295ef61543a9e039a53bf08ad822d000f36029ee11e144ac222",
+      "size": 2680,
+      "dimension": "3d",
+      "dependencies": [
+        "core/utils/nodes/node_utils.gd",
+        "modules/combat/damage_receiver.gd",
+        "modules/combat/hit_payload.gd",
+        "modules/combat/hitbox_3d.gd",
+        "modules/combat/hurtbox_3d.gd.uid"
+      ]
+    },
+    "modules/combat/hurtbox_3d.gd.uid": {
+      "sha256": "f77336e5ad4d02eca0284e606b7d96847e9bb3f46f77576be61828b3aae3eecf",
+      "size": 20,
+      "dimension": "3d",
+      "dependencies": [
+        "modules/combat/hurtbox_3d.gd"
+      ]
+    },
+    "modules/combat/status_damage_ticker.gd": {
+      "sha256": "17c0b07626481f2dc2a941830d933a2344ee5fe3c2ea74635f95fd20667fea8c",
+      "size": 2884,
+      "dimension": "shared",
+      "dependencies": [
+        "components/gameplay/status/active_status_effect.gd",
+        "components/gameplay/status/status_effect_container.gd",
+        "core/diagnostics/nucleus_log.gd",
+        "core/utils/collections/array_utils.gd",
+        "core/utils/nodes/node_utils.gd",
+        "modules/combat/damage_receiver.gd",
+        "modules/combat/hit_payload.gd",
+        "modules/combat/status_damage_ticker.gd.uid"
+      ]
+    },
+    "modules/combat/status_damage_ticker.gd.uid": {
+      "sha256": "9a467e4b903f4022405310345574f1a9bf4326cc3d8179c41d4726d8fcf88cff",
+      "size": 19,
+      "dimension": "shared",
+      "dependencies": [
+        "modules/combat/status_damage_ticker.gd"
+      ]
+    },
     "modules/content_packs/content_pack_compatibility.gd": {
       "sha256": "123789c5586a9624f6a7f9bb4e9bf26b7635b440c51af272110e5938b5fbd41f",
       "size": 4184,
@@ -9163,28 +8778,6 @@
       "dimension": "shared",
       "dependencies": [
         "modules/development_tools/adapters/default_commands.gd"
-      ]
-    },
-    "modules/development_tools/adapters/performance_commands.gd": {
-      "sha256": "f505d0853704f0544bb69a4539147e067db980bd480122ce6d72ff7f043da1f7",
-      "size": 4798,
-      "dimension": "shared",
-      "dependencies": [
-        "modules/development_tools/adapters/performance_commands.gd.uid",
-        "modules/development_tools/development_command.gd",
-        "modules/development_tools/development_command_argument.gd",
-        "modules/development_tools/development_command_registry.gd",
-        "modules/development_tools/development_command_result.gd",
-        "modules/performance/performance_report_comparator.gd",
-        "modules/performance/performance_sampler.gd"
-      ]
-    },
-    "modules/development_tools/adapters/performance_commands.gd.uid": {
-      "sha256": "dede52acc1f8f8a1bad1715fe30ab18598f84e4033b87828bab2beedad6b58d5",
-      "size": 20,
-      "dimension": "shared",
-      "dependencies": [
-        "modules/development_tools/adapters/performance_commands.gd"
       ]
     },
     "modules/development_tools/adapters/scene_flow_commands.gd": {
@@ -9592,6 +9185,92 @@
         "modules/dialogue/dialogue_view.gd"
       ]
     },
+    "modules/encounters/encounter_combatant.gd": {
+      "sha256": "da8bef644f1a2bde26009ee506e2cfa1c01263db38e7216ae7d423308cb92c35",
+      "size": 944,
+      "dimension": "shared",
+      "dependencies": [
+        "components/gameplay/resources/value_pool.gd",
+        "modules/encounters/encounter_combatant.gd.uid"
+      ]
+    },
+    "modules/encounters/encounter_combatant.gd.uid": {
+      "sha256": "5f12680823777d911fa3070341f48ddd374d307127761412f5d3407fbb999dcd",
+      "size": 20,
+      "dimension": "shared",
+      "dependencies": [
+        "modules/encounters/encounter_combatant.gd"
+      ]
+    },
+    "modules/encounters/encounter_definition.gd": {
+      "sha256": "72dab4e0050d9de894d34b1acfb0f36539d52b13c6d547483e069389d53466b5",
+      "size": 210,
+      "dimension": "shared",
+      "dependencies": [
+        "modules/encounters/encounter_definition.gd.uid",
+        "modules/encounters/encounter_wave.gd"
+      ]
+    },
+    "modules/encounters/encounter_definition.gd.uid": {
+      "sha256": "ef24c56a583fc0a612ab02727dc5affb1b6719a7bfefaf780601ba3116babdc9",
+      "size": 20,
+      "dimension": "shared",
+      "dependencies": [
+        "modules/encounters/encounter_definition.gd"
+      ]
+    },
+    "modules/encounters/encounter_director.gd": {
+      "sha256": "e425a01427273baca95fd7e86bfe0f5ab4cc478175291253912a672fcdf101c3",
+      "size": 6606,
+      "dimension": "shared",
+      "dependencies": [
+        "modules/encounters/encounter_definition.gd",
+        "modules/encounters/encounter_director.gd.uid",
+        "modules/encounters/encounter_wave.gd"
+      ]
+    },
+    "modules/encounters/encounter_director.gd.uid": {
+      "sha256": "20aad2e05fee22da9afcf153eb5ab7ef7b983404f6680c090aaf07740d80eec9",
+      "size": 20,
+      "dimension": "shared",
+      "dependencies": [
+        "modules/encounters/encounter_director.gd"
+      ]
+    },
+    "modules/encounters/encounter_wave.gd": {
+      "sha256": "fcea500b5164dbf4764b73b1d6f31191137b389eef8d5f1052df08c52a6c34b3",
+      "size": 160,
+      "dimension": "shared",
+      "dependencies": [
+        "modules/encounters/encounter_wave.gd.uid"
+      ]
+    },
+    "modules/encounters/encounter_wave.gd.uid": {
+      "sha256": "7afc9d1898377c92e02ed412ede077ce985030bf6d4046ce74b4eee9d054237c",
+      "size": 20,
+      "dimension": "shared",
+      "dependencies": [
+        "modules/encounters/encounter_wave.gd"
+      ]
+    },
+    "modules/encounters/spawn_placement_2d.gd": {
+      "sha256": "da6bb4923f4fedb549a14f427c27e064fedfdce2d135d80b4a87df39fa740c7b",
+      "size": 1609,
+      "dimension": "2d",
+      "dependencies": [
+        "core/utils/geometry/random_geometry.gd",
+        "core/utils/geometry/spatial_point_index_2d.gd",
+        "modules/encounters/spawn_placement_2d.gd.uid"
+      ]
+    },
+    "modules/encounters/spawn_placement_2d.gd.uid": {
+      "sha256": "ea1278482aa85067fc91bf495f0bcc4c2b100ca4f4a8db02912a87da6f8809ec",
+      "size": 19,
+      "dimension": "2d",
+      "dependencies": [
+        "modules/encounters/spawn_placement_2d.gd"
+      ]
+    },
     "modules/event_bus/event_bus.gd": {
       "sha256": "fdc77f88d2c9aeaeb54497b81bebdc746d683faa67ae0d8e1b30936f3831d542",
       "size": 5628,
@@ -9614,6 +9293,193 @@
       "dimension": "shared",
       "dependencies": [
         "modules/event_bus/event_bus.gd"
+      ]
+    },
+    "modules/integrations/adaptive_world_workload_binding.gd": {
+      "sha256": "76330075b4c0d81f8f74e286d8b1d2e0d7b74e372d06bf8e660c73efbb8b11d0",
+      "size": 8401,
+      "dimension": "shared",
+      "dependencies": [
+        "components/world/streaming/world_stream_lifecycle.gd",
+        "core/loading/materialization_queue.gd",
+        "modules/integrations/adaptive_world_workload_binding.gd.uid",
+        "modules/performance/adaptive_performance_controller.gd",
+        "modules/performance/adaptive_world_workload_profile.gd",
+        "modules/scatter/scatter_region_3d.gd",
+        "modules/terrain/terrain_streamer_3d.gd"
+      ]
+    },
+    "modules/integrations/adaptive_world_workload_binding.gd.uid": {
+      "sha256": "70a8c64fb46cfff79a57b9052236243606cb4dabd1f58c01671400b1ea117b3a",
+      "size": 20,
+      "dimension": "shared",
+      "dependencies": [
+        "modules/integrations/adaptive_world_workload_binding.gd"
+      ]
+    },
+    "modules/integrations/biomes/biome_composer_3d.gd": {
+      "sha256": "b739cd7eb29a0b9fc596eaaabab97c4aed38ee641aeb9d6af395b11602e63144",
+      "size": 3262,
+      "dimension": "3d",
+      "dependencies": [
+        "modules/integrations/biomes/biome_composer_3d.gd.uid",
+        "modules/integrations/biomes/biome_profile_3d.gd"
+      ]
+    },
+    "modules/integrations/biomes/biome_composer_3d.gd.uid": {
+      "sha256": "7b571677cdd54ed93d01987e94441545f550974f60eabd1b10239d163eca136e",
+      "size": 19,
+      "dimension": "3d",
+      "dependencies": [
+        "modules/integrations/biomes/biome_composer_3d.gd"
+      ]
+    },
+    "modules/integrations/biomes/biome_material_map_3d.gd": {
+      "sha256": "1b657517696ca30945fedeafc3a32eace26588f21c40b47b274932e0b4001608",
+      "size": 1419,
+      "dimension": "3d",
+      "dependencies": [
+        "modules/integrations/biomes/biome_material_map_3d.gd.uid",
+        "modules/integrations/biomes/biome_profile_3d.gd",
+        "modules/integrations/biomes/biome_surface_query_3d.gd"
+      ]
+    },
+    "modules/integrations/biomes/biome_material_map_3d.gd.uid": {
+      "sha256": "b4fd09ef2224bf070a73bfed9d6b7c7793abddd582447d3e353ede983412565c",
+      "size": 20,
+      "dimension": "3d",
+      "dependencies": [
+        "modules/integrations/biomes/biome_material_map_3d.gd"
+      ]
+    },
+    "modules/integrations/biomes/biome_profile_3d.gd": {
+      "sha256": "6386fb9962c79f786544427ff301c366b1ed166e53c9e5f0aa32384a5c678c23",
+      "size": 1924,
+      "dimension": "3d",
+      "dependencies": [
+        "modules/integrations/biomes/biome_profile_3d.gd.uid",
+        "modules/scatter/scatter_profile_3d.gd",
+        "modules/terrain/terrain_material_profile.gd"
+      ]
+    },
+    "modules/integrations/biomes/biome_profile_3d.gd.uid": {
+      "sha256": "dbe3460389cb7db8c26d64b6e100424901416e960433c2007af60ce2c338a2dd",
+      "size": 20,
+      "dimension": "3d",
+      "dependencies": [
+        "modules/integrations/biomes/biome_profile_3d.gd"
+      ]
+    },
+    "modules/integrations/biomes/biome_surface_query_3d.gd": {
+      "sha256": "1806a643f82f658f1adef1b743f4dec5733a6a2f1ef48ece11c7614e14b16e2d",
+      "size": 1504,
+      "dimension": "3d",
+      "dependencies": [
+        "components/world/surfaces/surface_sample_3d.gd",
+        "components/world/surfaces/surface_sampler_3d.gd",
+        "modules/integrations/biomes/biome_composer_3d.gd",
+        "modules/integrations/biomes/biome_surface_query_3d.gd.uid"
+      ]
+    },
+    "modules/integrations/biomes/biome_surface_query_3d.gd.uid": {
+      "sha256": "b7980013f332517125dd99cbcba5293afb3920338d405a3a3a9dac7b23ecc5d4",
+      "size": 19,
+      "dimension": "3d",
+      "dependencies": [
+        "modules/integrations/biomes/biome_surface_query_3d.gd"
+      ]
+    },
+    "modules/integrations/encounter_reward.gd": {
+      "sha256": "0d98eacc9f617e23743707fc8b6616f1af91b6d25e7ca400e2759de31e08eca3",
+      "size": 1701,
+      "dimension": "shared",
+      "dependencies": [
+        "modules/encounters/encounter_director.gd",
+        "modules/integrations/encounter_reward.gd.uid",
+        "modules/loot/loot_roller.gd",
+        "modules/progression/progression_track.gd"
+      ]
+    },
+    "modules/integrations/encounter_reward.gd.uid": {
+      "sha256": "71f5c63ae571b9986a91f697125e60339633b47dea667cb7378882c6a35043b3",
+      "size": 20,
+      "dimension": "shared",
+      "dependencies": [
+        "modules/integrations/encounter_reward.gd"
+      ]
+    },
+    "modules/integrations/performance_commands.gd": {
+      "sha256": "f505d0853704f0544bb69a4539147e067db980bd480122ce6d72ff7f043da1f7",
+      "size": 4798,
+      "dimension": "shared",
+      "dependencies": [
+        "modules/development_tools/development_command.gd",
+        "modules/development_tools/development_command_argument.gd",
+        "modules/development_tools/development_command_registry.gd",
+        "modules/development_tools/development_command_result.gd",
+        "modules/integrations/performance_commands.gd.uid",
+        "modules/performance/performance_report_comparator.gd",
+        "modules/performance/performance_sampler.gd"
+      ]
+    },
+    "modules/integrations/performance_commands.gd.uid": {
+      "sha256": "dede52acc1f8f8a1bad1715fe30ab18598f84e4033b87828bab2beedad6b58d5",
+      "size": 20,
+      "dimension": "shared",
+      "dependencies": [
+        "modules/integrations/performance_commands.gd"
+      ]
+    },
+    "modules/integrations/poi/poi_distribution_profile_3d.gd": {
+      "sha256": "fe97a191d123de57fda7ad9915012b43a004611efba1d66c007dbe823ccfa1e0",
+      "size": 1978,
+      "dimension": "3d",
+      "dependencies": [
+        "modules/integrations/poi/poi_distribution_profile_3d.gd.uid",
+        "modules/integrations/poi/poi_type_3d.gd"
+      ]
+    },
+    "modules/integrations/poi/poi_distribution_profile_3d.gd.uid": {
+      "sha256": "f2f09e809207f8508c1ca493a195f20e754cf3f4e25b61f4dcceefb2093f6192",
+      "size": 20,
+      "dimension": "3d",
+      "dependencies": [
+        "modules/integrations/poi/poi_distribution_profile_3d.gd"
+      ]
+    },
+    "modules/integrations/poi/poi_planner_3d.gd": {
+      "sha256": "02c4231dc11288a4df4f19f40903261006c420c04d83ebccb2571866557bf6bc",
+      "size": 6081,
+      "dimension": "3d",
+      "dependencies": [
+        "modules/integrations/biomes/biome_composer_3d.gd",
+        "modules/integrations/poi/poi_distribution_profile_3d.gd",
+        "modules/integrations/poi/poi_planner_3d.gd.uid",
+        "modules/integrations/poi/poi_type_3d.gd"
+      ]
+    },
+    "modules/integrations/poi/poi_planner_3d.gd.uid": {
+      "sha256": "1d405978ccdd5ae7aae17aa4dd233f19e8fc35d7b88714c23d5e116c150adf73",
+      "size": 20,
+      "dimension": "3d",
+      "dependencies": [
+        "modules/integrations/poi/poi_planner_3d.gd"
+      ]
+    },
+    "modules/integrations/poi/poi_type_3d.gd": {
+      "sha256": "976d9f4bcdb8ee5e5dce0be0fcb9323d6eb401e3f121559c40be134714227eb5",
+      "size": 1523,
+      "dimension": "3d",
+      "dependencies": [
+        "modules/integrations/poi/poi_type_3d.gd.uid"
+      ]
+    },
+    "modules/integrations/poi/poi_type_3d.gd.uid": {
+      "sha256": "5c658f791038405684b4593983c45669a2c4c64509f1b6f413d16dba3a4784b6",
+      "size": 20,
+      "dimension": "3d",
+      "dependencies": [
+        "modules/integrations/poi/poi_type_3d.gd"
       ]
     },
     "modules/inventory/equipment.gd": {
@@ -10424,28 +10290,6 @@
         "modules/performance/adaptive_quality_binding.gd"
       ]
     },
-    "modules/performance/adaptive_world_workload_binding.gd": {
-      "sha256": "76330075b4c0d81f8f74e286d8b1d2e0d7b74e372d06bf8e660c73efbb8b11d0",
-      "size": 8401,
-      "dimension": "shared",
-      "dependencies": [
-        "components/world/streaming/world_stream_lifecycle.gd",
-        "core/loading/materialization_queue.gd",
-        "modules/performance/adaptive_performance_controller.gd",
-        "modules/performance/adaptive_world_workload_binding.gd.uid",
-        "modules/performance/adaptive_world_workload_profile.gd",
-        "modules/scatter/scatter_region_3d.gd",
-        "modules/terrain/terrain_streamer_3d.gd"
-      ]
-    },
-    "modules/performance/adaptive_world_workload_binding.gd.uid": {
-      "sha256": "70a8c64fb46cfff79a57b9052236243606cb4dabd1f58c01671400b1ea117b3a",
-      "size": 20,
-      "dimension": "shared",
-      "dependencies": [
-        "modules/performance/adaptive_world_workload_binding.gd"
-      ]
-    },
     "modules/performance/adaptive_world_workload_profile.gd": {
       "sha256": "32dbbdfcb3c856fce30594fe4653bc493a26bd75486d00542b35d438ac885613",
       "size": 1081,
@@ -10952,8 +10796,8 @@
       ]
     },
     "modules/platform_services/platform_provider.gd": {
-      "sha256": "44ec83fb0efa5f9ed807bd532534c0945cfea464f4f1fb6e69de4c8d6203dbd2",
-      "size": 1716,
+      "sha256": "e3bdd6a2777c2b9117f6d7384654c645344bb64723321c5e462f3d848d9ace3c",
+      "size": 1726,
       "dimension": "shared",
       "dependencies": [
         "modules/platform_services/platform_provider.gd.uid",
@@ -11009,6 +10853,110 @@
       "dimension": "shared",
       "dependencies": [
         "modules/platform_services/platform_user.gd"
+      ]
+    },
+    "modules/progression/ability_loadout.gd": {
+      "sha256": "8afd8bbec9da177de244916609ed9b8da724b30293f235d10fb6c3f99434dc5b",
+      "size": 2771,
+      "dimension": "shared",
+      "dependencies": [
+        "components/gameplay/actions/action_set.gd",
+        "modules/progression/ability_loadout.gd.uid",
+        "modules/progression/unlock_graph.gd"
+      ]
+    },
+    "modules/progression/ability_loadout.gd.uid": {
+      "sha256": "51a3a78d397528617c7acac6966643d6bdd152dea190079de6773a30903b437c",
+      "size": 20,
+      "dimension": "shared",
+      "dependencies": [
+        "modules/progression/ability_loadout.gd"
+      ]
+    },
+    "modules/progression/progression_definition.gd": {
+      "sha256": "80b67957cb268fba4ea1f912ba1eed6ff412103bf20c8ccb687c21a1416bbbe7",
+      "size": 602,
+      "dimension": "shared",
+      "dependencies": [
+        "modules/progression/progression_definition.gd.uid"
+      ]
+    },
+    "modules/progression/progression_definition.gd.uid": {
+      "sha256": "647a8e0e290197d25d791d9506b97dc191d72424ea34e38bb573837783a3e473",
+      "size": 19,
+      "dimension": "shared",
+      "dependencies": [
+        "modules/progression/progression_definition.gd"
+      ]
+    },
+    "modules/progression/progression_track.gd": {
+      "sha256": "ffa59476de5d16f51b08e50a07d34caaac1b96d68b65483a4a5bff6b9ad15192",
+      "size": 1450,
+      "dimension": "shared",
+      "dependencies": [
+        "modules/progression/progression_definition.gd",
+        "modules/progression/progression_track.gd.uid"
+      ]
+    },
+    "modules/progression/progression_track.gd.uid": {
+      "sha256": "06321e9aa8623b8a3117ec77bd01ccf18cb53ff84f6200459c7aa2e21362f4df",
+      "size": 19,
+      "dimension": "shared",
+      "dependencies": [
+        "modules/progression/progression_track.gd"
+      ]
+    },
+    "modules/progression/unlock_definition.gd": {
+      "sha256": "fd3d8a97a461443083e497fb2b9c7f650386e2df0469bdd38184c9fdacc1e7da",
+      "size": 411,
+      "dimension": "shared",
+      "dependencies": [
+        "modules/progression/unlock_definition.gd.uid"
+      ]
+    },
+    "modules/progression/unlock_definition.gd.uid": {
+      "sha256": "aee503566aa39c6568d868578ccce8ba3660266049cff8bd08d43b1e262a8ddc",
+      "size": 20,
+      "dimension": "shared",
+      "dependencies": [
+        "modules/progression/unlock_definition.gd"
+      ]
+    },
+    "modules/progression/unlock_graph.gd": {
+      "sha256": "3c6aa17b92dac29ae3db41013e6e0749ffa6883bb1993cc147676688236563b1",
+      "size": 5193,
+      "dimension": "shared",
+      "dependencies": [
+        "modules/progression/progression_track.gd",
+        "modules/progression/unlock_definition.gd",
+        "modules/progression/unlock_graph.gd.uid"
+      ]
+    },
+    "modules/progression/unlock_graph.gd.uid": {
+      "sha256": "415d721ebbb41b683b9652083dcfcaec255c75cea4e37b1ecf2afaf0f6e4ab03",
+      "size": 19,
+      "dimension": "shared",
+      "dependencies": [
+        "modules/progression/unlock_graph.gd"
+      ]
+    },
+    "modules/progression/unlock_requirement.gd": {
+      "sha256": "518d8a93091dd4b5df2470feeecbcf9264afbbce10dde434ac77a8c9b974e94c",
+      "size": 1204,
+      "dimension": "shared",
+      "dependencies": [
+        "components/gameplay/actions/action_requirement.gd",
+        "core/diagnostics/nucleus_log.gd",
+        "modules/progression/unlock_graph.gd",
+        "modules/progression/unlock_requirement.gd.uid"
+      ]
+    },
+    "modules/progression/unlock_requirement.gd.uid": {
+      "sha256": "ed189a600a91ad50e165d64d201dfa7d962f73fa343c37fb975104da426fad9e",
+      "size": 20,
+      "dimension": "shared",
+      "dependencies": [
+        "modules/progression/unlock_requirement.gd"
       ]
     },
     "modules/scatter/scatter_batch_3d.gd": {
@@ -11119,24 +11067,6 @@
       "dimension": "3d",
       "dependencies": [
         "modules/scatter/scatter_variant_3d.gd"
-      ]
-    },
-    "modules/terrain/integration/biome_material_map_3d.gd": {
-      "sha256": "1b657517696ca30945fedeafc3a32eace26588f21c40b47b274932e0b4001608",
-      "size": 1419,
-      "dimension": "3d",
-      "dependencies": [
-        "components/world/biomes/biome_profile_3d.gd",
-        "components/world/biomes/biome_surface_query_3d.gd",
-        "modules/terrain/integration/biome_material_map_3d.gd.uid"
-      ]
-    },
-    "modules/terrain/integration/biome_material_map_3d.gd.uid": {
-      "sha256": "b4fd09ef2224bf070a73bfed9d6b7c7793abddd582447d3e353ede983412565c",
-      "size": 20,
-      "dimension": "3d",
-      "dependencies": [
-        "modules/terrain/integration/biome_material_map_3d.gd"
       ]
     },
     "modules/terrain/integration/terrain_surface_sampler_3d.gd": {
@@ -11447,8 +11377,8 @@
       ]
     },
     "modules/testing/capture_runner.gd": {
-      "sha256": "fb90a93880abc8ea8d5bbb78aba89fe3796352f95444195815ff048bca61a8fe",
-      "size": 5512,
+      "sha256": "85b541c062764fd57ca1a8492be599d9c637dc6dc4c8dd07552947bb091558d5",
+      "size": 5554,
       "dimension": "shared",
       "dependencies": [
         "core/window/nucleus_window.gd",
@@ -11506,6 +11436,113 @@
         "modules/testing/test_runner.gd"
       ]
     },
+    "modules/turns/finish_turn_effect.gd": {
+      "sha256": "807510e5f7b44b255ef78dac3040403cefdffd7002263e6bd9ef7ae93969be58",
+      "size": 847,
+      "dimension": "shared",
+      "dependencies": [
+        "components/gameplay/actions/action_effect.gd",
+        "modules/turns/finish_turn_effect.gd.uid",
+        "modules/turns/turn_participant.gd",
+        "modules/turns/turn_session.gd"
+      ]
+    },
+    "modules/turns/finish_turn_effect.gd.uid": {
+      "sha256": "818c4b627512353da8c16e711b5dadc20e280b374d721211bc4aef5e1a81a5c1",
+      "size": 20,
+      "dimension": "shared",
+      "dependencies": [
+        "modules/turns/finish_turn_effect.gd"
+      ]
+    },
+    "modules/turns/turn_counter.gd": {
+      "sha256": "d8991925a9abac291bfcbaeaf5254ae18906091d2ac7d0552877d55c8665bf0b",
+      "size": 1059,
+      "dimension": "shared",
+      "dependencies": [
+        "modules/turns/turn_counter.gd.uid"
+      ]
+    },
+    "modules/turns/turn_counter.gd.uid": {
+      "sha256": "2cebcf807b28937799d40b6e1d94c41c6477d91a2ce53c7fd16ce9e00cc013a5",
+      "size": 20,
+      "dimension": "shared",
+      "dependencies": [
+        "modules/turns/turn_counter.gd"
+      ]
+    },
+    "modules/turns/turn_participant.gd": {
+      "sha256": "ad18efc30681e206b7e85885641f587ad0a483d112cb7c005676477c47ac92d8",
+      "size": 1600,
+      "dimension": "shared",
+      "dependencies": [
+        "modules/turns/turn_participant.gd.uid",
+        "modules/turns/turn_session.gd"
+      ]
+    },
+    "modules/turns/turn_participant.gd.uid": {
+      "sha256": "08942e82c744731d2d3df5579422fc08332b2211300efa6b65dc727e0d8130a2",
+      "size": 19,
+      "dimension": "shared",
+      "dependencies": [
+        "modules/turns/turn_participant.gd"
+      ]
+    },
+    "modules/turns/turn_requirement.gd": {
+      "sha256": "30d38b4e15fef9e082c6debc28385b295e18d2bc4aa1f7c9d14c93e563350d90",
+      "size": 1631,
+      "dimension": "shared",
+      "dependencies": [
+        "components/gameplay/actions/action_requirement.gd",
+        "modules/turns/turn_participant.gd",
+        "modules/turns/turn_requirement.gd.uid",
+        "modules/turns/turn_session.gd"
+      ]
+    },
+    "modules/turns/turn_requirement.gd.uid": {
+      "sha256": "0a5f4a5b463ec532260e9b3e6f3052c11265dfb934180cb8962f42e0f482cbb3",
+      "size": 20,
+      "dimension": "shared",
+      "dependencies": [
+        "modules/turns/turn_requirement.gd"
+      ]
+    },
+    "modules/turns/turn_session.gd": {
+      "sha256": "136a35c502077cfe9462424e3800cda6c94bf1f3f33f1dd8c800750be7684ca4",
+      "size": 8181,
+      "dimension": "shared",
+      "dependencies": [
+        "modules/turns/turn_participant.gd",
+        "modules/turns/turn_session.gd.uid"
+      ]
+    },
+    "modules/turns/turn_session.gd.uid": {
+      "sha256": "a50633ae2a55efef078d058010187d47620ba4ce77d0b443ed7b9d523173c7df",
+      "size": 20,
+      "dimension": "shared",
+      "dependencies": [
+        "modules/turns/turn_session.gd"
+      ]
+    },
+    "modules/turns/turn_status_binding.gd": {
+      "sha256": "eeb7520c1f2df8abad853126675a57387be8ac71c54bf9cd1fb138c0d8cd6c07",
+      "size": 1912,
+      "dimension": "shared",
+      "dependencies": [
+        "components/gameplay/status/status_effect_container.gd",
+        "modules/turns/turn_participant.gd",
+        "modules/turns/turn_session.gd",
+        "modules/turns/turn_status_binding.gd.uid"
+      ]
+    },
+    "modules/turns/turn_status_binding.gd.uid": {
+      "sha256": "850d85dafa266b22fc08edd8ea9727feab2d1986023970ba6ec83905813685a6",
+      "size": 20,
+      "dimension": "shared",
+      "dependencies": [
+        "modules/turns/turn_status_binding.gd"
+      ]
+    },
     "modules/world_state/node_state_adapter.gd": {
       "sha256": "6d904290c39b284139949dd7d8b6ec20f8bca710089eb0a465f64068b138d79c",
       "size": 1825,
@@ -11544,8 +11581,8 @@
       ]
     },
     "modules/world_state/state_adapter.gd": {
-      "sha256": "314ecdc044423563a601511c48d852316b653a19bf7fb33b339394fb322cf48d",
-      "size": 553,
+      "sha256": "51c923bd068c06e01472dd709f4884807c1e47e83f9555c0cda321f88872a819",
+      "size": 564,
       "dimension": "shared",
       "dependencies": [
         "modules/world_state/state_adapter.gd.uid"
@@ -11679,7 +11716,7 @@
       ]
     },
     "plugin.cfg": {
-      "sha256": "aa66eec80af16d93d82605395cd11fc383d34169a8d38ceb15b6e9dd080c023d",
+      "sha256": "d28f4d4bbed1b674cf4c71f7bf56b3e090b0c2a6a9c391f35b618d0e74cbbf8d",
       "size": 167,
       "dimension": "shared",
       "dependencies": []
@@ -11717,7 +11754,7 @@
       "dependencies": []
     },
     "VERSION": {
-      "sha256": "95347a1b0cf39930fea78e59526bb202fc198b759d08b62598bbbbf7ef46812a",
+      "sha256": "848bc19efa36d25266a483633a630b733a03e1d09cb6c89a085b7152907efad9",
       "size": 13,
       "dimension": "shared",
       "dependencies": []
@@ -11837,42 +11874,10 @@
       "components/gameplay/camera/third_person_camera_rig_3d.gd",
       "components/gameplay/camera/third_person_camera_rig_3d.gd.uid",
       "components/gameplay/camera/third_person_camera_rig_3d.tscn",
-      "components/gameplay/combat/apply_damage_effect.gd",
-      "components/gameplay/combat/apply_damage_effect.gd.uid",
-      "components/gameplay/combat/damage_interrupt_binding.gd",
-      "components/gameplay/combat/damage_interrupt_binding.gd.uid",
-      "components/gameplay/combat/damage_receiver.gd",
-      "components/gameplay/combat/damage_receiver.gd.uid",
-      "components/gameplay/combat/damage_resolver.gd",
-      "components/gameplay/combat/damage_resolver.gd.uid",
-      "components/gameplay/combat/damage_rule.gd",
-      "components/gameplay/combat/damage_rule.gd.uid",
-      "components/gameplay/combat/hit_payload.gd",
-      "components/gameplay/combat/hit_payload.gd.uid",
-      "components/gameplay/combat/hitbox_2d.gd",
-      "components/gameplay/combat/hitbox_2d.gd.uid",
-      "components/gameplay/combat/hitbox_3d.gd",
-      "components/gameplay/combat/hitbox_3d.gd.uid",
-      "components/gameplay/combat/hurtbox_2d.gd",
-      "components/gameplay/combat/hurtbox_2d.gd.uid",
-      "components/gameplay/combat/hurtbox_3d.gd",
-      "components/gameplay/combat/hurtbox_3d.gd.uid",
       "components/gameplay/control/motion_input.gd",
       "components/gameplay/control/motion_input.gd.uid",
       "components/gameplay/decals/smart_decal_3d.gd",
       "components/gameplay/decals/smart_decal_3d.gd.uid",
-      "components/gameplay/encounters/encounter_combatant.gd",
-      "components/gameplay/encounters/encounter_combatant.gd.uid",
-      "components/gameplay/encounters/encounter_definition.gd",
-      "components/gameplay/encounters/encounter_definition.gd.uid",
-      "components/gameplay/encounters/encounter_director.gd",
-      "components/gameplay/encounters/encounter_director.gd.uid",
-      "components/gameplay/encounters/encounter_reward.gd",
-      "components/gameplay/encounters/encounter_reward.gd.uid",
-      "components/gameplay/encounters/encounter_wave.gd",
-      "components/gameplay/encounters/encounter_wave.gd.uid",
-      "components/gameplay/encounters/spawn_placement_2d.gd",
-      "components/gameplay/encounters/spawn_placement_2d.gd.uid",
       "components/gameplay/feedback/camera_bob_2d.gd",
       "components/gameplay/feedback/camera_bob_2d.gd.uid",
       "components/gameplay/feedback/camera_bob_3d.gd",
@@ -11991,18 +11996,6 @@
       "components/gameplay/pooling/spawner_2d.gd.uid",
       "components/gameplay/pooling/spawner_3d.gd",
       "components/gameplay/pooling/spawner_3d.gd.uid",
-      "components/gameplay/progression/ability_loadout.gd",
-      "components/gameplay/progression/ability_loadout.gd.uid",
-      "components/gameplay/progression/progression_definition.gd",
-      "components/gameplay/progression/progression_definition.gd.uid",
-      "components/gameplay/progression/progression_track.gd",
-      "components/gameplay/progression/progression_track.gd.uid",
-      "components/gameplay/progression/unlock_definition.gd",
-      "components/gameplay/progression/unlock_definition.gd.uid",
-      "components/gameplay/progression/unlock_graph.gd",
-      "components/gameplay/progression/unlock_graph.gd.uid",
-      "components/gameplay/progression/unlock_requirement.gd",
-      "components/gameplay/progression/unlock_requirement.gd.uid",
       "components/gameplay/resources/regenerator.gd",
       "components/gameplay/resources/regenerator.gd.uid",
       "components/gameplay/resources/value_pool.gd",
@@ -12023,8 +12016,6 @@
       "components/gameplay/status/remove_status_effects.gd.uid",
       "components/gameplay/status/status_action_gate.gd",
       "components/gameplay/status/status_action_gate.gd.uid",
-      "components/gameplay/status/status_damage_ticker.gd",
-      "components/gameplay/status/status_damage_ticker.gd.uid",
       "components/gameplay/status/status_effect_container.gd",
       "components/gameplay/status/status_effect_container.gd.uid",
       "components/gameplay/status/status_effect_definition.gd",
@@ -12033,8 +12024,6 @@
       "components/gameplay/status/status_requirement.gd.uid",
       "components/gameplay/status/status_value_pool_ticker.gd",
       "components/gameplay/status/status_value_pool_ticker.gd.uid",
-      "components/gameplay/status/turn_status_binding.gd",
-      "components/gameplay/status/turn_status_binding.gd.uid",
       "components/gameplay/targeting/filters/target_angle_filter_2d.gd",
       "components/gameplay/targeting/filters/target_angle_filter_2d.gd.uid",
       "components/gameplay/targeting/filters/target_angle_filter_3d.gd",
@@ -12099,16 +12088,6 @@
       "components/gameplay/timing/update_scheduler.gd.uid",
       "components/gameplay/timing/update_scheduler_task.gd",
       "components/gameplay/timing/update_scheduler_task.gd.uid",
-      "components/gameplay/turns/finish_turn_effect.gd",
-      "components/gameplay/turns/finish_turn_effect.gd.uid",
-      "components/gameplay/turns/turn_counter.gd",
-      "components/gameplay/turns/turn_counter.gd.uid",
-      "components/gameplay/turns/turn_participant.gd",
-      "components/gameplay/turns/turn_participant.gd.uid",
-      "components/gameplay/turns/turn_requirement.gd",
-      "components/gameplay/turns/turn_requirement.gd.uid",
-      "components/gameplay/turns/turn_session.gd",
-      "components/gameplay/turns/turn_session.gd.uid",
       "components/ui/accessibility/ui_accessibility_binding.gd",
       "components/ui/accessibility/ui_accessibility_binding.gd.uid",
       "components/ui/accessibility/ui_accessibility_metadata.gd",
@@ -12203,8 +12182,12 @@
       "components/ui/motion/ui_motion_profile.gd.uid",
       "components/ui/motion/ui_transition_profile.gd",
       "components/ui/motion/ui_transition_profile.gd.uid",
+      "components/ui/navigation/ui_list_screen.gd",
+      "components/ui/navigation/ui_list_screen.gd.uid",
       "components/ui/navigation/ui_page_controller.gd",
       "components/ui/navigation/ui_page_controller.gd.uid",
+      "components/ui/navigation/ui_pause.gd",
+      "components/ui/navigation/ui_pause.gd.uid",
       "components/ui/navigation/ui_screen.gd",
       "components/ui/navigation/ui_screen.gd.uid",
       "components/ui/navigation/ui_screen_stack.gd",
@@ -12245,12 +12228,6 @@
       "components/ui/touch/virtual_stick.gd.uid",
       "components/ui/virtualization/ui_virtual_list.gd",
       "components/ui/virtualization/ui_virtual_list.gd.uid",
-      "components/world/biomes/biome_composer_3d.gd",
-      "components/world/biomes/biome_composer_3d.gd.uid",
-      "components/world/biomes/biome_profile_3d.gd",
-      "components/world/biomes/biome_profile_3d.gd.uid",
-      "components/world/biomes/biome_surface_query_3d.gd",
-      "components/world/biomes/biome_surface_query_3d.gd.uid",
       "components/world/buoyancy/buoyancy_3d.gd",
       "components/world/buoyancy/buoyancy_3d.gd.uid",
       "components/world/buoyancy/buoyancy_math.gd",
@@ -12303,12 +12280,6 @@
       "components/world/modular_building/modular_rule_set.gd.uid",
       "components/world/modular_building/modular_variant_binding_3d.gd",
       "components/world/modular_building/modular_variant_binding_3d.gd.uid",
-      "components/world/poi/poi_distribution_profile_3d.gd",
-      "components/world/poi/poi_distribution_profile_3d.gd.uid",
-      "components/world/poi/poi_planner_3d.gd",
-      "components/world/poi/poi_planner_3d.gd.uid",
-      "components/world/poi/poi_type_3d.gd",
-      "components/world/poi/poi_type_3d.gd.uid",
       "components/world/procedural/procedural_grid_2d.gd",
       "components/world/procedural/procedural_grid_2d.gd.uid",
       "components/world/procedural/procedural_region_cache_2d.gd",
@@ -12707,6 +12678,28 @@
       "modules/ai/utility_brain.gd.uid",
       "modules/ai/utility_option.gd",
       "modules/ai/utility_option.gd.uid",
+      "modules/combat/apply_damage_effect.gd",
+      "modules/combat/apply_damage_effect.gd.uid",
+      "modules/combat/damage_interrupt_binding.gd",
+      "modules/combat/damage_interrupt_binding.gd.uid",
+      "modules/combat/damage_receiver.gd",
+      "modules/combat/damage_receiver.gd.uid",
+      "modules/combat/damage_resolver.gd",
+      "modules/combat/damage_resolver.gd.uid",
+      "modules/combat/damage_rule.gd",
+      "modules/combat/damage_rule.gd.uid",
+      "modules/combat/hit_payload.gd",
+      "modules/combat/hit_payload.gd.uid",
+      "modules/combat/hitbox_2d.gd",
+      "modules/combat/hitbox_2d.gd.uid",
+      "modules/combat/hitbox_3d.gd",
+      "modules/combat/hitbox_3d.gd.uid",
+      "modules/combat/hurtbox_2d.gd",
+      "modules/combat/hurtbox_2d.gd.uid",
+      "modules/combat/hurtbox_3d.gd",
+      "modules/combat/hurtbox_3d.gd.uid",
+      "modules/combat/status_damage_ticker.gd",
+      "modules/combat/status_damage_ticker.gd.uid",
       "modules/content_packs/content_pack_compatibility.gd",
       "modules/content_packs/content_pack_compatibility.gd.uid",
       "modules/content_packs/content_pack_loader.gd",
@@ -12746,8 +12739,6 @@
       "modules/destruction/mesh_slice_backend_3d.gd.uid",
       "modules/development_tools/adapters/default_commands.gd",
       "modules/development_tools/adapters/default_commands.gd.uid",
-      "modules/development_tools/adapters/performance_commands.gd",
-      "modules/development_tools/adapters/performance_commands.gd.uid",
       "modules/development_tools/adapters/scene_flow_commands.gd",
       "modules/development_tools/adapters/scene_flow_commands.gd.uid",
       "modules/development_tools/adapters/scene_object_commands.gd",
@@ -12792,9 +12783,39 @@
       "modules/dialogue/dialogue_step.gd.uid",
       "modules/dialogue/dialogue_view.gd",
       "modules/dialogue/dialogue_view.gd.uid",
+      "modules/encounters/encounter_combatant.gd",
+      "modules/encounters/encounter_combatant.gd.uid",
+      "modules/encounters/encounter_definition.gd",
+      "modules/encounters/encounter_definition.gd.uid",
+      "modules/encounters/encounter_director.gd",
+      "modules/encounters/encounter_director.gd.uid",
+      "modules/encounters/encounter_wave.gd",
+      "modules/encounters/encounter_wave.gd.uid",
+      "modules/encounters/spawn_placement_2d.gd",
+      "modules/encounters/spawn_placement_2d.gd.uid",
       "modules/event_bus/event_bus.gd",
       "modules/event_bus/event_bus.gd.uid",
       "modules/event_bus/event_bus.tscn",
+      "modules/integrations/adaptive_world_workload_binding.gd",
+      "modules/integrations/adaptive_world_workload_binding.gd.uid",
+      "modules/integrations/biomes/biome_composer_3d.gd",
+      "modules/integrations/biomes/biome_composer_3d.gd.uid",
+      "modules/integrations/biomes/biome_material_map_3d.gd",
+      "modules/integrations/biomes/biome_material_map_3d.gd.uid",
+      "modules/integrations/biomes/biome_profile_3d.gd",
+      "modules/integrations/biomes/biome_profile_3d.gd.uid",
+      "modules/integrations/biomes/biome_surface_query_3d.gd",
+      "modules/integrations/biomes/biome_surface_query_3d.gd.uid",
+      "modules/integrations/encounter_reward.gd",
+      "modules/integrations/encounter_reward.gd.uid",
+      "modules/integrations/performance_commands.gd",
+      "modules/integrations/performance_commands.gd.uid",
+      "modules/integrations/poi/poi_distribution_profile_3d.gd",
+      "modules/integrations/poi/poi_distribution_profile_3d.gd.uid",
+      "modules/integrations/poi/poi_planner_3d.gd",
+      "modules/integrations/poi/poi_planner_3d.gd.uid",
+      "modules/integrations/poi/poi_type_3d.gd",
+      "modules/integrations/poi/poi_type_3d.gd.uid",
       "modules/inventory/equipment.gd",
       "modules/inventory/equipment.gd.uid",
       "modules/inventory/equipment_item_definition.gd",
@@ -12887,8 +12908,6 @@
       "modules/performance/adaptive_performance_profile.gd.uid",
       "modules/performance/adaptive_quality_binding.gd",
       "modules/performance/adaptive_quality_binding.gd.uid",
-      "modules/performance/adaptive_world_workload_binding.gd",
-      "modules/performance/adaptive_world_workload_binding.gd.uid",
       "modules/performance/adaptive_world_workload_profile.gd",
       "modules/performance/adaptive_world_workload_profile.gd.uid",
       "modules/performance/handheld_settings_advisor.gd",
@@ -12953,6 +12972,18 @@
       "modules/platform_services/platform_service.tscn",
       "modules/platform_services/platform_user.gd",
       "modules/platform_services/platform_user.gd.uid",
+      "modules/progression/ability_loadout.gd",
+      "modules/progression/ability_loadout.gd.uid",
+      "modules/progression/progression_definition.gd",
+      "modules/progression/progression_definition.gd.uid",
+      "modules/progression/progression_track.gd",
+      "modules/progression/progression_track.gd.uid",
+      "modules/progression/unlock_definition.gd",
+      "modules/progression/unlock_definition.gd.uid",
+      "modules/progression/unlock_graph.gd",
+      "modules/progression/unlock_graph.gd.uid",
+      "modules/progression/unlock_requirement.gd",
+      "modules/progression/unlock_requirement.gd.uid",
       "modules/scatter/scatter_batch_3d.gd",
       "modules/scatter/scatter_batch_3d.gd.uid",
       "modules/scatter/scatter_build_job_3d.gd",
@@ -12965,8 +12996,6 @@
       "modules/scatter/scatter_region_3d.gd.uid",
       "modules/scatter/scatter_variant_3d.gd",
       "modules/scatter/scatter_variant_3d.gd.uid",
-      "modules/terrain/integration/biome_material_map_3d.gd",
-      "modules/terrain/integration/biome_material_map_3d.gd.uid",
       "modules/terrain/integration/terrain_surface_sampler_3d.gd",
       "modules/terrain/integration/terrain_surface_sampler_3d.gd.uid",
       "modules/terrain/presets/README.md",
@@ -13009,6 +13038,18 @@
       "modules/testing/test_runner.gd",
       "modules/testing/test_runner.gd.uid",
       "modules/testing/test_runner.tscn",
+      "modules/turns/finish_turn_effect.gd",
+      "modules/turns/finish_turn_effect.gd.uid",
+      "modules/turns/turn_counter.gd",
+      "modules/turns/turn_counter.gd.uid",
+      "modules/turns/turn_participant.gd",
+      "modules/turns/turn_participant.gd.uid",
+      "modules/turns/turn_requirement.gd",
+      "modules/turns/turn_requirement.gd.uid",
+      "modules/turns/turn_session.gd",
+      "modules/turns/turn_session.gd.uid",
+      "modules/turns/turn_status_binding.gd",
+      "modules/turns/turn_status_binding.gd.uid",
       "modules/world_state/node_state_adapter.gd",
       "modules/world_state/node_state_adapter.gd.uid",
       "modules/world_state/property_state_adapter.gd",
@@ -13110,36 +13151,8 @@
       "components/gameplay/camera/camera_follow_2d.gd.uid",
       "components/gameplay/camera/mouse_capture.gd",
       "components/gameplay/camera/mouse_capture.gd.uid",
-      "components/gameplay/combat/apply_damage_effect.gd",
-      "components/gameplay/combat/apply_damage_effect.gd.uid",
-      "components/gameplay/combat/damage_interrupt_binding.gd",
-      "components/gameplay/combat/damage_interrupt_binding.gd.uid",
-      "components/gameplay/combat/damage_receiver.gd",
-      "components/gameplay/combat/damage_receiver.gd.uid",
-      "components/gameplay/combat/damage_resolver.gd",
-      "components/gameplay/combat/damage_resolver.gd.uid",
-      "components/gameplay/combat/damage_rule.gd",
-      "components/gameplay/combat/damage_rule.gd.uid",
-      "components/gameplay/combat/hit_payload.gd",
-      "components/gameplay/combat/hit_payload.gd.uid",
-      "components/gameplay/combat/hitbox_2d.gd",
-      "components/gameplay/combat/hitbox_2d.gd.uid",
-      "components/gameplay/combat/hurtbox_2d.gd",
-      "components/gameplay/combat/hurtbox_2d.gd.uid",
       "components/gameplay/control/motion_input.gd",
       "components/gameplay/control/motion_input.gd.uid",
-      "components/gameplay/encounters/encounter_combatant.gd",
-      "components/gameplay/encounters/encounter_combatant.gd.uid",
-      "components/gameplay/encounters/encounter_definition.gd",
-      "components/gameplay/encounters/encounter_definition.gd.uid",
-      "components/gameplay/encounters/encounter_director.gd",
-      "components/gameplay/encounters/encounter_director.gd.uid",
-      "components/gameplay/encounters/encounter_reward.gd",
-      "components/gameplay/encounters/encounter_reward.gd.uid",
-      "components/gameplay/encounters/encounter_wave.gd",
-      "components/gameplay/encounters/encounter_wave.gd.uid",
-      "components/gameplay/encounters/spawn_placement_2d.gd",
-      "components/gameplay/encounters/spawn_placement_2d.gd.uid",
       "components/gameplay/feedback/camera_bob_2d.gd",
       "components/gameplay/feedback/camera_bob_2d.gd.uid",
       "components/gameplay/feedback/camera_feedback_2d.gd",
@@ -13216,18 +13229,6 @@
       "components/gameplay/pooling/spawner.gd.uid",
       "components/gameplay/pooling/spawner_2d.gd",
       "components/gameplay/pooling/spawner_2d.gd.uid",
-      "components/gameplay/progression/ability_loadout.gd",
-      "components/gameplay/progression/ability_loadout.gd.uid",
-      "components/gameplay/progression/progression_definition.gd",
-      "components/gameplay/progression/progression_definition.gd.uid",
-      "components/gameplay/progression/progression_track.gd",
-      "components/gameplay/progression/progression_track.gd.uid",
-      "components/gameplay/progression/unlock_definition.gd",
-      "components/gameplay/progression/unlock_definition.gd.uid",
-      "components/gameplay/progression/unlock_graph.gd",
-      "components/gameplay/progression/unlock_graph.gd.uid",
-      "components/gameplay/progression/unlock_requirement.gd",
-      "components/gameplay/progression/unlock_requirement.gd.uid",
       "components/gameplay/resources/regenerator.gd",
       "components/gameplay/resources/regenerator.gd.uid",
       "components/gameplay/resources/value_pool.gd",
@@ -13248,8 +13249,6 @@
       "components/gameplay/status/remove_status_effects.gd.uid",
       "components/gameplay/status/status_action_gate.gd",
       "components/gameplay/status/status_action_gate.gd.uid",
-      "components/gameplay/status/status_damage_ticker.gd",
-      "components/gameplay/status/status_damage_ticker.gd.uid",
       "components/gameplay/status/status_effect_container.gd",
       "components/gameplay/status/status_effect_container.gd.uid",
       "components/gameplay/status/status_effect_definition.gd",
@@ -13258,8 +13257,6 @@
       "components/gameplay/status/status_requirement.gd.uid",
       "components/gameplay/status/status_value_pool_ticker.gd",
       "components/gameplay/status/status_value_pool_ticker.gd.uid",
-      "components/gameplay/status/turn_status_binding.gd",
-      "components/gameplay/status/turn_status_binding.gd.uid",
       "components/gameplay/targeting/filters/target_angle_filter_2d.gd",
       "components/gameplay/targeting/filters/target_angle_filter_2d.gd.uid",
       "components/gameplay/targeting/filters/target_distance_filter_2d.gd",
@@ -13306,16 +13303,6 @@
       "components/gameplay/timing/update_scheduler.gd.uid",
       "components/gameplay/timing/update_scheduler_task.gd",
       "components/gameplay/timing/update_scheduler_task.gd.uid",
-      "components/gameplay/turns/finish_turn_effect.gd",
-      "components/gameplay/turns/finish_turn_effect.gd.uid",
-      "components/gameplay/turns/turn_counter.gd",
-      "components/gameplay/turns/turn_counter.gd.uid",
-      "components/gameplay/turns/turn_participant.gd",
-      "components/gameplay/turns/turn_participant.gd.uid",
-      "components/gameplay/turns/turn_requirement.gd",
-      "components/gameplay/turns/turn_requirement.gd.uid",
-      "components/gameplay/turns/turn_session.gd",
-      "components/gameplay/turns/turn_session.gd.uid",
       "components/ui/accessibility/ui_accessibility_binding.gd",
       "components/ui/accessibility/ui_accessibility_binding.gd.uid",
       "components/ui/accessibility/ui_accessibility_metadata.gd",
@@ -13410,8 +13397,12 @@
       "components/ui/motion/ui_motion_profile.gd.uid",
       "components/ui/motion/ui_transition_profile.gd",
       "components/ui/motion/ui_transition_profile.gd.uid",
+      "components/ui/navigation/ui_list_screen.gd",
+      "components/ui/navigation/ui_list_screen.gd.uid",
       "components/ui/navigation/ui_page_controller.gd",
       "components/ui/navigation/ui_page_controller.gd.uid",
+      "components/ui/navigation/ui_pause.gd",
+      "components/ui/navigation/ui_pause.gd.uid",
       "components/ui/navigation/ui_screen.gd",
       "components/ui/navigation/ui_screen.gd.uid",
       "components/ui/navigation/ui_screen_stack.gd",
@@ -13808,6 +13799,24 @@
       "modules/ai/utility_brain.gd.uid",
       "modules/ai/utility_option.gd",
       "modules/ai/utility_option.gd.uid",
+      "modules/combat/apply_damage_effect.gd",
+      "modules/combat/apply_damage_effect.gd.uid",
+      "modules/combat/damage_interrupt_binding.gd",
+      "modules/combat/damage_interrupt_binding.gd.uid",
+      "modules/combat/damage_receiver.gd",
+      "modules/combat/damage_receiver.gd.uid",
+      "modules/combat/damage_resolver.gd",
+      "modules/combat/damage_resolver.gd.uid",
+      "modules/combat/damage_rule.gd",
+      "modules/combat/damage_rule.gd.uid",
+      "modules/combat/hit_payload.gd",
+      "modules/combat/hit_payload.gd.uid",
+      "modules/combat/hitbox_2d.gd",
+      "modules/combat/hitbox_2d.gd.uid",
+      "modules/combat/hurtbox_2d.gd",
+      "modules/combat/hurtbox_2d.gd.uid",
+      "modules/combat/status_damage_ticker.gd",
+      "modules/combat/status_damage_ticker.gd.uid",
       "modules/content_packs/content_pack_compatibility.gd",
       "modules/content_packs/content_pack_compatibility.gd.uid",
       "modules/content_packs/content_pack_loader.gd",
@@ -13835,8 +13844,6 @@
       "modules/content_packs/data_mod_validator.gd.uid",
       "modules/development_tools/adapters/default_commands.gd",
       "modules/development_tools/adapters/default_commands.gd.uid",
-      "modules/development_tools/adapters/performance_commands.gd",
-      "modules/development_tools/adapters/performance_commands.gd.uid",
       "modules/development_tools/adapters/scene_flow_commands.gd",
       "modules/development_tools/adapters/scene_flow_commands.gd.uid",
       "modules/development_tools/adapters/scene_object_commands.gd",
@@ -13881,9 +13888,23 @@
       "modules/dialogue/dialogue_step.gd.uid",
       "modules/dialogue/dialogue_view.gd",
       "modules/dialogue/dialogue_view.gd.uid",
+      "modules/encounters/encounter_combatant.gd",
+      "modules/encounters/encounter_combatant.gd.uid",
+      "modules/encounters/encounter_definition.gd",
+      "modules/encounters/encounter_definition.gd.uid",
+      "modules/encounters/encounter_director.gd",
+      "modules/encounters/encounter_director.gd.uid",
+      "modules/encounters/encounter_wave.gd",
+      "modules/encounters/encounter_wave.gd.uid",
+      "modules/encounters/spawn_placement_2d.gd",
+      "modules/encounters/spawn_placement_2d.gd.uid",
       "modules/event_bus/event_bus.gd",
       "modules/event_bus/event_bus.gd.uid",
       "modules/event_bus/event_bus.tscn",
+      "modules/integrations/encounter_reward.gd",
+      "modules/integrations/encounter_reward.gd.uid",
+      "modules/integrations/performance_commands.gd",
+      "modules/integrations/performance_commands.gd.uid",
       "modules/inventory/equipment.gd",
       "modules/inventory/equipment.gd.uid",
       "modules/inventory/equipment_item_definition.gd",
@@ -14028,6 +14049,18 @@
       "modules/platform_services/platform_service.tscn",
       "modules/platform_services/platform_user.gd",
       "modules/platform_services/platform_user.gd.uid",
+      "modules/progression/ability_loadout.gd",
+      "modules/progression/ability_loadout.gd.uid",
+      "modules/progression/progression_definition.gd",
+      "modules/progression/progression_definition.gd.uid",
+      "modules/progression/progression_track.gd",
+      "modules/progression/progression_track.gd.uid",
+      "modules/progression/unlock_definition.gd",
+      "modules/progression/unlock_definition.gd.uid",
+      "modules/progression/unlock_graph.gd",
+      "modules/progression/unlock_graph.gd.uid",
+      "modules/progression/unlock_requirement.gd",
+      "modules/progression/unlock_requirement.gd.uid",
       "modules/testing/capture_runner.gd",
       "modules/testing/capture_runner.gd.uid",
       "modules/testing/test_case.gd",
@@ -14035,6 +14068,18 @@
       "modules/testing/test_runner.gd",
       "modules/testing/test_runner.gd.uid",
       "modules/testing/test_runner.tscn",
+      "modules/turns/finish_turn_effect.gd",
+      "modules/turns/finish_turn_effect.gd.uid",
+      "modules/turns/turn_counter.gd",
+      "modules/turns/turn_counter.gd.uid",
+      "modules/turns/turn_participant.gd",
+      "modules/turns/turn_participant.gd.uid",
+      "modules/turns/turn_requirement.gd",
+      "modules/turns/turn_requirement.gd.uid",
+      "modules/turns/turn_session.gd",
+      "modules/turns/turn_session.gd.uid",
+      "modules/turns/turn_status_binding.gd",
+      "modules/turns/turn_status_binding.gd.uid",
       "modules/world_state/node_state_adapter.gd",
       "modules/world_state/node_state_adapter.gd.uid",
       "modules/world_state/property_state_adapter.gd",
@@ -14163,36 +14208,10 @@
       "components/gameplay/camera/third_person_camera_rig_3d.gd",
       "components/gameplay/camera/third_person_camera_rig_3d.gd.uid",
       "components/gameplay/camera/third_person_camera_rig_3d.tscn",
-      "components/gameplay/combat/apply_damage_effect.gd",
-      "components/gameplay/combat/apply_damage_effect.gd.uid",
-      "components/gameplay/combat/damage_interrupt_binding.gd",
-      "components/gameplay/combat/damage_interrupt_binding.gd.uid",
-      "components/gameplay/combat/damage_receiver.gd",
-      "components/gameplay/combat/damage_receiver.gd.uid",
-      "components/gameplay/combat/damage_resolver.gd",
-      "components/gameplay/combat/damage_resolver.gd.uid",
-      "components/gameplay/combat/damage_rule.gd",
-      "components/gameplay/combat/damage_rule.gd.uid",
-      "components/gameplay/combat/hit_payload.gd",
-      "components/gameplay/combat/hit_payload.gd.uid",
-      "components/gameplay/combat/hitbox_3d.gd",
-      "components/gameplay/combat/hitbox_3d.gd.uid",
-      "components/gameplay/combat/hurtbox_3d.gd",
-      "components/gameplay/combat/hurtbox_3d.gd.uid",
       "components/gameplay/control/motion_input.gd",
       "components/gameplay/control/motion_input.gd.uid",
       "components/gameplay/decals/smart_decal_3d.gd",
       "components/gameplay/decals/smart_decal_3d.gd.uid",
-      "components/gameplay/encounters/encounter_combatant.gd",
-      "components/gameplay/encounters/encounter_combatant.gd.uid",
-      "components/gameplay/encounters/encounter_definition.gd",
-      "components/gameplay/encounters/encounter_definition.gd.uid",
-      "components/gameplay/encounters/encounter_director.gd",
-      "components/gameplay/encounters/encounter_director.gd.uid",
-      "components/gameplay/encounters/encounter_reward.gd",
-      "components/gameplay/encounters/encounter_reward.gd.uid",
-      "components/gameplay/encounters/encounter_wave.gd",
-      "components/gameplay/encounters/encounter_wave.gd.uid",
       "components/gameplay/feedback/camera_bob_3d.gd",
       "components/gameplay/feedback/camera_bob_3d.gd.uid",
       "components/gameplay/feedback/camera_feedback_3d.gd",
@@ -14269,18 +14288,6 @@
       "components/gameplay/pooling/spawner.gd.uid",
       "components/gameplay/pooling/spawner_3d.gd",
       "components/gameplay/pooling/spawner_3d.gd.uid",
-      "components/gameplay/progression/ability_loadout.gd",
-      "components/gameplay/progression/ability_loadout.gd.uid",
-      "components/gameplay/progression/progression_definition.gd",
-      "components/gameplay/progression/progression_definition.gd.uid",
-      "components/gameplay/progression/progression_track.gd",
-      "components/gameplay/progression/progression_track.gd.uid",
-      "components/gameplay/progression/unlock_definition.gd",
-      "components/gameplay/progression/unlock_definition.gd.uid",
-      "components/gameplay/progression/unlock_graph.gd",
-      "components/gameplay/progression/unlock_graph.gd.uid",
-      "components/gameplay/progression/unlock_requirement.gd",
-      "components/gameplay/progression/unlock_requirement.gd.uid",
       "components/gameplay/resources/regenerator.gd",
       "components/gameplay/resources/regenerator.gd.uid",
       "components/gameplay/resources/value_pool.gd",
@@ -14301,8 +14308,6 @@
       "components/gameplay/status/remove_status_effects.gd.uid",
       "components/gameplay/status/status_action_gate.gd",
       "components/gameplay/status/status_action_gate.gd.uid",
-      "components/gameplay/status/status_damage_ticker.gd",
-      "components/gameplay/status/status_damage_ticker.gd.uid",
       "components/gameplay/status/status_effect_container.gd",
       "components/gameplay/status/status_effect_container.gd.uid",
       "components/gameplay/status/status_effect_definition.gd",
@@ -14311,8 +14316,6 @@
       "components/gameplay/status/status_requirement.gd.uid",
       "components/gameplay/status/status_value_pool_ticker.gd",
       "components/gameplay/status/status_value_pool_ticker.gd.uid",
-      "components/gameplay/status/turn_status_binding.gd",
-      "components/gameplay/status/turn_status_binding.gd.uid",
       "components/gameplay/targeting/filters/target_angle_filter_3d.gd",
       "components/gameplay/targeting/filters/target_angle_filter_3d.gd.uid",
       "components/gameplay/targeting/filters/target_camera_frustum_filter_3d.gd",
@@ -14363,16 +14366,6 @@
       "components/gameplay/timing/update_scheduler.gd.uid",
       "components/gameplay/timing/update_scheduler_task.gd",
       "components/gameplay/timing/update_scheduler_task.gd.uid",
-      "components/gameplay/turns/finish_turn_effect.gd",
-      "components/gameplay/turns/finish_turn_effect.gd.uid",
-      "components/gameplay/turns/turn_counter.gd",
-      "components/gameplay/turns/turn_counter.gd.uid",
-      "components/gameplay/turns/turn_participant.gd",
-      "components/gameplay/turns/turn_participant.gd.uid",
-      "components/gameplay/turns/turn_requirement.gd",
-      "components/gameplay/turns/turn_requirement.gd.uid",
-      "components/gameplay/turns/turn_session.gd",
-      "components/gameplay/turns/turn_session.gd.uid",
       "components/ui/accessibility/ui_accessibility_binding.gd",
       "components/ui/accessibility/ui_accessibility_binding.gd.uid",
       "components/ui/accessibility/ui_accessibility_metadata.gd",
@@ -14467,8 +14460,12 @@
       "components/ui/motion/ui_motion_profile.gd.uid",
       "components/ui/motion/ui_transition_profile.gd",
       "components/ui/motion/ui_transition_profile.gd.uid",
+      "components/ui/navigation/ui_list_screen.gd",
+      "components/ui/navigation/ui_list_screen.gd.uid",
       "components/ui/navigation/ui_page_controller.gd",
       "components/ui/navigation/ui_page_controller.gd.uid",
+      "components/ui/navigation/ui_pause.gd",
+      "components/ui/navigation/ui_pause.gd.uid",
       "components/ui/navigation/ui_screen.gd",
       "components/ui/navigation/ui_screen.gd.uid",
       "components/ui/navigation/ui_screen_stack.gd",
@@ -14509,12 +14506,6 @@
       "components/ui/touch/virtual_stick.gd.uid",
       "components/ui/virtualization/ui_virtual_list.gd",
       "components/ui/virtualization/ui_virtual_list.gd.uid",
-      "components/world/biomes/biome_composer_3d.gd",
-      "components/world/biomes/biome_composer_3d.gd.uid",
-      "components/world/biomes/biome_profile_3d.gd",
-      "components/world/biomes/biome_profile_3d.gd.uid",
-      "components/world/biomes/biome_surface_query_3d.gd",
-      "components/world/biomes/biome_surface_query_3d.gd.uid",
       "components/world/buoyancy/buoyancy_3d.gd",
       "components/world/buoyancy/buoyancy_3d.gd.uid",
       "components/world/buoyancy/buoyancy_math.gd",
@@ -14565,12 +14556,6 @@
       "components/world/modular_building/modular_rule_set.gd.uid",
       "components/world/modular_building/modular_variant_binding_3d.gd",
       "components/world/modular_building/modular_variant_binding_3d.gd.uid",
-      "components/world/poi/poi_distribution_profile_3d.gd",
-      "components/world/poi/poi_distribution_profile_3d.gd.uid",
-      "components/world/poi/poi_planner_3d.gd",
-      "components/world/poi/poi_planner_3d.gd.uid",
-      "components/world/poi/poi_type_3d.gd",
-      "components/world/poi/poi_type_3d.gd.uid",
       "components/world/rendering/geometry_quality_controller_3d.gd",
       "components/world/rendering/geometry_quality_controller_3d.gd.uid",
       "components/world/rendering/geometry_quality_profile_3d.gd",
@@ -14945,6 +14930,24 @@
       "modules/ai/utility_brain.gd.uid",
       "modules/ai/utility_option.gd",
       "modules/ai/utility_option.gd.uid",
+      "modules/combat/apply_damage_effect.gd",
+      "modules/combat/apply_damage_effect.gd.uid",
+      "modules/combat/damage_interrupt_binding.gd",
+      "modules/combat/damage_interrupt_binding.gd.uid",
+      "modules/combat/damage_receiver.gd",
+      "modules/combat/damage_receiver.gd.uid",
+      "modules/combat/damage_resolver.gd",
+      "modules/combat/damage_resolver.gd.uid",
+      "modules/combat/damage_rule.gd",
+      "modules/combat/damage_rule.gd.uid",
+      "modules/combat/hit_payload.gd",
+      "modules/combat/hit_payload.gd.uid",
+      "modules/combat/hitbox_3d.gd",
+      "modules/combat/hitbox_3d.gd.uid",
+      "modules/combat/hurtbox_3d.gd",
+      "modules/combat/hurtbox_3d.gd.uid",
+      "modules/combat/status_damage_ticker.gd",
+      "modules/combat/status_damage_ticker.gd.uid",
       "modules/content_packs/content_pack_compatibility.gd",
       "modules/content_packs/content_pack_compatibility.gd.uid",
       "modules/content_packs/content_pack_loader.gd",
@@ -14984,8 +14987,6 @@
       "modules/destruction/mesh_slice_backend_3d.gd.uid",
       "modules/development_tools/adapters/default_commands.gd",
       "modules/development_tools/adapters/default_commands.gd.uid",
-      "modules/development_tools/adapters/performance_commands.gd",
-      "modules/development_tools/adapters/performance_commands.gd.uid",
       "modules/development_tools/adapters/scene_flow_commands.gd",
       "modules/development_tools/adapters/scene_flow_commands.gd.uid",
       "modules/development_tools/adapters/scene_object_commands.gd",
@@ -15030,9 +15031,37 @@
       "modules/dialogue/dialogue_step.gd.uid",
       "modules/dialogue/dialogue_view.gd",
       "modules/dialogue/dialogue_view.gd.uid",
+      "modules/encounters/encounter_combatant.gd",
+      "modules/encounters/encounter_combatant.gd.uid",
+      "modules/encounters/encounter_definition.gd",
+      "modules/encounters/encounter_definition.gd.uid",
+      "modules/encounters/encounter_director.gd",
+      "modules/encounters/encounter_director.gd.uid",
+      "modules/encounters/encounter_wave.gd",
+      "modules/encounters/encounter_wave.gd.uid",
       "modules/event_bus/event_bus.gd",
       "modules/event_bus/event_bus.gd.uid",
       "modules/event_bus/event_bus.tscn",
+      "modules/integrations/adaptive_world_workload_binding.gd",
+      "modules/integrations/adaptive_world_workload_binding.gd.uid",
+      "modules/integrations/biomes/biome_composer_3d.gd",
+      "modules/integrations/biomes/biome_composer_3d.gd.uid",
+      "modules/integrations/biomes/biome_material_map_3d.gd",
+      "modules/integrations/biomes/biome_material_map_3d.gd.uid",
+      "modules/integrations/biomes/biome_profile_3d.gd",
+      "modules/integrations/biomes/biome_profile_3d.gd.uid",
+      "modules/integrations/biomes/biome_surface_query_3d.gd",
+      "modules/integrations/biomes/biome_surface_query_3d.gd.uid",
+      "modules/integrations/encounter_reward.gd",
+      "modules/integrations/encounter_reward.gd.uid",
+      "modules/integrations/performance_commands.gd",
+      "modules/integrations/performance_commands.gd.uid",
+      "modules/integrations/poi/poi_distribution_profile_3d.gd",
+      "modules/integrations/poi/poi_distribution_profile_3d.gd.uid",
+      "modules/integrations/poi/poi_planner_3d.gd",
+      "modules/integrations/poi/poi_planner_3d.gd.uid",
+      "modules/integrations/poi/poi_type_3d.gd",
+      "modules/integrations/poi/poi_type_3d.gd.uid",
       "modules/inventory/equipment.gd",
       "modules/inventory/equipment.gd.uid",
       "modules/inventory/equipment_item_definition.gd",
@@ -15119,8 +15148,6 @@
       "modules/performance/adaptive_performance_profile.gd.uid",
       "modules/performance/adaptive_quality_binding.gd",
       "modules/performance/adaptive_quality_binding.gd.uid",
-      "modules/performance/adaptive_world_workload_binding.gd",
-      "modules/performance/adaptive_world_workload_binding.gd.uid",
       "modules/performance/adaptive_world_workload_profile.gd",
       "modules/performance/adaptive_world_workload_profile.gd.uid",
       "modules/performance/handheld_settings_advisor.gd",
@@ -15185,6 +15212,18 @@
       "modules/platform_services/platform_service.tscn",
       "modules/platform_services/platform_user.gd",
       "modules/platform_services/platform_user.gd.uid",
+      "modules/progression/ability_loadout.gd",
+      "modules/progression/ability_loadout.gd.uid",
+      "modules/progression/progression_definition.gd",
+      "modules/progression/progression_definition.gd.uid",
+      "modules/progression/progression_track.gd",
+      "modules/progression/progression_track.gd.uid",
+      "modules/progression/unlock_definition.gd",
+      "modules/progression/unlock_definition.gd.uid",
+      "modules/progression/unlock_graph.gd",
+      "modules/progression/unlock_graph.gd.uid",
+      "modules/progression/unlock_requirement.gd",
+      "modules/progression/unlock_requirement.gd.uid",
       "modules/scatter/scatter_batch_3d.gd",
       "modules/scatter/scatter_batch_3d.gd.uid",
       "modules/scatter/scatter_build_job_3d.gd",
@@ -15197,8 +15236,6 @@
       "modules/scatter/scatter_region_3d.gd.uid",
       "modules/scatter/scatter_variant_3d.gd",
       "modules/scatter/scatter_variant_3d.gd.uid",
-      "modules/terrain/integration/biome_material_map_3d.gd",
-      "modules/terrain/integration/biome_material_map_3d.gd.uid",
       "modules/terrain/integration/terrain_surface_sampler_3d.gd",
       "modules/terrain/integration/terrain_surface_sampler_3d.gd.uid",
       "modules/terrain/presets/README.md",
@@ -15241,6 +15278,18 @@
       "modules/testing/test_runner.gd",
       "modules/testing/test_runner.gd.uid",
       "modules/testing/test_runner.tscn",
+      "modules/turns/finish_turn_effect.gd",
+      "modules/turns/finish_turn_effect.gd.uid",
+      "modules/turns/turn_counter.gd",
+      "modules/turns/turn_counter.gd.uid",
+      "modules/turns/turn_participant.gd",
+      "modules/turns/turn_participant.gd.uid",
+      "modules/turns/turn_requirement.gd",
+      "modules/turns/turn_requirement.gd.uid",
+      "modules/turns/turn_session.gd",
+      "modules/turns/turn_session.gd.uid",
+      "modules/turns/turn_status_binding.gd",
+      "modules/turns/turn_status_binding.gd.uid",
       "modules/world_state/node_state_adapter.gd",
       "modules/world_state/node_state_adapter.gd.uid",
       "modules/world_state/property_state_adapter.gd",

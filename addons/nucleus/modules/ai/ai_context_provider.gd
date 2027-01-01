@@ -1,4 +1,5 @@
 @tool
+@abstract
 class_name NucleusAIContextProvider
 extends Node
 ## Side-effect-free runtime context contributor for utility AI evaluation.
@@ -10,8 +11,7 @@ func notify_context_changed() -> void:
 	context_changed.emit()
 
 
-func contribute(_context: Dictionary) -> void:
-	pass
+@abstract func contribute(_context: Dictionary) -> void
 
 
 static func contribute_from(

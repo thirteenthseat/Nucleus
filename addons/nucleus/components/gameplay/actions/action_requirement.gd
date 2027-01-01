@@ -1,3 +1,4 @@
+@abstract
 class_name NucleusActionRequirement
 extends Node
 ## Base requirement evaluated before a gameplay action commits.
@@ -8,8 +9,7 @@ extends Node
 signal availability_changed
 
 
-func check(_context: Dictionary) -> Error:
-	return OK
+@abstract func check(_context: Dictionary) -> Error
 
 
 func notify_availability_changed() -> void:

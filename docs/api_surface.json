@@ -21,7 +21,6 @@
     "NucleusActionContextProvider": {
       "path": "addons/nucleus/components/gameplay/actions/action_context_provider.gd",
       "members": {
-        "method:contribute": "func contribute(_context: Dictionary) -> void",
         "method:contribute_from": "static func contribute_from( root: Node, context: Dictionary, ) -> void"
       }
     },
@@ -30,7 +29,6 @@
       "members": {
         "signal:affordability_changed": "signal affordability_changed",
         "method:can_pay": "func can_pay(_context: Dictionary) -> Error",
-        "method:pay": "func pay(_context: Dictionary) -> Error",
         "method:refund": "func refund(_context: Dictionary) -> void",
         "method:notify_affordability_changed": "func notify_affordability_changed() -> void"
       }
@@ -38,8 +36,7 @@
     "NucleusActionEffect": {
       "path": "addons/nucleus/components/gameplay/actions/action_effect.gd",
       "members": {
-        "method:can_apply": "func can_apply(_context: Dictionary) -> Error",
-        "method:apply": "func apply(_context: Dictionary) -> Error"
+        "method:can_apply": "func can_apply(_context: Dictionary) -> Error"
       }
     },
     "NucleusGameplayActionInput": {
@@ -59,7 +56,6 @@
       "path": "addons/nucleus/components/gameplay/actions/action_requirement.gd",
       "members": {
         "signal:availability_changed": "signal availability_changed",
-        "method:check": "func check(_context: Dictionary) -> Error",
         "method:notify_availability_changed": "func notify_availability_changed() -> void"
       }
     },
@@ -709,113 +705,6 @@
         "method:zoom_out": "func zoom_out() -> void"
       }
     },
-    "NucleusApplyDamageEffect": {
-      "path": "addons/nucleus/components/gameplay/combat/apply_damage_effect.gd",
-      "members": {
-        "signal:hit_processed": "signal hit_processed(payload: NucleusHitPayload, result: Dictionary)",
-        "export:target_resolver": "@export var target_resolver: NucleusDamageResolver",
-        "export:resolve_from_context": "@export var resolve_from_context: bool = false",
-        "export:context_target_key": "@export var context_target_key: StringName = &\"target\"",
-        "export:amount": "@export_range(0.0, 1.0e12, 0.01, \"or_greater\") var amount: float = 1.0",
-        "export:tags": "@export var tags: Array[StringName] = []",
-        "method:can_apply": "func can_apply(context: Dictionary) -> Error",
-        "method:apply": "func apply(context: Dictionary) -> Error"
-      }
-    },
-    "NucleusDamageInterruptBinding": {
-      "path": "addons/nucleus/components/gameplay/combat/damage_interrupt_binding.gd",
-      "members": {
-        "export:resolver": "@export var resolver: NucleusDamageResolver",
-        "export:channel": "@export var channel: NucleusActionChannel",
-        "export:minimum_damage": "@export_range(0.0, 1.0e12, 0.01, \"or_greater\") var minimum_damage: float = 1.0",
-        "export:count_shield_damage": "@export var count_shield_damage: bool = false",
-        "export:interrupt_priority": "@export var interrupt_priority: int = 1"
-      }
-    },
-    "NucleusDamageReceiver": {
-      "path": "addons/nucleus/components/gameplay/combat/damage_receiver.gd",
-      "members": {
-        "signal:hit_received": "signal hit_received( payload: NucleusHitPayload, applied_damage: float, )",
-        "signal:hit_rejected": "signal hit_rejected( payload: NucleusHitPayload, reason: StringName, )",
-        "signal:invulnerability_changed": "signal invulnerability_changed(active: bool)",
-        "export:target_pool": "@export var target_pool: NucleusValuePool",
-        "export:damage_multiplier": "@export_range(0.0, 1000.0, 0.01, \"or_greater\") var damage_multiplier: float = 1.0",
-        "export:immune_tags": "@export var immune_tags: Array[StringName] = []",
-        "export:invulnerable": "@export var invulnerable: bool = false",
-        "export:invulnerability_after_hit": "@export_range(0.0, 60.0, 0.01, \"or_greater\") var invulnerability_after_hit: float = 0.0",
-        "export:invulnerability_ignores_time_scale": "@export var invulnerability_ignores_time_scale: bool = false",
-        "method:get_hit_rejection_reason": "func get_hit_rejection_reason(payload: NucleusHitPayload) -> StringName",
-        "method:receive_hit": "func receive_hit( payload: NucleusHitPayload, already_scaled: bool = false, ) -> float",
-        "method:set_invulnerable": "func set_invulnerable( active: bool, duration: float = 0.0, ) -> void"
-      }
-    },
-    "NucleusDamageResolver": {
-      "path": "addons/nucleus/components/gameplay/combat/damage_resolver.gd",
-      "members": {
-        "signal:damage_resolved": "signal damage_resolved(payload: NucleusHitPayload, outcome: Dictionary)",
-        "export:receiver": "@export var receiver: NucleusDamageReceiver",
-        "export:shield_pools": "@export var shield_pools: Array[NucleusValuePool] = []",
-        "export:rules": "@export var rules: Array[NucleusDamageRule] = []",
-        "method:resolve_hit": "func resolve_hit(payload: NucleusHitPayload) -> Dictionary"
-      }
-    },
-    "NucleusDamageRule": {
-      "path": "addons/nucleus/components/gameplay/combat/damage_rule.gd",
-      "members": {
-        "export:priority": "@export var priority: int = 0",
-        "method:transform_amount": "func transform_amount(_payload: NucleusHitPayload, amount: float) -> float"
-      }
-    },
-    "NucleusHitPayload": {
-      "path": "addons/nucleus/components/gameplay/combat/hit_payload.gd",
-      "members": {
-        "method:has_tag": "func has_tag(tag: StringName) -> bool"
-      }
-    },
-    "NucleusHitbox2D": {
-      "path": "addons/nucleus/components/gameplay/combat/hitbox_2d.gd",
-      "members": {
-        "export:amount": "@export_range(0.0, 1.0e12, 0.01, \"or_greater\") var amount: float = 1.0",
-        "export:tags": "@export var tags: Array[StringName] = []",
-        "export:metadata": "@export var metadata: Dictionary = {}",
-        "export:source": "@export var source: Node",
-        "export:repeat_seconds": "@export_range(0.0, 60.0, 0.01, \"or_greater\") var repeat_seconds: float = 0.0",
-        "export:enabled": "@export var enabled: bool = true",
-        "method:set_enabled": "func set_enabled(active: bool) -> void",
-        "method:create_payload": "func create_payload() -> NucleusHitPayload"
-      }
-    },
-    "NucleusHitbox3D": {
-      "path": "addons/nucleus/components/gameplay/combat/hitbox_3d.gd",
-      "members": {
-        "export:amount": "@export_range(0.0, 1.0e12, 0.01, \"or_greater\") var amount: float = 1.0",
-        "export:tags": "@export var tags: Array[StringName] = []",
-        "export:metadata": "@export var metadata: Dictionary = {}",
-        "export:source": "@export var source: Node",
-        "export:repeat_seconds": "@export_range(0.0, 60.0, 0.01, \"or_greater\") var repeat_seconds: float = 0.0",
-        "export:enabled": "@export var enabled: bool = true",
-        "method:set_enabled": "func set_enabled(active: bool) -> void",
-        "method:create_payload": "func create_payload() -> NucleusHitPayload"
-      }
-    },
-    "NucleusHurtbox2D": {
-      "path": "addons/nucleus/components/gameplay/combat/hurtbox_2d.gd",
-      "members": {
-        "signal:hit_detected": "signal hit_detected( payload: NucleusHitPayload, hitbox: NucleusHitbox2D, )",
-        "export:receiver": "@export var receiver: NucleusDamageReceiver",
-        "export:enabled": "@export var enabled: bool = true",
-        "method:set_enabled": "func set_enabled(active: bool) -> void"
-      }
-    },
-    "NucleusHurtbox3D": {
-      "path": "addons/nucleus/components/gameplay/combat/hurtbox_3d.gd",
-      "members": {
-        "signal:hit_detected": "signal hit_detected( payload: NucleusHitPayload, hitbox: NucleusHitbox3D, )",
-        "export:receiver": "@export var receiver: NucleusDamageReceiver",
-        "export:enabled": "@export var enabled: bool = true",
-        "method:set_enabled": "func set_enabled(active: bool) -> void"
-      }
-    },
     "NucleusMotionInput": {
       "path": "addons/nucleus/components/gameplay/control/motion_input.gd",
       "members": {
@@ -871,69 +760,6 @@
         "method:recapture_visual_baseline": "func recapture_visual_baseline() -> void",
         "method:start_lifetime": "func start_lifetime( custom_fade_after: float = -1.0, custom_fade_duration: float = -1.0, ) -> void",
         "method:cancel_lifetime": "func cancel_lifetime() -> void"
-      }
-    },
-    "NucleusEncounterCombatant": {
-      "path": "addons/nucleus/components/gameplay/encounters/encounter_combatant.gd",
-      "members": {
-        "signal:defeated": "signal defeated(instance_id: StringName, participant_id: StringName)",
-        "export:instance_id": "@export var instance_id: StringName",
-        "export:participant_id": "@export var participant_id: StringName",
-        "export:health": "@export var health: NucleusValuePool",
-        "method:reset_defeat": "func reset_defeat() -> void"
-      }
-    },
-    "NucleusEncounterDefinition": {
-      "path": "addons/nucleus/components/gameplay/encounters/encounter_definition.gd",
-      "members": {
-        "export:encounter_id": "@export var encounter_id: StringName",
-        "export:waves": "@export var waves: Array[NucleusEncounterWave] = []"
-      }
-    },
-    "NucleusEncounterDirector": {
-      "path": "addons/nucleus/components/gameplay/encounters/encounter_director.gd",
-      "members": {
-        "signal:wave_requested": "signal wave_requested(index: int, participants: Dictionary)",
-        "signal:encounter_started": "signal encounter_started(encounter_id: StringName)",
-        "signal:encounter_completed": "signal encounter_completed(encounter_id: StringName)",
-        "signal:encounter_canceled": "signal encounter_canceled(encounter_id: StringName)",
-        "signal:encounter_ended": "signal encounter_ended(encounter_id: StringName, outcome: StringName)",
-        "signal:instance_registered": "signal instance_registered(instance_id: StringName, participant_id: StringName)",
-        "export:definition": "@export var definition: NucleusEncounterDefinition",
-        "method:start_encounter": "func start_encounter() -> Error",
-        "method:get_remaining": "func get_remaining() -> Dictionary",
-        "method:register_instance": "func register_instance(instance_id: StringName, participant_id: StringName) -> Error",
-        "method:mark_instance_defeated": "func mark_instance_defeated(instance_id: StringName) -> Error",
-        "method:mark_defeated": "func mark_defeated(id: StringName, count: int = 1) -> Error",
-        "method:finish_encounter": "func finish_encounter(outcome: StringName) -> Error",
-        "method:cancel_encounter": "func cancel_encounter() -> bool",
-        "method:capture_state": "func capture_state() -> Dictionary",
-        "method:restore_state": "func restore_state(data: Dictionary) -> Error"
-      }
-    },
-    "NucleusEncounterReward": {
-      "path": "addons/nucleus/components/gameplay/encounters/encounter_reward.gd",
-      "members": {
-        "signal:rewards_granted": "signal rewards_granted(encounter_id: StringName)",
-        "export:director": "@export var director: NucleusEncounterDirector",
-        "export:experience_track": "@export var experience_track: NucleusProgressionTrack",
-        "export:experience": "@export_range(0, 2147483647, 1, \"or_greater\") var experience: int = 0",
-        "export:loot_roller": "@export var loot_roller: NucleusLootRoller",
-        "method:capture_state": "func capture_state() -> Dictionary",
-        "method:restore_state": "func restore_state(data: Dictionary) -> Error"
-      }
-    },
-    "NucleusEncounterWave": {
-      "path": "addons/nucleus/components/gameplay/encounters/encounter_wave.gd",
-      "members": {
-        "export:participant_ids": "@export var participant_ids: Array[StringName] = []",
-        "export:counts": "@export var counts: PackedInt32Array = PackedInt32Array()"
-      }
-    },
-    "NucleusSpawnPlacement2D": {
-      "path": "addons/nucleus/components/gameplay/encounters/spawn_placement_2d.gd",
-      "members": {
-        "method:find_position": "func find_position( center: Vector2, rng: RandomNumberGenerator, excluded: Array[Rect2] = [], walkable: Callable = Callable(), occupied: NucleusSpatialPointIndex2D = null, ) -> Dictionary"
       }
     },
     "NucleusCameraBob2D": {
@@ -1287,8 +1113,7 @@
     "NucleusMotionSource2D": {
       "path": "addons/nucleus/components/gameplay/movement/motion_source_2d.gd",
       "members": {
-        "export:enabled": "@export var enabled: bool = true",
-        "method:get_desired_velocity": "func get_desired_velocity( _body: CharacterBody2D, _max_speed: float, ) -> Vector2"
+        "export:enabled": "@export var enabled: bool = true"
       }
     },
     "NucleusMovementFacing2D": {
@@ -1505,8 +1330,7 @@
     "NucleusPlanarMotionSource3D": {
       "path": "addons/nucleus/components/gameplay/movement/planar_motion_source_3d.gd",
       "members": {
-        "export:enabled": "@export var enabled: bool = true",
-        "method:get_desired_velocity": "func get_desired_velocity( _body: CharacterBody3D, _max_planar_speed: float, ) -> Vector3"
+        "export:enabled": "@export var enabled: bool = true"
       }
     },
     "NucleusPlatformerMotor2D": {
@@ -1797,8 +1621,7 @@
         "signal:spawned": "signal spawned( instance: Node, context: Dictionary, )",
         "export:pool": "@export var pool: NucleusObjectPool",
         "export:spawn_parent": "@export var spawn_parent: Node",
-        "method:can_spawn": "func can_spawn(count: int = 1) -> bool",
-        "method:spawn": "func spawn(_context: Dictionary = {}) -> Node"
+        "method:can_spawn": "func can_spawn(count: int = 1) -> bool"
       }
     },
     "NucleusSpawner2D": {
@@ -1815,81 +1638,6 @@
         "export:origin": "@export var origin: Node3D",
         "export:local_offset": "@export var local_offset: Transform3D = Transform3D.IDENTITY",
         "method:spawn": "func spawn(context: Dictionary = {}) -> Node"
-      }
-    },
-    "NucleusAbilityLoadout": {
-      "path": "addons/nucleus/components/gameplay/progression/ability_loadout.gd",
-      "members": {
-        "signal:assignment_changed": "signal assignment_changed(slot_id: StringName, action_id: StringName)",
-        "export:action_set": "@export var action_set: NucleusActionSet",
-        "export:unlock_graph": "@export var unlock_graph: NucleusUnlockGraph",
-        "export:require_unlocked": "@export var require_unlocked: bool = true",
-        "method:assign": "func assign(slot_id: StringName, action_id: StringName) -> Error",
-        "method:unassign": "func unassign(slot_id: StringName) -> bool",
-        "method:get_assigned": "func get_assigned(slot_id: StringName) -> StringName",
-        "method:execute_slot": "func execute_slot(slot_id: StringName, context: Dictionary = {}) -> Error",
-        "method:capture_state": "func capture_state() -> Dictionary",
-        "method:restore_state": "func restore_state(data: Dictionary) -> PackedStringArray"
-      }
-    },
-    "NucleusProgressionDefinition": {
-      "path": "addons/nucleus/components/gameplay/progression/progression_definition.gd",
-      "members": {
-        "export:track_id": "@export var track_id: StringName",
-        "export:thresholds": "@export var thresholds: PackedInt64Array = PackedInt64Array()",
-        "method:is_valid": "func is_valid() -> bool",
-        "method:level_for_experience": "func level_for_experience(experience: int) -> int"
-      }
-    },
-    "NucleusProgressionTrack": {
-      "path": "addons/nucleus/components/gameplay/progression/progression_track.gd",
-      "members": {
-        "signal:experience_changed": "signal experience_changed(previous: int, current: int)",
-        "signal:level_changed": "signal level_changed(previous: int, current: int)",
-        "export:definition": "@export var definition: NucleusProgressionDefinition",
-        "export:initial_experience": "@export var initial_experience: int = 0",
-        "method:set_experience": "func set_experience(value: int) -> Error",
-        "method:grant_experience": "func grant_experience(amount: int) -> Error",
-        "method:capture_state": "func capture_state() -> Dictionary",
-        "method:restore_state": "func restore_state(data: Dictionary) -> Error"
-      }
-    },
-    "NucleusUnlockDefinition": {
-      "path": "addons/nucleus/components/gameplay/progression/unlock_definition.gd",
-      "members": {
-        "export:unlock_id": "@export var unlock_id: StringName",
-        "export:max_rank": "@export_range(1, 999, 1, \"or_greater\") var max_rank: int = 1",
-        "export:required_ranks": "@export var required_ranks: Dictionary = {}",
-        "export:exclusive_group": "@export var exclusive_group: StringName",
-        "export:minimum_level": "@export var minimum_level: int = 1",
-        "export:cost_per_rank": "@export_range(0, 99999, 1, \"or_greater\") var cost_per_rank: int = 1"
-      }
-    },
-    "NucleusUnlockGraph": {
-      "path": "addons/nucleus/components/gameplay/progression/unlock_graph.gd",
-      "members": {
-        "signal:unlock_changed": "signal unlock_changed(unlock_id: StringName, rank: int)",
-        "signal:points_changed": "signal points_changed(available: int)",
-        "export:definitions": "@export var definitions: Array[NucleusUnlockDefinition] = []",
-        "export:progression": "@export var progression: NucleusProgressionTrack",
-        "export:initial_points": "@export var initial_points: int = 0",
-        "method:get_rank": "func get_rank(id: StringName) -> int",
-        "method:add_points": "func add_points(amount: int) -> Error",
-        "method:validate_graph": "func validate_graph() -> PackedStringArray",
-        "method:can_unlock": "func can_unlock(id: StringName) -> Error",
-        "method:unlock": "func unlock(id: StringName) -> Error",
-        "method:reset_unlocks": "func reset_unlocks(refund: bool = true) -> void",
-        "method:capture_state": "func capture_state() -> Dictionary",
-        "method:restore_state": "func restore_state(data: Dictionary) -> Error"
-      }
-    },
-    "NucleusUnlockRequirement": {
-      "path": "addons/nucleus/components/gameplay/progression/unlock_requirement.gd",
-      "members": {
-        "export:unlock_graph": "@export var unlock_graph: NucleusUnlockGraph",
-        "export:unlock_id": "@export var unlock_id: StringName",
-        "export:minimum_rank": "@export_range(1, 999, 1, \"or_greater\") var minimum_rank: int = 1",
-        "method:check": "func check(_context: Dictionary) -> Error"
       }
     },
     "NucleusRegenerator": {
@@ -2060,17 +1808,6 @@
         "export:blocked_action_tags": "@export var blocked_action_tags: Array[StringName] = []"
       }
     },
-    "NucleusStatusDamageTicker": {
-      "path": "addons/nucleus/components/gameplay/status/status_damage_ticker.gd",
-      "members": {
-        "export:status_container": "@export var status_container: NucleusStatusEffectContainer",
-        "export:receiver": "@export var receiver: NucleusDamageReceiver",
-        "export:effect_id": "@export var effect_id: StringName",
-        "export:required_tag": "@export var required_tag: StringName",
-        "export:damage_per_stack": "@export_range(0.0, 1.0e12, 0.01, \"or_greater\") var damage_per_stack: float = 1.0",
-        "export:additional_tags": "@export var additional_tags: Array[StringName] = []"
-      }
-    },
     "NucleusStatusEffectContainer": {
       "path": "addons/nucleus/components/gameplay/status/status_effect_container.gd",
       "members": {
@@ -2140,15 +1877,6 @@
         "export:required_tag": "@export var required_tag: StringName",
         "export:delta_per_stack": "@export var delta_per_stack: float = 0.0",
         "export:allow_positive_overflow": "@export var allow_positive_overflow: bool = false"
-      }
-    },
-    "NucleusTurnStatusBinding": {
-      "path": "addons/nucleus/components/gameplay/status/turn_status_binding.gd",
-      "members": {
-        "export:session": "@export var session: NucleusTurnSession",
-        "export:container": "@export var container: NucleusStatusEffectContainer",
-        "export:participant": "@export var participant: NucleusTurnParticipant",
-        "export:clock": "@export var clock: Clock = Clock.PARTICIPANT_OPPORTUNITY"
       }
     },
     "NucleusTargetAngleFilter2D": {
@@ -2341,7 +2069,6 @@
       "members": {
         "signal:rule_changed": "signal rule_changed",
         "export:enabled": "@export var enabled: bool = true",
-        "method:accepts": "func accepts( _agent: NucleusTargetingAgent, _target: NucleusTargetable, _context: Dictionary, ) -> bool",
         "method:notify_rule_changed": "func notify_rule_changed() -> void"
       }
     },
@@ -2358,7 +2085,6 @@
         "signal:rule_changed": "signal rule_changed",
         "export:enabled": "@export var enabled: bool = true",
         "export:weight": "@export var weight: float = 1.0",
-        "method:score": "func score( _agent: NucleusTargetingAgent, _target: NucleusTargetable, _context: Dictionary, ) -> float",
         "method:get_weighted_score": "func get_weighted_score( agent: NucleusTargetingAgent, target: NucleusTargetable, context: Dictionary, ) -> float",
         "method:notify_rule_changed": "func notify_rule_changed() -> void"
       }
@@ -2507,83 +2233,6 @@
         "method:set_task_interval": "func set_task_interval( token: int, interval: float, reset_phase: bool = false, ) -> Error",
         "method:get_task_count": "func get_task_count() -> int",
         "method:clear_tasks": "func clear_tasks() -> void"
-      }
-    },
-    "NucleusFinishTurnEffect": {
-      "path": "addons/nucleus/components/gameplay/turns/finish_turn_effect.gd",
-      "members": {
-        "export:participant": "@export var participant: NucleusTurnParticipant",
-        "export:skip_instead": "@export var skip_instead: bool = false",
-        "method:can_apply": "func can_apply(_context: Dictionary) -> Error",
-        "method:apply": "func apply(context: Dictionary) -> Error"
-      }
-    },
-    "NucleusTurnCounter": {
-      "path": "addons/nucleus/components/gameplay/turns/turn_counter.gd",
-      "members": {
-        "signal:changed": "signal changed(previous: int, current: int)",
-        "signal:reached_limit": "signal reached_limit",
-        "export:limit": "@export_range(0, 2147483647, 1, \"or_greater\") var limit: int = 0",
-        "export:reset_on_limit": "@export var reset_on_limit: bool = false",
-        "method:advance": "func advance(amount: int = 1) -> Error",
-        "method:reset": "func reset() -> void",
-        "method:capture_state": "func capture_state() -> Dictionary",
-        "method:restore_state": "func restore_state(data: Dictionary) -> Error"
-      }
-    },
-    "NucleusTurnParticipant": {
-      "path": "addons/nucleus/components/gameplay/turns/turn_participant.gd",
-      "members": {
-        "signal:turn_started": "signal turn_started(round_number: int)",
-        "signal:turn_ended": "signal turn_ended(reason: StringName)",
-        "signal:turn_skipped": "signal turn_skipped(reason: StringName)",
-        "signal:blocked_opportunities_changed": "signal blocked_opportunities_changed(remaining: int)",
-        "export:participant_id": "@export var participant_id: StringName",
-        "export:actor": "@export var actor: Node",
-        "export:enabled": "@export var enabled: bool = true",
-        "export:initiative": "@export var initiative: int = 0",
-        "export:turn_seconds": "@export var turn_seconds: float = -1.0",
-        "method:get_session": "func get_session() -> NucleusTurnSession",
-        "method:end_turn": "func end_turn() -> Error",
-        "method:skip_turn": "func skip_turn() -> Error",
-        "method:block_turns": "func block_turns(count: int) -> Error",
-        "method:clear_blocks": "func clear_blocks() -> void",
-        "method:consume_blocked_opportunity": "func consume_blocked_opportunity() -> bool"
-      }
-    },
-    "NucleusTurnRequirement": {
-      "path": "addons/nucleus/components/gameplay/turns/turn_requirement.gd",
-      "members": {
-        "export:session": "@export var session: NucleusTurnSession",
-        "export:participant": "@export var participant: NucleusTurnParticipant",
-        "method:check": "func check(_context: Dictionary) -> Error"
-      }
-    },
-    "NucleusTurnSession": {
-      "path": "addons/nucleus/components/gameplay/turns/turn_session.gd",
-      "members": {
-        "signal:session_started": "signal session_started",
-        "signal:session_ended": "signal session_ended(reason: StringName, completed_turns: int)",
-        "signal:round_started": "signal round_started(round_number: int)",
-        "signal:round_ended": "signal round_ended(round_number: int)",
-        "signal:turn_started": "signal turn_started(participant: NucleusTurnParticipant, round_number: int)",
-        "signal:turn_ended": "signal turn_ended(participant: NucleusTurnParticipant, reason: StringName)",
-        "signal:turn_skipped": "signal turn_skipped(participant: NucleusTurnParticipant, reason: StringName)",
-        "signal:remaining_time_changed": "signal remaining_time_changed(participant: NucleusTurnParticipant, seconds: float)",
-        "export:mode": "@export var mode: Mode = Mode.SERIAL",
-        "export:default_turn_seconds": "@export_range(0.0, 86400.0, 0.01, \"or_greater\") var default_turn_seconds: float = 0.0",
-        "export:maximum_turns": "@export_range(0, 1000000, 1, \"or_greater\") var maximum_turns: int = 0",
-        "export:automatic_clock": "@export var automatic_clock: bool = true",
-        "method:start_session": "func start_session(participants: Array[NucleusTurnParticipant]) -> Error",
-        "method:get_participants": "func get_participants() -> Array[NucleusTurnParticipant]",
-        "method:get_active_participants": "func get_active_participants() -> Array[NucleusTurnParticipant]",
-        "method:get_current_participant": "func get_current_participant() -> NucleusTurnParticipant",
-        "method:get_remaining_seconds": "func get_remaining_seconds(seat: NucleusTurnParticipant) -> float",
-        "method:complete_turn": "func complete_turn(seat: NucleusTurnParticipant) -> Error",
-        "method:skip_turn": "func skip_turn(seat: NucleusTurnParticipant) -> Error",
-        "method:set_paused": "func set_paused(value: bool) -> void",
-        "method:end_session": "func end_session(reason: StringName = &\"manual\") -> void",
-        "method:advance": "func advance(seconds: float) -> Error"
       }
     },
     "NucleusUIAccessibilityBinding": {
@@ -3258,6 +2907,16 @@
         "method:slide": "static func slide( offset: Vector2, duration: float = 0.18, include_fade: bool = true, ) -> NucleusUITransitionProfile"
       }
     },
+    "NucleusUIListScreen": {
+      "path": "addons/nucleus/components/ui/navigation/ui_list_screen.gd",
+      "members": {
+        "export:shade": "@export var shade: Color = Color.TRANSPARENT",
+        "method:set_title": "func set_title(title: String) -> void",
+        "method:add_choice": "func add_choice(text: String, action: Callable) -> Button",
+        "method:add_setting": "func add_setting(id: StringName, text: String = \"\") -> NucleusUISettingRow",
+        "method:add_back": "func add_back(text: String) -> Button"
+      }
+    },
     "NucleusUIPageController": {
       "path": "addons/nucleus/components/ui/navigation/ui_page_controller.gd",
       "members": {
@@ -3274,6 +2933,19 @@
         "method:previous_page": "func previous_page(animated: bool = true) -> Error"
       }
     },
+    "NucleusUIPause": {
+      "path": "addons/nucleus/components/ui/navigation/ui_pause.gd",
+      "members": {
+        "signal:paused": "signal paused",
+        "signal:resumed": "signal resumed",
+        "export:screen": "@export var screen: Control",
+        "export:action": "@export var action: StringName = &\"pause\"",
+        "export:enabled": "@export var enabled: bool = true",
+        "method:is_paused": "func is_paused() -> bool",
+        "method:pause": "func pause() -> void",
+        "method:resume": "func resume() -> void"
+      }
+    },
     "NucleusUIScreen": {
       "path": "addons/nucleus/components/ui/navigation/ui_screen.gd",
       "members": {
@@ -3288,11 +2960,13 @@
       "path": "addons/nucleus/components/ui/navigation/ui_screen_stack.gd",
       "members": {
         "signal:screen_changed": "signal screen_changed(screen: NucleusUIScreen)",
+        "signal:exit_requested": "signal exit_requested",
         "method:push": "func push(screen: NucleusUIScreen) -> Error",
         "method:push_scene": "func push_scene(scene: PackedScene) -> NucleusUIScreen",
         "method:pop": "func pop() -> bool",
         "method:pop_to_root": "func pop_to_root() -> bool",
         "method:current": "func current() -> NucleusUIScreen",
+        "method:focus_default": "func focus_default() -> void",
         "method:depth": "func depth() -> int"
       }
     },
@@ -3520,44 +3194,6 @@
         "method:refresh_visible_items": "func refresh_visible_items() -> void"
       }
     },
-    "NucleusBiomeComposer3D": {
-      "path": "addons/nucleus/components/world/biomes/biome_composer_3d.gd",
-      "members": {
-        "export:temperature_noise": "@export var temperature_noise: FastNoiseLite",
-        "export:moisture_noise": "@export var moisture_noise: FastNoiseLite",
-        "export:base_temperature": "@export_range(0.0, 1.0, 0.01) var base_temperature: float = 0.5",
-        "export:base_moisture": "@export_range(0.0, 1.0, 0.01) var base_moisture: float = 0.5",
-        "export:temperature_amplitude": "@export_range(0.0, 1.0, 0.01) var temperature_amplitude: float = 0.5",
-        "export:moisture_amplitude": "@export_range(0.0, 1.0, 0.01) var moisture_amplitude: float = 0.5",
-        "export:biomes": "@export var biomes: Array[NucleusBiomeProfile3D] = []",
-        "method:validate": "func validate() -> PackedStringArray",
-        "method:resolve_values": "func resolve_values( temperature: float, moisture: float, height: float, slope_degrees: float, ) -> Dictionary",
-        "method:resolve_at": "func resolve_at( world_xz: Vector2, height: float, slope_degrees: float, ) -> Dictionary"
-      }
-    },
-    "NucleusBiomeProfile3D": {
-      "path": "addons/nucleus/components/world/biomes/biome_profile_3d.gd",
-      "members": {
-        "export:biome_id": "@export var biome_id: StringName = &\"\"",
-        "export:priority": "@export var priority: int = 0",
-        "export:temperature_range": "@export var temperature_range: Vector2 = Vector2(0.0, 1.0)",
-        "export:moisture_range": "@export var moisture_range: Vector2 = Vector2(0.0, 1.0)",
-        "export:height_range": "@export var height_range: Vector2 = Vector2(-10000.0, 10000.0)",
-        "export:maximum_slope_degrees": "@export_range(0.0, 90.0, 0.5) var maximum_slope_degrees: float = 90.0",
-        "export:scatter_profile": "@export var scatter_profile: NucleusScatterProfile3D",
-        "export:terrain_material": "@export var terrain_material: NucleusTerrainMaterialProfile",
-        "method:validate": "func validate() -> PackedStringArray",
-        "method:accepts": "func accepts( temperature: float, moisture: float, height: float, slope_degrees: float, ) -> bool"
-      }
-    },
-    "NucleusBiomeSurfaceQuery3D": {
-      "path": "addons/nucleus/components/world/biomes/biome_surface_query_3d.gd",
-      "members": {
-        "method:sample_poi": "func sample_poi(world_xz: Vector2) -> Dictionary",
-        "method:sample_biome": "func sample_biome(world_xz: Vector2) -> Dictionary",
-        "method:density_for_biome": "func density_for_biome(world_xz: Vector2, biome_id: StringName) -> float"
-      }
-    },
     "NucleusBuoyancy3D": {
       "path": "addons/nucleus/components/world/buoyancy/buoyancy_3d.gd",
       "members": {
@@ -3600,7 +3236,6 @@
     "NucleusCelestialSource3D": {
       "path": "addons/nucleus/components/world/environment/celestial_source_3d.gd",
       "members": {
-        "method:sample_state": "func sample_state( _normalized_day_time: float, _target: NucleusCelestialState3D, ) -> Error",
         "method:get_validation_errors": "func get_validation_errors() -> PackedStringArray"
       }
     },
@@ -3982,38 +3617,6 @@
         "export:square_board": "@export var square_board: NucleusSquareBoard3D",
         "method:apply_updates": "func apply_updates(updates: Array[Dictionary]) -> void",
         "method:clear_visuals": "func clear_visuals() -> void"
-      }
-    },
-    "NucleusPOIDistributionProfile3D": {
-      "path": "addons/nucleus/components/world/poi/poi_distribution_profile_3d.gd",
-      "members": {
-        "export:seed": "@export var seed: int = 1337",
-        "export:grid_spacing": "@export_range(1.0, 1024.0, 1.0) var grid_spacing: float = 24.0",
-        "export:density": "@export_range(0.0, 1.0, 0.01) var density: float = 0.4",
-        "export:jitter": "@export_range(0.0, 1.0, 0.01) var jitter: float = 0.75",
-        "export:minimum_separation": "@export_range(0.0, 2048.0, 1.0) var minimum_separation: float = 18.0",
-        "export:max_cells_per_region": "@export_range(1, 4096, 1) var max_cells_per_region: int = 1024",
-        "export:max_results_per_region": "@export_range(1, 1024, 1) var max_results_per_region: int = 128",
-        "export:types": "@export var types: Array[NucleusPOIType3D] = []",
-        "method:validate": "func validate() -> PackedStringArray"
-      }
-    },
-    "NucleusPOIPlanner3D": {
-      "path": "addons/nucleus/components/world/poi/poi_planner_3d.gd",
-      "members": {
-        "method:plan": "static func plan( minimum: Vector2, size: Vector2, recipe: NucleusPOIDistributionProfile3D, biomes: NucleusBiomeComposer3D, surface: Callable, ) -> Dictionary"
-      }
-    },
-    "NucleusPOIType3D": {
-      "path": "addons/nucleus/components/world/poi/poi_type_3d.gd",
-      "members": {
-        "export:poi_id": "@export var poi_id: StringName = &\"\"",
-        "export:weight": "@export_range(0.01, 1000.0, 0.01, \"or_greater\") var weight: float = 1.0",
-        "export:allowed_biomes": "@export var allowed_biomes: PackedStringArray = PackedStringArray()",
-        "export:height_range": "@export var height_range: Vector2 = Vector2(-10000.0, 10000.0)",
-        "export:maximum_slope_degrees": "@export_range(0.0, 90.0, 0.5) var maximum_slope_degrees: float = 45.0",
-        "method:validate": "func validate() -> PackedStringArray",
-        "method:accepts": "func accepts(biome_id: StringName, height: float, slope: float) -> bool"
       }
     },
     "NucleusProceduralGrid2D": {
@@ -5099,13 +4702,16 @@
       "members": {
         "method:get_format": "func get_format() -> int",
         "method:get_extension": "func get_extension() -> String",
+        "method:is_exact": "func is_exact() -> bool",
         "method:encode": "func encode(document: Dictionary) -> PackedByteArray",
         "method:decode": "func decode(data: PackedByteArray) -> Dictionary"
       }
     },
     "NucleusSaveCodec": {
       "path": "addons/nucleus/core/save/codecs/save_codec.gd",
-      "members": {}
+      "members": {
+        "method:is_exact": "func is_exact() -> bool"
+      }
     },
     "NucleusSaveCodecRegistry": {
       "path": "addons/nucleus/core/save/codecs/save_codec_registry.gd",
@@ -5816,7 +5422,6 @@
       "members": {
         "export:enabled": "@export var enabled: bool = true",
         "export:invert": "@export var invert: bool = false",
-        "method:score": "func score(_context: Dictionary) -> float",
         "method:evaluate": "func evaluate(context: Dictionary) -> float"
       }
     },
@@ -5825,7 +5430,6 @@
       "members": {
         "signal:context_changed": "signal context_changed",
         "method:notify_context_changed": "func notify_context_changed() -> void",
-        "method:contribute": "func contribute(_context: Dictionary) -> void",
         "method:contribute_from": "static func contribute_from( root: Node, context: Dictionary, ) -> void"
       }
     },
@@ -6081,6 +5685,124 @@
         "method:has_tag": "func has_tag(tag: StringName) -> bool"
       }
     },
+    "NucleusApplyDamageEffect": {
+      "path": "addons/nucleus/modules/combat/apply_damage_effect.gd",
+      "members": {
+        "signal:hit_processed": "signal hit_processed(payload: NucleusHitPayload, result: Dictionary)",
+        "export:target_resolver": "@export var target_resolver: NucleusDamageResolver",
+        "export:resolve_from_context": "@export var resolve_from_context: bool = false",
+        "export:context_target_key": "@export var context_target_key: StringName = &\"target\"",
+        "export:amount": "@export_range(0.0, 1.0e12, 0.01, \"or_greater\") var amount: float = 1.0",
+        "export:tags": "@export var tags: Array[StringName] = []",
+        "method:can_apply": "func can_apply(context: Dictionary) -> Error",
+        "method:apply": "func apply(context: Dictionary) -> Error"
+      }
+    },
+    "NucleusDamageInterruptBinding": {
+      "path": "addons/nucleus/modules/combat/damage_interrupt_binding.gd",
+      "members": {
+        "export:resolver": "@export var resolver: NucleusDamageResolver",
+        "export:channel": "@export var channel: NucleusActionChannel",
+        "export:minimum_damage": "@export_range(0.0, 1.0e12, 0.01, \"or_greater\") var minimum_damage: float = 1.0",
+        "export:count_shield_damage": "@export var count_shield_damage: bool = false",
+        "export:interrupt_priority": "@export var interrupt_priority: int = 1"
+      }
+    },
+    "NucleusDamageReceiver": {
+      "path": "addons/nucleus/modules/combat/damage_receiver.gd",
+      "members": {
+        "signal:hit_received": "signal hit_received( payload: NucleusHitPayload, applied_damage: float, )",
+        "signal:hit_rejected": "signal hit_rejected( payload: NucleusHitPayload, reason: StringName, )",
+        "signal:invulnerability_changed": "signal invulnerability_changed(active: bool)",
+        "export:target_pool": "@export var target_pool: NucleusValuePool",
+        "export:damage_multiplier": "@export_range(0.0, 1000.0, 0.01, \"or_greater\") var damage_multiplier: float = 1.0",
+        "export:immune_tags": "@export var immune_tags: Array[StringName] = []",
+        "export:invulnerable": "@export var invulnerable: bool = false",
+        "export:invulnerability_after_hit": "@export_range(0.0, 60.0, 0.01, \"or_greater\") var invulnerability_after_hit: float = 0.0",
+        "export:invulnerability_ignores_time_scale": "@export var invulnerability_ignores_time_scale: bool = false",
+        "method:get_hit_rejection_reason": "func get_hit_rejection_reason(payload: NucleusHitPayload) -> StringName",
+        "method:receive_hit": "func receive_hit( payload: NucleusHitPayload, already_scaled: bool = false, ) -> float",
+        "method:set_invulnerable": "func set_invulnerable( active: bool, duration: float = 0.0, ) -> void"
+      }
+    },
+    "NucleusDamageResolver": {
+      "path": "addons/nucleus/modules/combat/damage_resolver.gd",
+      "members": {
+        "signal:damage_resolved": "signal damage_resolved(payload: NucleusHitPayload, outcome: Dictionary)",
+        "export:receiver": "@export var receiver: NucleusDamageReceiver",
+        "export:shield_pools": "@export var shield_pools: Array[NucleusValuePool] = []",
+        "export:rules": "@export var rules: Array[NucleusDamageRule] = []",
+        "method:resolve_hit": "func resolve_hit(payload: NucleusHitPayload) -> Dictionary"
+      }
+    },
+    "NucleusDamageRule": {
+      "path": "addons/nucleus/modules/combat/damage_rule.gd",
+      "members": {
+        "export:priority": "@export var priority: int = 0",
+        "method:transform_amount": "func transform_amount(_payload: NucleusHitPayload, amount: float) -> float"
+      }
+    },
+    "NucleusHitPayload": {
+      "path": "addons/nucleus/modules/combat/hit_payload.gd",
+      "members": {
+        "method:has_tag": "func has_tag(tag: StringName) -> bool"
+      }
+    },
+    "NucleusHitbox2D": {
+      "path": "addons/nucleus/modules/combat/hitbox_2d.gd",
+      "members": {
+        "export:amount": "@export_range(0.0, 1.0e12, 0.01, \"or_greater\") var amount: float = 1.0",
+        "export:tags": "@export var tags: Array[StringName] = []",
+        "export:metadata": "@export var metadata: Dictionary = {}",
+        "export:source": "@export var source: Node",
+        "export:repeat_seconds": "@export_range(0.0, 60.0, 0.01, \"or_greater\") var repeat_seconds: float = 0.0",
+        "export:enabled": "@export var enabled: bool = true",
+        "method:set_enabled": "func set_enabled(active: bool) -> void",
+        "method:create_payload": "func create_payload() -> NucleusHitPayload"
+      }
+    },
+    "NucleusHitbox3D": {
+      "path": "addons/nucleus/modules/combat/hitbox_3d.gd",
+      "members": {
+        "export:amount": "@export_range(0.0, 1.0e12, 0.01, \"or_greater\") var amount: float = 1.0",
+        "export:tags": "@export var tags: Array[StringName] = []",
+        "export:metadata": "@export var metadata: Dictionary = {}",
+        "export:source": "@export var source: Node",
+        "export:repeat_seconds": "@export_range(0.0, 60.0, 0.01, \"or_greater\") var repeat_seconds: float = 0.0",
+        "export:enabled": "@export var enabled: bool = true",
+        "method:set_enabled": "func set_enabled(active: bool) -> void",
+        "method:create_payload": "func create_payload() -> NucleusHitPayload"
+      }
+    },
+    "NucleusHurtbox2D": {
+      "path": "addons/nucleus/modules/combat/hurtbox_2d.gd",
+      "members": {
+        "signal:hit_detected": "signal hit_detected( payload: NucleusHitPayload, hitbox: NucleusHitbox2D, )",
+        "export:receiver": "@export var receiver: NucleusDamageReceiver",
+        "export:enabled": "@export var enabled: bool = true",
+        "method:set_enabled": "func set_enabled(active: bool) -> void"
+      }
+    },
+    "NucleusHurtbox3D": {
+      "path": "addons/nucleus/modules/combat/hurtbox_3d.gd",
+      "members": {
+        "signal:hit_detected": "signal hit_detected( payload: NucleusHitPayload, hitbox: NucleusHitbox3D, )",
+        "export:receiver": "@export var receiver: NucleusDamageReceiver",
+        "export:enabled": "@export var enabled: bool = true",
+        "method:set_enabled": "func set_enabled(active: bool) -> void"
+      }
+    },
+    "NucleusStatusDamageTicker": {
+      "path": "addons/nucleus/modules/combat/status_damage_ticker.gd",
+      "members": {
+        "export:status_container": "@export var status_container: NucleusStatusEffectContainer",
+        "export:receiver": "@export var receiver: NucleusDamageReceiver",
+        "export:effect_id": "@export var effect_id: StringName",
+        "export:required_tag": "@export var required_tag: StringName",
+        "export:damage_per_stack": "@export_range(0.0, 1.0e12, 0.01, \"or_greater\") var damage_per_stack: float = 1.0",
+        "export:additional_tags": "@export var additional_tags: Array[StringName] = []"
+      }
+    },
     "NucleusContentPackCompatibility": {
       "path": "addons/nucleus/modules/content_packs/content_pack_compatibility.gd",
       "members": {
@@ -6240,14 +5962,6 @@
       "path": "addons/nucleus/modules/development_tools/adapters/default_commands.gd",
       "members": {
         "export:registry_path": "@export var registry_path: NodePath = NodePath(\"../Registry\")"
-      }
-    },
-    "NucleusPerformanceDevelopmentCommands": {
-      "path": "addons/nucleus/modules/development_tools/adapters/performance_commands.gd",
-      "members": {
-        "export:registry_path": "@export var registry_path: NodePath",
-        "export:sampler_path": "@export var sampler_path: NodePath",
-        "export:default_report_path": "@export var default_report_path: String = \"user://performance_report.json\""
       }
     },
     "NucleusSceneFlowDevelopmentCommands": {
@@ -6471,6 +6185,57 @@
         "method:advance": "func advance() -> void"
       }
     },
+    "NucleusEncounterCombatant": {
+      "path": "addons/nucleus/modules/encounters/encounter_combatant.gd",
+      "members": {
+        "signal:defeated": "signal defeated(instance_id: StringName, participant_id: StringName)",
+        "export:instance_id": "@export var instance_id: StringName",
+        "export:participant_id": "@export var participant_id: StringName",
+        "export:health": "@export var health: NucleusValuePool",
+        "method:reset_defeat": "func reset_defeat() -> void"
+      }
+    },
+    "NucleusEncounterDefinition": {
+      "path": "addons/nucleus/modules/encounters/encounter_definition.gd",
+      "members": {
+        "export:encounter_id": "@export var encounter_id: StringName",
+        "export:waves": "@export var waves: Array[NucleusEncounterWave] = []"
+      }
+    },
+    "NucleusEncounterDirector": {
+      "path": "addons/nucleus/modules/encounters/encounter_director.gd",
+      "members": {
+        "signal:wave_requested": "signal wave_requested(index: int, participants: Dictionary)",
+        "signal:encounter_started": "signal encounter_started(encounter_id: StringName)",
+        "signal:encounter_completed": "signal encounter_completed(encounter_id: StringName)",
+        "signal:encounter_canceled": "signal encounter_canceled(encounter_id: StringName)",
+        "signal:encounter_ended": "signal encounter_ended(encounter_id: StringName, outcome: StringName)",
+        "signal:instance_registered": "signal instance_registered(instance_id: StringName, participant_id: StringName)",
+        "export:definition": "@export var definition: NucleusEncounterDefinition",
+        "method:start_encounter": "func start_encounter() -> Error",
+        "method:get_remaining": "func get_remaining() -> Dictionary",
+        "method:register_instance": "func register_instance(instance_id: StringName, participant_id: StringName) -> Error",
+        "method:mark_instance_defeated": "func mark_instance_defeated(instance_id: StringName) -> Error",
+        "method:mark_defeated": "func mark_defeated(id: StringName, count: int = 1) -> Error",
+        "method:finish_encounter": "func finish_encounter(outcome: StringName) -> Error",
+        "method:cancel_encounter": "func cancel_encounter() -> bool",
+        "method:capture_state": "func capture_state() -> Dictionary",
+        "method:restore_state": "func restore_state(data: Dictionary) -> Error"
+      }
+    },
+    "NucleusEncounterWave": {
+      "path": "addons/nucleus/modules/encounters/encounter_wave.gd",
+      "members": {
+        "export:participant_ids": "@export var participant_ids: Array[StringName] = []",
+        "export:counts": "@export var counts: PackedInt32Array = PackedInt32Array()"
+      }
+    },
+    "NucleusSpawnPlacement2D": {
+      "path": "addons/nucleus/modules/encounters/spawn_placement_2d.gd",
+      "members": {
+        "method:find_position": "func find_position( center: Vector2, rng: RandomNumberGenerator, excluded: Array[Rect2] = [], walkable: Callable = Callable(), occupied: NucleusSpatialPointIndex2D = null, ) -> Dictionary"
+      }
+    },
     "NucleusEventBus": {
       "path": "addons/nucleus/modules/event_bus/event_bus.gd",
       "members": {
@@ -6487,6 +6252,121 @@
         "method:publish_deferred": "func publish_deferred( event: StringName, ...payload: Array, ) -> void",
         "method:get_history": "func get_history() -> Array[Dictionary]",
         "method:clear_history": "func clear_history() -> void"
+      }
+    },
+    "NucleusAdaptiveWorldWorkloadBinding": {
+      "path": "addons/nucleus/modules/integrations/adaptive_world_workload_binding.gd",
+      "members": {
+        "signal:workload_changed": "signal workload_changed(pressure: float, budgets: Dictionary)",
+        "signal:binding_state_changed": "signal binding_state_changed(active: bool, reason: StringName)",
+        "export:controller": "@export var controller: NucleusAdaptivePerformanceController",
+        "export:profile": "@export var profile: NucleusAdaptiveWorldWorkloadProfile",
+        "export:background_queue": "@export var background_queue: NucleusMaterializationQueue",
+        "export:background_stream": "@export var background_stream: NucleusWorldStreamLifecycle",
+        "export:background_terrain": "@export var background_terrain: NucleusTerrainStreamer3D",
+        "export:scatter_regions": "@export var scatter_regions: Array[NucleusScatterRegion3D] = []",
+        "export:start_enabled": "@export var start_enabled: bool = false",
+        "method:enable_binding": "func enable_binding() -> Error",
+        "method:disable_binding": "func disable_binding() -> void",
+        "method:is_binding_enabled": "func is_binding_enabled() -> bool",
+        "method:get_pressure": "func get_pressure() -> float",
+        "method:get_budget_snapshot": "func get_budget_snapshot() -> Dictionary"
+      }
+    },
+    "NucleusBiomeComposer3D": {
+      "path": "addons/nucleus/modules/integrations/biomes/biome_composer_3d.gd",
+      "members": {
+        "export:temperature_noise": "@export var temperature_noise: FastNoiseLite",
+        "export:moisture_noise": "@export var moisture_noise: FastNoiseLite",
+        "export:base_temperature": "@export_range(0.0, 1.0, 0.01) var base_temperature: float = 0.5",
+        "export:base_moisture": "@export_range(0.0, 1.0, 0.01) var base_moisture: float = 0.5",
+        "export:temperature_amplitude": "@export_range(0.0, 1.0, 0.01) var temperature_amplitude: float = 0.5",
+        "export:moisture_amplitude": "@export_range(0.0, 1.0, 0.01) var moisture_amplitude: float = 0.5",
+        "export:biomes": "@export var biomes: Array[NucleusBiomeProfile3D] = []",
+        "method:validate": "func validate() -> PackedStringArray",
+        "method:resolve_values": "func resolve_values( temperature: float, moisture: float, height: float, slope_degrees: float, ) -> Dictionary",
+        "method:resolve_at": "func resolve_at( world_xz: Vector2, height: float, slope_degrees: float, ) -> Dictionary"
+      }
+    },
+    "NucleusBiomeMaterialMap3D": {
+      "path": "addons/nucleus/modules/integrations/biomes/biome_material_map_3d.gd",
+      "members": {
+        "method:build": "static func build( query: NucleusBiomeSurfaceQuery3D, minimum: Vector2, size: Vector2, resolution: int = 64, fallback: Color = Color(0.35, 0.4, 0.25), ) -> Dictionary"
+      }
+    },
+    "NucleusBiomeProfile3D": {
+      "path": "addons/nucleus/modules/integrations/biomes/biome_profile_3d.gd",
+      "members": {
+        "export:biome_id": "@export var biome_id: StringName = &\"\"",
+        "export:priority": "@export var priority: int = 0",
+        "export:temperature_range": "@export var temperature_range: Vector2 = Vector2(0.0, 1.0)",
+        "export:moisture_range": "@export var moisture_range: Vector2 = Vector2(0.0, 1.0)",
+        "export:height_range": "@export var height_range: Vector2 = Vector2(-10000.0, 10000.0)",
+        "export:maximum_slope_degrees": "@export_range(0.0, 90.0, 0.5) var maximum_slope_degrees: float = 90.0",
+        "export:scatter_profile": "@export var scatter_profile: NucleusScatterProfile3D",
+        "export:terrain_material": "@export var terrain_material: NucleusTerrainMaterialProfile",
+        "method:validate": "func validate() -> PackedStringArray",
+        "method:accepts": "func accepts( temperature: float, moisture: float, height: float, slope_degrees: float, ) -> bool"
+      }
+    },
+    "NucleusBiomeSurfaceQuery3D": {
+      "path": "addons/nucleus/modules/integrations/biomes/biome_surface_query_3d.gd",
+      "members": {
+        "method:sample_poi": "func sample_poi(world_xz: Vector2) -> Dictionary",
+        "method:sample_biome": "func sample_biome(world_xz: Vector2) -> Dictionary",
+        "method:density_for_biome": "func density_for_biome(world_xz: Vector2, biome_id: StringName) -> float"
+      }
+    },
+    "NucleusEncounterReward": {
+      "path": "addons/nucleus/modules/integrations/encounter_reward.gd",
+      "members": {
+        "signal:rewards_granted": "signal rewards_granted(encounter_id: StringName)",
+        "export:director": "@export var director: NucleusEncounterDirector",
+        "export:experience_track": "@export var experience_track: NucleusProgressionTrack",
+        "export:experience": "@export_range(0, 2147483647, 1, \"or_greater\") var experience: int = 0",
+        "export:loot_roller": "@export var loot_roller: NucleusLootRoller",
+        "method:capture_state": "func capture_state() -> Dictionary",
+        "method:restore_state": "func restore_state(data: Dictionary) -> Error"
+      }
+    },
+    "NucleusPerformanceDevelopmentCommands": {
+      "path": "addons/nucleus/modules/integrations/performance_commands.gd",
+      "members": {
+        "export:registry_path": "@export var registry_path: NodePath",
+        "export:sampler_path": "@export var sampler_path: NodePath",
+        "export:default_report_path": "@export var default_report_path: String = \"user://performance_report.json\""
+      }
+    },
+    "NucleusPOIDistributionProfile3D": {
+      "path": "addons/nucleus/modules/integrations/poi/poi_distribution_profile_3d.gd",
+      "members": {
+        "export:seed": "@export var seed: int = 1337",
+        "export:grid_spacing": "@export_range(1.0, 1024.0, 1.0) var grid_spacing: float = 24.0",
+        "export:density": "@export_range(0.0, 1.0, 0.01) var density: float = 0.4",
+        "export:jitter": "@export_range(0.0, 1.0, 0.01) var jitter: float = 0.75",
+        "export:minimum_separation": "@export_range(0.0, 2048.0, 1.0) var minimum_separation: float = 18.0",
+        "export:max_cells_per_region": "@export_range(1, 4096, 1) var max_cells_per_region: int = 1024",
+        "export:max_results_per_region": "@export_range(1, 1024, 1) var max_results_per_region: int = 128",
+        "export:types": "@export var types: Array[NucleusPOIType3D] = []",
+        "method:validate": "func validate() -> PackedStringArray"
+      }
+    },
+    "NucleusPOIPlanner3D": {
+      "path": "addons/nucleus/modules/integrations/poi/poi_planner_3d.gd",
+      "members": {
+        "method:plan": "static func plan( minimum: Vector2, size: Vector2, recipe: NucleusPOIDistributionProfile3D, biomes: NucleusBiomeComposer3D, surface: Callable, ) -> Dictionary"
+      }
+    },
+    "NucleusPOIType3D": {
+      "path": "addons/nucleus/modules/integrations/poi/poi_type_3d.gd",
+      "members": {
+        "export:poi_id": "@export var poi_id: StringName = &\"\"",
+        "export:weight": "@export_range(0.01, 1000.0, 0.01, \"or_greater\") var weight: float = 1.0",
+        "export:allowed_biomes": "@export var allowed_biomes: PackedStringArray = PackedStringArray()",
+        "export:height_range": "@export var height_range: Vector2 = Vector2(-10000.0, 10000.0)",
+        "export:maximum_slope_degrees": "@export_range(0.0, 90.0, 0.5) var maximum_slope_degrees: float = 45.0",
+        "method:validate": "func validate() -> PackedStringArray",
+        "method:accepts": "func accepts(biome_id: StringName, height: float, slope: float) -> bool"
       }
     },
     "NucleusEquipment": {
@@ -7078,25 +6958,6 @@
         "method:is_binding_enabled": "func is_binding_enabled() -> bool"
       }
     },
-    "NucleusAdaptiveWorldWorkloadBinding": {
-      "path": "addons/nucleus/modules/performance/adaptive_world_workload_binding.gd",
-      "members": {
-        "signal:workload_changed": "signal workload_changed(pressure: float, budgets: Dictionary)",
-        "signal:binding_state_changed": "signal binding_state_changed(active: bool, reason: StringName)",
-        "export:controller": "@export var controller: NucleusAdaptivePerformanceController",
-        "export:profile": "@export var profile: NucleusAdaptiveWorldWorkloadProfile",
-        "export:background_queue": "@export var background_queue: NucleusMaterializationQueue",
-        "export:background_stream": "@export var background_stream: NucleusWorldStreamLifecycle",
-        "export:background_terrain": "@export var background_terrain: NucleusTerrainStreamer3D",
-        "export:scatter_regions": "@export var scatter_regions: Array[NucleusScatterRegion3D] = []",
-        "export:start_enabled": "@export var start_enabled: bool = false",
-        "method:enable_binding": "func enable_binding() -> Error",
-        "method:disable_binding": "func disable_binding() -> void",
-        "method:is_binding_enabled": "func is_binding_enabled() -> bool",
-        "method:get_pressure": "func get_pressure() -> float",
-        "method:get_budget_snapshot": "func get_budget_snapshot() -> Dictionary"
-      }
-    },
     "NucleusAdaptiveWorldWorkloadProfile": {
       "path": "addons/nucleus/modules/performance/adaptive_world_workload_profile.gd",
       "members": {
@@ -7383,6 +7244,81 @@
         "method:to_dictionary": "func to_dictionary() -> Dictionary"
       }
     },
+    "NucleusAbilityLoadout": {
+      "path": "addons/nucleus/modules/progression/ability_loadout.gd",
+      "members": {
+        "signal:assignment_changed": "signal assignment_changed(slot_id: StringName, action_id: StringName)",
+        "export:action_set": "@export var action_set: NucleusActionSet",
+        "export:unlock_graph": "@export var unlock_graph: NucleusUnlockGraph",
+        "export:require_unlocked": "@export var require_unlocked: bool = true",
+        "method:assign": "func assign(slot_id: StringName, action_id: StringName) -> Error",
+        "method:unassign": "func unassign(slot_id: StringName) -> bool",
+        "method:get_assigned": "func get_assigned(slot_id: StringName) -> StringName",
+        "method:execute_slot": "func execute_slot(slot_id: StringName, context: Dictionary = {}) -> Error",
+        "method:capture_state": "func capture_state() -> Dictionary",
+        "method:restore_state": "func restore_state(data: Dictionary) -> PackedStringArray"
+      }
+    },
+    "NucleusProgressionDefinition": {
+      "path": "addons/nucleus/modules/progression/progression_definition.gd",
+      "members": {
+        "export:track_id": "@export var track_id: StringName",
+        "export:thresholds": "@export var thresholds: PackedInt64Array = PackedInt64Array()",
+        "method:is_valid": "func is_valid() -> bool",
+        "method:level_for_experience": "func level_for_experience(experience: int) -> int"
+      }
+    },
+    "NucleusProgressionTrack": {
+      "path": "addons/nucleus/modules/progression/progression_track.gd",
+      "members": {
+        "signal:experience_changed": "signal experience_changed(previous: int, current: int)",
+        "signal:level_changed": "signal level_changed(previous: int, current: int)",
+        "export:definition": "@export var definition: NucleusProgressionDefinition",
+        "export:initial_experience": "@export var initial_experience: int = 0",
+        "method:set_experience": "func set_experience(value: int) -> Error",
+        "method:grant_experience": "func grant_experience(amount: int) -> Error",
+        "method:capture_state": "func capture_state() -> Dictionary",
+        "method:restore_state": "func restore_state(data: Dictionary) -> Error"
+      }
+    },
+    "NucleusUnlockDefinition": {
+      "path": "addons/nucleus/modules/progression/unlock_definition.gd",
+      "members": {
+        "export:unlock_id": "@export var unlock_id: StringName",
+        "export:max_rank": "@export_range(1, 999, 1, \"or_greater\") var max_rank: int = 1",
+        "export:required_ranks": "@export var required_ranks: Dictionary = {}",
+        "export:exclusive_group": "@export var exclusive_group: StringName",
+        "export:minimum_level": "@export var minimum_level: int = 1",
+        "export:cost_per_rank": "@export_range(0, 99999, 1, \"or_greater\") var cost_per_rank: int = 1"
+      }
+    },
+    "NucleusUnlockGraph": {
+      "path": "addons/nucleus/modules/progression/unlock_graph.gd",
+      "members": {
+        "signal:unlock_changed": "signal unlock_changed(unlock_id: StringName, rank: int)",
+        "signal:points_changed": "signal points_changed(available: int)",
+        "export:definitions": "@export var definitions: Array[NucleusUnlockDefinition] = []",
+        "export:progression": "@export var progression: NucleusProgressionTrack",
+        "export:initial_points": "@export var initial_points: int = 0",
+        "method:get_rank": "func get_rank(id: StringName) -> int",
+        "method:add_points": "func add_points(amount: int) -> Error",
+        "method:validate_graph": "func validate_graph() -> PackedStringArray",
+        "method:can_unlock": "func can_unlock(id: StringName) -> Error",
+        "method:unlock": "func unlock(id: StringName) -> Error",
+        "method:reset_unlocks": "func reset_unlocks(refund: bool = true) -> void",
+        "method:capture_state": "func capture_state() -> Dictionary",
+        "method:restore_state": "func restore_state(data: Dictionary) -> Error"
+      }
+    },
+    "NucleusUnlockRequirement": {
+      "path": "addons/nucleus/modules/progression/unlock_requirement.gd",
+      "members": {
+        "export:unlock_graph": "@export var unlock_graph: NucleusUnlockGraph",
+        "export:unlock_id": "@export var unlock_id: StringName",
+        "export:minimum_rank": "@export_range(1, 999, 1, \"or_greater\") var minimum_rank: int = 1",
+        "method:check": "func check(_context: Dictionary) -> Error"
+      }
+    },
     "NucleusScatterBatch3D": {
       "path": "addons/nucleus/modules/scatter/scatter_batch_3d.gd",
       "members": {
@@ -7456,12 +7392,6 @@
         "export:cast_shadows": "@export var cast_shadows: bool = false",
         "export:visibility_end": "@export_range(0.0, 100000.0, 1.0, \"or_greater\") var visibility_end: float = 0.0",
         "method:is_usable": "func is_usable() -> bool"
-      }
-    },
-    "NucleusBiomeMaterialMap3D": {
-      "path": "addons/nucleus/modules/terrain/integration/biome_material_map_3d.gd",
-      "members": {
-        "method:build": "static func build( query: NucleusBiomeSurfaceQuery3D, minimum: Vector2, size: Vector2, resolution: int = 64, fallback: Color = Color(0.35, 0.4, 0.25), ) -> Dictionary"
       }
     },
     "NucleusTerrainSurfaceSampler3D": {
@@ -7717,6 +7647,92 @@
         "method:run": "func run(wanted := PackedStringArray(), only: String = \"\") -> Dictionary"
       }
     },
+    "NucleusFinishTurnEffect": {
+      "path": "addons/nucleus/modules/turns/finish_turn_effect.gd",
+      "members": {
+        "export:participant": "@export var participant: NucleusTurnParticipant",
+        "export:skip_instead": "@export var skip_instead: bool = false",
+        "method:can_apply": "func can_apply(_context: Dictionary) -> Error",
+        "method:apply": "func apply(context: Dictionary) -> Error"
+      }
+    },
+    "NucleusTurnCounter": {
+      "path": "addons/nucleus/modules/turns/turn_counter.gd",
+      "members": {
+        "signal:changed": "signal changed(previous: int, current: int)",
+        "signal:reached_limit": "signal reached_limit",
+        "export:limit": "@export_range(0, 2147483647, 1, \"or_greater\") var limit: int = 0",
+        "export:reset_on_limit": "@export var reset_on_limit: bool = false",
+        "method:advance": "func advance(amount: int = 1) -> Error",
+        "method:reset": "func reset() -> void",
+        "method:capture_state": "func capture_state() -> Dictionary",
+        "method:restore_state": "func restore_state(data: Dictionary) -> Error"
+      }
+    },
+    "NucleusTurnParticipant": {
+      "path": "addons/nucleus/modules/turns/turn_participant.gd",
+      "members": {
+        "signal:turn_started": "signal turn_started(round_number: int)",
+        "signal:turn_ended": "signal turn_ended(reason: StringName)",
+        "signal:turn_skipped": "signal turn_skipped(reason: StringName)",
+        "signal:blocked_opportunities_changed": "signal blocked_opportunities_changed(remaining: int)",
+        "export:participant_id": "@export var participant_id: StringName",
+        "export:actor": "@export var actor: Node",
+        "export:enabled": "@export var enabled: bool = true",
+        "export:initiative": "@export var initiative: int = 0",
+        "export:turn_seconds": "@export var turn_seconds: float = -1.0",
+        "method:get_session": "func get_session() -> NucleusTurnSession",
+        "method:end_turn": "func end_turn() -> Error",
+        "method:skip_turn": "func skip_turn() -> Error",
+        "method:block_turns": "func block_turns(count: int) -> Error",
+        "method:clear_blocks": "func clear_blocks() -> void",
+        "method:consume_blocked_opportunity": "func consume_blocked_opportunity() -> bool"
+      }
+    },
+    "NucleusTurnRequirement": {
+      "path": "addons/nucleus/modules/turns/turn_requirement.gd",
+      "members": {
+        "export:session": "@export var session: NucleusTurnSession",
+        "export:participant": "@export var participant: NucleusTurnParticipant",
+        "method:check": "func check(_context: Dictionary) -> Error"
+      }
+    },
+    "NucleusTurnSession": {
+      "path": "addons/nucleus/modules/turns/turn_session.gd",
+      "members": {
+        "signal:session_started": "signal session_started",
+        "signal:session_ended": "signal session_ended(reason: StringName, completed_turns: int)",
+        "signal:round_started": "signal round_started(round_number: int)",
+        "signal:round_ended": "signal round_ended(round_number: int)",
+        "signal:turn_started": "signal turn_started(participant: NucleusTurnParticipant, round_number: int)",
+        "signal:turn_ended": "signal turn_ended(participant: NucleusTurnParticipant, reason: StringName)",
+        "signal:turn_skipped": "signal turn_skipped(participant: NucleusTurnParticipant, reason: StringName)",
+        "signal:remaining_time_changed": "signal remaining_time_changed(participant: NucleusTurnParticipant, seconds: float)",
+        "export:mode": "@export var mode: Mode = Mode.SERIAL",
+        "export:default_turn_seconds": "@export_range(0.0, 86400.0, 0.01, \"or_greater\") var default_turn_seconds: float = 0.0",
+        "export:maximum_turns": "@export_range(0, 1000000, 1, \"or_greater\") var maximum_turns: int = 0",
+        "export:automatic_clock": "@export var automatic_clock: bool = true",
+        "method:start_session": "func start_session(participants: Array[NucleusTurnParticipant]) -> Error",
+        "method:get_participants": "func get_participants() -> Array[NucleusTurnParticipant]",
+        "method:get_active_participants": "func get_active_participants() -> Array[NucleusTurnParticipant]",
+        "method:get_current_participant": "func get_current_participant() -> NucleusTurnParticipant",
+        "method:get_remaining_seconds": "func get_remaining_seconds(seat: NucleusTurnParticipant) -> float",
+        "method:complete_turn": "func complete_turn(seat: NucleusTurnParticipant) -> Error",
+        "method:skip_turn": "func skip_turn(seat: NucleusTurnParticipant) -> Error",
+        "method:set_paused": "func set_paused(value: bool) -> void",
+        "method:end_session": "func end_session(reason: StringName = &\"manual\") -> void",
+        "method:advance": "func advance(seconds: float) -> Error"
+      }
+    },
+    "NucleusTurnStatusBinding": {
+      "path": "addons/nucleus/modules/turns/turn_status_binding.gd",
+      "members": {
+        "export:session": "@export var session: NucleusTurnSession",
+        "export:container": "@export var container: NucleusStatusEffectContainer",
+        "export:participant": "@export var participant: NucleusTurnParticipant",
+        "export:clock": "@export var clock: Clock = Clock.PARTICIPANT_OPPORTUNITY"
+      }
+    },
     "NucleusNodeStateAdapter": {
       "path": "addons/nucleus/modules/world_state/node_state_adapter.gd",
       "members": {
@@ -7739,9 +7755,7 @@
     "NucleusWorldStateAdapter": {
       "path": "addons/nucleus/modules/world_state/state_adapter.gd",
       "members": {
-        "export:adapter_id": "@export var adapter_id: StringName",
-        "method:capture_state": "func capture_state() -> Variant",
-        "method:restore_state": "func restore_state(_state: Variant) -> void"
+        "export:adapter_id": "@export var adapter_id: StringName"
       }
     },
     "NucleusTransform2DStateAdapter": {

@@ -1,6 +1,13 @@
 extends "res://tests/headless/test_case.gd"
 
 
+class StillSource:
+	extends NucleusPlanarMotionSource3D
+
+	func get_desired_velocity(_body: CharacterBody3D, _max_planar_speed: float) -> Vector3:
+		return Vector3.ZERO
+
+
 func run() -> Dictionary:
 	_test_planar_axes()
 	_test_jump_release()
@@ -31,7 +38,7 @@ func _test_planar_axes() -> void:
 
 func _test_jump_release() -> void:
 	var body := CharacterBody3D.new()
-	var source := NucleusPlanarMotionSource3D.new()
+	var source := StillSource.new()
 	var motor := NucleusCharacterMotor3D.new()
 	body.add_child(source)
 	body.add_child(motor)

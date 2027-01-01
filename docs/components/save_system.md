@@ -62,9 +62,15 @@ print(NucleusPaths.saves_directory())
 ~~~
 
 The first line is authoritative if the save profile overrides the root; the
-second shows the platform-specific *default*. To change the root, set
-`base_directory` in the Save Profile resource to an absolute writable directory
-before the service initializes. The service duplicates the Resource at startup,
+second shows the platform-specific *default*. To change the root, the format or anything
+else, the game names its own Save Profile in `project.godot`, and the addon stays as it is:
+
+~~~ini
+[nucleus]
+save/profile="res://game/save.tres"
+~~~
+
+A profile that cannot be loaded stops the service, so that no save goes to another place. The service duplicates the Resource at startup,
 validates it, creates the root and returns `ERR_UNCONFIGURED` for save operations
 if initialization fails. Changing the project name or save root after release
 changes where Nucleus looks; migrating existing user files is game policy.

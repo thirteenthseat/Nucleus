@@ -1,6 +1,6 @@
 # Nucleus por capas: diseño
 
-Fecha: 1 de enero de 2027. Estado: **pendiente de aprobación**. No se ha tocado código.
+Fecha: 1 de enero de 2027. Estado: **aprobado y construido** (0.43.0-dev.1).
 
 ## 1. Para qué
 
@@ -113,3 +113,17 @@ No son plantillas: no se instalan, no se copian y no se ofrecen al empezar un pr
 
 Se anota en la fase 2 cuántas líneas de cada juego mínimo no son reglas suyas, y se repite la cuenta tras cada componente
 que salga de ahí. Si no baja, ese componente no entra.
+
+## 8. Qué salió
+
+- **Control:** seis excepciones, todas de reglas sin estado que consultan los ajustes o los controles.
+- **Juegos mínimos:** los dos repetían 62 líneas idénticas de menú, pausa y opciones. De ahí salen `NucleusUIPause` y
+  `NucleusUIListScreen`; tres juegos reales tenían su propia pausa. Lo que rodea a las reglas baja de 101 a 66 líneas en
+  el de acción y de 116 a 81 en el de turnos.
+- **Dos fallos que no se veían:** para cambiar cómo se guarda había que editar el addon (ahora `nucleus/save/profile`), y
+  un guardado en JSON con un número entero no se podía volver a leer.
+- **Cambios sobre lo escrito:** la recompensa de encuentros y los biomas van a `modules/integrations`, no a botín y
+  terreno, porque unen más de dos módulos. Los puntos de interés van con los biomas. La fase 4 no esperó a la
+  actualización de los juegos, por decisión del usuario.
+- **Actualizar un juego:** Emoji Arena, en una copia, pasa sus 137 suites cambiando dos rutas de una escena. Los otros tres
+  no usan nada de lo que se movió.

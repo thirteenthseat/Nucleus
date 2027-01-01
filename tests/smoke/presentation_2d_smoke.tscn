@@ -4,7 +4,7 @@
 [ext_resource type="Script" uid="uid://cv1m52c3nkgr3" path="res://addons/nucleus/components/gameplay/feedback/floating_text_presenter_2d.gd" id="2"]
 [ext_resource type="Script" uid="uid://c53dyqdevt5vt" path="res://addons/nucleus/components/gameplay/animation/directional_sprite_animator_2d.gd" id="3"]
 [ext_resource type="Script" uid="uid://ckn27qe2yffs3" path="res://addons/nucleus/components/gameplay/resources/value_pool.gd" id="4"]
-[ext_resource type="Script" uid="uid://b5o21o5ow6mij" path="res://addons/nucleus/components/gameplay/combat/damage_receiver.gd" id="5"]
+[ext_resource type="Script" uid="uid://b5o21o5ow6mij" path="res://addons/nucleus/modules/combat/damage_receiver.gd" id="5"]
 [ext_resource type="Script" uid="uid://es4e7k6fho8m" path="res://addons/nucleus/components/gameplay/targeting/targetable.gd" id="6"]
 
 [node name="Presentation2DSmoke" type="Node2D" unique_id=1713111515]

@@ -1,4 +1,5 @@
 @tool
+@abstract
 class_name NucleusPlanarMotionSource3D
 extends Node
 ## Optional world-space planar movement-intent source for CharacterMotor3D.
@@ -9,8 +10,7 @@ extends Node
 @export var enabled: bool = true
 
 
-func get_desired_velocity(
+@abstract func get_desired_velocity(
 	_body: CharacterBody3D,
 	_max_planar_speed: float,
-) -> Vector3:
-	return Vector3.ZERO
+) -> Vector3
