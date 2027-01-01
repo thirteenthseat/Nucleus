@@ -125,7 +125,8 @@ func test_the_mouse_takes_the_focus() -> void:
 
 func test_the_focus_has_tooltips() -> void:
 	var tip := NucleusUIFocusTip.new()
-	tip.delay = 0.05
+	# Real time: a slow frame must not use it up.
+	tip.delay = 1.0
 	var button: Button = _button("One")
 	button.tooltip_text = "What it is for"
 	var plain: Button = _button("Two")
@@ -142,8 +143,9 @@ func test_the_focus_has_tooltips() -> void:
 	await frames(2)
 	check(not tip.visible, "The mouse has its own")
 	_observe_pad()
+	tip.delay = 0.0
 	plain.grab_focus()
-	await wait(0.2)
+	await frames(5)
 	check(not tip.visible, "Nothing to say, nothing shown")
 
 

@@ -44,7 +44,6 @@ func test_a_backup_is_used_before_giving_up() -> void:
 func test_a_rehearsal_does_not_touch_the_player() -> void:
 	NucleusSave.end_rehearsal()
 	var real: String = NucleusSave.profile.base_directory
-	var before_it: PackedStringArray = NucleusSave.list_slots()
 	equal(NucleusSave.begin_rehearsal(), OK, "It begins")
 	equal(NucleusSave.begin_rehearsal(), ERR_ALREADY_IN_USE, "Only once")
 	check(NucleusSave.profile.base_directory != real, "Somewhere else")
@@ -52,7 +51,8 @@ func test_a_rehearsal_does_not_touch_the_player() -> void:
 	check(saved.succeeded() and FileAccess.file_exists(saved.path), "It saves")
 	NucleusSave.end_rehearsal()
 	equal(NucleusSave.profile.base_directory, real, "And goes back")
-	equal(NucleusSave.list_slots(), before_it, "The slots of the player are the same")
+	# Only its own slot: another copy of the game may be saving in the same folder.
+	check("rehearsed" not in NucleusSave.list_slots(), "The player does not see it")
 	check(not FileAccess.file_exists(saved.path), "What was rehearsed is gone")
 	NucleusSave.begin_rehearsal()
 

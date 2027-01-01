@@ -64,7 +64,9 @@ def main() -> int:
         problems.append("an unknown suite must fail")
     for problem in problems:
         print("  -", problem)
-    print("Game test runner:", "FAIL" if problems else "PASS")
+    failed = [line.strip() for problem in problems for line in problem.splitlines()
+              if line.startswith("  - ")]
+    print("Game test runner:", "FAIL " + " | ".join(failed) if problems else "PASS")
     return 1 if problems else 0
 
 
