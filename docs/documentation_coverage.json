@@ -13,6 +13,7 @@
     ],
     "addons/nucleus/components/gameplay/animation": [
       "docs/components/animation_integration.md",
+      "docs/components/skeletal_animation.md",
       "docs/components/presentation_2d.md"
     ],
     "addons/nucleus/components/gameplay/attributes": [

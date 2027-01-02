@@ -207,6 +207,23 @@
         "method:emit_event": "func emit_event( event_id: StringName, payload: Variant = null, ) -> void"
       }
     },
+    "NucleusAnimationLibrarySetup3D": {
+      "path": "addons/nucleus/components/gameplay/animation/animation_library_setup_3d.gd",
+      "members": {
+        "export:source_scene": "@export var source_scene: PackedScene",
+        "export:source_map": "@export var source_map: BoneMap",
+        "export:clips": "@export var clips: Array[StringName] = []",
+        "export:skeleton": "@export var skeleton: Skeleton3D",
+        "export:skeleton_map": "@export var skeleton_map: BoneMap",
+        "export:animation_player": "@export var animation_player: AnimationPlayer",
+        "export:library_name": "@export var library_name: StringName = &\"shared\"",
+        "export:output_path": "@export_file(\"*.res\", \"*.tres\") var output_path: String = \"\"",
+        "export:check_action": "@export_tool_button(\"Check\") var check_action: Callable = _print_check",
+        "export:bake_action": "@export_tool_button(\"Bake\") var bake_action: Callable = _bake_in_editor",
+        "method:check": "func check() -> PackedStringArray",
+        "method:bake": "func bake() -> AnimationLibrary"
+      }
+    },
     "NucleusAnimationOneShotController": {
       "path": "addons/nucleus/components/gameplay/animation/animation_one_shot_controller.gd",
       "members": {
@@ -253,6 +270,18 @@
         "export:minimal_update_hz": "@export_range(1.0, 240.0, 1.0, \"or_greater\") var minimal_update_hz: float = 15.0",
         "method:get_update_hz": "func get_update_hz(quality: int) -> float",
         "method:get_validation_errors": "func get_validation_errors() -> PackedStringArray"
+      }
+    },
+    "NucleusAnimationRetargeter3D": {
+      "path": "addons/nucleus/components/gameplay/animation/animation_retargeter_3d.gd",
+      "members": {
+        "method:setup": "func setup( source: Skeleton3D, target: Skeleton3D, source_map: BoneMap = null, target_map: BoneMap = null, ) -> bool",
+        "method:get_problems": "func get_problems() -> PackedStringArray",
+        "method:get_notes": "func get_notes() -> PackedStringArray",
+        "method:get_linked_bone_count": "func get_linked_bone_count() -> int",
+        "method:retarget_library": "func retarget_library( library: AnimationLibrary, target_path: NodePath, clips: Array[StringName] = [], ) -> AnimationLibrary",
+        "method:retarget": "func retarget(animation: Animation, target_path: NodePath) -> Animation",
+        "method:measure_ground_speed": "func measure_ground_speed(animation: Animation) -> float"
       }
     },
     "NucleusAnimationRigInspector3D": {
@@ -427,6 +456,58 @@
         "export:stop_speed": "@export_range(0.0, 1000.0) var stop_speed: float = 1.0",
         "export:direction_hysteresis": "@export_range(0.0, 0.3) var direction_hysteresis: float = 0.09",
         "method:get_validation_errors": "func get_validation_errors(frames: SpriteFrames) -> PackedStringArray"
+      }
+    },
+    "NucleusFootPlacement3D": {
+      "path": "addons/nucleus/components/gameplay/animation/foot_placement_3d.gd",
+      "members": {
+        "signal:foot_planted": "signal foot_planted(side: int, at: Vector3)",
+        "export:body": "@export var body: CharacterBody3D",
+        "export:bone_map": "@export var bone_map: BoneMap",
+        "export:ground_mask": "@export_flags_3d_physics var ground_mask: int = 1",
+        "export:step_height": "@export_range(0.05, 1.0, 0.01, \"or_greater\", \"suffix:m\") var step_height: float = 0.4",
+        "export:maximum_hip_drop": "@export_range(0.0, 0.6, 0.01, \"or_greater\", \"suffix:m\") var maximum_hip_drop: float = 0.3",
+        "export:maximum_slope": "@export_range(0.0, 60.0, 1.0, \"radians_as_degrees\") var maximum_slope: float = deg_to_rad(40.0)",
+        "export:hold_planted_feet": "@export var hold_planted_feet: bool = true",
+        "export:contact_height": "@export_range(0.005, 0.1, 0.005, \"suffix:m\") var contact_height: float = 0.03",
+        "export:maximum_hold": "@export_range(0.02, 0.6, 0.01, \"suffix:m\") var maximum_hold: float = 0.2",
+        "export:maximum_turn": "@export_range(5.0, 90.0, 1.0, \"radians_as_degrees\") var maximum_turn: float = deg_to_rad(35.0)",
+        "export:foot_time": "@export_range(0.0, 0.5, 0.01, \"suffix:s\") var foot_time: float = 0.06",
+        "export:hip_time": "@export_range(0.0, 0.5, 0.01, \"suffix:s\") var hip_time: float = 0.1",
+        "export:fade_time": "@export_range(0.0, 1.0, 0.01, \"suffix:s\") var fade_time: float = 0.12",
+        "method:rebuild": "func rebuild() -> bool",
+        "method:reset": "func reset() -> void",
+        "method:is_planted": "func is_planted(side: int) -> bool",
+        "method:get_hip_offset": "func get_hip_offset() -> float"
+      }
+    },
+    "NucleusHandReach3D": {
+      "path": "addons/nucleus/components/gameplay/animation/hand_reach_3d.gd",
+      "members": {
+        "signal:reached": "signal reached",
+        "signal:released": "signal released",
+        "export:side": "@export var side: Hand = Hand.LEFT",
+        "export:bone_map": "@export var bone_map: BoneMap",
+        "export:target": "@export var target: Node3D",
+        "export:turn_hand": "@export var turn_hand: bool = true",
+        "export:reach_time": "@export_range(0.0, 2.0, 0.01, \"suffix:s\") var reach_time: float = 0.25",
+        "export:release_time": "@export_range(0.0, 2.0, 0.01, \"suffix:s\") var release_time: float = 0.25",
+        "method:rebuild": "func rebuild() -> bool",
+        "method:reach": "func reach(new_target: Node3D, seconds: float = -1.0) -> void",
+        "method:release": "func release(seconds: float = -1.0) -> void",
+        "method:get_weight": "func get_weight() -> float",
+        "method:get_missing_reach": "func get_missing_reach() -> float"
+      }
+    },
+    "NucleusHumanoidBoneMap3D": {
+      "path": "addons/nucleus/components/gameplay/animation/humanoid_bone_map_3d.gd",
+      "members": {
+        "method:suggest": "static func suggest(skeleton: Skeleton3D, authored: BoneMap = null) -> BoneMap",
+        "method:get_missing_bones": "static func get_missing_bones(skeleton: Skeleton3D, bone_map: BoneMap) -> PackedStringArray",
+        "method:find_bone": "static func find_bone(skeleton: Skeleton3D, bone_map: BoneMap, bone_name: StringName) -> int",
+        "method:get_body_frame": "static func get_body_frame(skeleton: Skeleton3D, bone_map: BoneMap) -> Basis",
+        "method:get_side": "static func get_side(bone_name: String) -> int",
+        "method:get_plain_name": "static func get_plain_name(bone_name: String) -> String"
       }
     },
     "NucleusHumanoidRagdollProfile3D": {

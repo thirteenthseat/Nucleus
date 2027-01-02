@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "version": "0.43.0-dev.1",
+  "version": "0.44.0-dev.1",
   "godot": "4.8",
   "repository": "Dragonboon/Nucleus",
   "files": {
@@ -35,8 +35,8 @@
       "dependencies": []
     },
     "AGENTS.md": {
-      "sha256": "19721e734560384e760f3474a117dd1fa9ff0eb2a4cfb7c90997e80be6ec05cf",
-      "size": 26732,
+      "sha256": "43ee46cf35b51d0bb4b13669df21fc033b9201418a97056f2e4a804e8b4f7a79",
+      "size": 27460,
       "dimension": "shared",
       "dependencies": []
     },
@@ -376,6 +376,24 @@
         "components/gameplay/animation/animation_event_relay.gd"
       ]
     },
+    "components/gameplay/animation/animation_library_setup_3d.gd": {
+      "sha256": "bbb0cf92d4d9d0863dca1c53ceb332c94807b033e34fe07810d850dac3bed388",
+      "size": 5177,
+      "dimension": "3d",
+      "dependencies": [
+        "components/gameplay/animation/animation_library_setup_3d.gd.uid",
+        "components/gameplay/animation/animation_retargeter_3d.gd",
+        "components/gameplay/animation/animation_rig_inspector_3d.gd"
+      ]
+    },
+    "components/gameplay/animation/animation_library_setup_3d.gd.uid": {
+      "sha256": "65d072f040cfd2027498b18ffbde2710b13ba490d51e89a4cfafc9d330860a92",
+      "size": 20,
+      "dimension": "3d",
+      "dependencies": [
+        "components/gameplay/animation/animation_library_setup_3d.gd"
+      ]
+    },
     "components/gameplay/animation/animation_one_shot_controller.gd": {
       "sha256": "b7e26a5740d24427a3aab368f940b68eb1eadd5dd67f811695feb73a9f052a72",
       "size": 3196,
@@ -441,6 +459,23 @@
       "dimension": "3d",
       "dependencies": [
         "components/gameplay/animation/animation_quality_profile_3d.gd"
+      ]
+    },
+    "components/gameplay/animation/animation_retargeter_3d.gd": {
+      "sha256": "11a62e6be69bbbd9127b37cf810d8ffef4312e16b1e4bcfb666f6ef99ecf75ed",
+      "size": 18038,
+      "dimension": "3d",
+      "dependencies": [
+        "components/gameplay/animation/animation_retargeter_3d.gd.uid",
+        "components/gameplay/animation/humanoid_bone_map_3d.gd"
+      ]
+    },
+    "components/gameplay/animation/animation_retargeter_3d.gd.uid": {
+      "sha256": "dde720d1b6703f5e635e1e6521f058cf90f678cf4e4db2d96763878f563f6c40",
+      "size": 20,
+      "dimension": "3d",
+      "dependencies": [
+        "components/gameplay/animation/animation_retargeter_3d.gd"
       ]
     },
     "components/gameplay/animation/animation_rig_inspector_3d.gd": {
@@ -661,6 +696,56 @@
         "components/gameplay/animation/directional_sprite_profile_2d.gd"
       ]
     },
+    "components/gameplay/animation/foot_placement_3d.gd": {
+      "sha256": "ed82fd2075936d6f4eb317f299bb09b45c7a72df788c3247d64e6a188bfd729a",
+      "size": 16629,
+      "dimension": "3d",
+      "dependencies": [
+        "components/gameplay/animation/foot_placement_3d.gd.uid",
+        "components/gameplay/animation/humanoid_bone_map_3d.gd"
+      ]
+    },
+    "components/gameplay/animation/foot_placement_3d.gd.uid": {
+      "sha256": "60a8559805fdb7d3ac151253119a8a38bac4503193cf186bcc95ef12968ceaeb",
+      "size": 19,
+      "dimension": "3d",
+      "dependencies": [
+        "components/gameplay/animation/foot_placement_3d.gd"
+      ]
+    },
+    "components/gameplay/animation/hand_reach_3d.gd": {
+      "sha256": "1eba14c738e5b4363e75df70619b6dafc2fee6528dab3de56ef6ca78b59b90a1",
+      "size": 9818,
+      "dimension": "3d",
+      "dependencies": [
+        "components/gameplay/animation/hand_reach_3d.gd.uid",
+        "components/gameplay/animation/humanoid_bone_map_3d.gd"
+      ]
+    },
+    "components/gameplay/animation/hand_reach_3d.gd.uid": {
+      "sha256": "d8eac5587848cb3d4e8ca3b0543be6728939912b9ba7f77e1e3a724864e416cb",
+      "size": 20,
+      "dimension": "3d",
+      "dependencies": [
+        "components/gameplay/animation/hand_reach_3d.gd"
+      ]
+    },
+    "components/gameplay/animation/humanoid_bone_map_3d.gd": {
+      "sha256": "a4c92feb3e4ea347f5f3f87720032c436dec48756b882f07cdecbecf1cf9dd06",
+      "size": 10128,
+      "dimension": "3d",
+      "dependencies": [
+        "components/gameplay/animation/humanoid_bone_map_3d.gd.uid"
+      ]
+    },
+    "components/gameplay/animation/humanoid_bone_map_3d.gd.uid": {
+      "sha256": "dcefb4fd1e4f5f87edda1308a44dba282e28fadfab220ccfe35cfcecf74bc184",
+      "size": 20,
+      "dimension": "3d",
+      "dependencies": [
+        "components/gameplay/animation/humanoid_bone_map_3d.gd"
+      ]
+    },
     "components/gameplay/animation/humanoid_ragdoll_profile_3d.gd": {
       "sha256": "c635c2d2d8ac1f5c3ecc51ec28a51698dc3f49f8867c153d2f31d210f34ed8c3",
       "size": 8914,
@@ -713,10 +798,11 @@
       ]
     },
     "components/gameplay/animation/ragdoll_rig_inspector_3d.gd": {
-      "sha256": "4d7add8b671e4d371f2b0c6d8e55ce69b2a4092456baa458f03dbaa9b9bd33b1",
-      "size": 12908,
+      "sha256": "91fd002b3deaf23c14fb064de794d7259c57f2d7e5a56a0fa12ae0135835c0c1",
+      "size": 11339,
       "dimension": "3d",
       "dependencies": [
+        "components/gameplay/animation/humanoid_bone_map_3d.gd",
         "components/gameplay/animation/humanoid_ragdoll_profile_3d.gd",
         "components/gameplay/animation/ragdoll_rig_inspector_3d.gd.uid"
       ]
@@ -11716,7 +11802,7 @@
       ]
     },
     "plugin.cfg": {
-      "sha256": "d28f4d4bbed1b674cf4c71f7bf56b3e090b0c2a6a9c391f35b618d0e74cbbf8d",
+      "sha256": "4d7ea959b8cdf17fb9406652bbcbc1199493432ec6915bbfac2d4e4f92e67bf5",
       "size": 167,
       "dimension": "shared",
       "dependencies": []
@@ -11754,7 +11840,7 @@
       "dependencies": []
     },
     "VERSION": {
-      "sha256": "848bc19efa36d25266a483633a630b733a03e1d09cb6c89a085b7152907efad9",
+      "sha256": "65da9f4c3a4d3bfd40aa0715f993aa27a2a342c005a77094784ed518b7a7357c",
       "size": 13,
       "dimension": "shared",
       "dependencies": []
@@ -11807,6 +11893,8 @@
       "components/gameplay/animation/animation_event_binding.gd.uid",
       "components/gameplay/animation/animation_event_relay.gd",
       "components/gameplay/animation/animation_event_relay.gd.uid",
+      "components/gameplay/animation/animation_library_setup_3d.gd",
+      "components/gameplay/animation/animation_library_setup_3d.gd.uid",
       "components/gameplay/animation/animation_one_shot_controller.gd",
       "components/gameplay/animation/animation_one_shot_controller.gd.uid",
       "components/gameplay/animation/animation_one_shot_slot.gd",
@@ -11815,6 +11903,8 @@
       "components/gameplay/animation/animation_quality_controller_3d.gd.uid",
       "components/gameplay/animation/animation_quality_profile_3d.gd",
       "components/gameplay/animation/animation_quality_profile_3d.gd.uid",
+      "components/gameplay/animation/animation_retargeter_3d.gd",
+      "components/gameplay/animation/animation_retargeter_3d.gd.uid",
       "components/gameplay/animation/animation_rig_inspector_3d.gd",
       "components/gameplay/animation/animation_rig_inspector_3d.gd.uid",
       "components/gameplay/animation/animation_starter_profile_3d.gd",
@@ -11839,6 +11929,12 @@
       "components/gameplay/animation/directional_sprite_animator_2d.gd.uid",
       "components/gameplay/animation/directional_sprite_profile_2d.gd",
       "components/gameplay/animation/directional_sprite_profile_2d.gd.uid",
+      "components/gameplay/animation/foot_placement_3d.gd",
+      "components/gameplay/animation/foot_placement_3d.gd.uid",
+      "components/gameplay/animation/hand_reach_3d.gd",
+      "components/gameplay/animation/hand_reach_3d.gd.uid",
+      "components/gameplay/animation/humanoid_bone_map_3d.gd",
+      "components/gameplay/animation/humanoid_bone_map_3d.gd.uid",
       "components/gameplay/animation/humanoid_ragdoll_profile_3d.gd",
       "components/gameplay/animation/humanoid_ragdoll_profile_3d.gd.uid",
       "components/gameplay/animation/ragdoll_builder_3d.gd",
@@ -14149,6 +14245,8 @@
       "components/gameplay/animation/animation_event_binding.gd.uid",
       "components/gameplay/animation/animation_event_relay.gd",
       "components/gameplay/animation/animation_event_relay.gd.uid",
+      "components/gameplay/animation/animation_library_setup_3d.gd",
+      "components/gameplay/animation/animation_library_setup_3d.gd.uid",
       "components/gameplay/animation/animation_one_shot_controller.gd",
       "components/gameplay/animation/animation_one_shot_controller.gd.uid",
       "components/gameplay/animation/animation_one_shot_slot.gd",
@@ -14157,6 +14255,8 @@
       "components/gameplay/animation/animation_quality_controller_3d.gd.uid",
       "components/gameplay/animation/animation_quality_profile_3d.gd",
       "components/gameplay/animation/animation_quality_profile_3d.gd.uid",
+      "components/gameplay/animation/animation_retargeter_3d.gd",
+      "components/gameplay/animation/animation_retargeter_3d.gd.uid",
       "components/gameplay/animation/animation_rig_inspector_3d.gd",
       "components/gameplay/animation/animation_rig_inspector_3d.gd.uid",
       "components/gameplay/animation/animation_starter_profile_3d.gd",
@@ -14175,6 +14275,12 @@
       "components/gameplay/animation/character_animation_setup_3d.gd.uid",
       "components/gameplay/animation/directional_animation_profile_3d.gd",
       "components/gameplay/animation/directional_animation_profile_3d.gd.uid",
+      "components/gameplay/animation/foot_placement_3d.gd",
+      "components/gameplay/animation/foot_placement_3d.gd.uid",
+      "components/gameplay/animation/hand_reach_3d.gd",
+      "components/gameplay/animation/hand_reach_3d.gd.uid",
+      "components/gameplay/animation/humanoid_bone_map_3d.gd",
+      "components/gameplay/animation/humanoid_bone_map_3d.gd.uid",
       "components/gameplay/animation/humanoid_ragdoll_profile_3d.gd",
       "components/gameplay/animation/humanoid_ragdoll_profile_3d.gd.uid",
       "components/gameplay/animation/ragdoll_builder_3d.gd",

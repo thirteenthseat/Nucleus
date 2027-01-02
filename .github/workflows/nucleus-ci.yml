@@ -128,6 +128,8 @@ jobs:
           python3 scripts/ci/run_godot_checked.py "${{ steps.godot.outputs.bin }}" \
             --headless --path . res://tests/smoke/perception_smoke.tscn
           python3 scripts/ci/run_godot_checked.py "${{ steps.godot.outputs.bin }}" \
+            --headless --path . res://tests/smoke/skeletal_animation_smoke.tscn
+          python3 scripts/ci/run_godot_checked.py "${{ steps.godot.outputs.bin }}" \
             --headless --path . res://tests/smoke/dialogue_smoke.tscn
           python3 scripts/ci/run_godot_checked.py "${{ steps.godot.outputs.bin }}" \
             --headless --path . res://tests/smoke/agent_examples_smoke.tscn

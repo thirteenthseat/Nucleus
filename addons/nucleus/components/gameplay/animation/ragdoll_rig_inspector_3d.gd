@@ -288,8 +288,8 @@ static func _classify_profile_bone(
 	skeleton_bone_name: String,
 ) -> StringName:
 	var lower_name: String = skeleton_bone_name.to_lower()
-	var side: int = _detect_side(lower_name)
-	var clean_name: String = _clean_bone_name(lower_name)
+	var side: int = NucleusHumanoidBoneMap3D.get_side(lower_name)
+	var clean_name: String = NucleusHumanoidBoneMap3D.get_plain_name(lower_name)
 
 	if side == 0:
 		match clean_name:
@@ -352,91 +352,6 @@ static func _classify_profile_bone(
 			)
 
 	return &""
-
-
-static func _detect_side(lower_name: String) -> int:
-	if "left" in lower_name:
-		return -1
-
-	if "right" in lower_name:
-		return 1
-
-	for marker: String in ["_l_", ".l.", " l "]:
-		if marker in lower_name:
-			return -1
-
-	for marker: String in ["_r_", ".r.", " r "]:
-		if marker in lower_name:
-			return 1
-
-	if (
-		lower_name.ends_with("_l")
-		or lower_name.ends_with(".l")
-		or lower_name.ends_with(" l")
-	):
-		return -1
-
-	if (
-		lower_name.ends_with("_r")
-		or lower_name.ends_with(".r")
-		or lower_name.ends_with(" r")
-	):
-		return 1
-
-	if (
-		lower_name.begins_with("l_")
-		or lower_name.begins_with("l.")
-		or lower_name.begins_with("l ")
-	):
-		return -1
-
-	if (
-		lower_name.begins_with("r_")
-		or lower_name.begins_with("r.")
-		or lower_name.begins_with("r ")
-	):
-		return 1
-
-	return 0
-
-
-static func _clean_bone_name(lower_name: String) -> String:
-	var value: String = lower_name
-	var namespace_index: int = value.rfind(":")
-
-	if namespace_index >= 0:
-		value = value.substr(namespace_index + 1)
-
-	value = value.replace("-", "_")
-	value = value.replace(".", "_")
-	value = value.replace(" ", "_")
-
-	for prefix: String in [
-		"cc_base_",
-		"bip001_",
-		"bip01_",
-		"deform_",
-		"def_",
-		"metarig_",
-		"rig_",
-		"bone_",
-		"jnt_",
-		"j_",
-	]:
-		if value.begins_with(prefix):
-			value = value.substr(prefix.length())
-			break
-
-	value = value.replace("left", "")
-	value = value.replace("right", "")
-
-	if value.begins_with("l_") or value.begins_with("r_"):
-		value = value.substr(2)
-
-	if value.ends_with("_l") or value.ends_with("_r"):
-		value = value.substr(0, value.length() - 2)
-
-	return value.replace("_", "")
 
 
 static func _score_match(

@@ -448,6 +448,47 @@
     },
     {
       "domain": "Gameplay",
+      "need": "Play the clips of another humanoid skeleton",
+      "nucleus_role": "Find the pairs of bones and bake a native AnimationLibrary",
+      "guide": "docs/components/skeletal_animation.md",
+      "game_owns": "Models, clips, licences and which clip plays",
+      "classes": [
+        "NucleusAnimationLibrarySetup3D",
+        "NucleusAnimationRetargeter3D",
+        "NucleusHumanoidBoneMap3D"
+      ],
+      "need_es": "Usar en un personaje los clips de otro esqueleto",
+      "words": "retarget retargeting animation library clips skeleton bones bonemap mixamo humanoid walk run esqueleto huesos animaciones compartir caminar",
+      "proven": false
+    },
+    {
+      "domain": "Gameplay",
+      "need": "Feet on slopes, stairs and lifts without sliding",
+      "nucleus_role": "Hold the feet on the floor and aim the native TwoBoneIK3D",
+      "guide": "docs/components/skeletal_animation.md",
+      "game_owns": "Collision of the stairs, speed and what a step sounds like",
+      "classes": [
+        "NucleusFootPlacement3D"
+      ],
+      "need_es": "Pies apoyados en cuestas, escaleras y plataformas, sin patinar",
+      "words": "foot ik feet sliding skating slope stairs steps ground legs pies pie patinar escalera cuesta suelo piernas",
+      "proven": false
+    },
+    {
+      "domain": "Gameplay",
+      "need": "Hand on a weapon, a handle or a ledge",
+      "nucleus_role": "Take a hand to a marker and back with the native TwoBoneIK3D",
+      "guide": "docs/components/skeletal_animation.md",
+      "game_owns": "What is equipped or touched, when, and the clips of the fingers",
+      "classes": [
+        "NucleusHandReach3D"
+      ],
+      "need_es": "Mano en un arma, un mando o un borde",
+      "words": "hand ik grip weapon rifle two-handed equip reach grab handle ledge mano arma agarrar empuñar equipar coger manivela",
+      "proven": false
+    },
+    {
+      "domain": "Gameplay",
       "need": "Ragdoll on death or impact",
       "nucleus_role": "Use humanoid ragdoll authoring helpers with native physics",
       "guide": "docs/components/ragdoll_authoring_3d.md",
