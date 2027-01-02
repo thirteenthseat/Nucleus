@@ -363,11 +363,18 @@ func _restore_modifier_group(
 		var key := modifier.get_instance_id()
 
 		if _modifier_states.has(key):
-			if modifier is NucleusFootPlacement3D and not modifier.active:
-				# The floor that it knew was left behind.
-				(modifier as NucleusFootPlacement3D).reset()
+			if not modifier.active:
+				_forget_old_pose(modifier)
 
 			modifier.active = bool(_modifier_states[key])
+
+
+## The floor or the turn that it had when it was switched off were left behind.
+func _forget_old_pose(modifier: SkeletonModifier3D) -> void:
+	if modifier is NucleusFootPlacement3D:
+		(modifier as NucleusFootPlacement3D).reset()
+	elif modifier is NucleusHeadLook3D:
+		(modifier as NucleusHeadLook3D).reset()
 
 
 func _set_modifier_group(

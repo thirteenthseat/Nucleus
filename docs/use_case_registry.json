@@ -504,6 +504,19 @@
     },
     {
       "domain": "Gameplay",
+      "need": "Head that follows someone or something",
+      "nucleus_role": "Turn head, neck and chest within limits and without sudden moves",
+      "guide": "docs/components/skeletal_animation.md",
+      "game_owns": "What deserves a look, turning the body and the eyes",
+      "classes": [
+        "NucleusHeadLook3D"
+      ],
+      "need_es": "Cabeza que mira a alguien o algo",
+      "words": "look at head gaze watch track npc neck eyes face player mirar mirada cabeza cuello seguir ojos personaje",
+      "proven": false
+    },
+    {
+      "domain": "Gameplay",
       "need": "Ragdoll on death or impact",
       "nucleus_role": "Use humanoid ragdoll authoring helpers with native physics",
       "guide": "docs/components/ragdoll_authoring_3d.md",

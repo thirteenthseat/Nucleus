@@ -31,7 +31,7 @@ The source and its comments win over any document.
 | Area | Guides |
 | --- | --- |
 | Services | [audio](guides/audio_quickstart.md), [save](guides/save_quickstart.md), [scene changes](guides/scene_flow_quickstart.md), [localization](guides/localization_quickstart.md) and [its files](guides/localization_workflow.md), [screenshots](guides/screenshot_capture_quickstart.md) |
-| Characters | [third person](guides/third_person_quickstart.md), [animation](guides/animation_integration_quickstart.md), [shared clips, feet and hands](components/skeletal_animation.md), [camera feel](guides/camera_game_feel_quickstart.md), [ragdoll](guides/ragdoll_authoring_quickstart.md), [AI](guides/ai_navigation_quickstart.md) |
+| Characters | [third person](guides/third_person_quickstart.md), [animation](guides/animation_integration_quickstart.md), [shared clips, feet, hands and head](components/skeletal_animation.md), [camera feel](guides/camera_game_feel_quickstart.md), [ragdoll](guides/ragdoll_authoring_quickstart.md), [AI](guides/ai_navigation_quickstart.md) |
 | Rules | [actions, attributes, status](guides/actions_attributes_status_quickstart.md), [turns](guides/turns_composition_quickstart.md), [inventory](guides/inventory_equipment_quickstart.md), [loot](guides/loot_quickstart.md) |
 | UI and players | [bindings](guides/ui_runtime_bindings_quickstart.md), [local multiplayer](guides/local_multiplayer_quickstart.md), [mobile](guides/mobile_quickstart.md) |
 | World | [terrain](guides/terrain_generation_quickstart.md), [scatter](guides/scatter_generation_quickstart.md), [decals](guides/smart_decals_quickstart.md) |

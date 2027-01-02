@@ -51,6 +51,7 @@ contract and write only what the last column leaves to the game.
 | Feet on slopes, stairs and lifts without sliding | [Hold the feet on the floor and aim the native TwoBoneIK3D](../components/skeletal_animation.md) | Collision of the stairs, speed and what a step sounds like |
 | Hand on a weapon, a handle or a ledge | [Take a hand to a marker and back with the native TwoBoneIK3D](../components/skeletal_animation.md) | What is equipped or touched, when, and the clips of the fingers |
 | Many animated 3D characters without slowing down | [Process distant and unseen characters less, with their events on time](../components/animation_integration.md) | Distances, who is always full and which modifiers are optional |
+| Head that follows someone or something | [Turn head, neck and chest within limits and without sudden moves](../components/skeletal_animation.md) | What deserves a look, turning the body and the eyes |
 | Ragdoll on death or impact | [Use humanoid ragdoll authoring helpers with native physics](../components/ragdoll_authoring_3d.md) | Rig, reactions and cinematic choices |
 | Compose a grounded or floating 2D character | [Use CharacterMotor2D with native motion_mode and shared intent sources](../components/2d_foundation.md) | Jump rules, sprites, combat and level design |
 | Animate four/eight-direction 2D sprites with temporary actions | [Select native AnimatedSprite2D clips with explicit profile and lifecycle](../components/presentation_2d.md) | Art, motion and aim sources, action semantics and terminal states |

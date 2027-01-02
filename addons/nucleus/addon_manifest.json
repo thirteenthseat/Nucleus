@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "version": "0.45.0-dev.1",
+  "version": "0.46.0-dev.1",
   "godot": "4.8",
   "repository": "Dragonboon/Nucleus",
   "files": {
@@ -35,8 +35,8 @@
       "dependencies": []
     },
     "AGENTS.md": {
-      "sha256": "c848f92cc252790e8d1f9d512c8fe1ea768d2fd5d53b02ffe162288913b80a93",
-      "size": 27779,
+      "sha256": "5f41966fb47768b6b53bd79373b14bb7aeff94c7ce640ae9931a53161f481085",
+      "size": 27970,
       "dimension": "shared",
       "dependencies": []
     },
@@ -463,14 +463,15 @@
       ]
     },
     "components/gameplay/animation/animation_quality_controller_3d.gd": {
-      "sha256": "f6436e9d2007e3fb1c867206de17c1080d1134cf941f0255626d8fd087ad46e6",
-      "size": 10834,
+      "sha256": "d71d7241b23e37daf8bc5c1c3aab039333d5f5f6b605a52e44674df6cbd020fc",
+      "size": 11040,
       "dimension": "3d",
       "dependencies": [
         "components/gameplay/animation/animation_event_clock.gd",
         "components/gameplay/animation/animation_quality_controller_3d.gd.uid",
         "components/gameplay/animation/animation_quality_profile_3d.gd",
-        "components/gameplay/animation/foot_placement_3d.gd"
+        "components/gameplay/animation/foot_placement_3d.gd",
+        "components/gameplay/animation/head_look_3d.gd"
       ]
     },
     "components/gameplay/animation/animation_quality_controller_3d.gd.uid": {
@@ -766,6 +767,23 @@
       "dimension": "3d",
       "dependencies": [
         "components/gameplay/animation/hand_reach_3d.gd"
+      ]
+    },
+    "components/gameplay/animation/head_look_3d.gd": {
+      "sha256": "1e2ef4ed5dd2a1c512092091b6fac53233c48c933fe003d1c357524a0121e686",
+      "size": 9278,
+      "dimension": "3d",
+      "dependencies": [
+        "components/gameplay/animation/head_look_3d.gd.uid",
+        "components/gameplay/animation/humanoid_bone_map_3d.gd"
+      ]
+    },
+    "components/gameplay/animation/head_look_3d.gd.uid": {
+      "sha256": "b4008a86f70846c56ad09d0a8c560ac5ecd2414126a3c42b6f8ecfe3ab21c7bc",
+      "size": 20,
+      "dimension": "3d",
+      "dependencies": [
+        "components/gameplay/animation/head_look_3d.gd"
       ]
     },
     "components/gameplay/animation/humanoid_bone_map_3d.gd": {
@@ -11840,7 +11858,7 @@
       ]
     },
     "plugin.cfg": {
-      "sha256": "a6cfdae4c4db56887f2f768c94bc3f38e0c94767518d08a1354905e24ce9e351",
+      "sha256": "39797414ed4cab499aad13ac335f06ab08675e74000fe1226190bd9ab5b75a0e",
       "size": 167,
       "dimension": "shared",
       "dependencies": []
@@ -11878,7 +11896,7 @@
       "dependencies": []
     },
     "VERSION": {
-      "sha256": "ad3eb077df5965181faccd3fc5e3c485038302295773aa0c30a05b003b9c2b68",
+      "sha256": "c661029117d57411cd967ff26361295cb6590e9b48425a4db55d0e5ab8f2d68b",
       "size": 13,
       "dimension": "shared",
       "dependencies": []
@@ -11975,6 +11993,8 @@
       "components/gameplay/animation/foot_placement_3d.gd.uid",
       "components/gameplay/animation/hand_reach_3d.gd",
       "components/gameplay/animation/hand_reach_3d.gd.uid",
+      "components/gameplay/animation/head_look_3d.gd",
+      "components/gameplay/animation/head_look_3d.gd.uid",
       "components/gameplay/animation/humanoid_bone_map_3d.gd",
       "components/gameplay/animation/humanoid_bone_map_3d.gd.uid",
       "components/gameplay/animation/humanoid_ragdoll_profile_3d.gd",
@@ -14327,6 +14347,8 @@
       "components/gameplay/animation/foot_placement_3d.gd.uid",
       "components/gameplay/animation/hand_reach_3d.gd",
       "components/gameplay/animation/hand_reach_3d.gd.uid",
+      "components/gameplay/animation/head_look_3d.gd",
+      "components/gameplay/animation/head_look_3d.gd.uid",
       "components/gameplay/animation/humanoid_bone_map_3d.gd",
       "components/gameplay/animation/humanoid_bone_map_3d.gd.uid",
       "components/gameplay/animation/humanoid_ragdoll_profile_3d.gd",

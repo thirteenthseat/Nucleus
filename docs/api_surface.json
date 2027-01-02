@@ -531,6 +531,28 @@
         "method:get_missing_reach": "func get_missing_reach() -> float"
       }
     },
+    "NucleusHeadLook3D": {
+      "path": "addons/nucleus/components/gameplay/animation/head_look_3d.gd",
+      "members": {
+        "export:target": "@export var target: Node3D",
+        "export:target_offset": "@export var target_offset := Vector3.ZERO",
+        "export:bone_map": "@export var bone_map: BoneMap",
+        "export:maximum_side": "@export_range(0.0, 90.0, 1.0, \"radians_as_degrees\") var maximum_side: float = deg_to_rad(70.0)",
+        "export:maximum_up": "@export_range(0.0, 80.0, 1.0, \"radians_as_degrees\") var maximum_up: float = deg_to_rad(40.0)",
+        "export:maximum_down": "@export_range(0.0, 80.0, 1.0, \"radians_as_degrees\") var maximum_down: float = deg_to_rad(35.0)",
+        "export:give_up_angle": "@export_range(0.0, 180.0, 1.0, \"radians_as_degrees\") var give_up_angle: float = deg_to_rad(115.0)",
+        "export:maximum_distance": "@export_range(0.0, 100.0, 0.5, \"or_greater\", \"suffix:m\") var maximum_distance: float = 0.0",
+        "export:look_time": "@export_range(0.0, 2.0, 0.01, \"suffix:s\") var look_time: float = 0.3",
+        "export:maximum_speed": "@export_range(30.0, 1000.0, 10.0, \"radians_as_degrees\") var maximum_speed: float = ( deg_to_rad(300.0) )",
+        "export:chest_share": "@export_range(0.0, 0.5, 0.01) var chest_share: float = 0.12",
+        "method:rebuild": "func rebuild() -> bool",
+        "method:watch": "func watch(new_target: Node3D, offset: Vector3 = Vector3.ZERO) -> void",
+        "method:stop": "func stop() -> void",
+        "method:reset": "func reset() -> void",
+        "method:is_looking": "func is_looking() -> bool",
+        "method:get_missing_turn": "func get_missing_turn() -> float"
+      }
+    },
     "NucleusHumanoidBoneMap3D": {
       "path": "addons/nucleus/components/gameplay/animation/humanoid_bone_map_3d.gd",
       "members": {

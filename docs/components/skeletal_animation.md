@@ -1,4 +1,4 @@
-# Skeletal animation: shared clips, feet and hands
+# Skeletal animation: shared clips, feet, hands and head
 
 Target engine: Godot 4.8.x. Folder: `addons/nucleus/components/gameplay/animation`.
 
@@ -12,7 +12,8 @@ For bipeds with a `Skeleton3D`. States, blending and events are in
 | A `BoneMap` without filling it by hand | `NucleusHumanoidBoneMap3D.suggest(skeleton)` |
 | Feet on slopes, steps and lifts, without sliding | `NucleusFootPlacement3D` |
 | A hand on a handle, a ledge or the front of a weapon | `NucleusHandReach3D` |
-| Head that looks at something | Godot: `LookAtModifier3D` |
+| Head that follows someone or something | `NucleusHeadLook3D` |
+| One bone that points: a turret, an eye, a tail | Godot: `LookAtModifier3D` |
 | Forearm that shares the turn of the wrist | Godot: `BoneTwistDisperser3D` |
 | Hair, tails and cloth that lag behind | Godot: `SpringBoneSimulator3D` |
 | Limits to sudden turns | Godot: `LimitAngularVelocityModifier3D` |
@@ -96,11 +97,33 @@ fingers, +Y out of the back of the hand**.
 - `reached` and `released` are for the look. If the target is freed, the hand comes back.
 - It does not close the fingers: play a clip of the hand, filtered to its bones.
 
+## Head
+
+`NucleusHeadLook3D` goes directly below the `Skeleton3D`, before the hands.
+
+```gdscript
+head_look.watch(player, Vector3.UP * 1.6)   # a body whose origin is at its feet
+head_look.stop()
+```
+
+- The turn is added to the clip, and shared by head, neck and a bit of the chest. With a weapon or
+  something in the hands, set `chest_share` to 0.
+- To the side, up and down it stops at the limits of the neck. Past `give_up_angle` the head goes
+  back to the clip, and comes out on the other side if the target goes round.
+- It speeds up and slows down little by little, also when the target jumps, changes or is freed.
+- `get_missing_turn()` says how much the body has to turn to see the target, positive to the left.
+  Turning it is up to the game.
+- What deserves a look is up to the game too: the target of `NucleusPerception`, whoever speaks, a
+  noise. `maximum_distance` drops what is far away.
+- It does not move the eyes or the eyelids.
+- It can go in `full_only_modifiers` of `NucleusAnimationQualityController3D`. It costs about
+  0.003 ms for each body in a debug build. Call `reset()` in a cut of camera.
+
 ## Order below the skeleton
 
 ```text
 Skeleton3D
-├── look at, aim
+├── HeadLook3D, aim
 ├── FootPlacement3D    (its FootIK is created next to it)
 ├── HandReach3D        (its HandIKLeft is created next to it)
 ├── twist, springs
@@ -116,6 +139,6 @@ weapon is equipped, and climbing rules.
 
 ## Proof
 
-`tests/headless/skeletal_animation_test.gd` and `tests/smoke/skeletal_animation_smoke.tscn` use made-up
-skeletons. Look at the real model on a slope, on stairs and turning in place: numbers do not say
+`tests/headless/skeletal_animation_test.gd`, `tests/smoke/skeletal_animation_smoke.tscn` and
+`tests/smoke/head_look_smoke.tscn` use made-up skeletons. Look at the real model on a slope, on stairs and turning in place: numbers do not say
 whether it looks right.
