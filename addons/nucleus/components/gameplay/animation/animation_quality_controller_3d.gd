@@ -375,6 +375,8 @@ func _forget_old_pose(modifier: SkeletonModifier3D) -> void:
 		(modifier as NucleusFootPlacement3D).reset()
 	elif modifier is NucleusHeadLook3D:
 		(modifier as NucleusHeadLook3D).reset()
+	elif modifier is NucleusPoseSmoother3D:
+		(modifier as NucleusPoseSmoother3D).reset()
 
 
 func _set_modifier_group(

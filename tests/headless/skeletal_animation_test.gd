@@ -236,6 +236,7 @@ func _test_library_setup_keeps_the_rest() -> void:
 func _test_modifiers_warn() -> void:
 	for modifier: SkeletonModifier3D in [
 		NucleusFootPlacement3D.new(), NucleusHandReach3D.new(), NucleusHeadLook3D.new(),
+		NucleusPoseSmoother3D.new(), NucleusForearmTwist3D.new(), NucleusSpringBones3D.new(),
 	]:
 		expect_false(modifier._get_configuration_warnings().is_empty(),
 			"It says that it has to hang from a skeleton.")

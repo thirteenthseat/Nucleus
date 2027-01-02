@@ -52,6 +52,9 @@ contract and write only what the last column leaves to the game.
 | Hand on a weapon, a handle or a ledge | [Take a hand to a marker and back with the native TwoBoneIK3D](../components/skeletal_animation.md) | What is equipped or touched, when, and the clips of the fingers |
 | Many animated 3D characters without slowing down | [Process distant and unseen characters less, with their events on time](../components/animation_integration.md) | Distances, who is always full and which modifiers are optional |
 | Head that follows someone or something | [Turn head, neck and chest within limits and without sudden moves](../components/skeletal_animation.md) | What deserves a look, turning the body and the eyes |
+| Hair, tails and cloth that swing | [Find the bones that hang and set up the native SpringBoneSimulator3D](../components/skeletal_animation.md) | A model with those bones, and how stiff each thing is |
+| 3D clips that change without jumps | [Fade the difference between two poses without delaying the new clip](../components/skeletal_animation.md) | Clips, states and their blends |
+| Wrists and forearms that twist well | [Share the turn of the hand along the forearm](../components/skeletal_animation.md) | Model, weights and clips |
 | Ragdoll on death or impact | [Use humanoid ragdoll authoring helpers with native physics](../components/ragdoll_authoring_3d.md) | Rig, reactions and cinematic choices |
 | Compose a grounded or floating 2D character | [Use CharacterMotor2D with native motion_mode and shared intent sources](../components/2d_foundation.md) | Jump rules, sprites, combat and level design |
 | Animate four/eight-direction 2D sprites with temporary actions | [Select native AnimatedSprite2D clips with explicit profile and lifecycle](../components/presentation_2d.md) | Art, motion and aim sources, action semantics and terminal states |

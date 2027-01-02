@@ -513,6 +513,15 @@
         "method:get_hip_offset": "func get_hip_offset() -> float"
       }
     },
+    "NucleusForearmTwist3D": {
+      "path": "addons/nucleus/components/gameplay/animation/forearm_twist_3d.gd",
+      "members": {
+        "export:bone_map": "@export var bone_map: BoneMap",
+        "export:forearm_share": "@export_range(0.0, 1.0, 0.05) var forearm_share: float = 0.5",
+        "method:rebuild": "func rebuild() -> bool",
+        "method:get_twist_bone_count": "func get_twist_bone_count() -> int"
+      }
+    },
     "NucleusHandReach3D": {
       "path": "addons/nucleus/components/gameplay/animation/hand_reach_3d.gd",
       "members": {
@@ -599,6 +608,18 @@
         "method:get_mirrored_profile_bone": "func get_mirrored_profile_bone( profile_bone: StringName, ) -> StringName"
       }
     },
+    "NucleusPoseSmoother3D": {
+      "path": "addons/nucleus/components/gameplay/animation/pose_smoother_3d.gd",
+      "members": {
+        "export:mixer": "@export var mixer: AnimationMixer",
+        "export:bone_map": "@export var bone_map: BoneMap",
+        "export:fade_time": "@export_range(0.02, 1.0, 0.01, \"suffix:s\") var fade_time: float = 0.18",
+        "export:jump_angle": "@export_range(1.0, 45.0, 1.0, \"radians_as_degrees\") var jump_angle: float = deg_to_rad(6.0)",
+        "method:rebuild": "func rebuild() -> bool",
+        "method:reset": "func reset() -> void",
+        "method:is_smoothing": "func is_smoothing() -> bool"
+      }
+    },
     "NucleusRagdollBuilder3D": {
       "path": "addons/nucleus/components/gameplay/animation/ragdoll_builder_3d.gd",
       "members": {
@@ -655,6 +676,25 @@
         "method:wire_runtime_controller": "func wire_runtime_controller() -> Error",
         "method:get_ragdoll_report": "func get_ragdoll_report() -> Dictionary",
         "method:print_ragdoll_report": "func print_ragdoll_report() -> void"
+      }
+    },
+    "NucleusSpringBones3D": {
+      "path": "addons/nucleus/components/gameplay/animation/spring_bones_3d.gd",
+      "members": {
+        "export:roots": "@export var roots: Array[StringName] = []",
+        "export:name_parts": "@export var name_parts: PackedStringArray = [ \"hair\", \"ponytail\", \"pigtail\", \"braid\", \"bang\", \"fringe\", \"tail\", \"skirt\", \"dress\", \"cape\", \"cloak\", \"coat\", \"cloth\", \"scarf\", \"ribbon\", \"strap\", \"tassel\", \"antenna\", \"earring\", ]",
+        "export:stiffness": "@export_range(0.0, 4.0, 0.01, \"or_greater\") var stiffness: float = 0.6",
+        "export:drag": "@export_range(0.0, 1.0, 0.01) var drag: float = 0.35",
+        "export:gravity": "@export_range(0.0, 4.0, 0.01, \"or_greater\") var gravity: float = 0.15",
+        "export:wind": "@export var wind := Vector3.ZERO",
+        "export:moves_with": "@export var moves_with: Node3D",
+        "export:avoid_body": "@export var avoid_body: bool = true",
+        "export:bone_map": "@export var bone_map: BoneMap",
+        "export:radius": "@export_range(0.0, 0.2, 0.005, \"suffix:m\") var radius: float = 0.02",
+        "method:rebuild": "func rebuild() -> bool",
+        "method:reset": "func reset() -> void",
+        "method:get_springs": "func get_springs() -> SpringBoneSimulator3D",
+        "method:find_chains": "func find_chains() -> Array[PackedInt32Array]"
       }
     },
     "NucleusStateAnimationMapping": {

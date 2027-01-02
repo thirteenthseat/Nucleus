@@ -517,6 +517,45 @@
     },
     {
       "domain": "Gameplay",
+      "need": "Hair, tails and cloth that swing",
+      "nucleus_role": "Find the bones that hang and set up the native SpringBoneSimulator3D",
+      "guide": "docs/components/skeletal_animation.md",
+      "game_owns": "A model with those bones, and how stiff each thing is",
+      "classes": [
+        "NucleusSpringBones3D"
+      ],
+      "need_es": "Pelo, colas y ropa con inercia",
+      "words": "spring bones hair tail cape skirt cloth jiggle secondary motion physics wind pelo cola capa falda ropa inercia viento",
+      "proven": false
+    },
+    {
+      "domain": "Gameplay",
+      "need": "3D clips that change without jumps",
+      "nucleus_role": "Fade the difference between two poses without delaying the new clip",
+      "guide": "docs/components/skeletal_animation.md",
+      "game_owns": "Clips, states and their blends",
+      "classes": [
+        "NucleusPoseSmoother3D"
+      ],
+      "need_es": "Cambiar de animación 3D sin tirones",
+      "words": "inertialization blend transition pop snap jerk smooth animation pose tirones salto transición mezcla suavizar brusco",
+      "proven": false
+    },
+    {
+      "domain": "Gameplay",
+      "need": "Wrists and forearms that twist well",
+      "nucleus_role": "Share the turn of the hand along the forearm",
+      "guide": "docs/components/skeletal_animation.md",
+      "game_owns": "Model, weights and clips",
+      "classes": [
+        "NucleusForearmTwist3D"
+      ],
+      "need_es": "Muñecas y antebrazos que giran bien",
+      "words": "twist forearm wrist candy wrapper roll bone arm antebrazo muñeca giro torcer brazo",
+      "proven": false
+    },
+    {
+      "domain": "Gameplay",
       "need": "Ragdoll on death or impact",
       "nucleus_role": "Use humanoid ragdoll authoring helpers with native physics",
       "guide": "docs/components/ragdoll_authoring_3d.md",

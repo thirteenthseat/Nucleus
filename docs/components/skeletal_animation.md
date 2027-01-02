@@ -14,9 +14,9 @@ For bipeds with a `Skeleton3D`. States, blending and events are in
 | A hand on a handle, a ledge or the front of a weapon | `NucleusHandReach3D` |
 | Head that follows someone or something | `NucleusHeadLook3D` |
 | One bone that points: a turret, an eye, a tail | Godot: `LookAtModifier3D` |
-| Forearm that shares the turn of the wrist | Godot: `BoneTwistDisperser3D` |
-| Hair, tails and cloth that lag behind | Godot: `SpringBoneSimulator3D` |
-| Limits to sudden turns | Godot: `LimitAngularVelocityModifier3D` |
+| Forearm that shares the turn of the wrist | `NucleusForearmTwist3D` |
+| Hair, tails and cloth that lag behind | `NucleusSpringBones3D` |
+| Jumps between clips that do not match | `NucleusPoseSmoother3D` |
 | Carry a thing in a hand | Godot: `BoneAttachment3D` |
 
 The legs and arms are solved by the native `TwoBoneIK3D`. Nucleus decides where they go and when.
@@ -119,14 +119,54 @@ head_look.stop()
 - It can go in `full_only_modifiers` of `NucleusAnimationQualityController3D`. It costs about
   0.003 ms for each body in a debug build. Call `reset()` in a cut of camera.
 
+## Jumps between clips
+
+`NucleusPoseSmoother3D` goes first below the `Skeleton3D`. Assign `mixer`: the `AnimationTree`, or the
+`AnimationPlayer` if there is no tree.
+
+- When a clip starts without blending, or a blend is cut short, the difference with the old pose
+  fades in `fade_time`. The new clip starts on its frame and at its speed, so hits are not late.
+- It does not replace the blends of the graph, and does nothing while they work.
+- Without a new clip only a huge jump is hidden: a fast blow changes 40 degrees in a frame, and the
+  seam of a badly looped clip is not told from it. Fix that clip.
+- Call `reset()` in cuts and respawns, or the old pose fades there.
+- The native `LimitAngularVelocityModifier3D` is another thing: it slows everything down, also blows.
+
+## Forearms
+
+`NucleusForearmTwist3D` goes after the hands, one for both arms. It uses the twist bones of the model,
+in the chain or hanging from the forearm, and without them it turns half of the forearm. The hands
+do not move. The native `BoneTwistDisperser3D` only knows those in the chain.
+
+## Hair, tails and cloth
+
+`NucleusSpringBones3D` goes last. It needs a model with bones for what hangs: it does not bend a mesh
+without them, and it is not a cloth simulation.
+
+- It looks for the bones by name (`name_parts`). Name the first ones in `roots` if it does not find
+  them; `find_chains()` says what it has found.
+- Use one node for each kind of thing, with its own `stiffness`, `drag` and `gravity`. Call
+  `rebuild()` after changing them while playing; `wind` changes at once.
+- The same values work for models in metres and in centimetres, which the native node alone mixes
+  up when the skeleton is scaled.
+- It makes capsules for the head, the torso and the thighs, never so thick that they push what hangs
+  at rest. `avoid_body` removes them; `get_springs()` is the native node, to add others.
+- A teleport of more than 2 m does not whip it. `moves_with` is for vehicles and lifts.
+- The native node works frame by frame: at 30 and at 144 frames it does not swing exactly the same.
+
+These three can go in `full_only_modifiers` of `NucleusAnimationQualityController3D`. In a debug build
+each one costs about 0.005 ms for each body, and springs 0.01 ms with a chain of five bones.
+
 ## Order below the skeleton
 
 ```text
 Skeleton3D
+├── PoseSmoother3D
 ├── HeadLook3D, aim
 ├── FootPlacement3D    (its FootIK is created next to it)
 ├── HandReach3D        (its HandIKLeft is created next to it)
-├── twist, springs
+├── ForearmTwist3D
+├── SpringBones3D      (its Springs is created next to it)
 └── BoneAttachment3D
 ```
 
@@ -139,6 +179,6 @@ weapon is equipped, and climbing rules.
 
 ## Proof
 
-`tests/headless/skeletal_animation_test.gd`, `tests/smoke/skeletal_animation_smoke.tscn` and
-`tests/smoke/head_look_smoke.tscn` use made-up skeletons. Look at the real model on a slope, on stairs and turning in place: numbers do not say
+`tests/headless/skeletal_animation_test.gd`, `tests/smoke/skeletal_animation_smoke.tscn`,
+`tests/smoke/head_look_smoke.tscn` and `tests/smoke/natural_finish_smoke.tscn` use made-up skeletons. Look at the real model on a slope, on stairs and turning in place: numbers do not say
 whether it looks right.
