@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "version": "0.44.0-dev.1",
+  "version": "0.45.0-dev.1",
   "godot": "4.8",
   "repository": "Dragonboon/Nucleus",
   "files": {
@@ -35,8 +35,8 @@
       "dependencies": []
     },
     "AGENTS.md": {
-      "sha256": "43ee46cf35b51d0bb4b13669df21fc033b9201418a97056f2e4a804e8b4f7a79",
-      "size": 27460,
+      "sha256": "c848f92cc252790e8d1f9d512c8fe1ea768d2fd5d53b02ffe162288913b80a93",
+      "size": 27779,
       "dimension": "shared",
       "dependencies": []
     },
@@ -342,6 +342,24 @@
         "components/gameplay/actions/value_pool_effect.gd"
       ]
     },
+    "components/gameplay/animation/animation_auto_quality_3d.gd": {
+      "sha256": "ed4f9a448e757213d39dbf09674a563b4f8ad0b78ff5bfd9db051349fd7db9ad",
+      "size": 4553,
+      "dimension": "3d",
+      "dependencies": [
+        "components/gameplay/animation/animation_auto_quality_3d.gd.uid",
+        "components/gameplay/animation/animation_quality_controller_3d.gd",
+        "components/gameplay/animation/animation_quality_profile_3d.gd"
+      ]
+    },
+    "components/gameplay/animation/animation_auto_quality_3d.gd.uid": {
+      "sha256": "6608c04e51c9c47594d2c04bc6bedd865441f8ea60934da6a1ad3ce46db74099",
+      "size": 19,
+      "dimension": "3d",
+      "dependencies": [
+        "components/gameplay/animation/animation_auto_quality_3d.gd"
+      ]
+    },
     "components/gameplay/animation/animation_event_binding.gd": {
       "sha256": "f35123176aa1bece11c3187fce5f4e55671d362e8ad57c1e3549a192657bb58d",
       "size": 1859,
@@ -358,6 +376,22 @@
       "dimension": "shared",
       "dependencies": [
         "components/gameplay/animation/animation_event_binding.gd"
+      ]
+    },
+    "components/gameplay/animation/animation_event_clock.gd": {
+      "sha256": "6b180bb7265b7eebb05f9f6608d8a6e81644650e9bc1762a629e692cc0394d5b",
+      "size": 8217,
+      "dimension": "shared",
+      "dependencies": [
+        "components/gameplay/animation/animation_event_clock.gd.uid"
+      ]
+    },
+    "components/gameplay/animation/animation_event_clock.gd.uid": {
+      "sha256": "3155acb0491b0005d4fbbc5f0d252a9c0a1f33478afe9225deea7b934a3a3c86",
+      "size": 20,
+      "dimension": "shared",
+      "dependencies": [
+        "components/gameplay/animation/animation_event_clock.gd"
       ]
     },
     "components/gameplay/animation/animation_event_relay.gd": {
@@ -429,12 +463,14 @@
       ]
     },
     "components/gameplay/animation/animation_quality_controller_3d.gd": {
-      "sha256": "ba6db1b85e048bab81addadd4b9706a6d1fc13626ab5024c72fa25a7e7f2e8c5",
-      "size": 6648,
+      "sha256": "f6436e9d2007e3fb1c867206de17c1080d1134cf941f0255626d8fd087ad46e6",
+      "size": 10834,
       "dimension": "3d",
       "dependencies": [
+        "components/gameplay/animation/animation_event_clock.gd",
         "components/gameplay/animation/animation_quality_controller_3d.gd.uid",
-        "components/gameplay/animation/animation_quality_profile_3d.gd"
+        "components/gameplay/animation/animation_quality_profile_3d.gd",
+        "components/gameplay/animation/foot_placement_3d.gd"
       ]
     },
     "components/gameplay/animation/animation_quality_controller_3d.gd.uid": {
@@ -550,10 +586,11 @@
       ]
     },
     "components/gameplay/animation/animation_tree_state_binding.gd": {
-      "sha256": "af94a2ded63b1dfe79c5707e8ccf202da2260c8f49cfc8380cdb79ce4c521046",
-      "size": 4841,
+      "sha256": "d261ee99d16e27c161f9bc0148057230cdb3af683c96a20b1b8d3bacd84f6a65",
+      "size": 4896,
       "dimension": "shared",
       "dependencies": [
+        "components/gameplay/animation/animation_event_clock.gd",
         "components/gameplay/animation/animation_tree_state_binding.gd.uid",
         "components/gameplay/animation/state_animation_mapping.gd",
         "components/gameplay/state/state.gd",
@@ -571,11 +608,12 @@
       ]
     },
     "components/gameplay/animation/animation_tree_state_effect.gd": {
-      "sha256": "d96f45fa9bf6ca65d9b06d85efa0faa85f6f91f0ff7614d7c0483701d7a644fe",
-      "size": 908,
+      "sha256": "bcf498fe47f6e878df913f58f5542462312a7e2fdb2c9d690eb846209f83b1b4",
+      "size": 963,
       "dimension": "shared",
       "dependencies": [
         "components/gameplay/actions/action_effect.gd",
+        "components/gameplay/animation/animation_event_clock.gd",
         "components/gameplay/animation/animation_tree_state_effect.gd.uid"
       ]
     },
@@ -697,8 +735,8 @@
       ]
     },
     "components/gameplay/animation/foot_placement_3d.gd": {
-      "sha256": "ed82fd2075936d6f4eb317f299bb09b45c7a72df788c3247d64e6a188bfd729a",
-      "size": 16629,
+      "sha256": "5d4bc1f9fd20c9b6a6d71554697f95779cafe5fc71d20949528347c5bcad639a",
+      "size": 16748,
       "dimension": "3d",
       "dependencies": [
         "components/gameplay/animation/foot_placement_3d.gd.uid",
@@ -714,8 +752,8 @@
       ]
     },
     "components/gameplay/animation/hand_reach_3d.gd": {
-      "sha256": "1eba14c738e5b4363e75df70619b6dafc2fee6528dab3de56ef6ca78b59b90a1",
-      "size": 9818,
+      "sha256": "a03c4589f21fe04c5a9a7ca1969963d114603e475c7af80af8864eb46036f075",
+      "size": 9937,
       "dimension": "3d",
       "dependencies": [
         "components/gameplay/animation/hand_reach_3d.gd.uid",
@@ -11802,7 +11840,7 @@
       ]
     },
     "plugin.cfg": {
-      "sha256": "4d7ea959b8cdf17fb9406652bbcbc1199493432ec6915bbfac2d4e4f92e67bf5",
+      "sha256": "a6cfdae4c4db56887f2f768c94bc3f38e0c94767518d08a1354905e24ce9e351",
       "size": 167,
       "dimension": "shared",
       "dependencies": []
@@ -11840,7 +11878,7 @@
       "dependencies": []
     },
     "VERSION": {
-      "sha256": "65da9f4c3a4d3bfd40aa0715f993aa27a2a342c005a77094784ed518b7a7357c",
+      "sha256": "ad3eb077df5965181faccd3fc5e3c485038302295773aa0c30a05b003b9c2b68",
       "size": 13,
       "dimension": "shared",
       "dependencies": []
@@ -11889,8 +11927,12 @@
       "components/gameplay/actions/value_pool_cost.gd.uid",
       "components/gameplay/actions/value_pool_effect.gd",
       "components/gameplay/actions/value_pool_effect.gd.uid",
+      "components/gameplay/animation/animation_auto_quality_3d.gd",
+      "components/gameplay/animation/animation_auto_quality_3d.gd.uid",
       "components/gameplay/animation/animation_event_binding.gd",
       "components/gameplay/animation/animation_event_binding.gd.uid",
+      "components/gameplay/animation/animation_event_clock.gd",
+      "components/gameplay/animation/animation_event_clock.gd.uid",
       "components/gameplay/animation/animation_event_relay.gd",
       "components/gameplay/animation/animation_event_relay.gd.uid",
       "components/gameplay/animation/animation_library_setup_3d.gd",
@@ -13211,6 +13253,8 @@
       "components/gameplay/actions/value_pool_effect.gd.uid",
       "components/gameplay/animation/animation_event_binding.gd",
       "components/gameplay/animation/animation_event_binding.gd.uid",
+      "components/gameplay/animation/animation_event_clock.gd",
+      "components/gameplay/animation/animation_event_clock.gd.uid",
       "components/gameplay/animation/animation_event_relay.gd",
       "components/gameplay/animation/animation_event_relay.gd.uid",
       "components/gameplay/animation/animation_one_shot_controller.gd",
@@ -14241,8 +14285,12 @@
       "components/gameplay/actions/value_pool_cost.gd.uid",
       "components/gameplay/actions/value_pool_effect.gd",
       "components/gameplay/actions/value_pool_effect.gd.uid",
+      "components/gameplay/animation/animation_auto_quality_3d.gd",
+      "components/gameplay/animation/animation_auto_quality_3d.gd.uid",
       "components/gameplay/animation/animation_event_binding.gd",
       "components/gameplay/animation/animation_event_binding.gd.uid",
+      "components/gameplay/animation/animation_event_clock.gd",
+      "components/gameplay/animation/animation_event_clock.gd.uid",
       "components/gameplay/animation/animation_event_relay.gd",
       "components/gameplay/animation/animation_event_relay.gd.uid",
       "components/gameplay/animation/animation_library_setup_3d.gd",

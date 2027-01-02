@@ -72,8 +72,8 @@ divide the real speed by it to get the speed of the clip. For a clip of its own,
 - Call `reset()` after a teleport; a jump of more than 2 m does it alone.
 - It is off in the air, and `active = false` switches off its IK too, so it can go in
   `full_only_modifiers` of `NucleusAnimationQualityController3D`. It costs four rays and about
-  0.12 ms for each body in a debug build: nothing for a few, too much for a hundred. Switch it off
-  for the far ones.
+  0.12 ms for each body in a debug build: nothing for a few, too much for a hundred. Let
+  `NucleusAnimationAutoQuality3D` switch it off for the far ones.
 - Only the look changes. Never move the collision or decide a hit with a solved foot.
 
 ## Hands

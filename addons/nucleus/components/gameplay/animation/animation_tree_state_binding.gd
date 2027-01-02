@@ -151,6 +151,7 @@ func _travel(state_id: StringName) -> void:
 		)
 		return
 
+	NucleusAnimationEventClock.wake_mixer(animation_tree)
 	(playback as AnimationNodeStateMachinePlayback).travel(
 		animation_state,
 		reset_on_teleport,

@@ -33,6 +33,7 @@ func apply(context: Dictionary) -> Error:
 		playback_parameter
 	) as AnimationNodeStateMachinePlayback
 
+	NucleusAnimationEventClock.wake_mixer(animation_tree)
 	playback.travel(
 		target_state,
 		reset_on_teleport,

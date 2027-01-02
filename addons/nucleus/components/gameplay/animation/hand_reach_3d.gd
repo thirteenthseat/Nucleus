@@ -181,6 +181,7 @@ func _build_ik(skeleton: Skeleton3D, frame: Basis) -> void:
 	_ik.name = "HandIK%s" % _NAMES[side]
 	# It only acts right after this node has aimed it, so switching this off switches both.
 	_ik.influence = 0.0
+	_ik.active = false
 	skeleton.add_child(_ik)
 	skeleton.move_child(_ik, get_index() + 1)
 	_ik.setting_count = 1
@@ -230,6 +231,7 @@ func _process_modification_with_delta(delta: float) -> void:
 	_ik_target.global_position = wrist.origin
 	_aim_elbow(skeleton, place, wrist.origin)
 	_ik.influence = influence
+	_ik.active = true
 
 
 func _advance(delta: float) -> void:
@@ -283,6 +285,8 @@ func _sized_palm(place: Transform3D) -> Transform3D:
 ## The IK takes the wrist to its place; the hand is turned after it.
 func _turn_hand() -> void:
 	if _ik.influence <= 0.0:
+		# Nobody aimed it: even without influence it has a cost.
+		_ik.active = false
 		return
 
 	_ik.influence = 0.0

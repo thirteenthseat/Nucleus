@@ -489,6 +489,21 @@
     },
     {
       "domain": "Gameplay",
+      "need": "Many animated 3D characters without slowing down",
+      "nucleus_role": "Process distant and unseen characters less, with their events on time",
+      "guide": "docs/components/animation_integration.md",
+      "game_owns": "Distances, who is always full and which modifiers are optional",
+      "classes": [
+        "NucleusAnimationAutoQuality3D",
+        "NucleusAnimationQualityController3D",
+        "NucleusAnimationQualityProfile3D"
+      ],
+      "need_es": "Muchos personajes 3D animados sin perder rendimiento",
+      "words": "animation lod performance crowd enemies distance far offscreen throttle optimize fps rendimiento multitud lejos distancia enemigos optimizar",
+      "proven": false
+    },
+    {
+      "domain": "Gameplay",
       "need": "Ragdoll on death or impact",
       "nucleus_role": "Use humanoid ragdoll authoring helpers with native physics",
       "guide": "docs/components/ragdoll_authoring_3d.md",

@@ -129,6 +129,10 @@ func _test_switch_off() -> void:
 	feet.get_skeleton().set_bone_pose_rotation(4, Quaternion(Vector3.UP, 0.1))
 	await _frames(3)
 	_near(_solved["foot_r"].origin.y, 0.09, 0.005, "Off, the IK does not stay behind")
+	_expect(_idle_ik(feet), true, "Nor does it cost anything")
+	feet.active = true
+	await _frames(40)
+	_near(_solved["foot_r"].origin.y, 0.29, 0.015, "On again, the foot goes back to the step")
 	_end(feet)
 
 
@@ -157,6 +161,7 @@ func _test_hand() -> void:
 	hand.release(0.2)
 	await _frames(40)
 	_near(_palm(hand).origin.distance_to(start), 0.0, 0.005, "And comes back to the clip")
+	_expect(_idle_ik(hand), true, "At rest its IK costs nothing")
 	_expect(calls, ["reached", "released"] as Array[String], "Each thing is said once")
 	goal.free()
 	_end(hand)
@@ -239,12 +244,22 @@ func _body(stage: Node3D) -> Skeleton3D:
 	return skeleton
 
 
+func _idle_ik(modifier: SkeletonModifier3D) -> bool:
+	var found := modifier.get_skeleton().find_children("*", "TwoBoneIK3D", false, false)
+	return found.size() == 1 and not (found[0] as TwoBoneIK3D).active
+
+
 func _end(modifier: SkeletonModifier3D) -> void:
 	modifier.get_skeleton().get_parent().free()
 
 
 func _palm(hand: NucleusHandReach3D) -> Transform3D:
-	return _solved["hand_l"] * hand._palm
+	var skeleton := hand.get_skeleton()
+	# At rest nothing is solved, so the skeleton does not say that it was updated.
+	var clip := skeleton.global_transform * skeleton.get_bone_global_pose(
+		skeleton.find_bone("hand_l")
+	)
+	return _solved.get("hand_l", clip) * hand._palm
 
 
 func _box(at: Vector3, turn: Vector3 = Vector3.ZERO) -> StaticBody3D:

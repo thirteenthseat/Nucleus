@@ -395,6 +395,8 @@ func _test_animation_quality_controller() -> void:
 		"Animation quality test requires a live SceneTree.",
 	)
 
+	tree.active = true
+	var mode := tree.callback_mode_process
 	controller.set_quality(
 		NucleusAnimationQualityProfile3D.Quality.REDUCED
 	)
@@ -404,10 +406,14 @@ func _test_animation_quality_controller() -> void:
 		modifier.active,
 		"Reduced animation quality should disable full-only modifiers.",
 	)
+	expect_false(
+		tree.is_processing_internal(),
+		"Reduced quality may use bounded manual pose evaluation.",
+	)
 	expect_equal(
 		tree.callback_mode_process,
-		AnimationMixer.ANIMATION_CALLBACK_MODE_PROCESS_MANUAL,
-		"Reduced quality may use bounded manual pose evaluation.",
+		mode,
+		"Changing the process mode would restart the tree.",
 	)
 
 	controller.set_quality(
@@ -420,8 +426,7 @@ func _test_animation_quality_controller() -> void:
 		"Full animation quality should restore authored modifier state.",
 	)
 	expect_true(
-		tree.callback_mode_process
-		!= AnimationMixer.ANIMATION_CALLBACK_MODE_PROCESS_MANUAL,
+		tree.is_processing_internal(),
 		"Full quality should restore native AnimationTree update mode.",
 	)
 

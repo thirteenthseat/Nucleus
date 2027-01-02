@@ -5,6 +5,9 @@ extends Node
 ##
 ## FULL restores authored behavior. REDUCED/MINIMAL may throttle pose evaluation
 ## and disable explicitly listed optional SkeletonModifier3D nodes.
+##
+## Throttling skips poses, not events: keys of method, audio and discrete tracks are played on
+## their frame, and clips that do not loop keep the native rate.
 
 signal quality_changed(quality: int)
 
@@ -12,6 +15,15 @@ signal quality_changed(quality: int)
 	set(value):
 		_restore_animation_tree_mode()
 		animation_tree = value
+		_capture_animation_tree_mode()
+		_apply_quality()
+		update_configuration_warnings()
+
+## For characters that have no AnimationTree.
+@export var animation_player: AnimationPlayer:
+	set(value):
+		_restore_animation_tree_mode()
+		animation_player = value
 		_capture_animation_tree_mode()
 		_apply_quality()
 		update_configuration_warnings()
@@ -43,7 +55,7 @@ var quality: int = NucleusAnimationQualityProfile3D.Quality.FULL:
 			quality_changed.emit(quality)
 
 @export_group("Pose throttling")
-## Opt in only when delayed animation-track callbacks are acceptable.
+## Call [method wake] before travelling a state machine by hand.
 @export var allow_pose_throttling: bool = false:
 	set(value):
 		allow_pose_throttling = value
@@ -58,8 +70,14 @@ var quality: int = NucleusAnimationQualityProfile3D.Quality.FULL:
 var _profile_connected: NucleusAnimationQualityProfile3D
 var _original_callback_mode: int = -1
 var _modifier_states: Dictionary[int, bool] = {}
+## The one that is throttled now.
+var _mixer: AnimationMixer
 var _accumulated_delta: float = 0.0
 var _manual_interval: float = 0.0
+## Until the next pose. The first one is at a different moment for each character.
+var _pose_left: float = 0.0
+var _awake_left: float = 0.0
+var _clock := NucleusAnimationEventClock.new()
 
 
 func _enter_tree() -> void:
@@ -85,39 +103,75 @@ func _exit_tree() -> void:
 
 
 func _process(delta: float) -> void:
-	if (
-		_manual_interval <= 0.0
-		or animation_tree == null
-		or not animation_tree.active
-	):
+	_tick(delta)
+
+
+func _physics_process(delta: float) -> void:
+	_tick(delta)
+
+
+func _tick(delta: float) -> void:
+	var mixer := _mixer
+
+	if not is_instance_valid(mixer) or not mixer.active or not mixer.can_process():
 		return
 
-	_accumulated_delta += maxf(delta, 0.0)
+	var is_awake := _awake_left > 0.0
+	# Playing a clip after the end of another one brings it back.
+	if mixer.is_processing_internal() or mixer.is_physics_processing_internal():
+		_set_native_process(mixer, false)
 
-	if _accumulated_delta < _manual_interval:
+	_accumulated_delta += delta
+	_pose_left -= delta
+	_awake_left = maxf(_awake_left - delta, 0.0)
+
+
+	if mixer.callback_mode_process != _original_callback_mode:
+		_follow_mode(mixer)
 		return
 
-	animation_tree.advance(_accumulated_delta)
+	if _clock.was_asked():
+		var asked := _clock.get_asked()
+		# The time until now belongs to what was playing, not to what starts.
+		_clock.hold_back(asked)
+		_advance(mixer, _accumulated_delta - delta)
+		_clock.expect_change()
+
+		for parameter: StringName in asked:
+			mixer.set(parameter, asked[parameter])
+
+		_advance(mixer, delta)
+	elif _clock.has_new_clip():
+		# As the engine does on the first frame of a clip.
+		_advance(mixer, 0.0)
+	elif _pose_left <= 0.0 or is_awake or _clock.is_due(_accumulated_delta):
+		_advance(mixer, _accumulated_delta)
+
+	if _pose_left <= 0.0:
+		_pose_left = maxf(_pose_left + _manual_interval, 0.0)
+
+
+func _advance(mixer: AnimationMixer, seconds: float) -> void:
+	# A callback of the clip may change the quality.
 	_accumulated_delta = 0.0
+	mixer.advance(seconds)
+	_clock.read(seconds)
 
 
 func _get_configuration_warnings() -> PackedStringArray:
 	var warnings := PackedStringArray()
 
-	if animation_tree == null:
+	if _get_mixer() == null:
 		warnings.append(
-			"Assign AnimationTree to control pose evaluation quality."
+			"Assign AnimationTree or AnimationPlayer to control pose evaluation quality."
 		)
 
 	if quality_profile != null:
 		for error: String in quality_profile.get_validation_errors():
 			warnings.append("Quality profile: %s" % error)
 
-	if allow_pose_throttling:
-		warnings.append(
-			"Pose throttling can delay AnimationPlayer method tracks. "
-			+ "Do not use it where animation callbacks are gameplay authority."
-		)
+	if allow_pose_throttling and _has_root_motion():
+		warnings.append("Root motion needs every pose: throttling is ignored.")
 
 	return warnings
 
@@ -126,7 +180,26 @@ func set_quality(value: int) -> void:
 	quality = value
 
 
+## Brings the animation up to date, and keeps the native rate for [param seconds] more. Call it
+## before travelling a state machine; the components of Nucleus already do.
+func wake(seconds: float = 0.0) -> void:
+	if _manual_interval <= 0.0:
+		return
+
+	_awake_left = maxf(_awake_left, seconds)
+
+	if _accumulated_delta > 0.0 and _get_mixer().active:
+		_advance(_get_mixer(), _accumulated_delta)
+
+	_clock.expect_change()
+
+
 func apply_now() -> void:
+	_clock.refresh()
+
+	if _manual_interval > 0.0:
+		_follow_mode(_get_mixer())
+
 	_capture_animation_tree_mode()
 	_capture_modifier_states()
 	_apply_quality()
@@ -157,55 +230,104 @@ func _apply_modifier_quality() -> void:
 
 
 func _apply_pose_quality() -> void:
-	if animation_tree == null:
-		set_process(false)
+	if not _can_throttle():
+		_manual_interval = 0.0
+		_restore_animation_tree_mode()
+		_set_ticking(false)
 		return
 
 	_capture_animation_tree_mode()
+	var mixer := _get_mixer()
+	_mixer = mixer
 
-	if (
-		quality == NucleusAnimationQualityProfile3D.Quality.FULL
-		or not allow_pose_throttling
-		or quality_profile == null
-	):
-		_restore_animation_tree_mode()
-		_manual_interval = 0.0
-		_accumulated_delta = 0.0
-		set_process(false)
-		return
+	if _manual_interval <= 0.0:
+		_set_native_process(mixer, false)
+		mixer.set_meta(NucleusAnimationEventClock.OWNER, get_instance_id())
+		_clock.bind(mixer)
+		_pose_left = (get_instance_id() % 16) / 16.0 / quality_profile.get_update_hz(quality)
 
-	var update_hz := quality_profile.get_update_hz(quality)
+	_manual_interval = 1.0 / quality_profile.get_update_hz(quality)
+	_set_ticking(true)
 
-	if update_hz <= 0.0:
-		_restore_animation_tree_mode()
-		set_process(false)
-		return
 
-	animation_tree.callback_mode_process = (
-		AnimationMixer.ANIMATION_CALLBACK_MODE_PROCESS_MANUAL
+func _can_throttle() -> bool:
+	return (
+		allow_pose_throttling
+		and quality != NucleusAnimationQualityProfile3D.Quality.FULL
+		and quality_profile != null
+		and _get_mixer() != null
+		and not _has_root_motion()
+		# The game already advances this one.
+		and _get_mixer().callback_mode_process
+		!= AnimationMixer.ANIMATION_CALLBACK_MODE_PROCESS_MANUAL
 	)
-	_manual_interval = 1.0 / update_hz
-	_accumulated_delta = 0.0
-	set_process(true)
+
+
+func _get_mixer() -> AnimationMixer:
+	return animation_tree if animation_tree != null else animation_player
+
+
+func _has_root_motion() -> bool:
+	return _get_mixer() != null and not _get_mixer().root_motion_track.is_empty()
+
+
+## The mode of the mixer is not touched: an AnimationTree starts again when it changes.
+func _set_native_process(mixer: AnimationMixer, is_native: bool) -> void:
+	var mode := mixer.callback_mode_process
+	mixer.set_process_internal(
+		is_native and mode == AnimationMixer.ANIMATION_CALLBACK_MODE_PROCESS_IDLE
+	)
+	mixer.set_physics_process_internal(
+		is_native and mode == AnimationMixer.ANIMATION_CALLBACK_MODE_PROCESS_PHYSICS
+	)
+
+
+## The game changed the mode of the mixer, which makes the engine process it again.
+func _follow_mode(mixer: AnimationMixer) -> void:
+	_original_callback_mode = mixer.callback_mode_process
+	_set_native_process(mixer, false)
+	_apply_pose_quality()
+
+
+func _is_idle(mixer: AnimationMixer) -> bool:
+	return mixer is AnimationPlayer and not (mixer as AnimationPlayer).is_playing()
+
+
+## On the same frames as the mixer had.
+func _set_ticking(is_ticking: bool) -> void:
+	var is_physics := (
+		_original_callback_mode == AnimationMixer.ANIMATION_CALLBACK_MODE_PROCESS_PHYSICS
+	)
+	set_process(is_ticking and not is_physics)
+	set_physics_process(is_ticking and is_physics)
 
 
 func _capture_animation_tree_mode() -> void:
-	if animation_tree == null or _original_callback_mode >= 0:
+	if _get_mixer() == null or _original_callback_mode >= 0:
 		return
 
-	_original_callback_mode = animation_tree.callback_mode_process
+	_original_callback_mode = _get_mixer().callback_mode_process
 
 
 func _restore_animation_tree_mode() -> void:
-	if animation_tree == null or _original_callback_mode < 0:
+	var mixer := _get_mixer()
+
+	if mixer == null or _original_callback_mode < 0:
 		return
 
-	if _accumulated_delta > 0.0 and animation_tree.active:
-		animation_tree.advance(_accumulated_delta)
-
-	animation_tree.callback_mode_process = _original_callback_mode
-	_original_callback_mode = -1
+	var is_ours := mixer.has_meta(NucleusAnimationEventClock.OWNER)
+	var seconds := _accumulated_delta
 	_accumulated_delta = 0.0
+	_manual_interval = 0.0
+
+	if is_ours:
+		mixer.remove_meta(NucleusAnimationEventClock.OWNER)
+		_set_native_process(mixer, mixer.active and not _is_idle(mixer))
+
+	_original_callback_mode = -1
+
+	if seconds > 0.0 and mixer.active and mixer.is_inside_tree():
+		mixer.advance(seconds)
 
 
 func _capture_modifier_states() -> void:
@@ -241,6 +363,10 @@ func _restore_modifier_group(
 		var key := modifier.get_instance_id()
 
 		if _modifier_states.has(key):
+			if modifier is NucleusFootPlacement3D and not modifier.active:
+				# The floor that it knew was left behind.
+				(modifier as NucleusFootPlacement3D).reset()
+
 			modifier.active = bool(_modifier_states[key])
 
 

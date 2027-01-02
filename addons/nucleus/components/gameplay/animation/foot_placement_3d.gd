@@ -218,6 +218,7 @@ func _build_ik(skeleton: Skeleton3D) -> void:
 	_ik.name = "FootIK"
 	# It only acts right after this node has aimed it, so switching this off switches both.
 	_ik.influence = 0.0
+	_ik.active = false
 	skeleton.add_child(_ik)
 	skeleton.move_child(_ik, get_index() + 1)
 	_ik.setting_count = 2
@@ -289,6 +290,7 @@ func _process_modification_with_delta(delta: float) -> void:
 		_aim_knee(foot, skeleton, place)
 
 	_ik.influence = influence
+	_ik.active = true
 
 
 ## Keeps the ball of the foot where it touched the floor, until the clip lifts it.
@@ -466,6 +468,8 @@ func _aim_knee(foot: Foot, skeleton: Skeleton3D, place: Transform3D) -> void:
 ## The IK takes the ankle to its place; the sole is turned after it.
 func _tilt_soles() -> void:
 	if _ik.influence <= 0.0:
+		# Nobody aimed it: even without influence it has a cost.
+		_ik.active = false
 		return
 
 	_ik.influence = 0.0

@@ -53,6 +53,7 @@ NucleusAnimationOneShotController
 NucleusAnimationEventBinding
 NucleusAnimationQualityProfile3D
 NucleusAnimationQualityController3D
+NucleusAnimationAutoQuality3D
 ```
 
 ## Ownership rule
@@ -286,23 +287,37 @@ Reduced = 30 Hz
 Minimal = 15 Hz
 ```
 
-Pose throttling uses Godot's native manual `AnimationMixer` process mode and
-`advance(delta)`.
-
-### Important correctness boundary
-
-`allow_pose_throttling` is **false by default**.
-
-Reduced animation evaluation can delay method tracks by up to an update interval.
-Therefore:
+### Automatic quality
 
 ```text
-local player with gameplay-critical animation callbacks
-    keep native update rate
-
-distant NPC / ambient character / cosmetic crowd actor
-    pose throttling can be appropriate
+Enemy
+├── AnimationTree or AnimationPlayer
+├── AnimationQualityController3D   quality_profile, allow_pose_throttling = true,
+│                                  full_only_modifiers = [FootPlacement3D, ...]
+└── AnimationAutoQuality3D         at the middle of the body; controller, distances, bounds
 ```
+
+`NucleusAnimationAutoQuality3D` picks the tier by distance and by whether the body is on the screen.
+Zoom counts as being closer. Set `keep_full` for the player and for bosses, `cameras` for split
+screen, and call `refresh()` after a cut. Any other policy can call `set_quality()` instead.
+
+### Events are not delayed
+
+`allow_pose_throttling` is **false by default**. With it, poses are skipped but events are not:
+
+- keys of method, audio, animation and discrete value tracks play on the frame they would have;
+- a clip that does not loop (hit, jump, death) keeps the native rate until it ends;
+- an `AnimationNodeOneShot` or transition request, a state machine condition and `play()` start at
+  once;
+- an animation with root motion, or in manual process mode, is never throttled.
+
+What it cannot see is a state machine that the game travels by hand, or moves with an expression:
+call `wake()` **before** the change, or it may start up to one interval late. The Nucleus state
+binding and state effect already do. `wake(seconds)` keeps the native rate for that long.
+
+A hit that is read from the position of a bone during a looping clip has fewer poses to read: use
+`wake(seconds)` or `keep_full`. Call `apply_now()` after editing the keys of a clip.
+`foot_planted` stops while the feet are off, so steps that must always sound go in a method track.
 
 Disabling optional `SkeletonModifier3D` nodes is safer and can be used separately
 from pose throttling.

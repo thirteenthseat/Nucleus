@@ -192,12 +192,42 @@
         "method:apply": "func apply(context: Dictionary) -> Error"
       }
     },
+    "NucleusAnimationAutoQuality3D": {
+      "path": "addons/nucleus/components/gameplay/animation/animation_auto_quality_3d.gd",
+      "members": {
+        "export:controller": "@export var controller: NucleusAnimationQualityController3D",
+        "export:keep_full": "@export var keep_full: bool = false",
+        "export:reduced_distance": "@export_range(0.0, 200.0, 0.5, \"or_greater\", \"suffix:m\") var reduced_distance: float = 15.0",
+        "export:minimal_distance": "@export_range(0.0, 500.0, 0.5, \"or_greater\", \"suffix:m\") var minimal_distance: float = 35.0",
+        "export:cameras": "@export var cameras: Array[Camera3D] = []",
+        "export:off_screen_quality": "@export_enum(\"Minimal\", \"Reduced\", \"Full\") var off_screen_quality: int = 0",
+        "export:bounds": "@export var bounds := AABB(Vector3(-1.0, -1.25, -1.0), Vector3(2.0, 2.5, 2.0))",
+        "export:off_screen_delay": "@export_range(0.0, 5.0, 0.1, \"suffix:s\") var off_screen_delay: float = 0.5",
+        "export:check_interval": "@export_range(0.05, 2.0, 0.05, \"suffix:s\") var check_interval: float = 0.25",
+        "method:refresh": "func refresh() -> void"
+      }
+    },
     "NucleusAnimationEventBinding": {
       "path": "addons/nucleus/components/gameplay/animation/animation_event_binding.gd",
       "members": {
         "signal:triggered": "signal triggered(payload: Variant)",
         "export:relay": "@export var relay: NucleusAnimationEventRelay",
         "export:event_id": "@export var event_id: StringName"
+      }
+    },
+    "NucleusAnimationEventClock": {
+      "path": "addons/nucleus/components/gameplay/animation/animation_event_clock.gd",
+      "members": {
+        "method:wake_mixer": "static func wake_mixer(mixer: AnimationMixer) -> void",
+        "method:bind": "func bind(mixer: AnimationMixer) -> void",
+        "method:refresh": "func refresh() -> void",
+        "method:read": "func read(advanced: float) -> void",
+        "method:is_due": "func is_due(elapsed: float) -> bool",
+        "method:has_new_clip": "func has_new_clip() -> bool",
+        "method:was_asked": "func was_asked() -> bool",
+        "method:get_asked": "func get_asked() -> Dictionary[StringName, Variant]",
+        "method:expect_change": "func expect_change() -> void",
+        "method:hold_back": "func hold_back(asked: Dictionary[StringName, Variant]) -> void"
       }
     },
     "NucleusAnimationEventRelay": {
@@ -254,12 +284,14 @@
       "members": {
         "signal:quality_changed": "signal quality_changed(quality: int)",
         "export:animation_tree": "@export var animation_tree: AnimationTree",
+        "export:animation_player": "@export var animation_player: AnimationPlayer",
         "export:quality_profile": "@export var quality_profile: NucleusAnimationQualityProfile3D",
         "export:quality": "@export_enum(\"Minimal\", \"Reduced\", \"Full\") var quality: int = NucleusAnimationQualityProfile3D.Quality.FULL",
         "export:allow_pose_throttling": "@export var allow_pose_throttling: bool = false",
         "export:full_only_modifiers": "@export var full_only_modifiers: Array[SkeletonModifier3D] = []",
         "export:reduced_or_full_modifiers": "@export var reduced_or_full_modifiers: Array[SkeletonModifier3D] = []",
         "method:set_quality": "func set_quality(value: int) -> void",
+        "method:wake": "func wake(seconds: float = 0.0) -> void",
         "method:apply_now": "func apply_now() -> void"
       }
     },
